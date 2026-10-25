@@ -63,7 +63,7 @@ To change the content, search the source for these markers:
 
 How the sandbox shapes this page:
 
-- **Greeting:** reads "How can I help you today?" because the page can't tell who is viewing.
+- **Greeting:** reads "Hi there, how can I help you today?" because the page can't tell who is viewing. Showing the viewer's name needs an SPFx web part, which an admin has to deploy.
 - **Action Required:** lists the same mandatory items for everyone. An item turns pink 7 days before it is due and shows Overdue after.
 - **Bookmarks:** anything people add or remove lasts until they leave the page.
 - **Feedback:** Submit opens the Microsoft Forms link in `feedbackForm` in a new tab. Use the form's pre-filled link with `FEEDBACK` as the answer, and the typed text carries across.
