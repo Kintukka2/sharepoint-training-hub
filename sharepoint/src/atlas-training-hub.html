@@ -369,7 +369,7 @@ button { cursor: pointer; }
 .tabs.is-compact .tab .tl { display: none; }
 .tabs.is-compact .tab .ts { display: inline; }
 @media (max-width: 760px) { .tabs { gap: 20px; } .tabs .tab .tl { display: none; } .tabs .tab .ts { display: inline; } }
-/* Phone: seven areas don't fit one row, so the tabs wrap as chips like the role filters */
+/* Phone: seven areas don't fit one row, so the tabs wrap as chips */
 @media (max-width: 560px) {
   .tabs { flex-wrap: wrap; gap: 8px; overflow: visible; padding: 0; margin: 0; border-bottom: 0; }
   .tabs .tab { height: 40px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--white); font-size: 14px; }
@@ -419,35 +419,9 @@ button { cursor: pointer; }
 .lib-more { display: flex; justify-content: center; margin-top: 20px; }
 .lib-foot { margin-top: 14px; font-size: 13.5px; color: var(--muted); text-align: center; }
 
-/* ---------- Learning paths + roadmap ---------- */
-.roles { display: flex; gap: 8px; flex-wrap: wrap; }
-.role { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--white); font-size: 14.5px; color: var(--text); transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
-.role:hover { background: var(--ink-50); }
-.role[aria-selected="true"] { background: var(--cobalt-050); border-color: var(--cobalt); color: var(--wtg-blue); font-weight: 700; }
-.path { margin-top: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
-.path-head { display: grid; gap: 10px; padding: 22px 24px; }
-.path-head p { color: var(--text); max-width: 60ch; }
-.path-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); }
-.path-stats b { font-weight: 700; color: var(--text-strong); }
-.pstep { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 24px; border-top: 1px solid var(--line); }
-.pstep .n { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line-2); font: 500 13px/1 var(--font-mono); color: var(--wtg-blue); }
-.pstep-main { min-width: 0; }
-.pstep .t { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.35; color: var(--text-strong); }
-.pstep .t:hover { color: var(--cobalt); }
-.pstep .m { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
-.pstep .badge { height: 22px; padding: 0 7px; font: 500 11.5px/1 var(--font-mono); border-radius: 5px; }
-@media (max-width: 560px) {
-  .path-head { padding: 18px; }
-  .pstep { padding: 12px 14px; gap: 8px 10px; grid-template-columns: 28px minmax(0, 1fr); }
-  .pstep .n { width: 28px; height: 28px; }
-  .pstep .t { font-size: 14.5px; }
-  .pstep .badge { display: none; }
-}
-@media (max-width: 374px) { .pstep .t { font-size: 14px; } }
-
 /* ---------- D365 environments ---------- */
-.envs { padding-top: 64px; }
-@media (max-width: 720px) { .envs { padding-top: 48px; } }
+.envs { padding-block: 64px 72px; }
+@media (max-width: 720px) { .envs { padding-block: 48px; } }
 .env-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 40px; align-items: center; }
 .env-head h2 { margin-top: 10px; font: 700 clamp(1.5rem, 1.15rem + 1.1vw, 1.75rem)/1.18 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); text-wrap: balance; }
 .env-head p:not(.eyebrow) { margin-top: 8px; font-size: 15px; color: var(--muted); }
@@ -465,20 +439,8 @@ button { cursor: pointer; }
 
 .card { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
 .card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; font: 700 17px/1.25 var(--font-sans); color: var(--text-strong); }
-.road-card { background: var(--sky-100); border-color: var(--sky-100); color: var(--ink-900); }
-.road-card .eyebrow { color: var(--wtg-blue); }
-.road-card h2 { margin-top: 10px; font: 700 22px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--wtg-blue); }
-.road-card > p { margin-top: 8px; font-size: 15px; color: var(--ink-700); }
-.road { display: grid; margin-top: 14px; }
-.road li + li { border-top: 1px solid rgba(29, 23, 101, 0.16); }
-.road a { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 10px; margin-inline: -10px; border-radius: 8px; color: var(--ink-900); transition: background var(--fast) var(--ease); }
-.road a:hover { background: rgba(255, 255, 255, 0.55); text-decoration: none; }
-.road .n { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(29, 23, 101, 0.22); background: var(--white); font: 500 13px/1 var(--font-mono); color: var(--wtg-blue); }
-.road b { display: block; font-weight: 700; line-height: 1.3; color: var(--wtg-blue); }
-.road small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-700); }
-.road .chev { width: 18px; height: 18px; color: var(--wtg-blue); }
 
-/* ---------- Templates band ---------- */
+/* ---------- New to D365: the roadmap in the navy band ---------- */
 .tband { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: var(--wtg-blue); color: var(--on-dark); }
 @media (max-width: 980px) { .tband { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 .tband .eyebrow { color: var(--sky); }
@@ -487,11 +449,7 @@ button { cursor: pointer; }
 .btn.inverse { background: var(--white); color: var(--wtg-blue); }
 .btn.inverse:hover { background: var(--ink-100); }
 .tband .btn { margin-top: 24px; }
-.tsteps { display: grid; gap: 18px; }
-.tsteps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
-.tsteps .n { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: var(--sky); color: var(--wtg-blue); font: 500 14px/1 var(--font-mono); }
-.tsteps b { display: block; padding-top: 6px; font-weight: 700; line-height: 1.3; }
-.tsteps span { display: block; margin-top: 4px; font-size: 15px; color: var(--on-dark-muted); }
+.tband .begin-steps { margin-top: 0; }
 
 /* ---------- Support ---------- */
 .faq { border-top: 1px solid var(--line); }
@@ -525,7 +483,7 @@ button { cursor: pointer; }
 .foot-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 18px 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); font: 400 12.5px/1.4 var(--font-mono); color: rgba(255, 255, 255, 0.62); }
 
 @media (max-width: 560px) {
-  .btn.sm, .role, .chip-dark { height: 44px; }
+  .btn.sm, .chip-dark { height: 44px; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -557,6 +515,7 @@ button { cursor: pointer; }
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -773,44 +732,20 @@ button { cursor: pointer; }
     </div>
   </section>
 
-  <!-- Learning paths + roadmap -->
-  <section class="section" id="paths" aria-labelledby="pathsTitle">
-    <div class="wrap split">
-      <div>
-        <div class="sec-head">
-          <div><p class="eyebrow">Learning paths</p><h2 id="pathsTitle">Learn your role in the right order</h2></div>
-        </div>
-        <div class="roles" role="tablist" aria-label="Role" id="roleTabs"></div>
-        <div class="path" id="pathPanel" role="tabpanel"></div>
-      </div>
-
-      <aside class="card road-card" aria-labelledby="roadTitle">
-        <p class="eyebrow">New to D365?</p>
-        <h2 id="roadTitle">Your roadmap</h2>
-        <p>Get the big picture first, then the details, then reinforce what you've learned at your own pace.</p>
-        <ol class="road">
-          <li><a data-link="briefingSessions"><span class="n">1</span><span><b>Begin with context</b><small>Briefing Sessions: what D365 is, why it matters and how it affects you.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-          <li><a href="#library"><span class="n">2</span><span><b>Learn the steps</b><small>Procedure Guides: clear, step-by-step instructions to get tasks done.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-          <li><a data-link="recordings"><span class="n">3</span><span><b>Practice and review</b><small>Training Recordings: a refresher whenever you need one, or a live session you missed.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-        </ol>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Templates band -->
-  <section id="templates" aria-labelledby="tplTitle">
+  <!-- New to D365: the roadmap, in the navy band -->
+  <section id="roadmap" aria-labelledby="roadTitle">
     <div class="wrap">
       <div class="tband on-dark">
         <div>
-          <p class="eyebrow">Templates</p>
-          <h2 id="tplTitle">Download fresh. Upload clean</h2>
-          <p class="lead">D365 templates change when the system changes. Download the current version here every time, never from your desktop or an old email.</p>
-          <a class="btn inverse" data-link="templates"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Open the templates</a>
+          <p class="eyebrow">New to D365?</p>
+          <h2 id="roadTitle">Your roadmap</h2>
+          <p class="lead">Get the big picture first, then the details, then reinforce what you've learned at your own pace.</p>
+          <a class="btn inverse" data-link="d365Basics"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg>Start D365 Basics</a>
         </div>
-        <ol class="tsteps">
-          <li><span class="n">1</span><div><b>Download the current version</b><span>Start from the copy here, not one saved on your desktop or sent by email.</span></div></li>
-          <li><span class="n">2</span><div><b>Fill it in as it is</b><span>Keep the column headings unchanged and complete every required field.</span></div></li>
-          <li><span class="n">3</span><div><b>Import it with the procedure guide</b><span>Follow the PG for that process and check the results before you finish.</span></div></li>
+        <ol class="begin-steps">
+          <li><a data-link="home"><span class="n">1</span><span><b>Begin with context</b><small>The Atlas Program home page: news and updates on the move to D365.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+          <li><a href="#library"><span class="n">2</span><span><b>Learn the steps</b><small>Procedure guides: clear, step-by-step instructions to get tasks done.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+          <li><a data-link="recordings"><span class="n">3</span><span><b>Practice and review</b><small>Training recordings: a refresher whenever you need one, or a live session you missed.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
         </ol>
       </div>
     </div>
@@ -912,7 +847,6 @@ button { cursor: pointer; }
       faqs: "/SitePages/Frequently-Asked-Questions.aspx",
       bpoList: "/SitePages/Atlas-Program-Home.aspx#business-process-owners",
       // Not confirmed yet: each opens the Training library until it points at its own folder or page
-      briefingSessions: "/Training/Forms/AllItems.aspx",
       recordings: "/Training/Forms/AllItems.aspx",
       quickReference: "/Training/Forms/AllItems.aspx",
       siteContents: "/_layouts/15/viewlsts.aspx",
@@ -924,7 +858,10 @@ button { cursor: pointer; }
       supportForm: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu",
       // The D365 environments section (Start here step 3): UAT for practice, Production for real work
       uatEnvironment: "https://wtg-uat.sandbox.operations.dynamics.com/?cmp=101a&mi=DefaultDashboard",
-      productionEnvironment: "https://wtg.operations.dynamics.com/"
+      productionEnvironment: "https://wtg.operations.dynamics.com/",
+      // The D365 Basics course behind the roadmap button: its full URL, either the course's launch link in the
+      // learning system (SCORM) or its page on this site (HTML)
+      d365Basics: ""
     },
 
     // Subject line for the email links on the page (a[data-mail], e.g. the rollout contacts)
@@ -984,7 +921,6 @@ button { cursor: pointer; }
     ["500", "tax", "Tax"]
   ];
 
-  // Learning paths: procedure guides in the order to learn them, by role
   // Project status: the countries live on D365, in the order their buttons appear. live: go-live date (YYYY-MM-DD),
   // or "" with when: the text to show instead. tag: the chip's second line when there's no date. cw: what the
   // CargoWise One codes are ("ledger" or "branch"). entities: the D365 legal entities, listed in the pop-up.
@@ -1036,16 +972,6 @@ button { cursor: pointer; }
     }
   ];
 
-  const PATHS = {
-    ap: { name: "Accounts payable", who: "For anyone who sets up vendors, processes vendor invoices or pays them.", steps: ["300", "301", "302", "398", "399"] },
-    ar: { name: "Accounts receivable", who: "For anyone who sets up customers, bills them or applies their payments.", steps: ["200", "210", "211", "220", "230", "240"] },
-    gl: { name: "General ledger", who: "For accountants who post journals, reconcile and close the month.", steps: ["402", "406", "410", "430", "431", "432", "433", "434", "400", "450"] },
-    ic: { name: "Intercompany and payroll", who: "For anyone who records, recharges or settles intercompany and payroll costs.", steps: ["420", "421", "422", "440", "441"] },
-    fa: { name: "Fixed assets", who: "For anyone who records, develops or leases company assets.", steps: ["100", "101", "102"] },
-    req: { name: "Procurement", who: "For anyone who raises purchase requisitions, manages purchase agreements or works with reverse-logic POs.", steps: ["303", "304", "305"] }
-  };
-
-
   /* ===================================================================== */
 
   const GUIDES = PGS.map(([num, area, title, file]) => ({ num, area, title, file: file || `${num}-${title} PG.pdf` }));
@@ -1087,8 +1013,8 @@ button { cursor: pointer; }
   /* ---------- House rule: no word alone on the last line of a description or title ----------
      Joins the last two words of each one with a no-break space, so they always wrap together. */
   const PROSE = [
-    "p", "small", "h3", ".owner", ".sub", ".m", ".path-stats span", ".lib-empty", "#libCount", ".faq summary",
-    ".begin-steps b", ".area b", ".pstep .t", ".road b", ".tsteps b", ".tsteps div > span", ".help b", ".ask b", ".help-bar b", ".help-bar .cta", ".le-list b", "#leTitle", ".env b"
+    "p", "small", "h3", ".owner", ".sub", ".lib-empty", "#libCount", ".faq summary",
+    ".begin-steps b", ".area b", ".help b", ".ask b", ".help-bar b", ".help-bar .cta", ".le-list b", "#leTitle", ".env b"
   ].join(", ");
   const SPACE = /[ \t\n\r]/;
   function keepLastWordsTogether(root = document) {
@@ -1289,45 +1215,7 @@ button { cursor: pointer; }
   $("#heroQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); heroSearch(); } });
   $("#heroGo").addEventListener("click", heroSearch);
 
-  /* ---------- Learning paths ---------- */
-  let role = "ap";
-  function renderPaths() {
-    $("#roleTabs").innerHTML = Object.entries(PATHS).map(([k, p]) => `
-      <button class="role" type="button" role="tab" id="role-${k}" data-role="${k}" aria-selected="${role === k}" tabindex="${role === k ? 0 : -1}" aria-controls="pathPanel">${esc(p.name)}</button>`).join("");
-    const p = PATHS[role];
-    const owners = [...new Set(p.steps.flatMap((num) => AREAS[BY_NUM[num].area].bpo))];
-    const steps = p.steps.map((num, i) => {
-      const g = BY_NUM[num];
-      return `
-        <li class="pstep">
-          <span class="n">${i + 1}</span>
-          <div class="pstep-main">
-            <a class="t" data-pg="${g.num}">${esc(g.title)}</a>
-            <span class="m">${esc(AREAS[g.area].label)}</span>
-          </div>
-          <span class="badge t-pg" style="${pillStyle(g.area)}">PG ${g.num}</span>
-        </li>`;
-    }).join("");
-    const panel = $("#pathPanel");
-    panel.setAttribute("aria-labelledby", `role-${role}`);
-    panel.innerHTML = `
-      <div class="path-head">
-        <p>${esc(p.who)}</p>
-        <div class="path-stats"><span><b>${p.steps.length}</b> procedure guides</span><span>BPO: <b>${esc(owners.join(", "))}</b></span></div>
-      </div>
-      <ol>${steps}</ol>`;
-    applyLinks(panel);
-    keepLastWordsTogether(panel);
-  }
-  $("#roleTabs").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-role]");
-    if (!b) return;
-    role = b.dataset.role;
-    renderPaths();
-    $(`#role-${role}`).focus();
-  });
-
-  /* Arrow-key movement inside both tab lists */
+  /* Arrow-key movement inside the tab list */
   function arrowTabs(container, selector) {
     container.addEventListener("keydown", (e) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
@@ -1340,7 +1228,6 @@ button { cursor: pointer; }
     });
   }
   arrowTabs($("#areaTabs"), "[data-tab]");
-  arrowTabs($("#roleTabs"), "[data-role]");
 
   /* ---------- In-page shortcuts into the finder ---------- */
   document.addEventListener("click", (e) => {
@@ -1353,7 +1240,6 @@ button { cursor: pointer; }
   });
 
   renderLibrary();
-  renderPaths();
   applyLinks();
   keepLastWordsTogether();
   fitChips();
