@@ -18,7 +18,7 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 
 ## Put the homepage on SharePoint
 
-1. The **SETTINGS** block at the top of the script in `sharepoint/src/atlas-training-hub.html` already points at the WTG - Atlas site (`https://wisetechglobal.sharepoint.com/sites/Atlas`): the Atlas home page, the Business Process Owners list on Atlas Program Home, the D365 User Support Hub, the FAQs page, the D365 Procedure Guides and D365 Templates folders, each guide's PDF, the D365 support form (Microsoft Forms) and the D365 UAT environment behind "Put it into practice". The last two open in a new tab. Still to set:
+1. The **SETTINGS** block at the top of the script in `sharepoint/src/atlas-training-hub.html` already points at the WTG - Atlas site (`https://wisetechglobal.sharepoint.com/sites/Atlas`): the Atlas home page, the Business Process Owners list on Atlas Program Home, the D365 User Support Hub, the FAQs page, the D365 Procedure Guides and D365 Templates folders, each guide's PDF, the D365 support form (Microsoft Forms) and the D365 UAT environment behind "Put it into practice". The last two open in a new tab. `mailSubject` sets the subject line of the email links to the rollout contacts ("Atlas Program Inquiry:"). Still to set:
    - `briefingSessions`, `recordings` and `quickReference`: their folder or page paths (they open the Training library until then)
 2. Build the upload file:
    ```sh
