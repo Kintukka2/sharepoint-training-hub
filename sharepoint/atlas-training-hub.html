@@ -49,6 +49,7 @@
   --muted: var(--ink-500);
   --line: var(--ink-200);
   --line-2: var(--ink-300);
+  --warn: #b54708; /* warning text: 5.4:1 on white */
   --field-line: #808b9e; /* 3.4:1 on white, 3.2:1 on the subtle band: meets WCAG 1.4.11 for input edges */
   --page: var(--white);
   --subtle: var(--ink-50);
@@ -439,6 +440,9 @@ button { cursor: pointer; }
 .env b { display: block; font: 700 16px/1.25 var(--font-sans); color: var(--text-strong); }
 .env .code { display: block; margin-top: 3px; }
 .env p { grid-column: 2 / -1; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
+/* Production's warning: its own line, an alert icon hung beside the text */
+.env p.warn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: start; margin-top: 2px; padding-top: 0; border-top: 0; font-weight: 700; color: var(--warn); }
+.env .warn .ic { width: 16px; height: 16px; margin-top: 2.5px; }
 .env .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
 .env:hover .chev { transform: translateX(2px); color: var(--cobalt); }
 @media (max-width: 980px) { .env-wrap { grid-template-columns: minmax(0, 1fr); } }
@@ -523,6 +527,7 @@ button { cursor: pointer; }
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -546,7 +551,7 @@ button { cursor: pointer; }
         <div class="search" id="heroSearch" role="search">
           <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
           <label class="sr" for="heroQ">Search the procedure guides</label>
-          <input id="heroQ" type="search" placeholder="Search by task, guide number or owner, e.g. vendor invoices" autocomplete="off">
+          <input id="heroQ" type="search" placeholder="Search by task, guide, or BPO…" autocomplete="off">
           <button class="btn primary" type="button" id="heroGo" aria-label="Search"><span class="btn-label" aria-hidden="true">Search</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="popular">
@@ -653,7 +658,7 @@ button { cursor: pointer; }
           <p class="eyebrow">What's next</p>
           <h3 id="nextTitle">Acceleration mode</h3>
           <p>The Atlas Program is moving into acceleration mode for the remaining countries. Plans for the next rollouts are still being finalised.</p>
-          <p class="muted">Countries and dates will appear here once they're confirmed.</p>
+          <p class="muted">Updates will appear here once they're confirmed.</p>
           <div class="ask">
             <span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
             <p><b>Questions about the rollout?</b><small>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a></small></p>
@@ -733,7 +738,8 @@ button { cursor: pointer; }
           <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
           <span><b>D365 Production</b><span class="code">Live system</span><span class="sr"> (opens in a new tab)</span></span>
           <svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
-          <p>Where your day-to-day work happens. Every transaction you enter here is real.</p>
+          <p>Where your day-to-day work happens.</p>
+          <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><span class="sr">Warning: </span>Every transaction you enter here is real.</span></p>
         </a>
       </div>
     </div>
