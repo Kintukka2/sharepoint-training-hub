@@ -194,6 +194,7 @@ button { cursor: pointer; }
 .help-bar { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 28px; border-radius: var(--radius); background: var(--wtg-blue); border: 1px solid rgba(167, 207, 248, 0.2); color: var(--on-dark); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .help-bar:hover { border-color: rgba(167, 207, 248, 0.5); background: #241d78; text-decoration: none; }
 .help-bar .tile { width: 36px; height: 36px; border-radius: 8px; }
+.help-bar .ava-face { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
 .help-bar b { display: block; font-size: 16px; line-height: 1.3; }
 .help-bar .cta { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700; color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
 .help-bar .chev { width: 18px; height: 18px; color: var(--sky); transition: transform var(--fast) var(--ease); }
@@ -564,6 +565,12 @@ button { cursor: pointer; }
 .ava-sec { padding-bottom: 72px; }
 @media (max-width: 720px) { .ava-sec { padding-bottom: 48px; } }
 .ava-band { align-items: start; }
+/* AVA's portrait (from her character profile, October 2026) beside the heading */
+.ava-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
+.ava-portrait { width: 88px; height: 88px; border-radius: var(--radius); border: 1px solid var(--on-dark-line); object-fit: cover; }
+.ava-head h2 { margin-top: 8px; }
+/* Narrow phones: the portrait sits above the heading, so the eyebrow keeps to one line */
+@media (max-width: 420px) { .ava-head { grid-template-columns: minmax(0, 1fr); gap: 16px; } .ava-portrait { width: 72px; height: 72px; } }
 .ava-band .lead { max-width: 46ch; }
 .ava-try { margin-top: 14px; font-size: 15px; color: var(--on-dark-muted); }
 .ava-try q { color: var(--on-dark); font-weight: 500; }
@@ -706,7 +713,7 @@ button { cursor: pointer; }
 
       <div class="hero-side">
         <a class="help-bar" data-link="ava">
-          <span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg></span>
+          <img class="ava-face" src="images/ava-face.jpg" width="36" height="36" alt="">
           <span><b>Need guidance in D365?</b><span class="cta">Ask AVA, your Atlas Virtual Assistant</span><span class="sr"> (opens Microsoft Teams in a new tab)</span></span>
           <svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
         </a>
@@ -964,8 +971,10 @@ button { cursor: pointer; }
     <div class="wrap">
       <div class="tband on-dark ava-band">
         <div>
-          <p class="eyebrow">Atlas Virtual Assistant</p>
-          <h2 id="avaTitle">Ask AVA</h2>
+          <div class="ava-head">
+            <img class="ava-portrait" src="images/ava-portrait.jpg" width="88" height="88" alt="">
+            <div><p class="eyebrow">Atlas Virtual Assistant</p><h2 id="avaTitle">Ask AVA</h2></div>
+          </div>
           <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes and helps you move on without searching, waiting or raising a ticket.</p>
           <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams<span class="sr"> (opens in a new tab)</span></a>
           <p class="ava-try">Then ask her anything, for example <q>How do I use AVA?</q></p>
