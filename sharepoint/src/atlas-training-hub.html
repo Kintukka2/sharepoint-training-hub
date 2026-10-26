@@ -180,8 +180,10 @@ button { cursor: pointer; }
 /* Support first: a D365 problem is one click away, above Start here and visible without scrolling */
 .hero-side { display: flex; flex-direction: column; gap: 12px; }
 .hero-side .begin { flex: 1; }
-.help-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 18px 12px 16px; border-radius: var(--radius); background: var(--wtg-blue); border: 1px solid rgba(167, 207, 248, 0.2); color: var(--on-dark); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+/* Lines up with Start here: the tile with its step numbers, the text with their titles, the chevron with theirs */
+.help-bar { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 28px; border-radius: var(--radius); background: var(--wtg-blue); border: 1px solid rgba(167, 207, 248, 0.2); color: var(--on-dark); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .help-bar:hover { border-color: rgba(167, 207, 248, 0.5); background: #241d78; text-decoration: none; }
+.help-bar .tile { width: 36px; height: 36px; border-radius: 8px; }
 .help-bar b { display: block; font-size: 16px; line-height: 1.3; }
 .help-bar .cta { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700; color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
 .help-bar .chev { width: 18px; height: 18px; color: var(--sky); transition: transform var(--fast) var(--ease); }
@@ -200,7 +202,7 @@ button { cursor: pointer; }
 .begin-steps small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--on-dark-muted); }
 .begin-steps .chev { width: 18px; height: 18px; color: var(--sky); transition: transform var(--fast) var(--ease); }
 .begin-steps a:hover .chev { transform: translateX(2px); }
-@media (max-width: 560px) { .begin { padding: 22px; } .begin h2 { font-size: 22px; } .begin-steps a { gap: 14px; padding-block: 14px; } }
+@media (max-width: 560px) { .begin { padding: 22px; } .begin h2 { font-size: 22px; } .begin-steps a { gap: 14px; padding-block: 14px; } .help-bar { gap: 14px; padding-inline: 22px; } }
 
 /* ---------- Format pillars ---------- */
 .pillars { position: relative; margin-top: -84px; }
@@ -272,10 +274,10 @@ button { cursor: pointer; }
 .live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 15px; font-weight: 500; color: var(--sky); }
 .le-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--on-dark); font: 700 15px/1.3 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
 .le-link .ic { width: 16px; height: 16px; }
-.live-hint { font-size: 14px; color: var(--on-dark-muted); }
+.live-hint { font-size: 13px; line-height: 1.45; color: var(--on-dark-muted); }
 .live-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.2 var(--font-sans); letter-spacing: -0.01em; }
 .live-count b { font-size: 64px; line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.live-body p:not(.live-meta):not(.live-hint) { max-width: 62ch; font-size: 15.5px; color: var(--on-dark-muted); }
+.live-body p:not(.live-meta) { max-width: 62ch; font-size: 15.5px; color: var(--on-dark-muted); }
 /* Three across, so the first three countries share a row and Finland and South Africa (live since 1 October) the next */
 .countries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
 @container live (max-width: 540px) { .countries { grid-template-columns: minmax(0, 1fr); } }
@@ -310,9 +312,9 @@ button { cursor: pointer; }
 .le-close:hover { border-color: var(--ink-500); }
 .le-close .ic { width: 18px; height: 18px; }
 .le-list { overflow: auto; padding: 4px 24px 18px; }
-.le-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.le-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: stretch; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .le-list li:last-child { border-bottom: 0; }
-.le-code { display: inline-flex; justify-content: center; height: 24px; align-items: center; border-radius: 6px; background: var(--sky-100); color: var(--wtg-blue); font: 500 12.5px/1 var(--font-mono); }
+.le-code { display: flex; justify-content: center; align-items: center; min-height: 32px; border-radius: 6px; background: var(--sky-100); color: var(--wtg-blue); font: 500 12.5px/1 var(--font-mono); }
 .le-list b { display: block; font-size: 15px; line-height: 1.35; color: var(--text-strong); }
 .le-list small { display: block; margin-top: 2px; font: 400 12.5px/1.45 var(--font-mono); color: var(--muted); }
 @media (max-width: 560px) {
@@ -323,14 +325,14 @@ button { cursor: pointer; }
 /* ---------- Business areas ---------- */
 .areas { padding-block: 64px 72px; }
 @media (max-width: 720px) { .areas { padding-block: 48px; } }
-.area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* Every card the same size (grid-auto-rows: 1fr), with its content from the top so the dividers line up */
+.area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
 @media (max-width: 1080px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.area { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; width: 100%; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); text-align: left; transition: border-color var(--norm) var(--ease-out); }
+.area { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; align-content: start; width: 100%; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); text-align: left; transition: border-color var(--norm) var(--ease-out); }
 .area:hover { border-color: var(--ink-400); }
-.area .tile { grid-row: span 2; }
 .area b { display: block; font: 700 16px/1.25 var(--font-sans); color: var(--text-strong); }
 .area .code { display: block; margin-top: 3px; }
-.area .owner { grid-column: 2 / -1; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.area .owner { grid-column: 2 / -1; align-self: start; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
 .area .owner span { color: var(--text-strong); }
 .area .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
 .area:hover .chev { transform: translateX(2px); color: var(--cobalt); }
@@ -640,7 +642,6 @@ button { cursor: pointer; }
             <div id="liveAll">
               <h3 class="live-count"><b id="liveCount">5</b> <span>countries are live on D365</span></h3>
               <p>Wave 1 is live. Finland and South Africa went live on 1 October 2026, joining Australia, New Zealand and the UK. Finance and procure-to-pay transactions for the Finland and South Africa entities are now processed in D365.</p>
-              <p class="live-hint">Select a country for its go-live date and legal entities.</p>
             </div>
             <div id="liveOne" class="is-off">
               <h3 class="live-name" id="countryName"></h3>
@@ -649,6 +650,7 @@ button { cursor: pointer; }
             </div>
           </div>
           <ul class="countries" id="liveList" aria-label="Countries live on D365"></ul>
+          <p class="live-hint">Select a country above to see when it went live and its legal entities.</p>
         </article>
         <article class="next" aria-labelledby="nextTitle">
           <p class="eyebrow">What's next</p>
@@ -795,7 +797,7 @@ button { cursor: pointer; }
         <ul class="help">
           <li><a data-link="supportForm"><span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Submit a D365 support request</b><small>Microsoft Forms · opens in a new tab</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
           <li><a data-link="supportHub"><span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Visit the D365 User Support Hub</b><small>Support, training and FAQs in one place</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-          <li><a href="#areas"><span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>Find the right Business Process Owner</b><small>Listed by business area</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+          <li><a data-link="bpoList"><span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>Find the right Business Process Owner</b><small>On the Atlas Program home page</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
           <li><a data-link="faqs"><span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Explore the FAQs</b><small>Answers for each process area</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
           <li><a data-link="home"><span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>See what's new</b><small>News and updates on the Atlas home page</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
         </ul>
@@ -852,6 +854,7 @@ button { cursor: pointer; }
       trainingLibrary: "/Training/Forms/AllItems.aspx",
       templates: "/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c",
       faqs: "/SitePages/Frequently-Asked-Questions.aspx",
+      bpoList: "/SitePages/Atlas-Program-Home.aspx#business-process-owners",
       // Not confirmed yet: each opens the Training library until it points at its own folder or page
       briefingSessions: "/Training/Forms/AllItems.aspx",
       recordings: "/Training/Forms/AllItems.aspx",
@@ -1063,11 +1066,12 @@ button { cursor: pointer; }
 
   /* ---------- Business areas ---------- */
   const countIn = (key) => GUIDES.filter((g) => g.area === key).length;
+  const guides = (n) => `${n} ${n === 1 ? "guide" : "guides"}`;
   const pillStyle = (key) => `--pg-bg:${AREAS[key].pill[0]};--pg-fg:${AREAS[key].pill[1]}`;
   $("#areaGrid").innerHTML = Object.entries(AREAS).map(([key, a]) => `
     <button class="area" type="button" data-area="${key}">
       <span class="tile sm tone-sky100">${icon(a.icon)}</span>
-      <span><b>${esc(a.name)}</b><span class="code">${esc(a.label === a.name ? `${countIn(key)} guides` : `${a.code} · ${countIn(key)} guides`)}</span></span>
+      <span><b>${esc(a.name)}</b><span class="code">${esc(a.label === a.name ? guides(countIn(key)) : `${a.code} · ${guides(countIn(key))}`)}</span></span>
       ${icon("i-chev-r", "ic chev")}
       <span class="owner">BPO: <span>${esc(a.bpo.join(", "))}</span></span>
     </button>`).join("") + `
