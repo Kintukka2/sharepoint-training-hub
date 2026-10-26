@@ -340,7 +340,8 @@ button { cursor: pointer; }
 @media (max-width: 720px) { .areas { padding-block: 48px; } }
 /* Every card the same size (grid-auto-rows: 1fr), with its content from the top so the dividers line up */
 .area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
-@media (max-width: 1080px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Two per row below 1181px, like the resource cards, so the longest owner name and its photo fit beside "BPO:" */
+@media (max-width: 1180px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .area { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; align-content: start; width: 100%; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); text-align: left; transition: border-color var(--norm) var(--ease-out); }
 .area:hover { border-color: var(--ink-400); }
 .area b { display: block; font: 700 16px/1.25 var(--font-sans); color: var(--text-strong); }
@@ -348,14 +349,17 @@ button { cursor: pointer; }
 /* "BPO:" sits in its own column, so a second line of names starts under the first */
 .area .owner { grid-column: 2 / -1; align-self: start; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 5px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
 .area .owner .who { color: var(--text-strong); }
-/* One owner per line, each starting under the first */
-.area .owner .nm { display: block; }
+/* One owner per line, each starting under the first, with their photo or initials */
+.area .owner > span:first-child { line-height: 24px; }
+.area .owner .nm { display: flex; align-items: center; gap: 7px; min-height: 24px; }
+.area .owner .nm + .nm { margin-top: 2px; }
 .area .owner .go { grid-column: 1 / -1; font-weight: 500; color: var(--cobalt); }
 .area .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
 .area:hover .chev { transform: translateX(2px); color: var(--cobalt); }
 /* Each area's icon tile takes its stream colour, the same as its PG pills in the finder below */
 .area .tile.stream { background: var(--pg-bg); color: var(--pg-fg); }
-@media (max-width: 560px) {
+/* Compact cards up to 600px: the owners take the card's full width */
+@media (max-width: 600px) {
   .area-grid { gap: 10px; }
   .area { grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; padding: 12px; }
   .area .tile { grid-row: auto; --g: 16px; }
@@ -420,12 +424,21 @@ button { cursor: pointer; }
 .row h3 a { color: inherit; }
 .row .sub { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
 .row-owner { grid-area: owner; font-size: 13.5px; color: var(--text); }
+.row-owner .people { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; vertical-align: middle; }
+.row-owner .nm { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+/* Column headings over the rows. Below 861px the rows stack, the headings go and each row shows its own BPO label */
+.lib-head { display: grid; gap: 6px 20px; grid-template-columns: 76px minmax(0, 1fr) 240px 96px; margin-top: 4px; padding: 0 19px 4px; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 861px) { .row-owner small { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .row-owner small { display: block; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 .row .btn { grid-area: act; justify-self: end; }
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "badge act" "main main" "owner owner"; padding: 14px 16px; gap: 8px 12px; }
-  .row-owner small { display: inline; margin: 0 6px 0 0; }
+  .row-owner { display: flex; align-items: flex-start; }
+  .row-owner small { display: inline; margin: 0 8px 0 0; line-height: 22px; }
+  .lib-head { display: none; }
 }
+/* A Business Process Owner's photo from sharepoint/images/bpo, or their initials until one is added */
+.av { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--sky-100); color: var(--wtg-blue); font: 700 9.5px/1 var(--font-sans); letter-spacing: 0.02em; object-fit: cover; }
 .lib-empty { padding: 32px; border-radius: var(--radius); border: 1px dashed var(--line-2); background: var(--white); text-align: center; color: var(--muted); }
 .lib-empty b { display: block; margin-bottom: 4px; font-size: 16px; color: var(--text-strong); }
 .lib-more { display: flex; justify-content: center; margin-top: 20px; }
@@ -723,6 +736,7 @@ button { cursor: pointer; }
         <button class="linkbtn" id="libClear" type="button" hidden>Clear filters</button>
         <a class="more" id="libSearchAll" hidden>Search all of SharePoint<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <div class="lib-head" id="libHead" aria-hidden="true"><span>Guide</span><span>Title and business area</span><span>BPO</span></div>
       <div class="lib-list" id="libList" role="tabpanel" aria-labelledby="libTitle"></div>
       <div class="lib-more"><button class="btn secondary" id="libMore" type="button">Show more</button></div>
     </div>
@@ -1119,12 +1133,21 @@ button { cursor: pointer; }
   const countIn = (key) => GUIDES.filter((g) => g.area === key).length;
   const guides = (n) => `${n} ${n === 1 ? "guide" : "guides"}`;
   const pillStyle = (key) => `--pg-bg:${AREAS[key].pill[0]};--pg-fg:${AREAS[key].pill[1]}`;
+  // BPO photos: the build fills this with each picture in sharepoint/images/bpo, by file name ("sarah-ge.jpg" is Sarah Ge)
+  const PHOTOS = {} /* @photos */;
+  const personKey = (name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  const avatar = (name) => {
+    const photo = PHOTOS[personKey(name)];
+    return photo ? `<img class="av" src="${photo}" alt="">` : `<span class="av" aria-hidden="true">${esc(name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
+  };
+  // Each owner as photo or initials beside their name; screen readers hear the names with commas between
+  const people = (names) => names.map((n) => `<span class="nm">${avatar(n)}${esc(n)}</span>`).join('<span class="sr">, </span>');
   $("#areaGrid").innerHTML = Object.entries(AREAS).map(([key, a]) => `
     <button class="area" type="button" data-area="${key}">
       <span class="tile sm stream" style="${pillStyle(key)}">${icon(a.icon)}</span>
       <span><b>${esc(a.name)}</b><span class="code">${esc(a.label === a.name ? guides(countIn(key)) : `${a.code} · ${guides(countIn(key))}`)}</span></span>
       ${icon("i-chev-r", "ic chev")}
-      <span class="owner"><span>BPO:</span><span class="who">${a.bpo.map((n) => `<span class="nm">${esc(n)}</span>`).join('<span class="sr">, </span>')}</span></span>
+      <span class="owner"><span>BPO:</span><span class="who">${people(a.bpo)}</span></span>
     </button>`).join("") + `
     <button class="area" type="button" data-area="all">
       <span class="tile sm tone-sky">${icon("i-book")}</span>
@@ -1226,7 +1249,7 @@ button { cursor: pointer; }
           <h3><a data-pg="${g.num}">${esc(g.title)}</a></h3>
           <p class="sub">${esc(a.label)}</p>
         </div>
-        <span class="row-owner"><small>BPO</small>${esc(a.bpo.join(", "))}</span>
+        <span class="row-owner"><small>BPO</small><span class="people">${people(a.bpo)}</span></span>
         <a class="btn secondary sm" data-pg="${g.num}" aria-label="Open PG ${g.num} ${esc(g.title)}">${icon("i-file-text")}Open</a>
       </article>`;
   }
@@ -1245,6 +1268,7 @@ button { cursor: pointer; }
     $("#libCount").innerHTML = found.length
       ? `Showing <b>${shown.length}</b> of <b>${found.length}</b> procedure ${found.length === 1 ? "guide" : "guides"} ${scope}`
       : `0 procedure guides ${scope}`;
+    $("#libHead").hidden = !found.length;
     $("#libClear").hidden = !(lib.q || lib.area !== "all");
     const all = $("#libSearchAll");
     all.hidden = !lib.q;

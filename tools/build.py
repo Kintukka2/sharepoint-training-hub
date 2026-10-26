@@ -4,7 +4,8 @@
 
 For each page in sharepoint/src, embeds the WOFF2 fonts in sharepoint/fonts as base64 @font-face rules
 and every src="images/..." or url("images/...") photo from sharepoint/images as a data URI (SharePoint
-HTML pages run in a sandbox, so a page cannot rely on Google Fonts or on files next to it), then writes
+HTML pages run in a sandbox, so a page cannot rely on Google Fonts or on files next to it), fills the
+script's `{} /* @photos */` with the Business Process Owners' photos in sharepoint/images/bpo, then writes
 sharepoint/<page>.html: the single file to upload to Site Pages.
 
 With --preview, also writes a body-only copy of each page into DIR for the Claude artifact preview, which
@@ -21,6 +22,8 @@ FONTS = ROOT / "sharepoint" / "fonts"
 IMAGES = ROOT / "sharepoint" / "images"
 OUT_DIR = ROOT / "sharepoint"
 FONTS_MARKER = re.compile(r"^[ \t]*<!-- @fonts:.*?-->[ \t]*\n", re.M)
+PHOTOS = IMAGES / "bpo"
+PHOTOS_MARKER = "{} /* @photos */"
 IMAGE_REF = re.compile(r'(src="|url\(")images/([\w.-]+)"')
 IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}
 
@@ -52,12 +55,20 @@ def image_uri(match):
     return f'{match.group(1)}data:{IMAGE_TYPES[file.suffix.lower()]};base64,{data}"'
 
 
+def photos_js():
+    """The BPO photos as a script object, keyed by file name without extension (sarah-ge.jpg is "sarah-ge")."""
+    files = sorted(f for f in PHOTOS.glob("*") if f.suffix.lower() in IMAGE_TYPES) if PHOTOS.is_dir() else []
+    entries = [f'"{f.stem.lower()}": "data:{IMAGE_TYPES[f.suffix.lower()]};base64,{base64.b64encode(f.read_bytes()).decode("ascii")}"' for f in files]
+    return "{" + ", ".join(entries) + "}"
+
+
 def build_page(src_path):
     src = src_path.read_text(encoding="utf-8")
     page, count = FONTS_MARKER.subn(lambda m: font_css(), src)
     if count != 1:
         raise SystemExit(f"expected one @fonts marker in {src_path}, found {count}")
     page = IMAGE_REF.sub(image_uri, page)
+    page = page.replace(PHOTOS_MARKER, photos_js())
     out = OUT_DIR / src_path.name
     out.write_text(page, encoding="utf-8")
     return out, page

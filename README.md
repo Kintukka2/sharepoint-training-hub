@@ -41,6 +41,16 @@ The content lives in the CONTENT block of the script:
 | `AREAS` | Business areas: name, code, icon, Business Process Owners, and `pill`, the colours of the area's PG pills (taken from the D365 Procedure Guides library; keep the text at 4.5:1 contrast or more) |
 | `PGS` | One line per procedure guide. Its PDF link is built from the number and title, matching the library's `<number>-<title> PG.pdf` file names |
 
+### Business Process Owner photos
+
+Each BPO shows beside their name on the business area cards and in the procedure guide finder: their photo, or their initials until a photo is added. The page can't read the BPO column in the D365 Procedure Guides library, because SharePoint's HTML pages can't call its APIs or load pictures from outside the page. So the photos go into the page when it's built:
+
+1. Get each photo while signed in to SharePoint: open `https://wisetechglobal.sharepoint.com/_layouts/15/userphoto.aspx?size=M&accountname=<their email>` and save the image.
+2. Save it as `sharepoint/images/bpo/<first-last>.jpg`, named like the person in `AREAS`, for example `sarah-ge.jpg` or `christopher-clarke.jpg`. PNG works too.
+3. Run `python3 tools/build.py` and upload the page again. When someone changes their photo or a BPO changes, replace the file and rebuild.
+
+**This repository is public.** Photos built into the page are published with it, so make the repository private before adding any.
+
 ### Project status
 
 The **Project status** section sits in the page markup, after the banner: search the source for `PROJECT STATUS`. It has two panels:
@@ -54,7 +64,7 @@ Every D365 user sees this section, so it holds confirmed information only. It le
 ### Design rules
 
 - **Start here follows the page.** Its three steps link to the sections below in page order: 1 Find your business area (Business areas), 2 Learn the steps (Procedure guides), 3 Put it into practice (D365 environments, with UAT and Production). Keep the steps and the sections in the same order if either changes.
-- **No word alone on a line.** No line of a description or title may hold a single word, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) keep the last line full. The layout keeps titles on one line where they would otherwise strand a word: the resource cards go two per row below 1181px and one per row up to 600px, and the business areas one per row up to 480px. Add new description elements to the `PROSE` list, and check new copy at desktop and phone widths.
+- **No word alone on a line.** No line of a description or title may hold a single word, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) keep the last line full. The layout keeps titles on one line where they would otherwise strand a word: the resource cards go two per row below 1181px and one per row up to 600px, and the business areas two per row below 1181px (so the longest owner name and its photo fit beside "BPO:"), in compact cards up to 600px and one per row up to 480px. Add new description elements to the `PROSE` list, and check new copy at desktop and phone widths.
 - WiseTech Global Design System: DM Sans and DM Mono, a radius of 10px or less, hairline borders, no shadows. The resource cards lift 4px on hover without a shadow, and stay still for people who reduce motion.
 - The Popular row stays on one line: chips that don't fit the width are hidden.
 - The hero's background is an animated grid, after Magic UI's Animated Grid Pattern: squares fade in and out at random cells (30 at a time, at most 10% opacity). The "Atlas Training Hub" eyebrow is kinetic, after Magic UI's Kinetic Text: the letter under the pointer thickens and its neighbours less so. Both are written in plain script and CSS, since the page can't load React. For people who reduce motion, the grid stays still.
