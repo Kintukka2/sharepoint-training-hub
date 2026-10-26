@@ -18,9 +18,8 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 
 ## Put the homepage on SharePoint
 
-1. The **SETTINGS** block at the top of the script in `sharepoint/src/atlas-training-hub.html` already points at the WTG - Atlas site (`https://wisetechglobal.sharepoint.com/sites/Atlas`): the Atlas home page, the D365 User Support Hub, the FAQs page, the D365 Procedure Guides and D365 Templates folders, each guide's PDF, and the D365 support form (Microsoft Forms, opens in a new tab). Still to set:
+1. The **SETTINGS** block at the top of the script in `sharepoint/src/atlas-training-hub.html` already points at the WTG - Atlas site (`https://wisetechglobal.sharepoint.com/sites/Atlas`): the Atlas home page, the D365 User Support Hub, the FAQs page, the D365 Procedure Guides and D365 Templates folders, each guide's PDF, the D365 support form (Microsoft Forms) and the D365 UAT environment behind "Put it into practice". The last two open in a new tab. Still to set:
    - `briefingSessions`, `recordings` and `quickReference`: their folder or page paths (they open the Training library until then)
-   - `trainingEnvironment`: the D365 training environment URL (until then, "Put it into practice" opens the recordings)
 2. Build the upload file:
    ```sh
    python3 tools/build.py
@@ -30,11 +29,24 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 4. Check on the first upload:
    - Fonts show as DM Sans and DM Mono
    - Links open the whole page, not just the frame. If they do nothing, set `linkTarget` to `"_blank"`
-   - The support form opens. If SharePoint blocks it, a site owner adds `forms.cloud.microsoft` to **Site settings → HTML Field Security**
+   - The support form and "Put it into practice" (D365 UAT) open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `wtg-uat.sandbox.operations.dynamics.com`) to **Site settings → HTML Field Security**
    - **Make homepage** is offered for the page in Site Pages
    - The page reads well in the SharePoint mobile app
 
-The procedure guides, business areas and Business Process Owners live in the CONTENT block (`AREAS`, `PGS`, `PATHS`). Add a guide by adding a line to `PGS`; its PDF link is built from the number and title, matching the library's `<number>-<title> PG.pdf` file names. The learning paths are a proposed grouping of those guides by role.
+The content lives in the CONTENT block of the script:
+
+| Data | What to change |
+| --- | --- |
+| `AREAS` | Business areas: name, code, icon, Business Process Owners, and `pill`, the colours of the area's PG pills (taken from the D365 Procedure Guides library; keep the text at 4.5:1 contrast or more) |
+| `PGS` | One line per procedure guide. Its PDF link is built from the number and title, matching the library's `<number>-<title> PG.pdf` file names |
+| `PATHS` | The learning paths: a proposed grouping of the guides by role |
+| `TIMELINE` | The project timeline, oldest first: `date` (YYYY-MM-DD), `kind` (`milestone`, `event` or `golive`), `title`, `note`, and `scope` for go-lives. Completed, Up next and Planned, the countdown to the next go-live and the progress line all come from today's date. **The milestones are sample content: replace them with the Atlas Program plan** |
+
+### Design rules
+
+- **No word alone on the last line.** No description or title may end with one word on a line of its own, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) enforce it. Add new description elements to its `PROSE` list, and check new copy at desktop and phone widths.
+- WiseTech Global Design System: DM Sans and DM Mono, a radius of 10px or less, hairline borders, no shadows. The resource cards lift 4px on hover without a shadow, and stay still for people who reduce motion.
+- The Popular row stays on one line: chips that don't fit the width are hidden.
 
 ## Training Hub homepage
 
