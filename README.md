@@ -11,7 +11,7 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 | [`sharepoint/fonts/`](sharepoint/fonts) | DM Sans and DM Mono (WiseTech Global brand typefaces), Latin subset, WOFF2 |
 | [`sharepoint/training-hub.html`](sharepoint/training-hub.html) | **The Training Hub homepage to upload.** The Training Hub mockup with new quick links and a Project Timeline. Fonts and photos embedded. See [Training Hub homepage](#training-hub-homepage) |
 | [`sharepoint/src/training-hub.html`](sharepoint/src/training-hub.html) | Its source: styles, content and the settings block |
-| [`sharepoint/images/`](sharepoint/images) | Photos for the Training Hub homepage (from Unsplash, standing in for your own photography) |
+| [`sharepoint/images/`](sharepoint/images) | The Atlas Program banner (`atlas-program-banner.svg`) for the Atlas Training Hub, and photos for the Training Hub homepage (from Unsplash, standing in for your own photography) |
 | [`tools/build.py`](tools/build.py) | Embeds the fonts and photos and writes the upload files, one per page in `sharepoint/src` |
 | [`docs/PLAN.md`](docs/PLAN.md) | The plan: outcomes, audiences, resource types, site map, homepage sections, content model, SharePoint build approach, governance, roadmap and open decisions |
 | [`prototype/home.html`](prototype/home.html) | The original concept prototype, with the Build notes overlay that maps each section to a SharePoint web part |
@@ -47,6 +47,7 @@ The content lives in the CONTENT block of the script:
 - **No word alone on the last line.** No description or title may end with one word on a line of its own, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) enforce it. Add new description elements to its `PROSE` list, and check new copy at desktop and phone widths.
 - WiseTech Global Design System: DM Sans and DM Mono, a radius of 10px or less, hairline borders, no shadows. The resource cards lift 4px on hover without a shadow, and stay still for people who reduce motion.
 - The Popular row stays on one line: chips that don't fit the width are hidden.
+- The Atlas Program banner runs across the top on a full-width WiseTech Blue band. From 561px up it shows the Atlas mark and the WiseTech Global logo; on phones it crops to the Atlas mark so the tagline stays readable. To change it, replace `sharepoint/images/atlas-program-banner.svg` and rebuild: the build embeds it in the page.
 
 ## Training Hub homepage
 

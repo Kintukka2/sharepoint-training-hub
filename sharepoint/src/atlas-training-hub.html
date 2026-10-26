@@ -147,6 +147,17 @@ button { cursor: pointer; }
 .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 @media (max-width: 980px) { .split { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
 
+/* ---------- Atlas Program banner ----------
+   The banner is a 1440 × 123 SVG on WiseTech Blue, so it sits on a full-width band of the same blue and its edges
+   disappear at any width. Wider than 560px it keeps the Atlas mark and the WiseTech Global logo in view (a 680-unit
+   window, centred on both); on phones it crops to the Atlas mark (a 430-unit window) so the tagline stays readable.
+   The first height (auto) is the fallback for browsers without container query units. */
+.banner { container-type: inline-size; background: var(--wtg-blue); }
+.banner img { display: block; width: 100%; max-width: 1440px; height: auto; margin-inline: auto; height: min(123px, 100cqw * 123 / 680); object-fit: cover; object-position: calc(50% + min(32px, 100cqw * 32 / 680)) 50%; }
+@media (max-width: 560px) {
+  .banner img { height: min(118px, 100cqw * 123 / 430); object-position: calc(50% + min(141.5px, 100cqw * 147.5 / 430)) 50%; }
+}
+
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--midnight); color: var(--on-dark); }
 .hero::before {
@@ -523,6 +534,10 @@ button { cursor: pointer; }
 </svg>
 
 <a class="sr skip" href="#main">Skip to content</a>
+
+<header class="banner">
+  <img src="images/atlas-program-banner.svg" width="1440" height="123" alt="Atlas Program: Bringing the WiseTech Finance Vision to Life. WiseTech Global">
+</header>
 
 <main id="main">
 
