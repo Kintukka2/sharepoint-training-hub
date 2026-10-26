@@ -234,7 +234,7 @@ Send these and the prototype's sample content gets replaced with the real thing:
 - [ ] Every current page, its purpose and its owner
 - [x] D365 Procedure Guides: 33 guides with business area and BPO, including 305 RLPO, 450 Financial Reporting and 500 Tax (from screenshots)
 - [x] Links: D365 Templates folder, FAQs page, D365 User Support Hub, D365 support form
-- [x] D365 UAT environment for "Put it into practice"
+- [x] D365 environments for "Put it into practice": UAT and Production
 - [ ] Folder or page locations for Briefing Sessions, Training Recordings and QRGs
 - [x] Confirmed project status: five countries live on D365, from the Atlas Program update of 26 October 2026 (replaces the sample timeline)
 - [ ] An export of the current libraries: title, type, process area, owner, last modified, file type
@@ -259,7 +259,7 @@ Send these and the prototype's sample content gets replaced with the real thing:
 
 Mark and Ken endorsed the direction and design. These items came out of the meeting for the next rounds:
 
-- [ ] **Find your stream.** Change "Find your role" to "Find your stream" in Start here and the learning paths. Park role-based discovery until business roles, D365 security roles and the role names in the guides line up.
+- [ ] **Find your stream.** Change "Find your role" to "Find your stream" in Start here and the learning paths. Park role-based discovery until business roles, D365 security roles and the role names in the guides line up. Start here is done: step 1 is now "Find your business area" and links to the business areas, and the three steps follow the page (business areas, procedure guides, D365 environments). The learning paths still go by role.
 - [ ] **AVA.** Add a "What is AVA?" entry point that explains what AVA does and how to use it, with a short introductory video (about 30 seconds) and an install button. A banner or box, possibly with a pop-up explanation; the layout is still a proposal. Point people to AVA in place of the Financial Dimension decision support tool, which is likely obsolete.
 - [ ] **What's New.** A section that highlights newly published and updated guides, documents, recordings and templates, for example the new fixed-assets procedure guide. Placement (a banner near the top or a section further down), update frequency and who maintains it are still to be decided.
 - [x] **Support at the top.** "Something not working in D365? Submit a support request" sits above Start here, visible without scrolling on desktop and phone. The FAQs, support pages and the BPO list stay in Support further down; bringing them closer is still open.
