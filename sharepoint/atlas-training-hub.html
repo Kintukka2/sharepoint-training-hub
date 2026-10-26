@@ -591,6 +591,8 @@ button { cursor: pointer; }
 .ava-steps b { display: block; font-weight: 700; font-size: 17px; line-height: 1.3; }
 .ava-steps small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--on-dark-muted); }
 .ava-steps q { color: var(--on-dark); font-weight: 500; }
+.ava-steps .btn { display: flex; width: fit-content; margin-top: 10px; }
+@media (max-width: 359px) { .ava-steps li { gap: 12px; } .ava-steps .btn .ic { display: none; } }
 /* Use AVA when: three cases along the foot of the band */
 .ava-when { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--on-dark-line); }
 .ava-when ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin-top: 14px; }
@@ -983,16 +985,15 @@ button { cursor: pointer; }
             <div><p class="eyebrow">Atlas Virtual Assistant</p><h2 id="avaTitle">Ask AVA</h2></div>
           </div>
           <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes and helps you move on without searching, waiting or raising a ticket.</p>
-          <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams<span class="sr"> (opens in a new tab)</span></a>
           <p class="ava-safe"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>AVA works with your own access, so she can't see anything you can't, and she never changes anything in D365. Trouble installing her? <a data-link="supportForm">Submit a support request</a>.</span></p>
         </div>
         <div>
           <p class="ava-h">Get started</p>
-          <ol class="ava-steps"><li><span class="n">1</span><span><b>Install AVA</b><small>Use the button to add her to Microsoft Teams, where she answers in a private chat.</small></span></li><li><span class="n">2</span><span><b>Ask her anything</b><small>Start with <q>How do I use AVA?</q>, or describe the D365 task you're stuck on.</small></span></li><li><span class="n">3</span><span><b>Share a file for context</b><small>Upload a screenshot or document for more relevant, context-aware help.</small></span></li></ol>
+          <ol class="ava-steps"><li><span class="n">1</span><span><b>Install AVA</b><a class="btn inverse sm" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Add to Microsoft Teams<span class="sr"> (opens in a new tab)</span></a></span></li><li><span class="n">2</span><span><b>Ask her anything</b><small>Start with <q>How do I use AVA?</q>, or describe the D365 task you're stuck on.</small></span></li><li><span class="n">3</span><span><b>AVA responds with approved steps</b><small>Answers come only from approved procedure guides, with the guide, topic and pages cited.</small></span></li></ol>
         </div>
         <div class="ava-when">
           <p class="ava-h">Use AVA when</p>
-          <ul><li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>You're not sure how to complete a task</b><small>Step-by-step guidance from the approved procedure guides, with the guide, topic and pages cited.</small></span></li><li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>You don't know what a field means</b><small>Clear answers, with coding help from her specialist agents.</small></span></li><li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>The process isn't working as expected</b><small>She points you to the right fix, or to the support form if you still need one.</small></span></li></ul>
+          <ul><li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>You're not sure how to complete a task</b><small>Numbered steps for the task, taken from the right procedure guide.</small></span></li><li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>You don't know what a field means</b><small>Clear answers, with coding help from her specialist agents.</small></span></li><li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>The process isn't working as expected</b><small>She points you to the right fix, or to the support form if you still need one.</small></span></li></ul>
         </div>
       </div>
     </div>
