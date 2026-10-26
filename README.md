@@ -45,7 +45,8 @@ The content lives in the CONTENT block of the script:
 
 The **Project status** section sits in the page markup, after the banner: search the source for `PROJECT STATUS`. It has two panels:
 
-- **Live now:** the countries live on D365 and a short summary. Add a country as one more `<li>` in the list; the count above it follows the list.
+- **Live now:** the overview in the markup, then a button for each country live on D365. The buttons and each country's details come from `COUNTRIES` in the script: name, go-live date (or the text to show instead), a short description, and its D365 legal entities with their CargoWise One codes. Selecting a country shows its details, and its legal entities open in a pop-up. Add a country as one more entry; the count follows the list.
+  The Australian legal entities come from Wilson Yan's Teams message of 11 February 2026, less the two Containerchain entities, not from a go-live notice: **confirm them before publishing**.
 - **What's next:** acceleration mode, and that plans for the next rollouts are still being finalised.
 
 Every D365 user sees this section, so it holds confirmed information only. It leaves out program-level updates, open issues, decisions still to be made, and unconfirmed countries or dates. Before publishing a change to it, Mark Dunham endorses the content and rollout communications need Sehgal's sign-off. Add countries and dates to What's next only once they're confirmed and approved, and update the "Updated" date with every change.

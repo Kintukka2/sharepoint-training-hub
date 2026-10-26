@@ -221,7 +221,7 @@ button { cursor: pointer; }
 .pillar .abbr { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--muted); }
 .pillar h3 { font: 700 20px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); }
 .pillar p { font-size: 15px; line-height: 1.5; color: var(--muted); }
-.pillar-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font: 400 12.5px/1.3 var(--font-mono); color: var(--muted); }
+.pillar-foot { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
 .pillar-foot b { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 var(--font-sans); color: var(--cobalt); white-space: nowrap; }
 .pillar-foot .ic { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
 .pillar:hover .pillar-foot .ic { transform: translateX(2px); }
@@ -261,14 +261,37 @@ button { cursor: pointer; }
 .live, .next { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: var(--radius); }
 .live { container: live / inline-size; background: var(--wtg-blue); color: var(--on-dark); }
 .live .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--sky); }
-.live .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--mint); }
+.live :focus-visible { outline-color: var(--sky); }
+.live-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
+/* Live indicator: a mint square that pings; it stays still for people who reduce motion */
+.live-dot { position: relative; width: 8px; height: 8px; flex: none; border-radius: 2px; background: var(--mint); }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--mint); animation: live-ping 1.8s var(--ease-out) infinite; }
+@keyframes live-ping { 0% { transform: scale(1); opacity: 0.7; } 75%, 100% { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; opacity: 0; } }
+.back-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; border: 0; background: none; color: var(--sky); font: 700 14px/1.2 var(--font-sans); }
+.back-link .ic { width: 16px; height: 16px; transform: rotate(180deg); }
+.back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The overview and the country view share one grid cell, so the country buttons stay put when you switch */
+.live-body { display: grid; }
+.live-body > div { grid-area: 1 / 1; display: grid; gap: 14px; align-content: start; }
+.live-body > .is-off { visibility: hidden; }
+.live-name { font: 700 clamp(1.75rem, 1.4rem + 1vw, 2.25rem)/1.1 var(--font-sans); letter-spacing: -0.02em; }
+.live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 15px; font-weight: 500; color: var(--sky); }
+.le-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--on-dark); font: 700 15px/1.3 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
+.le-link .ic { width: 16px; height: 16px; }
+.live-hint { font-size: 14px; color: var(--on-dark-muted); }
 .live-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.2 var(--font-sans); letter-spacing: -0.01em; }
 .live-count b { font-size: 64px; line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.live > p { max-width: 62ch; font-size: 15.5px; color: var(--on-dark-muted); }
+.live-body p:not(.live-meta):not(.live-hint) { max-width: 62ch; font-size: 15.5px; color: var(--on-dark-muted); }
 /* Three across, so the first three countries share a row and Finland and South Africa (live since 1 October) the next */
 .countries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
 @container live (max-width: 540px) { .countries { grid-template-columns: minmax(0, 1fr); } }
-.countries li { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 8px; border: 1px solid var(--on-dark-line); background: rgba(255, 255, 255, 0.06); }
+.countries li { display: flex; }
+.country { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px 8px 8px; border-radius: 8px; border: 1px solid var(--on-dark-line); background: rgba(255, 255, 255, 0.06); color: var(--on-dark); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.country:hover { border-color: rgba(167, 207, 248, 0.5); background: rgba(255, 255, 255, 0.1); }
+.country[aria-pressed="true"] { border-color: var(--sky); background: var(--sky); color: var(--wtg-blue); }
+.country[aria-pressed="true"] .tick { background: var(--wtg-blue); color: var(--sky); }
+.country[aria-pressed="true"] small { color: var(--wtg-blue); }
 .tick { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 6px; background: var(--sky); color: var(--wtg-blue); }
 .tick .ic { width: 16px; height: 16px; stroke-width: 2; }
 .countries b { display: block; font-size: 15px; line-height: 1.25; white-space: nowrap; }
@@ -281,6 +304,24 @@ button { cursor: pointer; }
 .ask { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
 .ask b { display: block; font-size: 15px; color: var(--text-strong); }
 .ask small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+/* Legal entities pop-up */
+/* Placed by the script beside its link: SharePoint may size the frame to the whole page, which would put a centred
+   pop-up out of view */
+.le-dialog { position: absolute; inset: auto 0; margin: 0 auto; width: min(640px, calc(100vw - 32px)); max-height: min(84vh, 720px); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--text); }
+.le-dialog[open] { display: flex; flex-direction: column; }
+.le-dialog::backdrop { background: rgba(20, 30, 48, 0.6); }
+.le-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
+.le-head h2 { font: 700 20px/1.25 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); }
+.le-head p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.le-close { width: 36px; height: 36px; display: grid; place-items: center; flex: none; border-radius: 8px; border: 1px solid var(--line-2); background: var(--white); color: var(--text-strong); }
+.le-close:hover { border-color: var(--ink-500); }
+.le-close .ic { width: 18px; height: 18px; }
+.le-list { overflow: auto; padding: 4px 24px 18px; }
+.le-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.le-list li:last-child { border-bottom: 0; }
+.le-code { display: inline-flex; justify-content: center; height: 24px; align-items: center; border-radius: 6px; background: var(--sky-100); color: var(--wtg-blue); font: 500 12.5px/1 var(--font-mono); }
+.le-list b { display: block; font-size: 15px; line-height: 1.35; color: var(--text-strong); }
+.le-list small { display: block; margin-top: 2px; font: 400 12.5px/1.45 var(--font-mono); color: var(--muted); }
 @media (max-width: 560px) {
   .live, .next { padding: 22px; }
   .live-count b { font-size: 52px; }
@@ -497,6 +538,7 @@ button { cursor: pointer; }
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="logo-wtg" viewBox="0 0 668.78 207.1"><g fill="currentColor" stroke="none"><polygon points="225.97 25.64 238.17 25.76 250.92 65.47 265.58 25.76 277.44 25.76 291.87 65.47 305.08 25.76 317.27 25.76 297.8 81.7 286.28 81.7 271.4 41.76 256.29 81.7 244.54 81.7 225.97 25.64"></polygon><path d="M329.14,1a7.76,7.76,0,0,1,8.05,8.05,8.06,8.06,0,1,1-16.11,0,7.76,7.76,0,0,1,8.06-8m-6.05,24.73h12.09V81.7H323.09Z"></path><path d="M340.85,70.17l10.74-5.81c3.25,5.25,8.06,8,14.77,8,6.94,0,10.52-3.35,10.52-7.27,0-4.59-6.72-5.59-13.88-7.16-9.51-1.9-19.58-5-19.58-16.56,0-8.84,8.51-17,21.82-16.89,10.85,0,18.13,4,22.83,10.85L378,40.86c-2.69-4-6.83-6.38-12.76-6.38-6.6,0-9.73,3-9.73,6.72,0,4,4.81,4.92,13.31,6.82,9.4,2,20,5.15,20,16.9,0,8.39-7.5,18-23.05,17.9-12.08,0-20.14-4.37-24.95-12.65"></path><path d="M393.41,54c0-16.45,12.65-29.31,29.1-29.31s28.75,12,28.75,28.53v4.7H404.94c1.57,8.61,8.28,14.32,18,14.32a17.55,17.55,0,0,0,16.34-10.07l9.84,5.48c-4.92,9.18-13.76,15.22-26.18,15.22-17.67,0-29.54-12.65-29.54-28.87m12.09-6.26h33.56c-1.79-8.06-7.94-12.54-16.55-12.54a17.4,17.4,0,0,0-17,12.54"></path><path d="M454.22,25.76h9.51V12.55L475.81,6V25.76h11.86V36.5H475.81V58.76c0,10.07,1.57,11.64,11.86,11.64V81.7h-1.79c-17,0-22.15-5.37-22.15-22.83V36.5h-9.51Z"></path><path d="M491,54c0-16.45,12.64-29.31,29.09-29.31s28.76,12,28.76,28.53v4.7H502.56c1.57,8.61,8.28,14.32,18,14.32a17.54,17.54,0,0,0,16.33-10.07l9.85,5.48c-4.92,9.18-13.76,15.22-26.18,15.22C502.9,82.82,491,70.17,491,54m12.08-6.26h33.57c-1.79-8.06-7.94-12.54-16.56-12.54a17.4,17.4,0,0,0-17,12.54"></path><path d="M554.14,53.73a28.77,28.77,0,0,1,29.2-29.09c12.42,0,22.26,7.05,26.51,17.12l-10.74,4.58a16.66,16.66,0,0,0-15.77-10.51c-10,0-17.46,7.94-17.46,17.9a17.63,17.63,0,0,0,17.68,17.9c7.61,0,13.2-4.7,15.78-11l10.85,4.59c-4.48,10.3-13.76,17.57-26.85,17.57a28.84,28.84,0,0,1-29.2-29.09"></path><path d="M617,0h11.86V32.8a21.52,21.52,0,0,1,17.23-8.16c14.1,0,22.72,9.17,22.72,24.39V81.7h-12.2V50.15C656.58,40.86,652.11,35,643,35c-7.94,0-14.1,6-14.1,15.89V81.7H617Z"></path><path d="M0,147.16H16.35v-49H0Zm65.4,32.73H81.76V130.83H65.4Zm98.11-32.73h16.35v-49H163.51ZM0,81.76H16.35V0H0Zm32.7,0H49.05V0H32.7Zm32.7,0H81.76V0H65.4ZM98.11,179.9h16.35V98.14H98.11Zm32.7-98h16.35V.13H130.81Z"></path><path d="M228.94,151.88c0-17.92,13.33-29.12,28-29.12a23.82,23.82,0,0,1,18.59,8.74v-7.62h12v54.66c0,16.46-10.31,28.56-28.23,28.56-14,0-23.52-6.72-27.77-15.79L242.6,186c2.8,6.16,8.18,10.08,16.69,10.08,10.19,0,16.35-7.5,16.35-17.13v-7.06A23.88,23.88,0,0,1,256.83,181c-14.23,0-27.89-11.31-27.89-29.12m47.26-.11c0-10-7.5-18.14-17.69-18.14-10,0-17.7,8-17.7,18.14S248.54,170,258.51,170c10.19,0,17.69-8.18,17.69-18.26"></path><rect x="298.07" y="98.12" width="11.98" height="81.76"></rect><path d="M318,151.88A29.07,29.07,0,1,1,347,181a28.83,28.83,0,0,1-29-29.12m46.26,0C364.21,142,356.59,134,347,134s-17.14,8.07-17.14,17.92S337.33,169.8,347,169.8s17.25-8.06,17.25-17.92"></path><path d="M395.71,172.27v7.61H384V98.12h11.87v33.27a23.75,23.75,0,0,1,18.59-8.63c14.67,0,27.89,11.2,27.89,29.12S428.75,181,414.52,181c-7.5,0-14.67-3.24-18.81-8.73m34.72-20.5c0-10.19-7.73-18.14-17.7-18.14s-17.58,8.17-17.58,18.14S402.65,170,412.73,170s17.7-8.07,17.7-18.26"></path><path d="M447.46,151.88c0-17.92,13.33-29.12,28-29.12,7.39,0,14.45,3.25,18.59,8.4v-7.28h12v56h-12v-7.73a23.8,23.8,0,0,1-18.7,8.85c-14.23,0-27.89-11.31-27.89-29.12m47.26-.11c0-10-7.5-18.14-17.69-18.14-10,0-17.7,8-17.7,18.14S467.06,170,477,170c10.19,0,17.69-8.18,17.69-18.26"></path><rect x="516.54" y="98.12" width="11.98" height="81.76"></rect><path d="M0,147.16H16.35v-49H0Zm65.4,32.73H81.76V130.83H65.4Zm98.11-32.73h16.35v-49H163.51ZM0,81.76H16.35V0H0Zm32.7,0H49.05V0H32.7Zm32.7,0H81.76V0H65.4ZM98.11,179.9h16.35V98.14H98.11Zm32.7-98h16.35V.13H130.81Z"></path></g></symbol>
 </svg>
@@ -555,25 +597,25 @@ button { cursor: pointer; }
           <span class="pillar-top"><span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="abbr">PG</span></span>
           <h3>Procedure guides</h3>
           <p>Clear, step-by-step instructions to get each D365 task done with confidence.</p>
-          <span class="pillar-foot"><span>PDF</span><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
+          <span class="pillar-foot"><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
         </a>
         <a class="pillar" data-link="quickReference">
           <span class="pillar-top"><span class="tile tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><span class="abbr">QRG</span></span>
           <h3>Quick reference guides</h3>
           <p>One or two pages per topic. Keep one open beside D365 while you work.</p>
-          <span class="pillar-foot"><span>1–2 pages</span><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
+          <span class="pillar-foot"><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
         </a>
         <a class="pillar" data-link="recordings">
-          <span class="pillar-top"><span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></span><span class="abbr">REC</span></span>
+          <span class="pillar-top"><span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></span><span class="abbr">MP4</span></span>
           <h3>Recordings</h3>
           <p>Watch whenever you need a refresher or missed a live session.</p>
-          <span class="pillar-foot"><span>Video</span><b>Watch<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
+          <span class="pillar-foot"><b>Watch<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
         </a>
         <a class="pillar" data-link="templates">
-          <span class="pillar-top"><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg></span><span class="abbr">TPL</span></span>
+          <span class="pillar-top"><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg></span><span class="abbr">.xlsx</span></span>
           <h3>Templates</h3>
           <p>The templates you use in D365, kept current in one place.</p>
-          <span class="pillar-foot"><span>.xlsx</span><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
+          <span class="pillar-foot"><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
         </a>
       </div>
     </div>
@@ -595,17 +637,25 @@ button { cursor: pointer; }
         <p class="asat">Updated <time datetime="2026-10-26">26 October 2026</time></p>
       </div>
       <div class="status-grid">
-        <article class="live" aria-labelledby="liveTitle">
-          <p class="eyebrow">Live now</p>
-          <h3 class="live-count" id="liveTitle"><b id="liveCount">5</b> <span>countries are live on D365</span></h3>
-          <p>Wave 1 is live. Finland and South Africa went live on 1 October 2026, joining Australia, New Zealand and the UK. Finance and procure-to-pay transactions for the Finland and South Africa entities are now processed in D365.</p>
-          <ul class="countries" id="liveList" aria-label="Countries live on D365">
-            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Australia</b></span></li>
-            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>New Zealand</b></span></li>
-            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>United Kingdom</b></span></li>
-            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Finland</b><small>Since 1 Oct 2026</small></span></li>
-            <li><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>South Africa</b><small>Since 1 Oct 2026</small></span></li>
-          </ul>
+        <!-- The country buttons and each country's details come from COUNTRIES in the script -->
+        <article class="live" aria-labelledby="liveEyebrow">
+          <div class="live-top">
+            <p class="eyebrow" id="liveEyebrow"><span class="live-dot" aria-hidden="true"></span>Live now</p>
+            <button class="back-link" type="button" id="liveBack" hidden><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg>All countries</button>
+          </div>
+          <div class="live-body" id="liveBody" aria-live="polite">
+            <div id="liveAll">
+              <h3 class="live-count"><b id="liveCount">5</b> <span>countries are live on D365</span></h3>
+              <p>Wave 1 is live. Finland and South Africa went live on 1 October 2026, joining Australia, New Zealand and the UK. Finance and procure-to-pay transactions for the Finland and South Africa entities are now processed in D365.</p>
+              <p class="live-hint">Select a country for its go-live date and legal entities.</p>
+            </div>
+            <div id="liveOne" class="is-off">
+              <h3 class="live-name" id="countryName"></h3>
+              <p class="live-meta"><span id="countryWhen"></span><button class="le-link" type="button" id="leOpen" aria-haspopup="dialog"><span></span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button></p>
+              <p id="countryAbout"></p>
+            </div>
+          </div>
+          <ul class="countries" id="liveList" aria-label="Countries live on D365"></ul>
         </article>
         <article class="next" aria-labelledby="nextTitle">
           <p class="eyebrow">What's next</p>
@@ -620,6 +670,14 @@ button { cursor: pointer; }
       </div>
     </div>
   </section>
+
+  <dialog class="le-dialog" id="leDialog" aria-labelledby="leTitle">
+    <div class="le-head">
+      <div><h2 id="leTitle"></h2><p id="leSub"></p></div>
+      <button class="le-close" type="button" id="leClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ul class="le-list" id="leList"></ul>
+  </dialog>
 
   <!-- Business areas, with their Business Process Owners -->
   <section class="areas" id="areas" aria-labelledby="areasTitle">
@@ -871,6 +929,57 @@ button { cursor: pointer; }
   ];
 
   // Learning paths: procedure guides in the order to learn them, by role
+  // Project status: the countries live on D365, in the order their buttons appear. live: go-live date (YYYY-MM-DD),
+  // or "" with when: the text to show instead. tag: the chip's second line when there's no date. cw: what the
+  // CargoWise One codes are ("ledger" or "branch"). entities: the D365 legal entities, listed in the pop-up.
+  // the: true when the name reads with "the" in a sentence (the United Kingdom).
+  // Sources: Finland and South Africa, "Atlas Program Update – D365 is Live for Finland and South Africa" (23 October
+  // 2026). Australia's date and scope, "D365 is Live for Australia" (1 April 2026). New Zealand, the UK and the
+  // Australian entity list, Wilson Yan's Teams message (11 February 2026), less the two Containerchain entities.
+  // CONFIRM THE AUSTRALIAN LIST BEFORE PUBLISHING: no go-live notice lists those entities.
+  const COUNTRIES = [
+    {
+      name: "Australia", live: "2026-04-01", cw: "branch",
+      about: "All Australian ledgers operate in D365, apart from Containerchain AU and CCES.",
+      entities: [
+        { code: "100A", name: "WiseTech Global Limited", cw: "A70" },
+        { code: "101A", name: "WiseTech Global (Australia) Pty Ltd", cw: "A71, A72, A73, A74, A79, A93, A94" },
+        { code: "102A", name: "WiseTech Global (Licensing) Pty Ltd", cw: "A76" },
+        { code: "104A", name: "WiseTech Global Trading Pty Ltd", cw: "A75" },
+        { code: "105A", name: "Employee share trust", cw: "EST" },
+        { code: "171A", name: "WiseTech Global (Financing) Pty Ltd", cw: "A77" },
+        { code: "172A", name: "WiseTech Global (Europe) Holdings Pty Ltd", cw: "AUJ" },
+        { code: "173A", name: "WiseTech Academy Pty Ltd", cw: "A78" },
+        { code: "174A", name: "WiseTech Global Holdings Pty Ltd", cw: "AUR" },
+        { code: "175A", name: "WiseTech Global (Holdings 2) Pty Ltd", cw: "AUT" },
+        { code: "229A", name: "MatchBox Exchange Pty Ltd", cw: "AUY" },
+        { code: "236A", name: "WiseTech Global (Holdings 3) Pty Ltd", cw: "A80" },
+        { code: "237A", name: "B S M Logistics Pty Ltd", cw: "A91" },
+        { code: "238A", name: "B S M Global Pty Ltd", cw: "A92" }
+      ]
+    },
+    {
+      name: "New Zealand", live: "", when: "Live before Australia", tag: "Pilot",
+      about: "One of the two pilot entities for D365, with the United Kingdom.",
+      entities: [{ code: "111A", name: "WiseTech Global (NZ) Ltd" }]
+    },
+    {
+      name: "United Kingdom", the: true, live: "", when: "Live before Australia", tag: "Pilot",
+      about: "One of the two pilot entities for D365, with New Zealand.",
+      entities: [{ code: "115A", name: "WiseTech Global (UK) Ltd" }]
+    },
+    {
+      name: "Finland", live: "2026-10-01", cw: "ledger",
+      about: "Live in Wave 1, together with South Africa. Finance and procure-to-pay transactions for the Finland entity are now processed in D365.",
+      entities: [{ code: "234A", name: "Aktiv Data Oy Ab", cw: "FI1" }]
+    },
+    {
+      name: "South Africa", live: "2026-10-01", cw: "ledger",
+      about: "Live in Wave 1, together with Finland. Finance and procure-to-pay transactions for the South Africa entity are now processed in D365.",
+      entities: [{ code: "112A", name: "Wisetechglobal (Pty) Ltd", cw: "SDT, ZA8" }]
+    }
+  ];
+
   const PATHS = {
     ap: { name: "Accounts payable", who: "For anyone who sets up vendors, processes vendor invoices or pays them.", steps: ["300", "301", "302", "398", "399"] },
     ar: { name: "Accounts receivable", who: "For anyone who sets up customers, bills them or applies their payments.", steps: ["200", "210", "211", "220", "230", "240"] },
@@ -922,7 +1031,7 @@ button { cursor: pointer; }
      Joins the last two words of each one with a no-break space, so they always wrap together. */
   const PROSE = [
     "p", "small", "h3", ".owner", ".sub", ".m", ".path-stats span", ".lib-empty", "#libCount", ".faq summary",
-    ".begin-steps b", ".area b", ".pstep .t", ".road b", ".tsteps b", ".tsteps div > span", ".help b", ".ask b", ".help-bar b", ".help-bar .cta"
+    ".begin-steps b", ".area b", ".pstep .t", ".road b", ".tsteps b", ".tsteps div > span", ".help b", ".ask b", ".help-bar b", ".help-bar .cta", ".le-list b", "#leTitle"
   ].join(", ");
   const SPACE = /[ \t\n\r]/;
   function keepLastWordsTogether(root = document) {
@@ -976,8 +1085,60 @@ button { cursor: pointer; }
       <span class="owner">Every procedure guide in one list</span>
     </button>`;
 
-  /* ---------- Project status: the count follows the list of live countries ---------- */
-  $("#liveCount").textContent = $$("#liveList li").length;
+  /* ---------- Project status: a button per live country; selecting one shows its details ---------- */
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const fmtDate = (iso, short) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${short ? MONTHS[m - 1].slice(0, 3) : MONTHS[m - 1]} ${y}`; };
+  const liveList = $("#liveList");
+  liveList.innerHTML = COUNTRIES.map((c, i) => `
+    <li><button class="country" type="button" aria-pressed="false" aria-controls="liveBody" data-country="${i}">
+      <span class="tick">${icon("i-check")}</span><span><b>${esc(c.name)}</b><small>${esc(c.live ? `Since ${fmtDate(c.live, true)}` : c.tag || "")}</small></span>
+    </button></li>`).join("");
+  $("#liveCount").textContent = COUNTRIES.length;
+
+  let shown = -1;
+  function showCountry(i) {
+    shown = i;
+    $$(".country", liveList).forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    $("#liveAll").classList.toggle("is-off", i >= 0);
+    $("#liveOne").classList.toggle("is-off", i < 0);
+    $("#liveBack").hidden = i < 0;
+    if (i < 0) return;
+    const c = COUNTRIES[i], n = c.entities.length;
+    $("#countryName").textContent = c.name;
+    $("#countryWhen").textContent = c.live ? `Live since ${fmtDate(c.live)}` : c.when;
+    $("#countryAbout").textContent = c.about;
+    $("#leOpen").hidden = !n;
+    $("#leOpen span").textContent = `${n} legal ${n === 1 ? "entity" : "entities"}`;
+    keepLastWordsTogether($("#liveOne"));
+  }
+  liveList.addEventListener("click", (e) => {
+    const b = e.target.closest(".country");
+    if (b) showCountry(shown === Number(b.dataset.country) ? -1 : Number(b.dataset.country));
+  });
+  $("#liveBack").addEventListener("click", () => {
+    const i = shown;
+    showCountry(-1);
+    $(`.country[data-country="${i}"]`).focus();
+  });
+
+  // Legal entities pop-up
+  const leDialog = $("#leDialog");
+  $("#leOpen").addEventListener("click", () => {
+    const c = COUNTRIES[shown], n = c.entities.length;
+    const codes = (e) => `CargoWise One ${c.cw}${e.cw.includes(",") ? (c.cw === "branch" ? "es" : "s") : ""} ${e.cw}`;
+    $("#leTitle").textContent = `Legal entities in ${c.the ? "the " : ""}${c.name}`;
+    $("#leSub").textContent = `${n} D365 legal ${n === 1 ? "entity" : "entities"}, ${c.live ? `live since ${fmtDate(c.live)}` : c.when.charAt(0).toLowerCase() + c.when.slice(1)}`;
+    $("#leList").innerHTML = c.entities.map((e) => `
+      <li><span class="le-code" title="D365 legal entity">${esc(e.code)}</span><span><b>${esc(e.name)}</b>${e.cw ? `<small>${esc(codes(e))}</small>` : ""}</span></li>`).join("");
+    keepLastWordsTogether(leDialog);
+    // Place it before opening, so the browser doesn't scroll away to focus its close button; then keep it on screen
+    const r = $("#leOpen").getBoundingClientRect();
+    leDialog.style.top = `${window.scrollY + Math.max(16, r.top - 40)}px`;
+    if (typeof leDialog.showModal === "function") leDialog.showModal(); else leDialog.setAttribute("open", "");
+    leDialog.style.top = `${window.scrollY + Math.max(16, Math.min(r.top - 40, window.innerHeight - leDialog.offsetHeight - 16))}px`;
+  });
+  $("#leClose").addEventListener("click", () => leDialog.close());
+  leDialog.addEventListener("click", (e) => { if (e.target === leDialog) leDialog.close(); });
 
   /* ---------- Procedure guide finder ---------- */
   const PAGE = 10;
