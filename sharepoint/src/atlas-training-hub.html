@@ -445,6 +445,24 @@ button { cursor: pointer; }
 }
 @media (max-width: 374px) { .pstep .t { font-size: 14px; } }
 
+/* ---------- D365 environments ---------- */
+.envs { padding-top: 64px; }
+@media (max-width: 720px) { .envs { padding-top: 48px; } }
+.env-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 40px; align-items: center; }
+.env-head h2 { margin-top: 10px; font: 700 clamp(1.5rem, 1.15rem + 1.1vw, 1.75rem)/1.18 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); text-wrap: balance; }
+.env-head p:not(.eyebrow) { margin-top: 8px; font-size: 15px; color: var(--muted); }
+/* Both cards the same size, with their content from the top so the dividers line up */
+.env-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+.env { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; align-content: start; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out); }
+.env:hover { border-color: var(--ink-400); text-decoration: none; }
+.env b { display: block; font: 700 16px/1.25 var(--font-sans); color: var(--text-strong); }
+.env .code { display: block; margin-top: 3px; }
+.env p { grid-column: 2 / -1; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.env .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
+.env:hover .chev { transform: translateX(2px); color: var(--cobalt); }
+@media (max-width: 980px) { .env-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .env-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
 .card { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
 .card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; font: 700 17px/1.25 var(--font-sans); color: var(--text-strong); }
 .road-card { background: var(--sky-100); border-color: var(--sky-100); color: var(--ink-900); }
@@ -537,6 +555,8 @@ button { cursor: pointer; }
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
   <symbol id="i-support" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -582,9 +602,9 @@ button { cursor: pointer; }
         <aside class="begin" aria-labelledby="beginTitle">
           <h2 id="beginTitle">Start here</h2>
           <ol class="begin-steps">
-            <li><a href="#paths"><span class="n">1</span><span><b>Find your role</b><small>Choose a learning path built around the work you do.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-            <li><a href="#library"><span class="n">2</span><span><b>Learn at your pace</b><small>Mix guided sessions, quick guides and practice.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-            <li><a data-link="trainingEnvironment" data-fallback="recordings"><span class="n">3</span><span><b>Put it into practice</b><small>Apply new skills with confidence in D365.</small><span class="sr"> Opens the D365 UAT environment in a new tab.</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+            <li><a href="#areas"><span class="n">1</span><span><b>Find your business area</b><small>See its procedure guides and Business Process Owners.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+            <li><a href="#library"><span class="n">2</span><span><b>Learn the steps</b><small>Open the procedure guide for the task in front of you.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+            <li><a href="#environments"><span class="n">3</span><span><b>Put it into practice</b><small>Practise in UAT, then do it for real in Production.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
           </ol>
         </aside>
       </div>
@@ -725,6 +745,31 @@ button { cursor: pointer; }
       </div>
       <div class="lib-list" id="libList" role="tabpanel" aria-labelledby="libTitle"></div>
       <div class="lib-more"><button class="btn secondary" id="libMore" type="button">Show more</button></div>
+    </div>
+  </section>
+
+  <!-- D365 environments: Start here step 3 -->
+  <section class="envs" id="environments" aria-labelledby="envTitle">
+    <div class="wrap env-wrap">
+      <div class="env-head">
+        <p class="eyebrow">D365 environments</p>
+        <h2 id="envTitle">Put it into practice</h2>
+        <p>Practise in UAT first, then do the task for real in Production. Both open in a new tab.</p>
+      </div>
+      <div class="env-grid">
+        <a class="env" data-link="uatEnvironment">
+          <span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span>
+          <span><b>D365 UAT</b><span class="code">Practice and testing</span><span class="sr"> (opens in a new tab)</span></span>
+          <svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
+          <p>Try a process before you do it for real. Nothing you do in UAT changes live data.</p>
+        </a>
+        <a class="env" data-link="productionEnvironment">
+          <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+          <span><b>D365 Production</b><span class="code">Live system</span><span class="sr"> (opens in a new tab)</span></span>
+          <svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
+          <p>Where your day-to-day work happens. Every transaction you enter here is real.</p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -877,8 +922,9 @@ button { cursor: pointer; }
     // Links outside the site open in a new tab: paste the full URL of each one
     external: {
       supportForm: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu",
-      // D365 UAT environment for "Put it into practice"; if it is ever cleared, that step opens the recordings
-      trainingEnvironment: "https://wtg-uat.sandbox.operations.dynamics.com/?cmp=101a&mi=DefaultDashboard"
+      // The D365 environments section (Start here step 3): UAT for practice, Production for real work
+      uatEnvironment: "https://wtg-uat.sandbox.operations.dynamics.com/?cmp=101a&mi=DefaultDashboard",
+      productionEnvironment: "https://wtg.operations.dynamics.com/"
     },
 
     // Subject line for the email links on the page (a[data-mail], e.g. the rollout contacts)
@@ -1029,11 +1075,7 @@ button { cursor: pointer; }
     if (a.target === "_blank") a.rel = "noopener";
   }
   function applyLinks(root = document) {
-    $$("a[data-link]", root).forEach((a) => {
-      const key = a.dataset.link;
-      const url = linkUrl(key) || (a.dataset.fallback ? linkUrl(a.dataset.fallback) : "");
-      setLink(a, url, key);
-    });
+    $$("a[data-link]", root).forEach((a) => setLink(a, linkUrl(a.dataset.link), a.dataset.link));
     $$("a[data-pg]", root).forEach((a) => setLink(a, guideUrl(a.dataset.pg), a.dataset.pg));
     // Email links open from the page itself: a sandboxed frame that may not navigate the top window still allows this
     $$("a[data-mail]", root).forEach((a) => {
@@ -1046,7 +1088,7 @@ button { cursor: pointer; }
      Joins the last two words of each one with a no-break space, so they always wrap together. */
   const PROSE = [
     "p", "small", "h3", ".owner", ".sub", ".m", ".path-stats span", ".lib-empty", "#libCount", ".faq summary",
-    ".begin-steps b", ".area b", ".pstep .t", ".road b", ".tsteps b", ".tsteps div > span", ".help b", ".ask b", ".help-bar b", ".help-bar .cta", ".le-list b", "#leTitle"
+    ".begin-steps b", ".area b", ".pstep .t", ".road b", ".tsteps b", ".tsteps div > span", ".help b", ".ask b", ".help-bar b", ".help-bar .cta", ".le-list b", "#leTitle", ".env b"
   ].join(", ");
   const SPACE = /[ \t\n\r]/;
   function keepLastWordsTogether(root = document) {
