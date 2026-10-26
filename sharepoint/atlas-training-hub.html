@@ -281,7 +281,6 @@ button { cursor: pointer; }
 .live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 15px; font-weight: 500; color: var(--sky); }
 .le-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--on-dark); font: 700 15px/1.3 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
 .le-link .ic { width: 16px; height: 16px; }
-.live-hint { font-size: 13px; line-height: 1.45; color: var(--on-dark-muted); }
 .live-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.2 var(--font-sans); letter-spacing: -0.01em; }
 .live-count b { font-size: 64px; line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .live-body p:not(.live-meta) { max-width: 62ch; font-size: 15.5px; color: var(--on-dark-muted); }
@@ -306,6 +305,10 @@ button { cursor: pointer; }
 .ask { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
 .ask b { display: block; font-size: 15px; color: var(--text-strong); }
 .ask small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.ask small a { font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.live .ask { border-top-color: var(--on-dark-line); }
+.live .ask b { color: var(--on-dark); }
+.live .ask small { color: var(--on-dark-muted); }
 /* Legal entities pop-up */
 /* Placed by the script beside its link: SharePoint may size the frame to the whole page, which would put a centred
    pop-up out of view */
@@ -334,25 +337,28 @@ button { cursor: pointer; }
 @media (max-width: 720px) { .areas { padding-block: 48px; } }
 /* Every card the same size (grid-auto-rows: 1fr), with its content from the top so the dividers line up */
 .area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
-@media (max-width: 1080px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Four across only where every area name fits on one line beside its tag */
+@media (max-width: 1180px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .area { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; align-content: start; width: 100%; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); text-align: left; transition: border-color var(--norm) var(--ease-out); }
 .area:hover { border-color: var(--ink-400); }
 .area b { display: block; font: 700 16px/1.25 var(--font-sans); color: var(--text-strong); }
 .area .code { display: block; margin-top: 3px; }
-.area .owner { grid-column: 2 / -1; align-self: start; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
-.area .owner span { color: var(--text-strong); }
-.area .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
-.area:hover .chev { transform: translateX(2px); color: var(--cobalt); }
+/* "BPO:" sits in its own column, so a second line of names starts under the first */
+.area .owner { grid-column: 2 / -1; align-self: start; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 5px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.area .owner .who { color: var(--text-strong); }
+.area .owner .go { grid-column: 1 / -1; font-weight: 500; color: var(--cobalt); }
+/* The area's colour, as on its PG pills in the finder below */
+.area-tag { align-self: start; font-family: var(--font-mono); font-weight: 500; }
 @media (max-width: 560px) {
   .area-grid { gap: 10px; }
-  .area { grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; padding: 12px; }
+  .area { gap: 2px 10px; padding: 12px; }
   .area .tile { grid-row: auto; --g: 16px; }
   .area b { font-size: 14.5px; }
-  .area .code, .area .chev { display: none; }
+  .area .code { display: none; }
   .area .owner { grid-column: 1 / -1; font-size: 12.5px; margin-top: 6px; padding-top: 8px; }
 }
 /* One per row on phones, so each area's name and owners fit without a word alone on a line */
-@media (max-width: 480px) { .area-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .area-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Procedure guide finder ---------- */
 .tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; padding: 4px 4px 0; margin-inline: -4px; border-bottom: 1px solid var(--line); }
@@ -532,6 +538,7 @@ button { cursor: pointer; }
   <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
   <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
   <symbol id="i-support" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
@@ -657,7 +664,10 @@ button { cursor: pointer; }
             </div>
           </div>
           <ul class="countries" id="liveList" aria-label="Countries live on D365"></ul>
-          <p class="live-hint">Select a country above to see when it went live and its legal entities.</p>
+          <div class="ask">
+            <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg></span>
+            <p><b>Explore by country</b><small>Select a country to see its go-live date and legal entities.</small></p>
+          </div>
         </article>
         <article class="next" aria-labelledby="nextTitle">
           <p class="eyebrow">What's next</p>
@@ -666,7 +676,7 @@ button { cursor: pointer; }
           <p class="muted">Countries and dates will appear here once they're confirmed.</p>
           <div class="ask">
             <span class="tile sm tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
-            <p><b>Questions about the rollout?</b><small>Contact Mark Dunham or Jun Hung Lee</small></p>
+            <p><b>Questions about the rollout?</b><small>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a></small></p>
           </div>
         </article>
       </div>
@@ -875,7 +885,10 @@ button { cursor: pointer; }
       supportForm: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu",
       // D365 UAT environment for "Put it into practice"; if it is ever cleared, that step opens the recordings
       trainingEnvironment: "https://wtg-uat.sandbox.operations.dynamics.com/?cmp=101a&mi=DefaultDashboard"
-    }
+    },
+
+    // Subject line for the email links on the page (a[data-mail], e.g. the rollout contacts)
+    mailSubject: "Program Atlas Inquiry:"
   };
 
   /* =====================================================================
@@ -1028,6 +1041,10 @@ button { cursor: pointer; }
       setLink(a, url, key);
     });
     $$("a[data-pg]", root).forEach((a) => setLink(a, guideUrl(a.dataset.pg), a.dataset.pg));
+    $$("a[data-mail]", root).forEach((a) => {
+      a.href = `mailto:${a.dataset.mail}?subject=${encodeURIComponent(CONFIG.mailSubject)}`;
+      a.target = CONFIG.linkTarget;
+    });
   }
 
   /* ---------- House rule: no word alone on the last line of a description or title ----------
@@ -1078,15 +1095,15 @@ button { cursor: pointer; }
   $("#areaGrid").innerHTML = Object.entries(AREAS).map(([key, a]) => `
     <button class="area" type="button" data-area="${key}">
       <span class="tile sm tone-sky100">${icon(a.icon)}</span>
-      <span><b>${esc(a.name)}</b><span class="code">${esc(a.label === a.name ? guides(countIn(key)) : `${a.code} · ${guides(countIn(key))}`)}</span></span>
-      ${icon("i-chev-r", "ic chev")}
-      <span class="owner">BPO: <span>${esc(a.bpo.join(", "))}</span></span>
+      <span><b>${esc(a.name)}</b><span class="code">${guides(countIn(key))}</span></span>
+      <span class="badge t-pg area-tag" style="${pillStyle(key)}">${esc(a.code)}</span>
+      <span class="owner"><span>BPO:</span><span class="who">${esc(a.bpo.join(", "))}</span></span>
     </button>`).join("") + `
     <button class="area" type="button" data-area="all">
       <span class="tile sm tone-sky">${icon("i-book")}</span>
-      <span><b>All areas</b><span class="code">${GUIDES.length} guides</span></span>
-      ${icon("i-chev-r", "ic chev")}
-      <span class="owner">Every procedure guide in one list</span>
+      <span><b>All areas</b><span class="code">${guides(GUIDES.length)}</span></span>
+      <span class="badge t-pg area-tag">All</span>
+      <span class="owner"><span class="go">View all Procedure Guides</span></span>
     </button>`;
 
   /* ---------- Project status: a button per live country; selecting one shows its details ---------- */
