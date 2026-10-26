@@ -346,6 +346,8 @@ button { cursor: pointer; }
 /* "BPO:" sits in its own column, so a second line of names starts under the first */
 .area .owner { grid-column: 2 / -1; align-self: start; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 5px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
 .area .owner .who { color: var(--text-strong); }
+/* One owner per line, each starting under the first */
+.area .owner .nm { display: block; }
 .area .owner .go { grid-column: 1 / -1; font-weight: 500; color: var(--cobalt); }
 .area .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
 .area:hover .chev { transform: translateX(2px); color: var(--cobalt); }
@@ -1026,7 +1028,7 @@ button { cursor: pointer; }
   /* ---------- House rule: no word alone on the last line of a description or title ----------
      Joins the last two words of each one with a no-break space, so they always wrap together. */
   const PROSE = [
-    "p", "small", "h3", ".owner", ".sub", ".lib-empty", "#libCount", ".faq summary",
+    "p", "small", "h3", ".owner", ".owner .nm", ".sub", ".lib-empty", "#libCount", ".faq summary",
     ".begin-steps b", ".area b", ".help b", ".ask b", ".help-bar b", ".help-bar .cta", ".le-list b", "#leTitle", ".env b"
   ].join(", ");
   const SPACE = /[ \t\n\r]/;
@@ -1073,7 +1075,7 @@ button { cursor: pointer; }
       <span class="tile sm stream" style="${pillStyle(key)}">${icon(a.icon)}</span>
       <span><b>${esc(a.name)}</b><span class="code">${esc(a.label === a.name ? guides(countIn(key)) : `${a.code} · ${guides(countIn(key))}`)}</span></span>
       ${icon("i-chev-r", "ic chev")}
-      <span class="owner"><span>BPO:</span><span class="who">${esc(a.bpo.join(", "))}</span></span>
+      <span class="owner"><span>BPO:</span><span class="who">${a.bpo.map((n) => `<span class="nm">${esc(n)}</span>`).join('<span class="sr">, </span>')}</span></span>
     </button>`).join("") + `
     <button class="area" type="button" data-area="all">
       <span class="tile sm tone-sky">${icon("i-book")}</span>
