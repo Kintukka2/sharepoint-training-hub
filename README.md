@@ -40,14 +40,22 @@ The content lives in the CONTENT block of the script:
 | `AREAS` | Business areas: name, code, icon, Business Process Owners, and `pill`, the colours of the area's PG pills (taken from the D365 Procedure Guides library; keep the text at 4.5:1 contrast or more) |
 | `PGS` | One line per procedure guide. Its PDF link is built from the number and title, matching the library's `<number>-<title> PG.pdf` file names |
 | `PATHS` | The learning paths: a proposed grouping of the guides by role |
-| `TIMELINE` | The project timeline, oldest first: `date` (YYYY-MM-DD), `kind` (`milestone`, `event` or `golive`), `title`, `note`, and `scope` for go-lives. Completed, Up next and Planned, the countdown to the next go-live and the progress line all come from today's date. **The milestones are sample content: replace them with the Atlas Program plan** |
+
+### Project status
+
+The **Project status** section sits in the page markup, after the banner: search the source for `PROJECT STATUS`. It has two panels:
+
+- **Live now:** the countries live on D365 and a short summary. Add a country as one more `<li>` in the list; the count above it follows the list.
+- **What's next:** acceleration mode, and that plans for the next rollouts are still being finalised.
+
+Every D365 user sees this section, so it holds confirmed information only. It leaves out program-level updates, open issues, decisions still to be made, and unconfirmed countries or dates. Before publishing a change to it, Mark Dunham endorses the content and rollout communications need Sehgal's sign-off. Add countries and dates to What's next only once they're confirmed and approved, and update the "Updated" date with every change.
 
 ### Design rules
 
-- **No word alone on a line.** No line of a description or title may hold a single word, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) keep the last line full. The layout keeps titles on one line where they would otherwise strand a word: the resource cards go two per row below 1181px and one per row up to 600px, the business areas one per row up to 480px, and the project timeline switches to a vertical list wherever a milestone title would break badly. Add new description elements to the `PROSE` list, and check new copy at desktop and phone widths.
+- **No word alone on a line.** No line of a description or title may hold a single word, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) keep the last line full. The layout keeps titles on one line where they would otherwise strand a word: the resource cards go two per row below 1181px and one per row up to 600px, and the business areas one per row up to 480px. Add new description elements to the `PROSE` list, and check new copy at desktop and phone widths.
 - WiseTech Global Design System: DM Sans and DM Mono, a radius of 10px or less, hairline borders, no shadows. The resource cards lift 4px on hover without a shadow, and stay still for people who reduce motion.
 - The Popular row stays on one line: chips that don't fit the width are hidden.
-- The Atlas Program banner sits between the resource cards and the project timeline, in the content width with rounded corners. Where it is at least 541px wide it shows the Atlas mark and the WiseTech Global logo; narrower, it crops to the Atlas mark so the tagline stays readable. To change it, replace `sharepoint/images/atlas-program-banner.svg` and rebuild: the build embeds it in the page.
+- The Atlas Program banner sits between the resource cards and the project status, in the content width with rounded corners. Where it is at least 541px wide it shows the Atlas mark and the WiseTech Global logo; narrower, it crops to the Atlas mark so the tagline stays readable. To change it, replace `sharepoint/images/atlas-program-banner.svg` and rebuild: the build embeds it in the page.
 
 ## Training Hub homepage
 

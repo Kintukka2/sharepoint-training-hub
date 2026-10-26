@@ -84,7 +84,7 @@ Navigation is a mega menu with four groups: **Learn** (the four types), **By pro
 | 1 | Hero: greeting, search, popular tasks | Get people from "I need to…" to a result in one step | SPFx *Hub hero*; fallback: native Hero + Search box | 1 (fallback), 2 (SPFx) |
 | 1b | Resume card | Return people to the exact step they left | SPFx, reads the viewer's last-opened PG | 2 |
 | 2 | Four resource types | Make the mandatory formats unmissable | Native Quick links, Button layout, custom icons | 1 |
-| 2b | Project timeline | Show where the Atlas Program is up to and count down to the next go-live | The HTML page: milestones in the file's `TIMELINE` data. Later a *Program Milestones* list behind an SPFx web part | 1 |
+| 2b | Project status | Show what is live on D365 and, in general terms, what comes next | The HTML page: confirmed status in the `PROJECT STATUS` markup, endorsed by Mark Dunham with Sehgal's sign-off for rollout communications | 1 |
 | 3 | Action required | Make mandatory items and deadlines visible above the fold; hidden when nothing is due | Native List web part on *Mandatory Training*, filtered to [Me]; later Viva Learning assignments | 1 |
 | 4 | Process areas | Browse by the part of D365 people work in | Native Quick links, Grid; each link opens the library pre-filtered | 1 |
 | 5 | Training library explorer | Filter every resource by type, area and keyword | PnP Modern Search: verticals (tabs), box, filters, results with a custom layout | 1 |
@@ -236,7 +236,7 @@ Send these and the prototype's sample content gets replaced with the real thing:
 - [x] Links: D365 Templates folder, FAQs page, D365 User Support Hub, D365 support form
 - [x] D365 UAT environment for "Put it into practice"
 - [ ] Folder or page locations for Briefing Sessions, Training Recordings and QRGs
-- [ ] The Atlas Program plan for the project timeline (the homepage shows sample milestones)
+- [x] Confirmed project status: five countries live on D365, from the Atlas Program update of 26 October 2026 (replaces the sample timeline)
 - [ ] An export of the current libraries: title, type, process area, owner, last modified, file type
 - [ ] The current navigation
 - [ ] Usage: most-viewed pages and documents, top search terms
@@ -254,6 +254,22 @@ Send these and the prototype's sample content gets replaced with the real thing:
 | Personalization (resume card, path progress) | Build in phase 2 once the library and metadata are stable |
 | Mandatory training tracking | Mandatory Training list at launch; Viva Learning if licensed |
 | Library explorer | PnP Modern Search |
+
+## 13. Next enhancements (Training Hub overhaul meeting, 26 October 2026)
+
+Mark and Ken endorsed the direction and design. These items came out of the meeting for the next rounds:
+
+- [ ] **Find your stream.** Change "Find your role" to "Find your stream" in Start here and the learning paths. Park role-based discovery until business roles, D365 security roles and the role names in the guides line up.
+- [ ] **AVA.** Add a "What is AVA?" entry point that explains what AVA does and how to use it, with a short introductory video (about 30 seconds) and an install button. A banner or box, possibly with a pop-up explanation; the layout is still a proposal. Point people to AVA in place of the Financial Dimension decision support tool, which is likely obsolete.
+- [ ] **What's New.** A section that highlights newly published and updated guides, documents, recordings and templates, for example the new fixed-assets procedure guide. Placement (a banner near the top or a section further down), update frequency and who maintains it are still to be decided.
+- [ ] **Support at the top.** A "Submit a support request" button visible without scrolling, with the FAQs, support pages and the BPO list close by.
+- [ ] **Recordings.** Bring useful recordings together from the briefing-session folders and elsewhere, older and newer sessions, with categories or filters (still to be settled). Remove the outdated briefing-session navigation: that material covers only Australia, New Zealand and the UK. The roadmap's "Begin with context: Briefing Sessions" step needs a replacement.
+- [ ] **Templates.** Bring in Robie's template work, so people download the current template here instead of from email or Teams.
+- [ ] **Branding.** Check fonts and colours, and add the remaining logos, backgrounds and WiseTech branding elements. The Atlas Program banner is the first of these.
+- [ ] **Project status follow-ups.** Add countries and dates to What's next once they're confirmed and approved. Mark asked whether to link to details of the live entities; that is still open.
+- [ ] **Later: skills.** Ken suggested making approved "skills" available alongside the templates. Not yet defined.
+
+Publication gates: Ken's further review rounds, Mark's endorsement of the project status content, and Sehgal's sign-off for rollout communications. Dan estimated publication within 24 hours of approval. Keep existing procedure guide links, folders and pages working throughout: people have bookmarked them. More detailed workstream communication (for example, timings of individual receipting activities) doesn't belong on the landing page and needs its own channel.
 
 ## Appendix: design system usage
 
