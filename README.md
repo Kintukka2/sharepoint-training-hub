@@ -18,7 +18,7 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 
 ## Put the homepage on SharePoint
 
-1. The **SETTINGS** block at the top of the script in `sharepoint/src/atlas-training-hub.html` already points at the WTG - Atlas site (`https://wisetechglobal.sharepoint.com/sites/Atlas`): the Atlas home page, the Business Process Owners list on Atlas Program Home, the D365 User Support Hub, the FAQs page, the D365 Procedure Guides and D365 Templates folders, each guide's PDF, the D365 support form (Microsoft Forms) and the two D365 environments, UAT (`uatEnvironment`) and Production (`productionEnvironment`). The support form and the environments open in a new tab. `mailSubject` sets the subject line of the email links to the rollout contacts ("Atlas Program Inquiry:"). Still to set:
+1. The **SETTINGS** block at the top of the script in `sharepoint/src/atlas-training-hub.html` already points at the WTG - Atlas site (`https://wisetechglobal.sharepoint.com/sites/Atlas`): the Atlas home page, the Business Process Owners list on Atlas Program Home, the D365 User Support Hub, the FAQs page, the D365 Procedure Guides and D365 Templates folders, each guide's PDF, the D365 support form (Microsoft Forms) and the two D365 environments, UAT (`uatEnvironment`) and Production (`productionEnvironment`), and AVA's Microsoft Teams app (`ava`). The support form, the environments and AVA open in a new tab. `mailSubject` sets the subject line of the email links to the rollout contacts ("Atlas Program Inquiry:"). Still to set:
    - `recordings` and `quickReference`: their folder or page paths (they open the Training library until then)
    - `d365Basics`: the full URL of the D365 Basics course behind the roadmap's **Start D365 Basics** button
    - `communications`, `promptLibrary`, `achievements` and `kudos`: the paths of the four **More from Atlas** pages, still in development. Until each is set, its card does nothing
@@ -31,7 +31,7 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 4. Check on the first upload:
    - Fonts show as DM Sans and DM Mono
    - Links open the whole page, not just the frame. If they do nothing, set `linkTarget` to `"_blank"`
-   - The support form and the D365 UAT and Production links open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `wtg-uat.sandbox.operations.dynamics.com`, `wtg.operations.dynamics.com`) to **Site settings → HTML Field Security**
+   - The support form and the D365 UAT and Production links open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `wtg-uat.sandbox.operations.dynamics.com`, `wtg.operations.dynamics.com`, `teams.microsoft.com`) to **Site settings → HTML Field Security**
    - **Make homepage** is offered for the page in Site Pages
    - The page reads well in the SharePoint mobile app
 
@@ -47,10 +47,12 @@ The content lives in the CONTENT block of the script:
 Each BPO shows beside their name on the business area cards and in the procedure guide finder: their photo, or their initials until a photo is added. The page can't read the BPO column in the D365 Procedure Guides library, because SharePoint's HTML pages can't call its APIs or load pictures from outside the page. So the photos go into the page when it's built:
 
 1. Get each photo while signed in to SharePoint: open `https://wisetechglobal.sharepoint.com/_layouts/15/userphoto.aspx?size=M&accountname=<their email>` and save the image.
-2. Save it as `sharepoint/images/bpo/<first-last>.jpg`, named like the person in `AREAS`, for example `sarah-ge.jpg` or `christopher-clarke.jpg`. PNG works too.
+2. Crop it square to head and shoulders, about 96 px, and save it as `sharepoint/images/bpo/<first-last>.jpg`, named like the person in `AREAS`, for example `sarah-ge.jpg` or `christopher-clarke.jpg`. PNG works too. If SharePoint gives you a round photo, crop inside the circle so no corners show.
 3. Run `python3 tools/build.py` and upload the page again. When someone changes their photo or a BPO changes, replace the file and rebuild.
 
-**This repository is public.** Photos built into the page are published with it, so make the repository private before adding any.
+Six BPOs have photos. Wayne Louys has no profile photo in SharePoint yet, so his initials show until he adds one.
+
+**Keep this repository private** while it holds photos: they're built into the page and committed with it.
 
 ### Project status
 
@@ -68,6 +70,7 @@ Every D365 user sees this section, so it holds confirmed information only. It le
 - **No word alone on a line.** No line of a description or title may hold a single word, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) keep the last line full. The layout keeps titles on one line where they would otherwise strand a word: the resource cards go two per row below 1181px and one per row up to 600px, and the business areas one per row up to 480px. Add new description elements to the `PROSE` list, and check new copy at desktop and phone widths.
 - WiseTech Global Design System: DM Sans and DM Mono, a radius of 10px or less, hairline borders, no shadows. The resource cards lift 4px on hover without a shadow, and stay still for people who reduce motion.
 - The Popular row stays on one line: chips that don't fit the width are hidden.
+- **AVA** (Atlas Virtual Assistant) has a card in the hero ("Need guidance in D365?") and a navy band above Support: what AVA helps with, her specialist agents (FIN, MAP, TAM, WIA) and an Install AVA in Teams button. Its wording follows AVA's V2 launch communication (May 2026); keep it to what users see, and leave out anything about AVA's set-up, costs or licensing. AVA's portrait comes from her character profile (October 2026) in the AVA repo: `sharepoint/images/ava-portrait.jpg` beside the heading and a head-and-shoulders crop, `ava-face.jpg`, on the hero card.
 - **More from Atlas** is a bento grid, after Magic UI's Bento Grid: Prompt Library and Communications, then Kudos and Achievements. Each card is a single link with a moving decoration: prompts arrive one by one, past announcements drift past, shout-outs rise up the card, and in Achievements a beam runs from WiseTech Global through Dynamics 365 to each live country, which lights up green with a tick as it arrives. With a mouse, the decoration sits behind the text, which rises on hover as the call to action slides in. On touch screens and in windows up to 600px wide, the decoration takes its own band at the top and the call to action always shows below the text; every card stays the height of the tallest. For people who reduce motion, the decorations stay still (every country shown lit). Achievements follows the Project status rules: confirmed milestones only.
 - The Dynamics 365 icon comes from Microsoft's official icon set (learn.microsoft.com/dynamics365/get-started/icons), which permits it in training materials. Keep it unaltered and uncropped, with its name beside it: below a 608px card, the graphic switches to a compact version rather than crop it.
 - The hero's background is an animated grid, after Magic UI's Animated Grid Pattern: squares fade in and out at random cells (30 at a time, at most 10% opacity). The "Atlas Training Hub" eyebrow is kinetic, after Magic UI's Kinetic Text: the letter under the pointer thickens and its neighbours less so. Both are written in plain script and CSS, since the page can't load React. For people who reduce motion, the grid stays still.
