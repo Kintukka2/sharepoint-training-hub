@@ -47,8 +47,10 @@ The content lives in the CONTENT block of the script:
 Each BPO shows beside their name on the business area cards and in the procedure guide finder: their photo, or their initials until a photo is added. The page can't read the BPO column in the D365 Procedure Guides library, because SharePoint's HTML pages can't call its APIs or load pictures from outside the page. So the photos go into the page when it's built:
 
 1. Get each photo while signed in to SharePoint: open `https://wisetechglobal.sharepoint.com/_layouts/15/userphoto.aspx?size=M&accountname=<their email>` and save the image.
-2. Save it as `sharepoint/images/bpo/<first-last>.jpg`, named like the person in `AREAS`, for example `sarah-ge.jpg` or `christopher-clarke.jpg`. PNG works too.
+2. Crop it square to head and shoulders, about 96 px, and save it as `sharepoint/images/bpo/<first-last>.jpg`, named like the person in `AREAS`, for example `sarah-ge.jpg` or `christopher-clarke.jpg`. PNG works too. If SharePoint gives you a round photo, crop inside the circle so no corners show.
 3. Run `python3 tools/build.py` and upload the page again. When someone changes their photo or a BPO changes, replace the file and rebuild.
+
+Six BPOs have photos. Wayne Louys has no profile photo in SharePoint yet, so his initials show until he adds one.
 
 **Keep this repository private** while it holds photos: they're built into the page and committed with it.
 
