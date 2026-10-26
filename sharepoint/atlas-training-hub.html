@@ -489,28 +489,33 @@ button { cursor: pointer; }
    Each card is one link. Its decoration sits at the top and fades out; on hover the text rises and the call to
    action slides in. Without hover (touch screens) the call to action always shows */
 .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 21rem; gap: 16px; }
-.bento-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out); }
+.bento-card { --pad: 24px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out); }
 .bento-card.wide { grid-column: span 2; }
 .bento-card:hover { border-color: var(--ink-400); text-decoration: none; }
 .bento-bg { position: absolute; inset: 0 0 auto; height: 64%; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to top, transparent, #000 45%); mask-image: linear-gradient(to top, transparent, #000 45%); }
 .bento-bg > * { transition: transform var(--norm) var(--ease-out); }
 .bento-card:hover .bento-bg > * { transform: scale(1.03); }
-.bento-body { position: relative; display: grid; justify-items: start; gap: 6px; padding: 24px; transition: transform var(--norm) var(--ease); }
+.bento-body { position: relative; display: grid; justify-items: start; gap: 6px; padding: var(--pad); transition: transform var(--norm) var(--ease); }
 .bento-body .tile { margin-bottom: 6px; transform-origin: left bottom; transition: transform var(--norm) var(--ease); }
 .bento-body h3 { font: 700 20px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); }
 .bento-body p { max-width: 44ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
-.bento-cta { position: absolute; left: 24px; bottom: 20px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 700; font-size: 15px; color: var(--cobalt); opacity: 0; transform: translateY(12px); transition: opacity var(--norm) var(--ease), transform var(--norm) var(--ease); }
+.bento-cta { position: absolute; left: var(--pad); bottom: 20px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 700; font-size: 15px; color: var(--cobalt); opacity: 0; transform: translateY(12px); transition: opacity var(--norm) var(--ease), transform var(--norm) var(--ease); }
 .bento-cta .ic { width: 18px; height: 18px; }
 .bento-card:is(:hover, :focus-visible) .bento-body { transform: translateY(-34px); }
 .bento-card:is(:hover, :focus-visible) .bento-body .tile { transform: scale(0.85); }
 .bento-card:is(:hover, :focus-visible) .bento-cta { opacity: 1; transform: none; }
-@media (hover: none) {
-  .bento-body { padding-bottom: 58px; }
-  .bento-cta { opacity: 1; transform: none; }
-  .bento-card:is(:hover, :focus-visible) .bento-body { transform: none; }
-}
 @media (max-width: 980px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 20rem; gap: 12px; } .bento-card.wide { grid-column: auto; } .bento-body { padding: 20px; } .bento-cta { left: 20px; } }
+@media (max-width: 600px) { .bento { grid-template-columns: minmax(0, 1fr); gap: 12px; } .bento-card.wide { grid-column: auto; } .bento-card { --pad: 20px; } }
+/* Touch screens and narrow windows: no overlay. The decoration takes its own band at the top, the text follows,
+   and the call to action always shows at the foot. Every card stays the height of the tallest one */
+@media (hover: none), (max-width: 600px) {
+  .bento { grid-auto-rows: 1fr; }
+  .bento-card { justify-content: flex-start; }
+  .bento-bg { position: relative; inset: auto; flex: none; height: 176px; }
+  .bento-body { padding: 4px var(--pad) 0; }
+  .bento-cta { position: static; margin: auto var(--pad) var(--pad); padding-top: 14px; opacity: 1; transform: none; }
+  .bento-card:is(:hover, :focus-visible) .bento-body, .bento-card:is(:hover, :focus-visible) .bento-body .tile { transform: none; }
+}
 
 /* Communications: past announcements drift past (after Magic UI's Marquee) */
 .mq { display: flex; width: max-content; gap: 12px; padding-top: 28px; animation: mq 36s linear infinite; }
@@ -529,25 +534,16 @@ button { cursor: pointer; }
 /* One line per prompt, so the list keeps its shape on narrow cards */
 .pitem > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-/* Achievements: WiseTech Global to Dynamics 365 to each live country (after Magic UI's Animated Beam, with solid
-   beams). Each country lights up with a tick as its beam arrives, then the wave repeats every 6s. Cards narrower
-   than 608px show the compact version, without WiseTech Global, so nothing ever crops the Dynamics 365 icon */
+/* What's New: a "New" badge lands on each kind of resource in turn */
 .bento-card.wide { container-type: inline-size; }
-.bento-bg.reach { display: flex; justify-content: center; padding: 18px 24px 0; -webkit-mask-image: linear-gradient(to top, transparent, #000 18%); mask-image: linear-gradient(to top, transparent, #000 18%); }
-.beams { display: block; flex: none; width: 560px; height: auto; }
-.beams.compact { display: none; width: 100%; max-width: 340px; }
-@container (max-width: 607px) { .beams.full { display: none; } .beams.compact { display: block; } }
-.beams .wire { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.beams .beam { fill: none; stroke: var(--cobalt); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 14 200; animation: beam 6s var(--ease) var(--d, 0s) infinite both; }
-@keyframes beam { 0% { stroke-dashoffset: 14; opacity: 1; } 15% { stroke-dashoffset: -100; opacity: 1; } 15.1%, 100% { stroke-dashoffset: -100; opacity: 0; } }
-.beams .chip rect { fill: var(--white); stroke: var(--line); }
-.beams .chip text { fill: var(--text-strong); font: 500 13px var(--font-sans); }
-.beams .chip .mark { color: var(--wtg-blue); }
-.beams .pill rect { fill: var(--white); stroke: var(--line); animation: pill-lit 6s var(--ease) var(--d, 0s) infinite both; }
-.beams .pill text { fill: var(--text-strong); font: 500 12.5px var(--font-sans); }
-.beams .pill .tk { fill: none; stroke: #15803d; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: tick-lit 6s var(--ease) var(--d, 0s) infinite both; }
-@keyframes pill-lit { 0%, 14% { fill: var(--white); stroke: var(--line); } 17%, 62% { fill: var(--mint); stroke: #5cc47a; } 70%, 100% { fill: var(--white); stroke: var(--line); } }
-@keyframes tick-lit { 0%, 14% { opacity: 0; } 17%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
+.bento-bg.news { display: flex; justify-content: center; padding-top: 30px; }
+.news-row { display: grid; grid-template-columns: repeat(4, 112px); gap: 12px; align-content: start; }
+.news-item { position: relative; display: grid; justify-items: center; gap: 10px; padding: 18px 10px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); animation: news-lit 6s var(--ease) var(--d, 0s) infinite both; }
+.news-item .abbr { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); }
+.news-badge { position: absolute; top: -9px; right: -8px; padding: 4px 6px; border-radius: 5px; background: var(--cobalt); color: var(--white); font: 500 10px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transform: scale(0.6); animation: news-badge 6s var(--ease-out) var(--d, 0s) infinite both; }
+@keyframes news-lit { 0%, 100% { border-color: var(--line); } 4%, 22% { border-color: var(--cobalt); } 28% { border-color: var(--line); } }
+@keyframes news-badge { 0% { opacity: 0; transform: scale(0.6); } 4%, 22% { opacity: 1; transform: none; } 28%, 100% { opacity: 0; transform: scale(0.6); } }
+@container (max-width: 560px) { .news-row { grid-template-columns: repeat(4, 64px); gap: 10px; } .news-item { padding: 14px 6px 10px; } .news-item .tile { --g: 18px; } }
 
 /* Kudos: shout-outs rise up the card */
 .bento-bg.kudos { display: flex; justify-content: center; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 50%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 50%, transparent); }
@@ -556,10 +552,9 @@ button { cursor: pointer; }
 .kd span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); font-size: 13.5px; font-weight: 500; color: var(--text-strong); white-space: nowrap; }
 .kd .tile { --g: 13px; width: 24px; height: 24px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
-  .mq, .kd { animation: none; }
-  .beams .beam { display: none; }
-  .beams .pill rect { animation: none; fill: var(--mint); stroke: #5cc47a; }
-  .beams .pill .tk { animation: none; opacity: 1; }
+  .mq, .kd, .news-item, .news-badge { animation: none; }
+  .news-item:first-child { border-color: var(--cobalt); }
+  .news-item:first-child .news-badge { opacity: 1; transform: none; }
 }
 
 /* ---------- Support ---------- */
@@ -638,10 +633,6 @@ button { cursor: pointer; }
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <!-- Microsoft Dynamics 365 product icon, unaltered, from Microsoft's official icon set
-       (learn.microsoft.com/dynamics365/get-started/icons): permitted in training materials, always shown beside its name -->
-  <symbol id="logo-d365" viewBox="0 0 96 96"><g clip-path="url(#d365-clip0)"><g clip-path="url(#d365-clip1)"><path d="M8 8.64804C8 1.48532 12.793 -0.307119 18.0014 0.0408311C54.9592 2.50996 88 13.4612 88 27.5274V70.8626C88 64.136 81.2063 58.5112 70.6791 54.1048C69.0821 53.4363 68.0037 51.8953 68.0037 50.164V36.0118C68.0037 27.913 64.6065 24.5176 58.0039 22.6303C51.4013 20.743 47.9957 22.8343 47.9957 30.273V37.3692C47.9957 42.3552 44.744 45.6372 39.0108 46.5734C33.2776 47.5096 28.4108 48.0653 21.0075 48.7346C13.6041 49.4039 8 44.6457 8 36.59V8.64804Z" fill="url(#d365-paint0_linear)"/><path d="M8 8.64804C8 1.48532 12.793 -0.307119 18.0014 0.0408311C54.9592 2.50996 88 13.4612 88 27.5274V70.8626C88 64.136 81.2063 58.5112 70.6791 54.1048C69.0821 53.4363 68.0037 51.8953 68.0037 50.164V36.0118C68.0037 27.913 64.6065 24.5176 58.0039 22.6303C51.4013 20.743 47.9957 22.8343 47.9957 30.273V37.3692C47.9957 42.3552 44.744 45.6372 39.0108 46.5734C33.2776 47.5096 28.4108 48.0653 21.0075 48.7346C13.6041 49.4039 8 44.6457 8 36.59V8.64804Z" fill="url(#d365-paint1_radial)"/><path d="M8 8.64804C8 1.48532 12.793 -0.307119 18.0014 0.0408311C54.9592 2.50996 88 13.4612 88 27.5274V70.8626C88 64.136 81.2063 58.5112 70.6791 54.1048C69.0821 53.4363 68.0037 51.8953 68.0037 50.164V36.0118C68.0037 27.913 64.6065 24.5176 58.0039 22.6303C51.4013 20.743 47.9957 22.8343 47.9957 30.273V37.3692C47.9957 42.3552 44.744 45.6372 39.0108 46.5734C33.2776 47.5096 28.4108 48.0653 21.0075 48.7346C13.6041 49.4039 8 44.6457 8 36.59V8.64804Z" fill="url(#d365-paint2_radial)"/><path d="M88.0001 27.5273C88.0001 39.0611 66.8268 48.0295 40.0001 52.4565C33.2484 53.5707 28.0001 56.7291 28.0001 63.7778V85.3022C28.0001 95.5107 34.1437 96.8549 41.998 95.5107C70.1946 90.6848 88.0001 80.7717 88.0001 70.8265V27.5273Z" fill="url(#d365-paint3_linear)"/><path d="M88.0001 27.5273C88.0001 39.0611 66.8268 48.0295 40.0001 52.4565C33.2484 53.5707 28.0001 56.7291 28.0001 63.7778V85.3022C28.0001 95.5107 34.1437 96.8549 41.998 95.5107C70.1946 90.6848 88.0001 80.7717 88.0001 70.8265V27.5273Z" fill="url(#d365-paint4_linear)" fill-opacity="0.5"/><path opacity="0.5" d="M68.0001 62.3574C68 70.7401 65.071 73.7092 58.004 75.7236C51.8306 77.4834 48.0001 76.807 48.0001 68.0771V50.9639C55.4017 49.4174 62.1948 47.5071 68.0001 45.2783V62.3574Z" fill="url(#d365-paint5_linear)"/></g></g><defs><linearGradient id="d365-paint0_linear" x1="18.1333" y1="2.1153" x2="47.1826" y2="60.9552" gradientUnits="userSpaceOnUse"><stop stop-color="#367AF2"/><stop offset="0.28721" stop-color="#2764E7"/><stop offset="0.660233" stop-color="#4A43CB"/><stop offset="1" stop-color="#6D37CD"/></linearGradient><radialGradient id="d365-paint1_radial" cx="0" cy="0" r="1" gradientTransform="matrix(17.6607 52.344 -119.087 40.8452 39.9393 1.5962)" gradientUnits="userSpaceOnUse"><stop offset="0.619721" stop-color="#5750E2" stop-opacity="0"/><stop offset="1" stop-color="#4B20A0"/></radialGradient><radialGradient id="d365-paint2_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30.5 50.6874) rotate(-90) scale(53.3687 95.7281)"><stop offset="0.55" stop-color="#2764E7" stop-opacity="0"/><stop offset="1" stop-color="#AC80FF"/></radialGradient><linearGradient id="d365-paint3_linear" x1="67.4738" y1="92.9706" x2="67.4738" y2="36.9473" gradientUnits="userSpaceOnUse"><stop stop-color="#2052CB"/><stop offset="0.40599" stop-color="#2764E7"/><stop offset="1" stop-color="#BD96FF"/></linearGradient><linearGradient id="d365-paint4_linear" x1="73.2633" y1="49.8376" x2="88.0001" y2="49.8376" gradientUnits="userSpaceOnUse"><stop stop-color="#367AF2" stop-opacity="0"/><stop offset="0.488848" stop-color="#4BA3F3" stop-opacity="0.3769"/><stop offset="1" stop-color="#6FE8F5"/></linearGradient><linearGradient id="d365-paint5_linear" x1="57.6792" y1="45.4777" x2="57.6792" y2="74.1402" gradientUnits="userSpaceOnUse"><stop stop-color="#CEB0FF"/><stop offset="1" stop-color="#4894FE"/></linearGradient><clipPath id="d365-clip0"><rect width="96" height="96" fill="white"/></clipPath><clipPath id="d365-clip1"><rect width="96" height="96" fill="white"/></clipPath></defs></symbol>
-  <symbol id="logo-wtg-mark" viewBox="0 0 180 180"><path fill="currentColor" d="M0,147.16H16.35v-49H0Zm65.4,32.73H81.76V130.83H65.4Zm98.11-32.73h16.35v-49H163.51ZM0,81.76H16.35V0H0Zm32.7,0H49.05V0H32.7Zm32.7,0H81.76V0H65.4ZM98.11,179.9h16.35V98.14H98.11Zm32.7-98h16.35V.13H130.81Z"/></symbol>
   <symbol id="logo-wtg" viewBox="0 0 668.78 207.1"><g fill="currentColor" stroke="none"><polygon points="225.97 25.64 238.17 25.76 250.92 65.47 265.58 25.76 277.44 25.76 291.87 65.47 305.08 25.76 317.27 25.76 297.8 81.7 286.28 81.7 271.4 41.76 256.29 81.7 244.54 81.7 225.97 25.64"></polygon><path d="M329.14,1a7.76,7.76,0,0,1,8.05,8.05,8.06,8.06,0,1,1-16.11,0,7.76,7.76,0,0,1,8.06-8m-6.05,24.73h12.09V81.7H323.09Z"></path><path d="M340.85,70.17l10.74-5.81c3.25,5.25,8.06,8,14.77,8,6.94,0,10.52-3.35,10.52-7.27,0-4.59-6.72-5.59-13.88-7.16-9.51-1.9-19.58-5-19.58-16.56,0-8.84,8.51-17,21.82-16.89,10.85,0,18.13,4,22.83,10.85L378,40.86c-2.69-4-6.83-6.38-12.76-6.38-6.6,0-9.73,3-9.73,6.72,0,4,4.81,4.92,13.31,6.82,9.4,2,20,5.15,20,16.9,0,8.39-7.5,18-23.05,17.9-12.08,0-20.14-4.37-24.95-12.65"></path><path d="M393.41,54c0-16.45,12.65-29.31,29.1-29.31s28.75,12,28.75,28.53v4.7H404.94c1.57,8.61,8.28,14.32,18,14.32a17.55,17.55,0,0,0,16.34-10.07l9.84,5.48c-4.92,9.18-13.76,15.22-26.18,15.22-17.67,0-29.54-12.65-29.54-28.87m12.09-6.26h33.56c-1.79-8.06-7.94-12.54-16.55-12.54a17.4,17.4,0,0,0-17,12.54"></path><path d="M454.22,25.76h9.51V12.55L475.81,6V25.76h11.86V36.5H475.81V58.76c0,10.07,1.57,11.64,11.86,11.64V81.7h-1.79c-17,0-22.15-5.37-22.15-22.83V36.5h-9.51Z"></path><path d="M491,54c0-16.45,12.64-29.31,29.09-29.31s28.76,12,28.76,28.53v4.7H502.56c1.57,8.61,8.28,14.32,18,14.32a17.54,17.54,0,0,0,16.33-10.07l9.85,5.48c-4.92,9.18-13.76,15.22-26.18,15.22C502.9,82.82,491,70.17,491,54m12.08-6.26h33.57c-1.79-8.06-7.94-12.54-16.56-12.54a17.4,17.4,0,0,0-17,12.54"></path><path d="M554.14,53.73a28.77,28.77,0,0,1,29.2-29.09c12.42,0,22.26,7.05,26.51,17.12l-10.74,4.58a16.66,16.66,0,0,0-15.77-10.51c-10,0-17.46,7.94-17.46,17.9a17.63,17.63,0,0,0,17.68,17.9c7.61,0,13.2-4.7,15.78-11l10.85,4.59c-4.48,10.3-13.76,17.57-26.85,17.57a28.84,28.84,0,0,1-29.2-29.09"></path><path d="M617,0h11.86V32.8a21.52,21.52,0,0,1,17.23-8.16c14.1,0,22.72,9.17,22.72,24.39V81.7h-12.2V50.15C656.58,40.86,652.11,35,643,35c-7.94,0-14.1,6-14.1,15.89V81.7H617Z"></path><path d="M0,147.16H16.35v-49H0Zm65.4,32.73H81.76V130.83H65.4Zm98.11-32.73h16.35v-49H163.51ZM0,81.76H16.35V0H0Zm32.7,0H49.05V0H32.7Zm32.7,0H81.76V0H65.4ZM98.11,179.9h16.35V98.14H98.11Zm32.7-98h16.35V.13H130.81Z"></path><path d="M228.94,151.88c0-17.92,13.33-29.12,28-29.12a23.82,23.82,0,0,1,18.59,8.74v-7.62h12v54.66c0,16.46-10.31,28.56-28.23,28.56-14,0-23.52-6.72-27.77-15.79L242.6,186c2.8,6.16,8.18,10.08,16.69,10.08,10.19,0,16.35-7.5,16.35-17.13v-7.06A23.88,23.88,0,0,1,256.83,181c-14.23,0-27.89-11.31-27.89-29.12m47.26-.11c0-10-7.5-18.14-17.69-18.14-10,0-17.7,8-17.7,18.14S248.54,170,258.51,170c10.19,0,17.69-8.18,17.69-18.26"></path><rect x="298.07" y="98.12" width="11.98" height="81.76"></rect><path d="M318,151.88A29.07,29.07,0,1,1,347,181a28.83,28.83,0,0,1-29-29.12m46.26,0C364.21,142,356.59,134,347,134s-17.14,8.07-17.14,17.92S337.33,169.8,347,169.8s17.25-8.06,17.25-17.92"></path><path d="M395.71,172.27v7.61H384V98.12h11.87v33.27a23.75,23.75,0,0,1,18.59-8.63c14.67,0,27.89,11.2,27.89,29.12S428.75,181,414.52,181c-7.5,0-14.67-3.24-18.81-8.73m34.72-20.5c0-10.19-7.73-18.14-17.7-18.14s-17.58,8.17-17.58,18.14S402.65,170,412.73,170s17.7-8.07,17.7-18.26"></path><path d="M447.46,151.88c0-17.92,13.33-29.12,28-29.12,7.39,0,14.45,3.25,18.59,8.4v-7.28h12v56h-12v-7.73a23.8,23.8,0,0,1-18.7,8.85c-14.23,0-27.89-11.31-27.89-29.12m47.26-.11c0-10-7.5-18.14-17.69-18.14-10,0-17.7,8-17.7,18.14S467.06,170,477,170c10.19,0,17.69-8.18,17.69-18.26"></path><rect x="516.54" y="98.12" width="11.98" height="81.76"></rect><path d="M0,147.16H16.35v-49H0Zm65.4,32.73H81.76V130.83H65.4Zm98.11-32.73h16.35v-49H163.51ZM0,81.76H16.35V0H0Zm32.7,0H49.05V0H32.7Zm32.7,0H81.76V0H65.4ZM98.11,179.9h16.35V98.14H98.11Zm32.7-98h16.35V.13H130.81Z"></path></g></symbol>
 </svg>
 
@@ -878,9 +869,8 @@ button { cursor: pointer; }
     </div>
   </section>
 
-  <!-- More from Atlas: pages still in development. Set each link in CONFIG (communications, promptLibrary,
-       achievements, kudos) before publishing; until then a card does nothing. Achievements follows the Project
-       status rules: confirmed milestones only, endorsed before they go live -->
+  <!-- More from Atlas: pages still in development. Set each link in CONFIG (promptLibrary, communications,
+       kudos, whatsNew) before publishing; until then a card does nothing -->
   <section class="section" id="more" aria-labelledby="moreTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -914,14 +904,14 @@ button { cursor: pointer; }
           </div>
           <span class="bento-cta">Read the shout-outs<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="bento-card wide" data-link="achievements">
-          <div class="bento-bg reach" aria-hidden="true"><svg class="beams full" viewBox="0 0 560 152"><g class="chip"><rect x="0.5" y="58.5" width="156" height="35" rx="8"/><svg class="mark" x="11" y="66" width="20" height="20" viewBox="0 0 180 180"><use href="#logo-wtg-mark"/></svg><text x="40" y="81">WiseTech Global</text></g><path class="wire" d="M157 76 H196"/><path class="beam" pathLength="100" style="--d:0s" d="M157 76 H196"/><path class="wire" d="M332 76 C 371 76 371 20 410 20"/><path class="beam" pathLength="100" style="--d:0.9s" d="M332 76 C 371 76 371 20 410 20"/><path class="wire" d="M332 76 C 371 76 371 48 410 48"/><path class="beam" pathLength="100" style="--d:1.2s" d="M332 76 C 371 76 371 48 410 48"/><path class="wire" d="M332 76 C 371 76 371 76 410 76"/><path class="beam" pathLength="100" style="--d:1.5s" d="M332 76 C 371 76 371 76 410 76"/><path class="wire" d="M332 76 C 371 76 371 104 410 104"/><path class="beam" pathLength="100" style="--d:1.8s" d="M332 76 C 371 76 371 104 410 104"/><path class="wire" d="M332 76 C 371 76 371 132 410 132"/><path class="beam" pathLength="100" style="--d:2.1s" d="M332 76 C 371 76 371 132 410 132"/><g class="chip"><rect x="196.5" y="58.5" width="135" height="35" rx="8"/><use href="#logo-d365" x="205" y="65" width="22" height="22"/><text x="234" y="81">Dynamics 365</text></g><g class="pill" style="--d:0.9s" transform="translate(410 8)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">Australia</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:1.2s" transform="translate(410 36)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">New Zealand</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:1.5s" transform="translate(410 64)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">United Kingdom</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:1.8s" transform="translate(410 92)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">Finland</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:2.1s" transform="translate(410 120)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">South Africa</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g></svg><svg class="beams compact" viewBox="0 0 340 152"><path class="wire" d="M136 76 C 163 76 163 20 190 20"/><path class="beam" pathLength="100" style="--d:0.9s" d="M136 76 C 163 76 163 20 190 20"/><path class="wire" d="M136 76 C 163 76 163 48 190 48"/><path class="beam" pathLength="100" style="--d:1.2s" d="M136 76 C 163 76 163 48 190 48"/><path class="wire" d="M136 76 C 163 76 163 76 190 76"/><path class="beam" pathLength="100" style="--d:1.5s" d="M136 76 C 163 76 163 76 190 76"/><path class="wire" d="M136 76 C 163 76 163 104 190 104"/><path class="beam" pathLength="100" style="--d:1.8s" d="M136 76 C 163 76 163 104 190 104"/><path class="wire" d="M136 76 C 163 76 163 132 190 132"/><path class="beam" pathLength="100" style="--d:2.1s" d="M136 76 C 163 76 163 132 190 132"/><g class="chip"><rect x="0.5" y="58.5" width="135" height="35" rx="8"/><use href="#logo-d365" x="9" y="65" width="22" height="22"/><text x="38" y="81">Dynamics 365</text></g><g class="pill" style="--d:0.9s" transform="translate(190 8)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">Australia</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:1.2s" transform="translate(190 36)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">New Zealand</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:1.5s" transform="translate(190 64)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">United Kingdom</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:1.8s" transform="translate(190 92)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">Finland</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g><g class="pill" style="--d:2.1s" transform="translate(190 120)"><rect x="0.5" y="0.5" width="149" height="23" rx="6"/><text x="12" y="16.5">South Africa</text><path class="tk" d="m129 12.5 3 3 6-6.5"/></g></svg></div>
+        <a class="bento-card wide" data-link="whatsNew">
+          <div class="bento-bg news" aria-hidden="true"><span class="news-row"><span class="news-item" style="--d:0s"><span class="news-badge">New</span><span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="abbr">PG</span></span><span class="news-item" style="--d:1.5s"><span class="news-badge">New</span><span class="tile tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><span class="abbr">QRG</span></span><span class="news-item" style="--d:3s"><span class="news-badge">New</span><span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></span><span class="abbr">MP4</span></span><span class="news-item" style="--d:4.5s"><span class="news-badge">New</span><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg></span><span class="abbr">.xlsx</span></span></span></div>
           <div class="bento-body">
-            <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></span>
-            <h3>Achievements</h3>
-            <p>The key milestones the Atlas Program has reached along the way.</p>
+            <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <h3>What's New</h3>
+            <p>The latest procedure guides, quick references, recordings and templates, as they're published.</p>
           </div>
-          <span class="bento-cta">See the milestones<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="bento-cta">See what's new<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </div>
@@ -1025,7 +1015,7 @@ button { cursor: pointer; }
       // In development: the More from Atlas cards. Set each page's path before publishing; until then a card does nothing
       communications: "",
       promptLibrary: "",
-      achievements: "",
+      whatsNew: "",
       kudos: "",
       // Not confirmed yet: each opens the Training library until it points at its own folder or page
       recordings: "/Training/Forms/AllItems.aspx",
