@@ -71,6 +71,9 @@ body {
 }
 [hidden] { display: none !important; }
 h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
+/* House rule: no word sits alone on the last line of a description or title. text-wrap: pretty handles it where
+   the browser supports it, and the script's keepLastWordsTogether() binds the last two words everywhere else. */
+p, small, li, h3 { text-wrap: pretty; }
 ol, ul { padding: 0; list-style: none; }
 a { color: var(--cobalt); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -129,7 +132,8 @@ button { cursor: pointer; }
 .btn.secondary:hover { background: var(--ink-50); border-color: var(--ink-500); }
 
 .badge { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 6px; font: 700 12px/1 var(--font-sans); letter-spacing: 0.01em; color: var(--ink-900); white-space: nowrap; }
-.t-pg { background: var(--sky); }
+/* PG pills take their business area's colour from AREAS in the script (--pg-bg, --pg-fg) */
+.t-pg { background: var(--pg-bg, var(--sky)); color: var(--pg-fg, var(--ink-900)); }
 .t-qrg { background: var(--violet); }
 .t-rec { background: var(--peach); }
 .t-tpl { background: var(--mint); }
@@ -152,7 +156,8 @@ button { cursor: pointer; }
   -webkit-mask-image: radial-gradient(ellipse 60% 85% at 78% 45%, #000 15%, transparent 72%);
   mask-image: radial-gradient(ellipse 60% 85% at 78% 45%, #000 15%, transparent 72%);
 }
-.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 56px; align-items: center; padding-block: 64px 136px; }
+/* stretch: the Start here card runs from the eyebrow to the Popular row */
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 56px; align-items: stretch; padding-block: 64px 136px; }
 @media (max-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px 120px; } }
 .hero .eyebrow { color: var(--sky); }
 .hero h1 { margin-top: 16px; font: 700 clamp(2.25rem, 1.35rem + 3.3vw, 3.5rem)/1.04 var(--font-sans); letter-spacing: -0.02em; text-wrap: balance; }
@@ -165,20 +170,17 @@ button { cursor: pointer; }
 .search input::-webkit-search-cancel-button { display: none; }
 .search:focus-within { outline: 3px solid var(--sky); outline-offset: 2px; }
 @media (max-width: 480px) { .search .btn-label { display: none; } .search .btn { padding: 0 14px; } }
-.popular { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.popular .lbl { margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
-.chip-dark { height: 32px; padding: 0 12px; border-radius: var(--radius); border: 1px solid rgba(255, 255, 255, 0.26); background: transparent; color: var(--on-dark); font-size: 14px; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+/* One row at every width: the script hides the chips that don't fit (fitChips) */
+.popular { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 16px; }
+.popular .lbl { flex: none; margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
+.chip-dark { flex: none; height: 32px; padding: 0 12px; border-radius: var(--radius); border: 1px solid rgba(255, 255, 255, 0.26); background: transparent; color: var(--on-dark); font-size: 14px; white-space: nowrap; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .chip-dark:hover { border-color: rgba(255, 255, 255, 0.62); background: rgba(255, 255, 255, 0.06); }
-@media (max-width: 560px) {
-  .popular { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px; }
-  .popular::-webkit-scrollbar { display: none; }
-  .chip-dark { flex: none; }
-}
 
 /* Start here: three numbered steps into the hub, each one a link */
-.begin { padding: 28px; border-radius: var(--radius); background: var(--wtg-blue); border: 1px solid rgba(167, 207, 248, 0.2); }
+.begin { display: flex; flex-direction: column; padding: 28px; border-radius: var(--radius); background: var(--wtg-blue); border: 1px solid rgba(167, 207, 248, 0.2); }
 .begin h2 { font: 700 26px/1.15 var(--font-sans); letter-spacing: -0.01em; }
-.begin-steps { display: grid; margin-top: 12px; }
+.begin-steps { flex: 1; display: grid; grid-auto-rows: 1fr; margin-top: 12px; }
+.begin-steps li { display: grid; }
 .begin-steps li + li { border-top: 1px solid var(--on-dark-line); }
 .begin-steps a { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 12px; margin-inline: -12px; border-radius: 8px; color: var(--on-dark); transition: background var(--fast) var(--ease); }
 .begin-steps a:hover { background: rgba(255, 255, 255, 0.06); text-decoration: none; }
@@ -193,8 +195,9 @@ button { cursor: pointer; }
 .pillars { position: relative; margin-top: -84px; }
 .pillar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1080px) { .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.pillar { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out); }
-.pillar:hover { border-color: var(--ink-400); text-decoration: none; }
+.pillar { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out), transform var(--norm) var(--ease-out); }
+/* Lift on hover: the card rises and its edge darkens. No shadow, per the design system */
+.pillar:hover, .pillar:focus-visible { transform: translateY(-4px); border-color: var(--ink-400); text-decoration: none; }
 .pillar-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
 .pillar .abbr { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--muted); }
 .pillar h3 { font: 700 20px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); }
@@ -203,20 +206,117 @@ button { cursor: pointer; }
 .pillar-foot b { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 var(--font-sans); color: var(--cobalt); white-space: nowrap; }
 .pillar-foot .ic { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
 .pillar:hover .pillar-foot .ic { transform: translateX(2px); }
+/* Phone: one card per row, so every title fits on one line */
 @media (max-width: 560px) {
-  .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .pillar { flex-direction: row; align-items: center; gap: 12px; padding: 12px; }
+  .pillar-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pillar { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+  .pillar:hover, .pillar:focus-visible { transform: translateY(-2px); }
   .pillar-top { margin: 0; }
   .pillar .tile { --g: 18px; border-radius: 8px; }
   .pillar h3 { font-size: 15px; line-height: 1.25; }
   .pillar .abbr, .pillar p, .pillar-foot { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .pillar:hover, .pillar:focus-visible { transform: none; } }
+
+/* ---------- Project timeline ---------- */
+.tl-sec { margin-top: 64px; }
+@media (max-width: 720px) { .tl-sec { margin-top: 40px; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.key { position: relative; width: 12px; height: 12px; flex: none; border-radius: 3px; border: 1.5px solid var(--line-2); background: var(--white); }
+.key.is-done { background: var(--sky); border-color: var(--sky); }
+.key.is-next { border: 2px solid var(--cobalt); }
+.key.is-golive { background: var(--wtg-blue); border-color: var(--wtg-blue); }
+.key.is-today { width: 10px; height: 10px; border: 0; background: var(--midnight); }
+.key.is-today::before { content: ""; position: absolute; left: 4px; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--midnight); }
+
+.tl-card { display: grid; gap: 18px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
+
+/* Next go-live spotlight */
+.golive { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 28px; padding: 22px 24px; border-radius: 8px; background: var(--wtg-blue); color: var(--on-dark); }
+.golive-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
+.golive-eyebrow .ic { width: 16px; height: 16px; }
+.golive h3 { margin-top: 10px; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.golive-when { margin-top: 4px; font-size: 14.5px; color: var(--on-dark-muted); }
+.golive-progress { display: grid; gap: 8px; max-width: 360px; margin-top: 16px; font-size: 13px; color: var(--on-dark-muted); }
+.bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.bar i { display: block; height: 100%; width: var(--done, 0%); border-radius: inherit; background: var(--sky); }
+.countdown { display: grid; justify-items: center; min-width: 124px; padding: 14px 18px; border-radius: 8px; border: 1px solid var(--on-dark-line); background: rgba(255, 255, 255, 0.06); text-align: center; }
+.countdown b { font: 700 46px/1 var(--font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.countdown span { margin-top: 6px; font-size: 13px; color: var(--on-dark-muted); }
+
+/* Roadmap track: milestones sit at equal steps along a rail; labels alternate above and below */
+.tl-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.tline { --row: 76px; --dot-row: 52px; --pad: 32px; position: relative; min-width: calc(var(--n, 9) * 68px + 2 * var(--pad)); padding-inline: var(--pad); }
+.tl-rail { position: absolute; top: calc(var(--row) + var(--dot-row) / 2 - 2px); left: calc(var(--pad) + (100% - 2 * var(--pad)) / var(--n, 9) / 2); right: calc(var(--pad) + (100% - 2 * var(--pad)) / var(--n, 9) / 2); height: 4px; border-radius: 2px; background: var(--sky-100); }
+.tl-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--progress, 0) * 100%); border-radius: inherit; background: var(--cobalt); }
+.tl-today { position: absolute; top: 50%; left: calc(var(--progress, 0) * 100%); width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 3px; background: var(--midnight); outline: 3px solid var(--white); }
+.tl-today::before { content: ""; position: absolute; left: 4px; top: -12px; bottom: -12px; width: 2px; border-radius: 1px; background: var(--midnight); }
+.tl-track { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr)); }
+.ms { position: relative; min-width: 0; }
+.ms-btn { display: grid; grid-template-rows: var(--row) var(--dot-row) var(--row); width: 100%; padding: 0; border: 0; background: none; text-align: center; pointer-events: none; }
+.ms-btn:focus-visible { outline: none; }
+.ms-dot, .ms-label { pointer-events: auto; }
+.ms-dot { grid-row: 2; align-self: center; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--line-2); background: var(--white); color: var(--cobalt); transition: border-color var(--fast) var(--ease); }
+.ms-dot .ic { width: 15px; height: 15px; stroke-width: 2; }
+.ms.is-done .ms-dot { border-color: var(--sky); background: var(--sky); color: var(--wtg-blue); }
+.ms.is-next .ms-dot { width: 36px; height: 36px; border: 2px solid var(--cobalt); outline: 4px solid var(--cobalt-050); }
+.ms[data-kind="golive"] .ms-dot { width: 40px; height: 40px; border: 0; border-radius: var(--radius); background: var(--wtg-blue); color: var(--white); }
+.ms[data-kind="golive"].is-done .ms-dot { background: var(--sky); color: var(--wtg-blue); }
+.ms[data-kind="golive"] .ms-dot .ic { width: 20px; height: 20px; stroke-width: 1.75; }
+.ms-btn:hover .ms-dot { border-color: var(--ink-500); }
+.ms-btn:focus-visible .ms-dot { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+.ms-label { grid-row: 1; align-self: end; justify-self: start; display: grid; gap: 3px; width: 132px; margin-left: calc(50% - 66px); padding: 6px 8px; border-radius: 8px; transition: background var(--fast) var(--ease); }
+.ms:nth-child(even) .ms-label { grid-row: 3; align-self: start; }
+.ms-label time { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ms-label strong { font-size: 13.5px; line-height: 1.3; font-weight: 700; color: var(--text-strong); text-wrap: balance; }
+.ms[data-kind="golive"] .ms-label time { color: var(--cobalt); }
+.ms[data-kind="golive"] .ms-label strong { color: var(--wtg-blue); }
+.ms.is-done:not([data-kind="golive"]) .ms-label strong { font-weight: 500; color: var(--text); }
+.ms-btn:hover .ms-label { background: var(--ink-50); }
+.ms-btn[aria-pressed="true"] .ms-label { background: var(--cobalt-050); }
+.ms-btn:focus-visible .ms-label strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The selected milestone */
+.tl-detail { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 14px 18px 14px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--subtle); }
+.tl-date { display: grid; justify-items: center; width: 64px; padding-right: 14px; border-right: 1px solid var(--line); line-height: 1; }
+.tl-date b { font: 700 26px/1 var(--font-sans); color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.tl-date span { margin-top: 6px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tl-body { display: grid; gap: 3px; min-width: 0; }
+.tl-kind { font: 500 11.5px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); }
+.tl-body h3 { font: 700 16.5px/1.3 var(--font-sans); color: var(--text-strong); }
+.tl-body p:last-child { max-width: 64ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.state { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 6px; background: var(--wtg-blue); color: var(--white); font: 700 12.5px/1 var(--font-sans); white-space: nowrap; }
+.state.is-done { background: var(--sky-100); color: var(--wtg-blue); }
+
+@media (max-width: 720px) {
+  .golive { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .countdown { grid-auto-flow: column; justify-items: start; justify-self: start; align-items: baseline; gap: 8px; min-width: 0; padding: 10px 14px; }
+  .countdown b { font-size: 34px; }
+  .countdown span { margin-top: 0; }
+  .tl-detail { grid-template-columns: auto minmax(0, 1fr); }
+  .tl-detail .state { grid-column: 2; justify-self: start; }
+}
+/* Phones: the roadmap becomes a vertical list with the connector on the left */
+@media (max-width: 640px) {
+  .tl-card { padding: 12px; }
+  .tline { min-width: 0; padding-inline: 0; }
+  .tl-rail { display: none; }
+  .tl-track { display: block; }
+  .ms { z-index: 0; }
+  .ms::before { content: ""; position: absolute; left: 20.5px; top: 50%; width: 3px; height: 100%; background: var(--sky-100); z-index: -1; }
+  .ms:last-child::before { display: none; }
+  .ms.is-done::before { background: var(--cobalt); }
+  .ms-btn { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto; column-gap: 10px; align-items: center; padding-block: 5px; text-align: left; }
+  .ms-dot { grid-row: 1; grid-column: 1; }
+  .ms-label, .ms:nth-child(even) .ms-label { grid-row: 1; grid-column: 2; align-self: center; justify-self: stretch; width: auto; margin-left: 0; }
+}
 
 /* ---------- Business areas ---------- */
 .areas { padding-block: 64px 72px; }
 @media (max-width: 720px) { .areas { padding-block: 48px; } }
-.area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 980px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1080px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .area { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; width: 100%; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); text-align: left; transition: border-color var(--norm) var(--ease-out); }
 .area:hover { border-color: var(--ink-400); }
 .area .tile { grid-row: span 2; }
@@ -234,6 +334,7 @@ button { cursor: pointer; }
   .area .code, .area .chev { display: none; }
   .area .owner { grid-column: 1 / -1; font-size: 12.5px; margin-top: 6px; padding-top: 8px; }
 }
+@media (max-width: 359px) { .area-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Procedure guide finder ---------- */
 .tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; padding: 4px 4px 0; margin-inline: -4px; border-bottom: 1px solid var(--line); }
@@ -245,6 +346,10 @@ button { cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--wtg-blue); }
 .tab[aria-selected="true"] .ct { color: var(--cobalt); }
 .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: var(--cobalt); }
+/* Short codes when the full names don't fit on one row (the script sets is-compact) or the screen is narrow */
+.tabs.is-compact { gap: 20px; }
+.tabs.is-compact .tab .tl { display: none; }
+.tabs.is-compact .tab .ts { display: inline; }
 @media (max-width: 760px) { .tabs { gap: 20px; } .tabs .tab .tl { display: none; } .tabs .tab .ts { display: inline; } }
 /* Phone: seven areas don't fit one row, so the tabs wrap as chips like the role filters */
 @media (max-width: 560px) {
@@ -387,7 +492,7 @@ button { cursor: pointer; }
 <body>
 
 <!-- Icon set: the WiseTech Global verified line icons (24px, 1.5 stroke). file-text, video, file-sheet, arrow,
-     chevrons and download are drawn in the same style for the hub. -->
+     chevrons, download, landmark and the timeline markers are drawn in the same style for the hub. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 16.864c-2.028-2.029-5.085-2.402-7.492-1.119-.683.364-1.508-.085-1.508-.859v-9.092c0-.636.294-1.248.812-1.617 2.485-1.772 5.958-1.543 8.188.687 2.23-2.23 5.703-2.459 8.188-.687.518.369.812.981.812 1.617v9.092c0 .774-.825 1.224-1.508.859-2.407-1.283-5.464-.91-7.492 1.119Z"/><path d="M4.508 19.881c2.407-1.283 5.464-.91 7.492 1.119 2.028-2.029 5.085-2.402 7.492-1.119"/><line x1="12" x2="12" y1="16.86" y2="4.86"/></symbol>
   <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
@@ -400,6 +505,11 @@ button { cursor: pointer; }
   <symbol id="i-desk" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/></symbol>
   <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4.5h11l-2.2 4 2.2 4H6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M13.5 16.5 7.5 10.5C9.6 6 13.5 3.6 19.8 4.2c.6 6.3-1.8 10.2-6.3 12.3z"/><path d="M7.5 10.5H4.5l2.2-3.3h4"/><path d="M13.5 16.5v3l3.3-2.2v-4"/><circle cx="15" cy="9" r="1.4"/><path d="M6.8 15.2c-1.3.5-2.3 2.2-2.3 4.3 2.1 0 3.8-1 4.3-2.3"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
   <symbol id="i-support" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
@@ -444,7 +554,7 @@ button { cursor: pointer; }
         <ol class="begin-steps">
           <li><a href="#paths"><span class="n">1</span><span><b>Find your role</b><small>Choose a learning path built around the work you do.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
           <li><a href="#library"><span class="n">2</span><span><b>Learn at your pace</b><small>Mix guided sessions, quick guides and practice.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
-          <li><a data-link="trainingEnvironment" data-fallback="recordings"><span class="n">3</span><span><b>Put it into practice</b><small>Apply new skills with confidence in D365.</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
+          <li><a data-link="trainingEnvironment" data-fallback="recordings"><span class="n">3</span><span><b>Put it into practice</b><small>Apply new skills with confidence in D365.</small><span class="sr"> Opens the D365 UAT environment in a new tab.</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></a></li>
         </ol>
       </aside>
     </div>
@@ -479,6 +589,48 @@ button { cursor: pointer; }
           <p>The templates you use in D365, kept current in one place.</p>
           <span class="pillar-foot"><span>.xlsx</span><b>Browse<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></b></span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project timeline: the milestones are in TIMELINE in the script; the script fills this section -->
+  <section class="band section tl-sec" id="timeline" aria-labelledby="tlTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Project timeline</p><h2 id="tlTitle">Where the Atlas Program is up to</h2></div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="key is-done" aria-hidden="true"></span>Completed</li>
+          <li><span class="key is-next" aria-hidden="true"></span>Up next</li>
+          <li><span class="key" aria-hidden="true"></span>Planned</li>
+          <li><span class="key is-golive" aria-hidden="true"></span>Go-live</li>
+          <li><span class="key is-today" aria-hidden="true"></span><span id="tlTodayKey">Today</span></li>
+        </ul>
+      </div>
+      <div class="tl-card">
+        <div class="golive" id="goLive">
+          <div>
+            <p class="golive-eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg><span id="glEyebrow">Next go-live</span></p>
+            <h3 id="glTitle"></h3>
+            <p class="golive-when" id="glWhen"></p>
+            <div class="golive-progress"><span id="glDone"></span><span class="bar" aria-hidden="true"><i id="glBar"></i></span></div>
+          </div>
+          <p class="countdown"><b id="glDays"></b><span id="glUnit"></span></p>
+        </div>
+        <div class="tl-scroll">
+          <div class="tline" id="tlTrack">
+            <div class="tl-rail" aria-hidden="true"><span class="tl-fill"></span><span class="tl-today"></span></div>
+            <ol class="tl-track" id="tlList" aria-label="Project milestones"></ol>
+          </div>
+        </div>
+        <div class="tl-detail" id="tlDetail" aria-live="polite">
+          <p class="tl-date"><b id="tdDay"></b><span id="tdMon"></span></p>
+          <div class="tl-body">
+            <p class="tl-kind" id="tdKind"></p>
+            <h3 id="tdTitle"></h3>
+            <p id="tdNote"></p>
+          </div>
+          <span class="state" id="tdState"></span>
+        </div>
       </div>
     </div>
   </section>
@@ -674,7 +826,8 @@ button { cursor: pointer; }
     // Links outside the site open in a new tab: paste the full URL of each one
     external: {
       supportForm: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu",
-      trainingEnvironment: ""  // D365 training environment; until it is set, "Put it into practice" opens the recordings
+      // D365 UAT environment for "Put it into practice"; if it is ever cleared, that step opens the recordings
+      trainingEnvironment: "https://wtg-uat.sandbox.operations.dynamics.com/?cmp=101a&mi=DefaultDashboard"
     }
   };
 
@@ -682,13 +835,16 @@ button { cursor: pointer; }
      CONTENT: the business areas and procedure guides in the
      D365 Procedure Guides library (Training › D365 Procedure Guides)
      ===================================================================== */
+  // pill: [background, text] of the area's PG pills, matching the colours in the D365 Procedure Guides library.
+  // Keep the text at 4.5:1 contrast or more: P2P's orange and RCTI's text are a shade darker than the library's for that.
   const AREAS = {
-    a2r: { label: "Acquire to Retire (A2R)", name: "Acquire to Retire", code: "A2R", icon: "i-desk", bpo: ["Sarah Ge", "Joe Turner"] },
-    o2c: { label: "Order to Cash (O2C)", name: "Order to Cash", code: "O2C", icon: "i-wallet", bpo: ["Christopher Clarke"] },
-    p2p: { label: "Procure to Pay (P2P)", name: "Procure to Pay", code: "P2P", icon: "i-receipt", bpo: ["Ghada Boulos"] },
-    proc: { label: "Procurement", name: "Procurement", code: "Proc.", icon: "i-cart", bpo: ["Wayne Louys", "Ghada Boulos"] },
-    rcti: { label: "RCTI", name: "RCTI", code: "RCTI", icon: "i-handshake", bpo: ["Christopher Clarke", "Ghada Boulos"] },
-    r2r: { label: "Record to Report (R2R)", name: "Record to Report", code: "R2R", icon: "i-chart", bpo: ["Sarah Ge", "Joe Turner"] }
+    a2r: { label: "Acquire to Retire (A2R)", name: "Acquire to Retire", code: "A2R", icon: "i-desk", pill: ["#7251aa", "#ffffff"], bpo: ["Sarah Ge", "Joe Turner"] },
+    o2c: { label: "Order to Cash (O2C)", name: "Order to Cash", code: "O2C", icon: "i-wallet", pill: ["#498208", "#ffffff"], bpo: ["Christopher Clarke"] },
+    p2p: { label: "Procure to Pay (P2P)", name: "Procure to Pay", code: "P2P", icon: "i-receipt", pill: ["#c74f10", "#ffffff"], bpo: ["Ghada Boulos"] },
+    proc: { label: "Procurement", name: "Procurement", code: "Proc.", icon: "i-cart", pill: ["#9e6c00", "#ffffff"], bpo: ["Wayne Louys", "Ghada Boulos"] },
+    rcti: { label: "RCTI", name: "RCTI", code: "RCTI", icon: "i-handshake", pill: ["#ffebc0", "#7f5f1a"], bpo: ["Christopher Clarke", "Ghada Boulos"] },
+    r2r: { label: "Record to Report (R2R)", name: "Record to Report", code: "R2R", icon: "i-chart", pill: ["#d5e7f5", "#0068b8"], bpo: ["Sarah Ge", "Joe Turner"] },
+    tax: { label: "Tax", name: "Tax", code: "Tax", icon: "i-landmark", pill: ["#a4262c", "#ffffff"], bpo: ["Gareth Kirkby", "Eric Yuen"] }
   };
 
   // [guide number, business area, title, file name when it isn't "<number>-<title> PG.pdf"]
@@ -707,6 +863,7 @@ button { cursor: pointer; }
     ["302", "p2p", "Vendor Payments"],
     ["303", "proc", "Procurement (Purchase Requisitions)"],
     ["304", "proc", "Procurement (Purchase Agreements)"],
+    ["305", "proc", "RLPO (Reverse-Logic POs)"],
     ["398", "rcti", "RCTI and RCI"],
     ["399", "rcti", "Customer and Supplier Netting"],
     ["400", "r2r", "General Ledger Reports"],
@@ -722,18 +879,36 @@ button { cursor: pointer; }
     ["433", "r2r", "Foreign Currency Revaluation"],
     ["434", "r2r", "Reporting Currency Adjustment Journal (RCAJ)"],
     ["440", "r2r", "Payroll Accounting"],
-    ["441", "r2r", "Manpower Recharge"]
+    ["441", "r2r", "Manpower Recharge"],
+    ["450", "r2r", "Financial Reporting"],
+    ["500", "tax", "Tax"]
   ];
 
   // Learning paths: procedure guides in the order to learn them, by role
   const PATHS = {
     ap: { name: "Accounts payable", who: "For anyone who sets up vendors, processes vendor invoices or pays them.", steps: ["300", "301", "302", "398", "399"] },
     ar: { name: "Accounts receivable", who: "For anyone who sets up customers, bills them or applies their payments.", steps: ["200", "210", "211", "220", "230", "240"] },
-    gl: { name: "General ledger", who: "For accountants who post journals, reconcile and close the month.", steps: ["402", "406", "410", "430", "431", "432", "433", "434", "400"] },
+    gl: { name: "General ledger", who: "For accountants who post journals, reconcile and close the month.", steps: ["402", "406", "410", "430", "431", "432", "433", "434", "400", "450"] },
     ic: { name: "Intercompany and payroll", who: "For anyone who records, recharges or settles intercompany and payroll costs.", steps: ["420", "421", "422", "440", "441"] },
     fa: { name: "Fixed assets", who: "For anyone who records, develops or leases company assets.", steps: ["100", "101", "102"] },
-    req: { name: "Procurement", who: "For anyone who raises purchase requisitions or manages purchase agreements.", steps: ["303", "304"] }
+    req: { name: "Procurement", who: "For anyone who raises purchase requisitions, manages purchase agreements or works with reverse-logic POs.", steps: ["303", "304", "305"] }
   };
+
+  // Project timeline, oldest first. date: YYYY-MM-DD. kind: "milestone", "event" or "golive".
+  // scope (go-lives only) shows under the title in the spotlight. note shows when someone selects the milestone.
+  // Completed, Up next and Planned, the countdown and the progress line all come from today's date.
+  // SAMPLE CONTENT: replace these with the Atlas Program plan.
+  const TIMELINE = [
+    { date: "2026-06-02", kind: "milestone", title: "Project kickoff", note: "The steering committee approved the scope, the plan and the two-wave rollout." },
+    { date: "2026-07-14", kind: "milestone", title: "Solution design signed off", note: "Process owners signed off the future-state design for every process area." },
+    { date: "2026-09-07", kind: "golive", scope: "D365 Finance & Operations", title: "Wave 1 go-live", note: "D365 Finance & Operations went live for Wave 1. Hypercare support ran for four weeks." },
+    { date: "2026-10-05", kind: "event", title: "Training Hub launch", note: "This hub went live with procedure guides, quick reference guides and recordings for Wave 1 processes." },
+    { date: "2026-11-02", kind: "milestone", title: "Wave 2 UAT starts", note: "Business testers run end-to-end scenarios in the UAT environment and log defects for the project team." },
+    { date: "2026-11-30", kind: "event", title: "End-user training opens", note: "Role-based sessions open for booking in WiseTech Academy. Session recordings follow in Recordings." },
+    { date: "2026-12-11", kind: "milestone", title: "Change freeze", note: "No configuration changes from this date until Wave 2 is live, apart from approved fixes." },
+    { date: "2027-02-01", kind: "golive", scope: "D365 Finance & Operations", title: "Wave 2 go-live", note: "D365 Finance & Operations goes live for Wave 2. Cutover runs over the weekend of 30 and 31 January." },
+    { date: "2027-03-01", kind: "milestone", title: "Hypercare ends", note: "Support moves from the project team to the usual support channels." }
+  ];
 
   /* ===================================================================== */
 
@@ -772,15 +947,165 @@ button { cursor: pointer; }
     $$("a[data-pg]", root).forEach((a) => setLink(a, guideUrl(a.dataset.pg), a.dataset.pg));
   }
 
+  /* ---------- House rule: no word alone on the last line of a description or title ----------
+     Joins the last two words of each one with a no-break space, so they always wrap together. */
+  const PROSE = [
+    "p", "small", "h3", ".owner", ".sub", ".m", ".path-stats span", ".lib-empty", "#libCount", ".faq summary",
+    ".begin-steps b", ".area b", ".pstep .t", ".road b", ".tsteps b", ".tsteps div > span", ".help b", ".ms-label strong"
+  ].join(", ");
+  const SPACE = /[ \t\n\r]/;
+  function keepLastWordsTogether(root = document) {
+    const els = root.matches && root.matches(PROSE) ? [root] : $$(PROSE, root);
+    els.forEach((el) => {
+      const texts = [];
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) texts.push(walk.currentNode);
+      let word = false;
+      for (let i = texts.length - 1; i >= 0; i--) {
+        const t = texts[i].nodeValue;
+        for (let j = t.length - 1; j >= 0; j--) {
+          if (t[j] === " " && word) return; // already joined
+          if (!SPACE.test(t[j])) { word = true; continue; }
+          if (!word) continue;
+          let k = j;
+          while (k > 0 && SPACE.test(t[k - 1])) k--;
+          texts[i].nodeValue = `${t.slice(0, k)} ${t.slice(j + 1)}`;
+          return;
+        }
+      }
+    });
+  }
+
+  /* ---------- Popular searches: one row; the chips that don't fit are hidden ---------- */
+  function fitChips() {
+    const row = $(".popular");
+    const right = row.getBoundingClientRect().right + 0.5;
+    let full = false;
+    $$(".chip-dark", row).forEach((c) => {
+      c.hidden = false;
+      if (!full && c.getBoundingClientRect().right > right) full = true;
+      c.hidden = full;
+    });
+  }
+
   /* ---------- Business areas ---------- */
   const countIn = (key) => GUIDES.filter((g) => g.area === key).length;
+  const pillStyle = (key) => `--pg-bg:${AREAS[key].pill[0]};--pg-fg:${AREAS[key].pill[1]}`;
   $("#areaGrid").innerHTML = Object.entries(AREAS).map(([key, a]) => `
     <button class="area" type="button" data-area="${key}">
       <span class="tile sm tone-sky100">${icon(a.icon)}</span>
       <span><b>${esc(a.name)}</b><span class="code">${esc(a.label === a.name ? `${countIn(key)} guides` : `${a.code} · ${countIn(key)} guides`)}</span></span>
       ${icon("i-chev-r", "ic chev")}
       <span class="owner">BPO: <span>${esc(a.bpo.join(", "))}</span></span>
-    </button>`).join("");
+    </button>`).join("") + `
+    <button class="area" type="button" data-area="all">
+      <span class="tile sm tone-sky">${icon("i-book")}</span>
+      <span><b>All areas</b><span class="code">${GUIDES.length} guides</span></span>
+      ${icon("i-chev-r", "ic chev")}
+      <span class="owner">Every procedure guide in one list</span>
+    </button>`;
+
+  /* ---------- Project timeline ---------- */
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const KIND = { milestone: "Milestone", event: "Event", golive: "Go-live" };
+  const STATE = { done: "Completed", next: "Up next", planned: "Planned" };
+  const parseDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  const longDate = (d) => `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`;
+  const daysBetween = (a, b) => Math.round((b - a) / 864e5);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  function renderTimeline() {
+    const items = TIMELINE.map((m) => ({ ...m, kind: KIND[m.kind] ? m.kind : "milestone", d: parseDate(m.date) }))
+      .filter((m) => m.d).sort((x, y) => x.d - y.d);
+    const n = items.length;
+    if (!n) { $("#timeline").hidden = true; return; }
+    let next = -1;
+    items.forEach((m, i) => {
+      m.days = daysBetween(today, m.d);
+      if (m.days < 0) m.status = "done";
+      else if (next === -1) { next = i; m.status = "next"; }
+      else m.status = "planned";
+    });
+    const markerIcon = (m) => (m.kind === "golive" ? "i-rocket" : m.status === "done" ? "i-check" : m.kind === "event" ? "i-calendar" : "i-flag");
+    const track = $("#tlTrack");
+    track.style.setProperty("--n", n);
+    $("#tlList").innerHTML = items.map((m) => `
+      <li class="ms is-${m.status}" data-kind="${m.kind}">
+        <button class="ms-btn" type="button" aria-pressed="false" aria-controls="tlDetail"><span class="ms-dot">${icon(markerIcon(m))}</span><span class="ms-label"><time datetime="${m.date}">${String(m.d.getDate()).padStart(2, "0")} ${MONTHS[m.d.getMonth()]} ${m.d.getFullYear()}</time><strong>${esc(m.title)}</strong><span class="sr">${STATE[m.status]}</span></span></button>
+      </li>`).join("");
+    $("#tlTodayKey").textContent = `Today, ${today.getDate()} ${MONTHS[today.getMonth()]}`;
+
+    // Progress: milestones sit at equal steps along the rail; today sits between its neighbours by date
+    let p = 1;
+    if (next === 0) p = 0;
+    else if (next > 0) {
+      const a = items[next - 1].d, b = items[next].d;
+      p = n > 1 ? (next - 1 + Math.min(1, Math.max(0, (today - a) / (b - a || 1)))) / (n - 1) : 0;
+    }
+    track.style.setProperty("--progress", p.toFixed(4));
+    const rail = $(".tl-rail", track), mark = $(".tl-today", track), fillBar = $(".tl-fill", track);
+    const btns = $$(".ms-btn", track), dots = $$(".ms-dot", track);
+    mark.hidden = next <= 0;
+    // Keep the today marker clear of the markers on either side, and end the progress line at it
+    function placeToday() {
+      if (mark.hidden || getComputedStyle(rail).display === "none") return;
+      const W = rail.clientWidth, seg = W / (n - 1);
+      const min = (next - 1) * seg + dots[next - 1].offsetWidth / 2 + 12;
+      const max = next * seg - dots[next].offsetWidth / 2 - 12;
+      const x = min > max ? (min + max) / 2 : Math.min(max, Math.max(min, p * W));
+      mark.style.left = `${x}px`;
+      fillBar.style.width = `${x}px`;
+    }
+    placeToday();
+    window.addEventListener("resize", placeToday);
+
+    const stateLabel = (m) => {
+      if (m.status === "done") return "Completed";
+      if (m.days === 0) return "Today";
+      if (m.days === 1) return m.status === "next" ? "Up next · tomorrow" : "Tomorrow";
+      return `${m.status === "next" ? "Up next · in" : "In"} ${m.days} days`;
+    };
+    function select(i) {
+      btns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      const m = items[i];
+      $("#tdDay").textContent = String(m.d.getDate()).padStart(2, "0");
+      $("#tdMon").textContent = MONTHS[m.d.getMonth()];
+      $("#tdKind").textContent = `${KIND[m.kind]} · ${longDate(m.d)}`;
+      $("#tdTitle").textContent = m.title;
+      $("#tdNote").textContent = m.note || "";
+      $("#tdState").textContent = stateLabel(m);
+      $("#tdState").classList.toggle("is-done", m.status === "done");
+      keepLastWordsTogether($("#tlDetail"));
+    }
+    btns.forEach((b, i) => b.addEventListener("click", () => select(i)));
+    const focus = next === -1 ? n - 1 : next;
+    select(focus);
+
+    // Between phone and desktop widths the track scrolls sideways: start with "up next" in view
+    const scroller = $(".tl-scroll");
+    if (scroller.scrollWidth > scroller.clientWidth) {
+      const li = btns[focus].parentElement;
+      scroller.scrollLeft = li.offsetLeft + li.offsetWidth / 2 - scroller.clientWidth / 2;
+    }
+
+    // Spotlight: the next go-live, or the latest one once every go-live has passed
+    const goLives = items.filter((m) => m.kind === "golive");
+    const gl = goLives.find((m) => m.days >= 0) || goLives[goLives.length - 1];
+    if (!gl) { $("#goLive").hidden = true; return placeToday; }
+    const upcoming = gl.days >= 0;
+    const done = items.filter((m) => m.status === "done").length;
+    $("#glEyebrow").textContent = upcoming ? "Next go-live" : "Latest go-live";
+    $("#glTitle").textContent = gl.title;
+    $("#glWhen").textContent = `${gl.scope ? `${gl.scope} · ` : ""}${longDate(gl.d)}`;
+    $("#glDays").textContent = String(Math.abs(gl.days));
+    $("#glUnit").textContent = upcoming ? (gl.days === 0 ? "Live today" : gl.days === 1 ? "day to go" : "days to go") : (gl.days === -1 ? "day live" : "days live");
+    $("#glDone").textContent = `${done} of ${n} milestones complete`;
+    $("#glBar").style.setProperty("--done", `${Math.round((done / n) * 100)}%`);
+    return placeToday;
+  }
 
   /* ---------- Procedure guide finder ---------- */
   const PAGE = 10;
@@ -802,13 +1127,20 @@ button { cursor: pointer; }
     const tabs = [["all", "All", "All"], ...Object.entries(AREAS).map(([k, a]) => [k, a.name, a.code])];
     $("#areaTabs").innerHTML = tabs.map(([k, label, short]) => `
       <button class="tab" type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${lib.area === k}" tabindex="${lib.area === k ? 0 : -1}" aria-controls="libList" aria-label="${esc(label)}, ${counts[k] || 0}"><span class="tl">${esc(label)}</span><span class="ts">${esc(short)}</span> <span class="ct">${counts[k] || 0}</span></button>`).join("");
+    fitTabs();
+  }
+
+  function fitTabs() {
+    const bar = $("#areaTabs");
+    bar.classList.remove("is-compact");
+    bar.classList.toggle("is-compact", bar.scrollWidth > bar.clientWidth + 1);
   }
 
   function rowHTML(g) {
     const a = AREAS[g.area];
     return `
       <article class="row" role="listitem">
-        <span class="badge t-pg">PG ${g.num}</span>
+        <span class="badge t-pg" style="${pillStyle(g.area)}">PG ${g.num}</span>
         <div class="row-main">
           <h3><a data-pg="${g.num}">${esc(g.title)}</a></h3>
           <p class="sub">${esc(a.label)}</p>
@@ -840,6 +1172,7 @@ button { cursor: pointer; }
     if (document.activeElement !== $("#libQ")) $("#libQ").value = lib.q;
     $("#libSort").value = lib.sort;
     applyLinks(list);
+    keepLastWordsTogether($("#library"));
   }
 
   function goLibrary(changes) {
@@ -881,7 +1214,7 @@ button { cursor: pointer; }
             <a class="t" data-pg="${g.num}">${esc(g.title)}</a>
             <span class="m">${esc(AREAS[g.area].label)}</span>
           </div>
-          <span class="badge t-pg">PG ${g.num}</span>
+          <span class="badge t-pg" style="${pillStyle(g.area)}">PG ${g.num}</span>
         </li>`;
     }).join("");
     const panel = $("#pathPanel");
@@ -893,6 +1226,7 @@ button { cursor: pointer; }
       </div>
       <ol>${steps}</ol>`;
     applyLinks(panel);
+    keepLastWordsTogether(panel);
   }
   $("#roleTabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-role]");
@@ -927,9 +1261,14 @@ button { cursor: pointer; }
     if (unset) e.preventDefault();
   });
 
+  const placeToday = renderTimeline();
   renderLibrary();
   renderPaths();
   applyLinks();
+  keepLastWordsTogether();
+  fitChips();
+  window.addEventListener("resize", () => { fitChips(); fitTabs(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitChips(); fitTabs(); if (placeToday) placeToday(); });
   if (missing.size) console.warn(`Atlas Training Hub: set these links in CONFIG before publishing: ${[...missing].join(", ")}`);
 })();
 </script>

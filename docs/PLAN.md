@@ -48,11 +48,12 @@ Supporting types: **change notice** (news post), **learning path** (list), **tra
 | 100s | Acquire to Retire (A2R) | Sarah Ge, Joe Turner |
 | 200s | Order to Cash (O2C) | Christopher Clarke |
 | 300–302 | Procure to Pay (P2P) | Ghada Boulos |
-| 303–304 | Procurement | Wayne Louys, Ghada Boulos |
+| 303–305 | Procurement | Wayne Louys, Ghada Boulos |
 | 398–399 | RCTI | Christopher Clarke, Ghada Boulos |
 | 400s | Record to Report (R2R) | Sarah Ge, Joe Turner |
+| 500s | Tax | Gareth Kirkby, Eric Yuen |
 
-Business areas and owners come from the library's Business Area and BPO columns (October 2026).
+Business areas and owners come from the library's Business Area and BPO columns (October 2026). On the homepage each area's PG pills take the area's colour from the library, darkened only where the text needs 4.5:1 contrast.
 
 ## 4. Site map
 
@@ -83,6 +84,7 @@ Navigation is a mega menu with four groups: **Learn** (the four types), **By pro
 | 1 | Hero: greeting, search, popular tasks | Get people from "I need to…" to a result in one step | SPFx *Hub hero*; fallback: native Hero + Search box | 1 (fallback), 2 (SPFx) |
 | 1b | Resume card | Return people to the exact step they left | SPFx, reads the viewer's last-opened PG | 2 |
 | 2 | Four resource types | Make the mandatory formats unmissable | Native Quick links, Button layout, custom icons | 1 |
+| 2b | Project timeline | Show where the Atlas Program is up to and count down to the next go-live | The HTML page: milestones in the file's `TIMELINE` data. Later a *Program Milestones* list behind an SPFx web part | 1 |
 | 3 | Action required | Make mandatory items and deadlines visible above the fold; hidden when nothing is due | Native List web part on *Mandatory Training*, filtered to [Me]; later Viva Learning assignments | 1 |
 | 4 | Process areas | Browse by the part of D365 people work in | Native Quick links, Grid; each link opens the library pre-filtered | 1 |
 | 5 | Training library explorer | Filter every resource by type, area and keyword | PnP Modern Search: verticals (tabs), box, filters, results with a custom layout | 1 |
@@ -230,9 +232,11 @@ Send these and the prototype's sample content gets replaced with the real thing:
 
 - [x] Current pages: Atlas home, Atlas Training Hub, D365 User Support Hub (from screenshots, 23 Oct 2026)
 - [ ] Every current page, its purpose and its owner
-- [x] D365 Procedure Guides: 30 guides with business area and BPO (from screenshots; one Procurement and one R2R guide were not visible)
+- [x] D365 Procedure Guides: 33 guides with business area and BPO, including 305 RLPO, 450 Financial Reporting and 500 Tax (from screenshots)
 - [x] Links: D365 Templates folder, FAQs page, D365 User Support Hub, D365 support form
+- [x] D365 UAT environment for "Put it into practice"
 - [ ] Folder or page locations for Briefing Sessions, Training Recordings and QRGs
+- [ ] The Atlas Program plan for the project timeline (the homepage shows sample milestones)
 - [ ] An export of the current libraries: title, type, process area, owner, last modified, file type
 - [ ] The current navigation
 - [ ] Usage: most-viewed pages and documents, top search terms
@@ -257,6 +261,8 @@ The prototype is built on the **WiseTech Global Design System** (organization de
 
 Hub-specific choices:
 
-- **Resource type colors** are fixed across the site: PG Sky, QRG Violet, Recording Peach, Template Mint. They appear on icon tiles, badges and link chips, so a type reads the same everywhere.
+- **Resource type colors** are fixed across the site: PG Sky, QRG Violet, Recording Peach, Template Mint. They appear on icon tiles and link chips, so a type reads the same everywhere. PG number pills are the exception: they carry their business area's colour from the D365 Procedure Guides library.
+- **No word alone on the last line.** No description or title ends with a single word on its own line, at any width. The page uses `text-wrap: pretty` and a script that joins the last two words with a no-break space.
+- **Hover lift without shadow.** The four resource cards rise 4px and their border darkens on hover, with no shadow, and stay still for people who reduce motion.
 - **Codes and menu paths are set in DM Mono** because they are system strings people match against D365.
 - **Icons to add to the verified set:** `file-text` (QRG), `video` (recording), `file-sheet` (template), `arrow-right`, `chevron-right`, `chevron-down`, `download`, `play`, `help`, `star`, `share`, `pencil`. The prototype draws them at 24px with a 1.5 stroke to match.

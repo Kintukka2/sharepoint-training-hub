@@ -1,0 +1,13 @@
+# Atlas Training Hub: working rules
+
+SharePoint HTML pages for WiseTech Global's Atlas Program (Dynamics 365 training). Edit the sources in `sharepoint/src/`, then run `python3 tools/build.py` to write the upload files in `sharepoint/`. Never edit the built files by hand.
+
+## Copy and layout rules (strict)
+
+- **Never leave a word alone on its own line in a description or title.** This holds at every screen width, from 360px to desktop. On the Atlas page, `text-wrap: pretty` and `keepLastWordsTogether()` (its `PROSE` selector list) enforce it. Add any new description element to `PROSE`, and check rendered line breaks at desktop and phone widths before you ship. Don't fix it by joining words that are then too wide for a narrow box; change the layout instead.
+- WiseTech Global Design System: DM Sans and DM Mono only, radius 10px or less, hairline borders that darken on hover, no shadows or gradients, rounded-square icon tiles (never circles), headings without a trailing full stop, mono uppercase eyebrows.
+- Text contrast at least 4.5:1, including on the coloured PG pills.
+
+## SharePoint HTML page limits
+
+The page runs in a sandboxed frame: inline script only, no fetch or APIs, no browser storage, no form submission, 10 MB at most. Links inside the site open with `CONFIG.linkTarget`; links outside it open in a new tab.
