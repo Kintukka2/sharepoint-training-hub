@@ -31,7 +31,7 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 4. Check on the first upload:
    - Fonts show as DM Sans and DM Mono
    - Links open the whole page, not just the frame. If they do nothing, set `linkTarget` to `"_blank"`
-   - The support form and the D365 UAT and Production links open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `wtg-uat.sandbox.operations.dynamics.com`, `wtg.operations.dynamics.com`, `teams.microsoft.com`) to **Site settings → HTML Field Security**
+   - The support form, D365 Production and AVA links open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `wtg.operations.dynamics.com`, `teams.microsoft.com`) to **Site settings → HTML Field Security**
    - **Make homepage** is offered for the page in Site Pages
    - The page reads well in the SharePoint mobile app
 
@@ -66,7 +66,7 @@ Every D365 user sees this section, so it holds confirmed information only. It le
 
 ### Design rules
 
-- **Start here follows the page.** Its three steps link to the sections below in page order: 1 Find your business area (Business areas), 2 Learn the steps (Procedure guides), 3 Put it into practice (D365 environments, with UAT and Production). Keep the steps and the sections in the same order if either changes.
+- **Start here follows the page.** Its three steps link to the sections below in page order: 1 Find your business area (Business areas), 2 Learn the steps (Procedure guides), 3 Complete it with confidence (the D365 Production card). There is no UAT card, because not everyone has UAT access. Keep the steps and the sections in the same order if either changes.
 - **No word alone on a line.** No line of a description or title may hold a single word, at any screen width. `text-wrap: pretty` and the script's `keepLastWordsTogether()` (which joins the last two words with a no-break space) keep the last line full. The layout keeps titles on one line where they would otherwise strand a word: the resource cards go two per row below 1181px and one per row up to 600px, and the business areas one per row up to 480px. Add new description elements to the `PROSE` list, and check new copy at desktop and phone widths.
 - WiseTech Global Design System: DM Sans and DM Mono, a radius of 10px or less, hairline borders, no shadows. The resource cards lift 4px on hover without a shadow, and stay still for people who reduce motion.
 - The Popular row stays on one line: chips that don't fit the width are hidden.
