@@ -234,7 +234,7 @@ Send these and the prototype's sample content gets replaced with the real thing:
 - [ ] Every current page, its purpose and its owner
 - [x] D365 Procedure Guides: 33 guides with business area and BPO, including 305 RLPO, 450 Financial Reporting and 500 Tax (from screenshots)
 - [x] Links: D365 Templates folder, FAQs page, D365 User Support Hub, D365 support form
-- [x] D365 environments for "Put it into practice": UAT and Production
+- [x] D365 Production for "Complete it with confidence" (UAT taken off: not everyone has access)
 - [ ] Folder or page locations for Briefing Sessions, Training Recordings and QRGs
 - [x] Confirmed project status: five countries live on D365, from the Atlas Program update of 26 October 2026 (replaces the sample timeline)
 - [ ] An export of the current libraries: title, type, process area, owner, last modified, file type
