@@ -15,6 +15,7 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 | [`tools/build.py`](tools/build.py) | Embeds the fonts and photos and writes the upload files, one per page in `sharepoint/src` |
 | [`docs/PLAN.md`](docs/PLAN.md) | The plan: outcomes, audiences, resource types, site map, homepage sections, content model, SharePoint build approach, governance, roadmap and open decisions |
 | [`prototype/home.html`](prototype/home.html) | The original concept prototype, with the Build notes overlay that maps each section to a SharePoint web part |
+| [`brag-output/`](brag-output) | The hub's launch video (`brag.mp4`), its storyboard and voiceover script, and the editable HyperFrames project it's rendered from. See [`brag-output/README.md`](brag-output/README.md) |
 
 ## Put the homepage on SharePoint
 

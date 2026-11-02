@@ -1,0 +1,7 @@
+# HyperFrames working files (history, snapshots, render cache)
+composition/.hyperframes/
+composition/renders/
+composition/node_modules/
+# Render scratch folders
+.brag.hf-transaction-*/
+work-*/

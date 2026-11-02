@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; font-weight: 400; src: url("assets/fonts/DMSans-Regular.woff2") format("woff2"); }
+    @font-face { font-family: "DM Sans"; font-weight: 700; src: url("assets/fonts/DMSans-Bold.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-midnight, #141e30); font-family: "DM Sans", sans-serif; }
+    /* The hero's own grid: 40px cells at the page's 1.333x, skewed 12deg, fading out from the middle */
+    #hk-grid { position: absolute; left: 0; top: -540px; width: 1920px; height: 2160px; transform: skewY(12deg);
+      -webkit-mask-image: radial-gradient(1066px circle at center, #fff, transparent); mask-image: radial-gradient(1066px circle at center, #fff, transparent); }
+    #hk-chips { position: absolute; left: 0; top: 352px; width: 1920px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .hk-row { display: flex; gap: 22px; }
+    .hk-chip { display: inline-flex; align-items: center; height: 72px; padding: 0 30px; border: 2px solid rgba(255, 255, 255, 0.32); border-radius: 10px;
+      color: #ffffff; font: 400 32px/1 "DM Sans", sans-serif; white-space: nowrap; }
+    #hk-title { position: absolute; left: 0; top: 452px; width: 1920px; text-align: center; color: #ffffff;
+      font: 700 136px/1.04 "DM Sans", sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+    #hk-title span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <svg id="hk-grid" viewBox="0 0 1920 2160" aria-hidden="true">
+      <defs><pattern id="hk-cell" width="53.333" height="53.333" x="-1" y="-1" patternUnits="userSpaceOnUse"><path d="M.5 53.333V.5H53.333" fill="none" stroke="rgba(167,207,248,0.16)" stroke-width="1.33"/></pattern></defs>
+      <rect width="1920" height="2160" fill="url(#hk-cell)"/>
+      <g id="hk-sq" fill="#a7cff8"><rect id="hk-sq0" x="746.66" y="640.00" width="52" height="52" opacity="0"/><rect id="hk-sq1" x="1173.33" y="800.00" width="52" height="52" opacity="0"/><rect id="hk-sq2" x="480.00" y="906.66" width="52" height="52" opacity="0"/><rect id="hk-sq3" x="1439.99" y="1013.33" width="52" height="52" opacity="0"/><rect id="hk-sq4" x="959.99" y="1119.99" width="52" height="52" opacity="0"/><rect id="hk-sq5" x="1653.32" y="693.33" width="52" height="52" opacity="0"/><rect id="hk-sq6" x="320.00" y="1226.66" width="52" height="52" opacity="0"/><rect id="hk-sq7" x="1279.99" y="1279.99" width="52" height="52" opacity="0"/><rect id="hk-sq8" x="640.00" y="1386.66" width="52" height="52" opacity="0"/><rect id="hk-sq9" x="1546.66" y="1439.99" width="52" height="52" opacity="0"/><rect id="hk-sq10" x="853.33" y="746.66" width="52" height="52" opacity="0"/><rect id="hk-sq11" x="1066.66" y="1493.32" width="52" height="52" opacity="0"/></g>
+    </svg>
+    <div id="hk-chips">
+      <div class="hk-row">
+        <span class="hk-chip" id="hk-c1">Vendor invoices</span>
+        <span class="hk-chip" id="hk-c2">Daily general journal</span>
+        <span class="hk-chip" id="hk-c3">Bank reconciliation</span>
+      </div>
+      <div class="hk-row">
+        <span class="hk-chip" id="hk-c4">Month-end accruals</span>
+        <span class="hk-chip" id="hk-c5">Customer payments</span>
+      </div>
+    </div>
+    <h1 id="hk-title"><span id="hk-w1">Where</span> <span id="hk-w2">do</span> <span id="hk-w3">you</span> <span id="hk-w4">start?</span></h1>
+  </div>
+  <script>
+    (function () {
+      // Squares fade in and out at fixed cells, as the hero's animated grid does (seeded, so every render matches)
+      const cells = [[14, 12], [22, 15], [9, 17], [27, 19], [18, 21], [31, 13], [6, 23], [24, 24], [12, 26], [29, 27], [16, 14], [20, 28]];
+      const tl = gsap.timeline({ paused: true });
+      cells.forEach((c, k) => {
+        const t0 = 0.2 + ((k * 0.47) % 4.4);
+        tl.fromTo("#hk-sq" + k, { opacity: 0 }, { opacity: 0.1, duration: 0.8, ease: "sine.inOut" }, t0);
+        tl.fromTo("#hk-sq" + k, { opacity: 0.1 }, { opacity: 0, duration: 0.8, ease: "sine.inOut", immediateRender: false }, t0 + 0.8);
+      });
+      // The hub's Popular tasks arrive one by one
+      ["#hk-c1", "#hk-c2", "#hk-c3", "#hk-c4", "#hk-c5"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0.96, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.55 + i * 0.25);
+        tl.fromTo(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in", immediateRender: false }, 3.55 + i * 0.03);
+      });
+      // "Where do you start?" lands on the narrator's words
+      [["#hk-w1", 3.97], ["#hk-w2", 4.31], ["#hk-w3", 4.43], ["#hk-w4", 4.63]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, t);
+      });
+      tl.fromTo("#hk-title", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", immediateRender: false }, 5.7);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

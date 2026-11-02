@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+    .ar-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .ar-cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 6px 3px; }
+    /* Business areas (owners blurred at capture) */
+    #ar-a { position: absolute; inset: 0; transform-origin: 960px 540px; }
+    #ar-acam { width: 1248px; height: 395px; }
+    #ar-ashot { display: block; width: 1248px; height: 395px; }
+    /* Hover: the card's hairline darkens, as on the page */
+    #ar-hover { position: absolute; left: 327px; top: 244px; width: 291px; height: 150px; border: 2px solid #8b96a8; border-radius: 10px; opacity: 0; }
+    /* The procedure guide finder, filtered to Record to Report */
+    #ar-b { position: absolute; inset: 0; opacity: 0; background: var(--color-band, #f7f8fb); }
+    #ar-bfx { position: absolute; inset: 0; transform-origin: 960px 540px; }
+    #ar-bcam { width: 1248px; height: 1189px; }
+    #ar-bshot { display: block; width: 1248px; height: 1189px; }
+    #ar-frame { position: absolute; left: 834px; top: 226px; width: 270px; height: 816px; border: 2px solid var(--color-cobalt, #371ee1); border-radius: 10px; opacity: 0; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="areas" data-width="1920" data-height="1080">
+    <div id="ar-a">
+      <div id="ar-acam" class="ar-cam">
+        <img id="ar-ashot" src="assets/shots/areas.png" alt="Business areas: Start from the part of the business you work in" />
+        <div id="ar-hover"></div>
+        <svg id="ar-cur1" class="ar-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div id="ar-b">
+      <div id="ar-bfx">
+        <div id="ar-bcam" class="ar-cam">
+          <img id="ar-bshot" src="assets/shots/library-r2r.png" alt="Find a procedure guide, filtered to R2R: 15 guides, each with its Business Process Owner" />
+          <div id="ar-frame"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const cam = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      const tip = (x, y) => ({ x: x - 6.25, y: y - 3.1 });
+      const tl = gsap.timeline({ paused: true });
+      // Match cut from the Start here click: the areas come in slightly large and settle
+      tl.set("#ar-acam", cam(624, 197.5, 1.5), 0);
+      tl.fromTo("#ar-a", { scale: 1.04 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0);
+      // Pick Record to Report
+      tl.fromTo("#ar-cur1", tip(1300, 520), { ...tip(472, 319), duration: 0.8, ease: "power2.inOut" }, 0.35);
+      tl.fromTo("#ar-hover", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.1);
+      tl.fromTo("#ar-cur1", { scale: 1 }, { scale: 0.84, duration: 0.06, ease: "power2.out", immediateRender: false }, 1.57);
+      tl.fromTo("#ar-cur1", { scale: 0.84 }, { scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, 1.63);
+      // Match cut on the click: the finder, filtered to R2R
+      tl.set("#ar-a", { opacity: 0 }, 1.7);
+      tl.set("#ar-b", { opacity: 1 }, 1.7);
+      tl.set("#ar-bcam", cam(624, 360, 1.5), 0);
+      tl.fromTo("#ar-bfx", { scale: 1.04 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 1.7);
+      // "a named Business Process Owner": bring the BPO column forward and frame it
+      tl.fromTo("#ar-bcam", cam(624, 360, 1.5), { ...cam(624, 430, 1.6), duration: 0.55, ease: "power2.inOut", immediateRender: false }, 3.55);
+      tl.fromTo("#ar-frame", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 4.0);
+      // "so you always know who to ask": down the list, every guide with its owner
+      tl.fromTo("#ar-bcam", cam(624, 430, 1.6), { ...cam(624, 600, 1.6), duration: 0.7, ease: "power2.inOut", immediateRender: false }, 5.55);
+      // Scroll on down the page
+      tl.fromTo("#ar-bcam", cam(624, 600, 1.6), { ...cam(624, 600 + 470, 1.6), duration: 0.35, ease: "power3.in", immediateRender: false }, 7.65);
+      tl.fromTo("#ar-bfx", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.35, ease: "power3.in" }, 7.65);
+      window.__timelines["areas"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-band, #f7f8fb); }
+    #av-fx { position: absolute; inset: 0; }
+    #av-cam { position: absolute; left: 0; top: 0; width: 1248px; height: 570px; transform-origin: 0 0; }
+    #av-shot { display: block; width: 1248px; height: 570px; }
+    .av-cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 6px 3px; }
+    .av-ov { position: absolute; opacity: 0; }
+    #av-step { transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="ava" data-width="1920" data-height="1080">
+    <div id="av-fx">
+      <div id="av-cam">
+        <img id="av-shot" src="assets/shots/ava.png" alt="Ask AVA, the Atlas Virtual Assistant: install AVA, ask her anything, AVA responds with approved steps" />
+        <div class="av-ov" id="av-hov" style="left:696px;top:118px;width:214px;height:36px;border-radius:8px;background:rgba(14,23,38,0.1);"></div>
+        <div class="av-ov" id="av-step" style="left:644px;top:266px;width:532px;height:98px;border:2px solid #a7cff8;border-radius:8px;background:rgba(167,207,248,0.1);"></div>
+        <svg id="av-cur" class="av-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const cam = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      const tip = (x, y) => ({ x: x - 6.25, y: y - 3.1 });
+      const tl = gsap.timeline({ paused: true });
+      const A = cam(322, 190, 3.0);
+      tl.fromTo("#av-cam", { ...A, y: A.y + 760 }, { ...A, duration: 0.42, ease: "power3.out" }, 0);
+      tl.fromTo("#av-fx", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0);
+      tl.fromTo("#av-cam", cam(322, 190, 3.0), { ...cam(624, 285, 1.5), duration: 0.55, ease: "power2.inOut", immediateRender: false }, 1.65);
+      // "in Microsoft Teams": over to Get started
+      tl.fromTo("#av-cam", cam(624, 285, 1.5), { ...cam(952, 215, 2.9), duration: 0.6, ease: "power2.inOut", immediateRender: false }, 4.2);
+      tl.fromTo("#av-cur", tip(1320, 520), { ...tip(803, 136), duration: 0.6, ease: "power2.inOut" }, 4.6);
+      tl.fromTo("#av-hov", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.2);
+      tl.fromTo("#av-cur", tip(803, 136), { ...tip(1320, 420), duration: 0.45, ease: "power2.inOut", immediateRender: false }, 7.3);
+      tl.fromTo("#av-hov", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 7.35);
+      // "only from approved procedure guides": step 3
+      tl.fromTo("#av-step", { opacity: 0, scale: 1.02 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 7.74);
+      // Pull back to the whole band, with Use AVA when along the foot
+      tl.fromTo("#av-cam", cam(952, 215, 2.9), { ...cam(624, 285, 1.5), duration: 0.55, ease: "power2.inOut", immediateRender: false }, 10.4);
+      const Z = cam(624, 285, 1.5);
+      tl.fromTo("#av-cam", Z, { ...Z, y: Z.y - 800, duration: 0.35, ease: "power3.in", immediateRender: false }, 11.55);
+      tl.fromTo("#av-fx", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.35, ease: "power3.in", immediateRender: false }, 11.55);
+
+      window.__timelines["ava"] = tl;
+    })();
+  </script>
+</template>

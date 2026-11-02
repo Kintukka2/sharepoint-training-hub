@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+    #su-fx { position: absolute; inset: 0; }
+    #su-cam { position: absolute; left: 0; top: 0; width: 1248px; height: 489px; transform-origin: 0 0; }
+    #su-shot { display: block; width: 1248px; height: 489px; }
+    .su-cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 6px 3px; }
+    .su-ov { position: absolute; opacity: 0; }
+    #su-flood { position: absolute; inset: 0; background: var(--color-midnight, #141e30); }
+  </style>
+  <div id="root" data-composition-id="support" data-width="1920" data-height="1080">
+    <div id="su-fx">
+      <div id="su-cam">
+        <img id="su-shot" src="assets/shots/support.png" alt="Support: Questions people ask most. Still stuck? Submit a D365 support request" />
+        <div class="su-ov" id="su-veil" style="left:-400px;top:-200px;width:1235px;height:889px;background:#ffffff;"></div>
+        <div class="su-ov" id="su-hov" style="left:860px;top:50px;width:341px;height:70px;border-radius:8px;background:rgba(14,23,38,0.05);"></div>
+        <svg id="su-cur" class="su-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div id="su-flood"></div>
+  </div>
+  <script>
+    (function () {
+      const cam = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      const tip = (x, y) => ({ x: x - 6.25, y: y - 3.1 });
+      const tl = gsap.timeline({ paused: true });
+      const A = cam(624, 245, 1.5);
+      tl.fromTo("#su-cam", { ...A, y: A.y + 760 }, { ...A, duration: 0.42, ease: "power3.out" }, 0);
+      tl.fromTo("#su-fx", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0);
+      // "the questions people ask most"
+      tl.fromTo("#su-cam", cam(624, 245, 1.5), { ...cam(345, 250, 1.9), duration: 0.55, ease: "power2.inOut", immediateRender: false }, 2.5);
+      // "and the support form": the FAQs fall back, Still stuck? comes forward
+      tl.fromTo("#su-veil", { opacity: 0 }, { opacity: 0.94, duration: 0.55, ease: "power2.inOut" }, 4.6);
+      tl.fromTo("#su-cam", cam(345, 250, 1.9), { ...cam(1030, 250, 2.2), duration: 0.55, ease: "power2.inOut", immediateRender: false }, 4.6);
+      tl.fromTo("#su-cur", tip(1500, 560), { ...tip(1030, 85), duration: 0.6, ease: "power2.inOut" }, 5.0);
+      tl.fromTo("#su-hov", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.6);
+      // The footer: Midnight floods up from the bottom
+      tl.fromTo("#su-cam", cam(1030, 250, 2.2), { ...cam(1030, 250 + 140, 2.2), duration: 0.45, ease: "power2.inOut", immediateRender: false }, 7.15);
+      tl.fromTo("#su-flood", { y: 1080 }, { y: 0, duration: 0.45, ease: "power2.inOut" }, 7.15);
+
+      window.__timelines["support"] = tl;
+    })();
+  </script>
+</template>
