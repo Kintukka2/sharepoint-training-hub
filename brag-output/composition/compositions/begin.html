@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-midnight, #141e30); }
+    #bg-grid { position: absolute; left: 0; top: -540px; width: 1920px; height: 2160px; transform: skewY(12deg);
+      -webkit-mask-image: radial-gradient(1066px circle at center, #fff, transparent); mask-image: radial-gradient(1066px circle at center, #fff, transparent); }
+    #bg-fx { position: absolute; inset: 0; }
+    /* The real Start here card (527 x 365 CSS px) */
+    #bg-cam { position: absolute; left: 0; top: 0; width: 527px; height: 365px; transform-origin: 0 0; }
+    #bg-shot { display: block; width: 527px; height: 365px; border-radius: 10px; }
+    .bg-hl { position: absolute; border-radius: 8px; background: rgba(167, 207, 248, 0.14); opacity: 0; }
+    .bg-cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 6px 3px; }
+  </style>
+  <div id="root" data-composition-id="begin" data-width="1920" data-height="1080">
+    <svg id="bg-grid" viewBox="0 0 1920 2160" aria-hidden="true">
+      <defs><pattern id="bg-cell" width="53.333" height="53.333" x="-1" y="-1" patternUnits="userSpaceOnUse"><path d="M.5 53.333V.5H53.333" fill="none" stroke="rgba(167,207,248,0.16)" stroke-width="1.33"/></pattern></defs>
+      <rect width="1920" height="2160" fill="url(#bg-cell)"/>
+      <g fill="#a7cff8"><rect id="bg-sq0" x="213.33" y="640.00" width="52" height="52" opacity="0"/><rect id="bg-sq1" x="1759.99" y="746.66" width="52" height="52" opacity="0"/><rect id="bg-sq2" x="426.66" y="1173.33" width="52" height="52" opacity="0"/><rect id="bg-sq3" x="1599.99" y="1279.99" width="52" height="52" opacity="0"/><rect id="bg-sq4" x="106.67" y="959.99" width="52" height="52" opacity="0"/><rect id="bg-sq5" x="1919.99" y="1066.66" width="52" height="52" opacity="0"/><rect id="bg-sq6" x="640.00" y="533.33" width="52" height="52" opacity="0"/><rect id="bg-sq7" x="1386.66" y="1439.99" width="52" height="52" opacity="0"/></g>
+    </svg>
+    <div id="bg-fx">
+      <div id="bg-cam">
+        <img id="bg-shot" src="assets/shots/begin.png" alt="Start here: 1 Find your business area, 2 Learn the steps, 3 Complete it with confidence" />
+        <div class="bg-hl" id="bg-hl1" style="left:17px;top:67px;width:492px;height:91px"></div>
+        <div class="bg-hl" id="bg-hl2" style="left:17px;top:158px;width:492px;height:90px"></div>
+        <div class="bg-hl" id="bg-hl3" style="left:17px;top:249px;width:492px;height:90px"></div>
+        <svg id="bg-cur" class="bg-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tip = (x, y) => ({ x: x - 6.25, y: y - 3.1 });
+      const tl = gsap.timeline({ paused: true });
+      // Card at 1.9x, centred
+      tl.set("#bg-cam", { x: 960 - 263.5 * 1.9, y: 540 - 182.5 * 1.9, scale: 1.9 }, 0);
+      tl.fromTo("#bg-fx", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0.05);
+      [[0, 0.3], [1, 1.2], [2, 2.1], [3, 3.0], [4, 3.9], [5, 4.8], [6, 0.8], [7, 2.6]].forEach(([k, t]) => {
+        tl.fromTo("#bg-sq" + k, { opacity: 0 }, { opacity: 0.1, duration: 0.8, ease: "sine.inOut" }, t);
+        tl.fromTo("#bg-sq" + k, { opacity: 0.1 }, { opacity: 0, duration: 0.8, ease: "sine.inOut", immediateRender: false }, t + 0.8);
+      });
+      // The three steps, one at a time, readable
+      tl.fromTo("#bg-hl1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.92);
+      tl.fromTo("#bg-hl1", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 2.92);
+      tl.fromTo("#bg-hl2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.92);
+      tl.fromTo("#bg-hl2", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 3.92);
+      tl.fromTo("#bg-hl3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.92);
+      tl.fromTo("#bg-hl3", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 4.95);
+      // The cursor picks step 1, Find your business area
+      tl.fromTo("#bg-cur", tip(800, 480), { ...tip(250, 112), duration: 0.6, ease: "power2.inOut" }, 4.75);
+      tl.fromTo("#bg-hl1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 5.3);
+      tl.fromTo("#bg-cur", { scale: 1 }, { scale: 0.84, duration: 0.06, ease: "power2.out", immediateRender: false }, 5.85);
+      tl.fromTo("#bg-cur", { scale: 0.84 }, { scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, 5.91);
+      window.__timelines["begin"] = tl;
+    })();
+  </script>
+</template>

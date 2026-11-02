@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; font-weight: 400; src: url("assets/fonts/DMSans-Regular.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-midnight, #141e30); font-family: "DM Sans", sans-serif; }
+    .se-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .se-cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 6px 3px; }
+    /* Hero: the real search field, with the typed task drawn over its placeholder */
+    #se-hero { position: absolute; inset: 0; }
+    #se-hcam { width: 1440px; height: 810px; }
+    #se-hfx { position: absolute; inset: 0; }
+    #se-hshot { display: block; width: 1440px; height: 810px; }
+    #se-cover { position: absolute; left: 164px; top: 355px; width: 424px; height: 38px; background: #ffffff; }
+    #se-typed { position: absolute; left: 166px; top: 352px; height: 44px; display: flex; align-items: center; color: #0e1726; font: 400 16px/44px "DM Sans", sans-serif; white-space: pre; }
+    #se-typed .ch { display: inline-block; overflow: hidden; max-width: 0; vertical-align: top; }
+    #se-caret { display: inline-block; width: 1.5px; height: 20px; margin-left: 1px; background: #0e1726; opacity: 0; }
+    #se-ring { position: absolute; left: 115px; top: 341px; width: 610px; height: 66px; border: 3px solid var(--color-sky, #a7cff8); border-radius: 12px; opacity: 0; }
+    /* Result: the real procedure guide finder after the search */
+    #se-res { position: absolute; inset: 0; opacity: 0; }
+    #se-band { position: absolute; inset: 0; background: var(--color-band, #f7f8fb); }
+    #se-rfx { position: absolute; inset: 0; transform-origin: 960px 540px; }
+    #se-rcam { width: 1248px; height: 358px; }
+    .se-rimg { position: absolute; left: 0; top: 0; display: block; width: 1248px; height: 358px; }
+    #se-rhead { height: 245px; }
+    #se-rrow { top: 245px; height: 113px; }
+    #se-press { position: absolute; left: 1112px; top: 279px; width: 93px; height: 36px; border-radius: 8px; background: rgba(14, 23, 38, 0.1); opacity: 0; }
+    #se-dip { position: absolute; inset: 0; background: #000000; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="search" data-width="1920" data-height="1080">
+    <div id="se-hero">
+      <div id="se-hcam" class="se-cam">
+        <div id="se-hfx">
+          <img id="se-hshot" src="assets/shots/hero169.png" alt="The hub's search field: Search by task, guide, or BPO" />
+          <div id="se-cover"></div>
+          <div id="se-typed"><span class="ch" id="se-ch1">V</span><span class="ch" id="se-ch2">e</span><span class="ch" id="se-ch3">n</span><span class="ch" id="se-ch4">d</span><span class="ch" id="se-ch5">o</span><span class="ch" id="se-ch6">r</span><span class="ch" id="se-ch7"> </span><span class="ch" id="se-ch8">i</span><span class="ch" id="se-ch9">n</span><span class="ch" id="se-ch10">v</span><span class="ch" id="se-ch11">o</span><span class="ch" id="se-ch12">i</span><span class="ch" id="se-ch13">c</span><span class="ch" id="se-ch14">e</span><span class="ch" id="se-ch15">s</span><span id="se-caret"></span></div>
+          <div id="se-ring"></div>
+          <svg id="se-cur1" class="se-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div id="se-res">
+      <div id="se-band"></div>
+      <div id="se-rfx">
+        <div id="se-rcam" class="se-cam">
+          <img id="se-rhead" class="se-rimg" src="assets/shots/library-vendor-head.png" alt="Find a procedure guide: Showing 1 of 1 procedure guide for Vendor invoices" />
+          <img id="se-rrow" class="se-rimg" src="assets/shots/library-vendor-row.png" alt="PG 301 Vendor Invoices, Procure to Pay (P2P), Open" />
+          <div id="se-press"></div>
+          <svg id="se-cur2" class="se-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div id="se-dip"></div>
+  </div>
+  <script>
+    (function () {
+      const cam = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      const tip = (x, y) => ({ x: x - 6.25, y: y - 3.1 });
+      const click = (tl, sel, t) => {
+        tl.fromTo(sel, { scale: 1 }, { scale: 0.84, duration: 0.06, ease: "power2.out", immediateRender: false }, t);
+        tl.fromTo(sel, { scale: 0.84 }, { scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, t + 0.06);
+      };
+      const tl = gsap.timeline({ paused: true });
+      // Back up the page to the search field (2x on the real hero)
+      const H = cam(480, 330, 2.0);
+      tl.fromTo("#se-hcam", { ...H, y: H.y - 760 }, { ...H, duration: 0.42, ease: "power3.out" }, 0);
+      tl.fromTo("#se-hfx", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0);
+      // The cursor clicks into the field
+      tl.fromTo("#se-cur1", tip(1000, 650), { ...tip(300, 374), duration: 0.5, ease: "power2.inOut" }, 0.38);
+      click(tl, "#se-cur1", 0.92);
+      tl.set("#se-ring", { opacity: 1 }, 0.92);
+      tl.set("#se-caret", { opacity: 1 }, 0.92);
+      tl.fromTo("#se-cur1", tip(300, 374), { ...tip(560, 450), duration: 0.35, ease: "power2.inOut", immediateRender: false }, 1.0);
+      // "Vendor invoices", one key at a time
+      for (let i = 1; i <= 15; i++) tl.set("#se-ch" + i, { maxWidth: "1em" }, 1.05 + (i - 1) * 0.08);
+      // Search
+      tl.fromTo("#se-cur1", tip(560, 450), { ...tip(655, 374), duration: 0.35, ease: "power2.inOut", immediateRender: false }, 2.25);
+      click(tl, "#se-cur1", 2.67);
+      // Match cut on the click: the procedure guide finder comes in slightly large and settles
+      tl.set("#se-hero", { opacity: 0 }, 2.75);
+      tl.set("#se-res", { opacity: 1 }, 2.75);
+      tl.set("#se-rcam", cam(624, 179, 1.5), 0);
+      tl.fromTo("#se-rfx", { scale: 1.04 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 2.75);
+      tl.fromTo("#se-rrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 3.02);
+      // Open the guide
+      tl.fromTo("#se-cur2", tip(1300, 590), { ...tip(1158, 297), duration: 0.7, ease: "power2.inOut" }, 3.0);
+      click(tl, "#se-cur2", 3.87);
+      tl.fromTo("#se-press", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 3.87);
+      tl.fromTo("#se-press", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 4.05);
+      // Dip cut into Start here
+      tl.set("#se-dip", { opacity: 0.4 }, 6.9);
+      window.__timelines["search"] = tl;
+    })();
+  </script>
+</template>

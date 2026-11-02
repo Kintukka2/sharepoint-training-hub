@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-midnight, #141e30); }
+    /* The captured hero, 1440 x 810 CSS px of the real page at 2x; the camera scales it */
+    #rv-cam { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
+    #rv-fx { position: absolute; inset: 0; }
+    #rv-shot { display: block; width: 1440px; height: 810px; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="rv-cam">
+      <div id="rv-fx"><img id="rv-shot" src="assets/shots/hero169.png" alt="The Atlas Training Hub hero: Every D365 process. Step by step" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Camera frame: centre (cx, cy) of the page at scale s
+      const cam = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#rv-cam", cam(720, 405, 1.3333), 0);
+      // "Right here": the real hub arrives full frame
+      tl.fromTo("#rv-fx", { opacity: 0, scale: 1.05, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.3);
+      // beat-locked: 8.74s (local 2.84), on "Training": punch in on the headline, then hold dead still
+      tl.fromTo("#rv-cam", cam(720, 405, 1.3333), { ...cam(415, 208, 2.6), duration: 0.6, ease: "power2.inOut", immediateRender: false }, 2.84);
+      // Scroll down the page into the resource cards
+      tl.fromTo("#rv-cam", cam(415, 208, 2.6), { ...cam(415, 208 + 350, 2.6), duration: 0.4, ease: "power3.in", immediateRender: false }, 4.3);
+      tl.fromTo("#rv-fx", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.4, ease: "power3.in", immediateRender: false }, 4.3);
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

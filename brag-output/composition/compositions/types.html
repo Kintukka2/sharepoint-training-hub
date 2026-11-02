@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; font-weight: 400; src: url("assets/fonts/DMSans-Regular.woff2") format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-weight: 500; src: url("assets/fonts/DMMono-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; font-family: "DM Sans", sans-serif; }
+    /* The page as it scrolls: Midnight hero above, white below, the resource cards straddling the edge */
+    #ty-stage { position: absolute; inset: 0; }
+    #ty-top { position: absolute; left: 0; top: -800px; width: 1920px; height: 1374px; background: var(--color-midnight, #141e30); overflow: hidden; }
+    #ty-grid { position: absolute; left: 0; top: 0; width: 1920px; height: 2160px; transform: skewY(12deg);
+      -webkit-mask-image: radial-gradient(1066px circle at 50% 60%, #fff, transparent); mask-image: radial-gradient(1066px circle at 50% 60%, #fff, transparent); }
+    #ty-eyebrow { position: absolute; left: 72.3px; top: 256px; color: var(--color-sky, #a7cff8); font: 500 28px/1 "DM Mono", monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+    #ty-sub { position: absolute; left: 72.3px; top: 304px; width: 1500px; color: rgba(255, 255, 255, 0.78); font: 400 38px/1.4 "DM Sans", sans-serif; text-wrap: pretty; }
+    .ty-card { position: absolute; display: block; border-radius: 10px; }
+  </style>
+  <div id="root" data-composition-id="types" data-width="1920" data-height="1080">
+    <div id="ty-stage">
+      <div id="ty-top">
+        <svg id="ty-grid" viewBox="0 0 1920 2160" aria-hidden="true">
+          <defs><pattern id="ty-cell" width="53.333" height="53.333" x="-1" y="-1" patternUnits="userSpaceOnUse"><path d="M.5 53.333V.5H53.333" fill="none" stroke="rgba(167,207,248,0.16)" stroke-width="1.33"/></pattern></defs>
+          <rect width="1920" height="2160" fill="url(#ty-cell)"/>
+          <g fill="#a7cff8"><rect id="ty-sq0" x="266.66" y="693.33" width="52" height="52" opacity="0"/><rect id="ty-sq1" x="1759.99" y="586.66" width="52" height="52" opacity="0"/><rect id="ty-sq2" x="586.66" y="480.00" width="52" height="52" opacity="0"/><rect id="ty-sq3" x="1439.99" y="426.66" width="52" height="52" opacity="0"/><rect id="ty-sq4" x="1013.33" y="640.00" width="52" height="52" opacity="0"/><rect id="ty-sq5" x="106.67" y="853.33" width="52" height="52" opacity="0"/><rect id="ty-sq6" x="1919.99" y="800.00" width="52" height="52" opacity="0"/><rect id="ty-sq7" x="1279.99" y="533.33" width="52" height="52" opacity="0"/></g>
+        </svg>
+      </div>
+      <p id="ty-eyebrow">Resource types</p>
+      <p id="ty-sub">Find the procedure guide, quick reference, recording or template for the task in&nbsp;front&nbsp;of&nbsp;you.</p>
+      <img class="ty-card" id="ty-card1" src="assets/shots/pillar1.png" style="left:72.3px;top:452px;width:417.6px;height:353.8px" alt="Procedure guides: clear, step-by-step instructions to get each D365 task done with confidence" />
+      <img class="ty-card" id="ty-card2" src="assets/shots/pillar2.png" style="left:524.9px;top:452px;width:417.6px;height:353.8px" alt="Quick reference guides: one or two pages per topic" />
+      <img class="ty-card" id="ty-card3" src="assets/shots/pillar3.png" style="left:977.5px;top:452px;width:417.6px;height:353.8px" alt="Recordings: watch whenever you need a refresher or missed a live session" />
+      <img class="ty-card" id="ty-card4" src="assets/shots/pillar4.png" style="left:1430.1px;top:452px;width:417.6px;height:353.8px" alt="Templates: the templates you use in D365, kept current in one place" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Scrolled down from the hero: the page arrives from below
+      tl.fromTo("#ty-stage", { y: 620, filter: "blur(10px)" }, { y: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0);
+      // Each card lands on the word that names it: Procedure guides, quick reference guides, recordings, templates
+      [["#ty-card1", 0.36], ["#ty-card2", 1.57], ["#ty-card3", 2.82], ["#ty-card4", 3.59]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, y: 28, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, t);
+      });
+      // "together in one place": the four cards lift together, as they do on hover
+      ["#ty-card1", "#ty-card2", "#ty-card3", "#ty-card4"].forEach((s, i) => {
+        tl.fromTo(s, { y: 0 }, { y: -10, duration: 0.4, ease: "expo.out", immediateRender: false }, 6.72 + i * 0.06);
+      });
+      [[0, 0.4], [1, 1.5], [2, 2.6], [3, 3.6], [4, 4.7], [5, 5.6], [6, 6.5], [7, 2.0]].forEach(([k, t]) => {
+        tl.fromTo("#ty-sq" + k, { opacity: 0 }, { opacity: 0.1, duration: 0.8, ease: "sine.inOut" }, t);
+        tl.fromTo("#ty-sq" + k, { opacity: 0.1 }, { opacity: 0, duration: 0.8, ease: "sine.inOut", immediateRender: false }, t + 0.8);
+      });
+      // Scroll back up to the search field
+      tl.fromTo("#ty-stage", { y: 0, filter: "blur(0px)" }, { y: 700, filter: "blur(10px)", duration: 0.4, ease: "power3.in", immediateRender: false }, 8.3);
+      window.__timelines["types"] = tl;
+    })();
+  </script>
+</template>

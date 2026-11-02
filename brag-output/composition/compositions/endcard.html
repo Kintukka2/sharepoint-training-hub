@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; font-weight: 700; src: url("assets/fonts/DMSans-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-weight: 500; src: url("assets/fonts/DMMono-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-midnight, #141e30); font-family: "DM Sans", sans-serif; }
+    #ec-grid { position: absolute; left: 0; top: -540px; width: 1920px; height: 2160px; transform: skewY(12deg);
+      -webkit-mask-image: radial-gradient(1066px circle at center, #fff, transparent); mask-image: radial-gradient(1066px circle at center, #fff, transparent); }
+    #ec-name { position: absolute; left: 0; top: 214px; width: 1920px; text-align: center; color: #ffffff; font: 700 132px/1.04 "DM Sans", sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+    .ec-l { display: inline-block; }
+    #ec-tag { position: absolute; left: 0; top: 392px; width: 1920px; text-align: center; color: var(--color-sky, #a7cff8); font: 700 72px/1.1 "DM Sans", sans-serif; letter-spacing: -0.015em; white-space: nowrap; }
+    #ec-tag .w { display: inline-block; }
+    /* The Atlas Program banner, cropped to the mark and the WiseTech Global logo */
+    #ec-banner { position: absolute; left: 497px; top: 618px; width: 926px; height: 123px; border-radius: 10px; overflow: hidden; }
+    #ec-bwipe { position: absolute; inset: 0; }
+    #ec-bimg { position: absolute; left: -232px; top: 0; width: 1440px; height: 123px; display: block; }
+    #ec-where { position: absolute; left: 0; top: 790px; width: 1920px; text-align: center; color: rgba(255, 255, 255, 0.78); font: 500 30px/1 "DM Mono", monospace; letter-spacing: 0.06em; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <svg id="ec-grid" viewBox="0 0 1920 2160" aria-hidden="true">
+      <defs><pattern id="ec-cell" width="53.333" height="53.333" x="-1" y="-1" patternUnits="userSpaceOnUse"><path d="M.5 53.333V.5H53.333" fill="none" stroke="rgba(167,207,248,0.16)" stroke-width="1.33"/></pattern></defs>
+      <rect width="1920" height="2160" fill="url(#ec-cell)"/>
+      <g fill="#a7cff8"><rect id="ec-sq0" x="320.00" y="640.00" width="52" height="52" opacity="0"/><rect id="ec-sq1" x="1599.99" y="693.33" width="52" height="52" opacity="0"/><rect id="ec-sq2" x="533.33" y="1333.33" width="52" height="52" opacity="0"/><rect id="ec-sq3" x="1493.32" y="1386.66" width="52" height="52" opacity="0"/><rect id="ec-sq4" x="160.00" y="1013.33" width="52" height="52" opacity="0"/><rect id="ec-sq5" x="1866.65" y="1119.99" width="52" height="52" opacity="0"/><rect id="ec-sq6" x="800.00" y="480.00" width="52" height="52" opacity="0"/><rect id="ec-sq7" x="1279.99" y="1546.66" width="52" height="52" opacity="0"/><rect id="ec-sq8" x="1066.66" y="586.66" width="52" height="52" opacity="0"/><rect id="ec-sq9" x="426.66" y="853.33" width="52" height="52" opacity="0"/></g>
+    </svg>
+    <h1 id="ec-name"><span class="ec-l" id="ec-l0">A</span><span class="ec-l" id="ec-l1">t</span><span class="ec-l" id="ec-l2">l</span><span class="ec-l" id="ec-l3">a</span><span class="ec-l" id="ec-l4">s</span><span class="ec-l" id="ec-l5">&nbsp;</span><span class="ec-l" id="ec-l6">T</span><span class="ec-l" id="ec-l7">r</span><span class="ec-l" id="ec-l8">a</span><span class="ec-l" id="ec-l9">i</span><span class="ec-l" id="ec-l10">n</span><span class="ec-l" id="ec-l11">i</span><span class="ec-l" id="ec-l12">n</span><span class="ec-l" id="ec-l13">g</span><span class="ec-l" id="ec-l14">&nbsp;</span><span class="ec-l" id="ec-l15">H</span><span class="ec-l" id="ec-l16">u</span><span class="ec-l" id="ec-l17">b</span></h1>
+    <p id="ec-tag"><span class="w" id="ec-t1">Every</span> <span class="w" id="ec-t2">D365</span> <span class="w" id="ec-t3">process.</span><br><span class="w" id="ec-t4">Step</span> <span class="w" id="ec-t5">by</span> <span class="w" id="ec-t6">step</span></p>
+    <div id="ec-banner"><div id="ec-bwipe"><img id="ec-bimg" src="assets/atlas-program-banner.svg" alt="Atlas Program: Bringing the WiseTech Finance Vision to Life. WiseTech Global" /></div></div>
+    <p id="ec-where">On the WTG - Atlas SharePoint site</p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      [[0, 0.2], [1, 1.1], [2, 2.0], [3, 2.9], [4, 3.8], [5, 4.7], [6, 5.6], [7, 6.4], [8, 0.7], [9, 3.3]].forEach(([k, t]) => {
+        tl.fromTo("#ec-sq" + k, { opacity: 0 }, { opacity: 0.1, duration: 0.8, ease: "sine.inOut" }, t);
+        tl.fromTo("#ec-sq" + k, { opacity: 0.1 }, { opacity: 0, duration: 0.8, ease: "sine.inOut", immediateRender: false }, t + 0.8);
+      });
+      // "The Atlas Training Hub": the name, letter by letter
+      for (let i = 0; i < 18; i++) {
+        tl.fromTo("#ec-l" + i, { opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0.72 + i * 0.03);
+      }
+      // "Every D365 process, step by step", on the narrator's words
+      [["#ec-t1", 2.3], ["#ec-t2", 2.71], ["#ec-t3", 3.61], ["#ec-t4", 4.4], ["#ec-t5", 4.68], ["#ec-t6", 4.77]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, t);
+      });
+      // The Atlas Program banner wipes in, then where to find the hub
+      tl.fromTo("#ec-bwipe", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 5.42);
+      tl.fromTo("#ec-where", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 6.0);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

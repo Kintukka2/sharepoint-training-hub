@@ -1,0 +1,1 @@
+The new Atlas Training Hub is live: every D365 process, step by step. Search by task, guide number or owner, open the guide you need, and know who to ask: every procedure guide has a named Business Process Owner.

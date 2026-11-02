@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+    #sy-fx { position: absolute; inset: 0; }
+    #sy-cam { position: absolute; left: 0; top: 0; width: 1248px; height: 167px; transform-origin: 0 0; }
+    #sy-shot { display: block; width: 1248px; height: 167px; }
+    .sy-cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 6px 3px; }
+    .sy-ov { position: absolute; opacity: 0; }
+    #sy-warn { transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="system" data-width="1920" data-height="1080">
+    <div id="sy-fx">
+      <div id="sy-cam">
+        <img id="sy-shot" src="assets/shots/envs.png" alt="In the system: Complete it with confidence. D365 Production, Open. Live system: every transaction you enter here is real." />
+        <div class="sy-ov" id="sy-hov" style="left:1112px;top:60px;width:93px;height:40px;border-radius:4px;background:rgba(0,0,0,0.16);"></div>
+        <div class="sy-ov" id="sy-warn" style="left:646px;top:121px;width:576px;height:44px;border:2px solid #b54708;border-radius:6px;"></div>
+        <svg id="sy-cur" class="sy-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.3 15.7 L12.1 22.1 L14.8 20.9 L12 14.6 L18 14.6 Z" fill="#0e1726" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const cam = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      const tip = (x, y) => ({ x: x - 6.25, y: y - 3.1 });
+      const tl = gsap.timeline({ paused: true });
+      const A = cam(624, 83, 1.5);
+      tl.fromTo("#sy-cam", { ...A, y: A.y + 760 }, { ...A, duration: 0.42, ease: "power3.out" }, 0);
+      tl.fromTo("#sy-fx", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0);
+      // "open D365 Production": bring the card forward
+      tl.fromTo("#sy-cam", cam(624, 83, 1.5), { ...cam(934, 83, 2.8), duration: 0.55, ease: "power2.inOut", immediateRender: false }, 0.8);
+      tl.fromTo("#sy-cur", tip(1350, 330), { ...tip(1158, 80), duration: 0.6, ease: "power2.inOut" }, 1.5);
+      tl.fromTo("#sy-hov", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.1);
+      tl.fromTo("#sy-cur", tip(1158, 80), { ...tip(1300, 300), duration: 0.45, ease: "power2.inOut", immediateRender: false }, 3.45);
+      tl.fromTo("#sy-hov", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 3.5);
+      // The live-system warning, framed
+      tl.fromTo("#sy-warn", { opacity: 0, scale: 1.02 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 3.7);
+      const Z = cam(934, 83, 2.8);
+      tl.fromTo("#sy-cam", Z, { ...Z, y: Z.y - 800, duration: 0.35, ease: "power3.in", immediateRender: false }, 5.55);
+      tl.fromTo("#sy-fx", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.35, ease: "power3.in", immediateRender: false }, 5.55);
+
+      window.__timelines["system"] = tl;
+    })();
+  </script>
+</template>
