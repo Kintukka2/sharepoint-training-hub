@@ -559,8 +559,6 @@ button { cursor: pointer; }
 }
 
 /* ---------- AVA, the Atlas Virtual Assistant: the navy band, with her specialist agents along the foot ---------- */
-.ava-sec { padding-bottom: 72px; }
-@media (max-width: 720px) { .ava-sec { padding-bottom: 48px; } }
 .ava-band { align-items: start; }
 /* AVA's portrait (from her character profile, October 2026) beside the heading */
 .ava-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
@@ -892,7 +890,7 @@ button { cursor: pointer; }
   </section>
 
   <!-- New to D365: the roadmap, in the navy band -->
-  <section id="roadmap" aria-labelledby="roadTitle">
+  <section class="band section" id="roadmap" aria-labelledby="roadTitle">
     <div class="wrap">
       <div class="tband on-dark">
         <div>
@@ -960,7 +958,7 @@ button { cursor: pointer; }
   </section>
 
   <!-- AVA, the Atlas Virtual Assistant. Wording follows the AVA V2 launch communication (May 2026) -->
-  <section class="ava-sec" id="ava" aria-labelledby="avaTitle">
+  <section class="band section" id="ava" aria-labelledby="avaTitle">
     <div class="wrap">
       <div class="tband on-dark ava-band">
         <div>
@@ -984,7 +982,7 @@ button { cursor: pointer; }
   </section>
 
   <!-- Support -->
-  <section class="band section" id="support" aria-labelledby="supTitle">
+  <section class="section" id="support" aria-labelledby="supTitle">
     <div class="wrap split">
       <div>
         <div class="sec-head">
