@@ -387,17 +387,19 @@ button { cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--wtg-blue); }
 .tab[aria-selected="true"] .ct { color: var(--cobalt); }
 .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: var(--cobalt); }
-/* Short codes when the full names don't fit on one row (the script sets is-compact) or the screen is narrow */
+/* "Proc." for Procurement if the row ever runs out of room (the script sets is-compact) */
 .tabs.is-compact { gap: 20px; }
 .tabs.is-compact .tab .tl { display: none; }
 .tabs.is-compact .tab .ts { display: inline; }
-@media (max-width: 760px) { .tabs { gap: 20px; } .tabs .tab .tl { display: none; } .tabs .tab .ts { display: inline; } }
-/* Phone: seven areas don't fit one row, so the tabs wrap as chips */
+@media (max-width: 760px) { .tabs { gap: 20px; } }
+/* Phone: seven areas don't fit one row, so the tabs wrap as chips, with "Proc." so they take two rows */
 @media (max-width: 560px) {
   .tabs { flex-wrap: wrap; gap: 8px; overflow: visible; padding: 0; margin: 0; border-bottom: 0; }
   .tabs .tab { height: 40px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--white); font-size: 14px; }
   .tabs .tab[aria-selected="true"] { background: var(--cobalt-050); border-color: var(--cobalt); }
   .tabs .tab[aria-selected="true"]::after { display: none; }
+  .tabs .tab .tl { display: none; }
+  .tabs .tab .ts { display: inline; }
 }
 .lib-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .field { position: relative; display: flex; align-items: center; }
@@ -457,16 +459,26 @@ button { cursor: pointer; }
 .env-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; }
 .env-head h2 { margin-top: 10px; font: 700 clamp(1.5rem, 1.15rem + 1.1vw, 1.75rem)/1.18 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); text-wrap: balance; }
 .env-head p:not(.eyebrow) { margin-top: 8px; font-size: 15px; color: var(--muted); }
-.env { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; align-content: start; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out); }
-.env:hover { border-color: var(--ink-400); text-decoration: none; }
-.env b { display: block; font: 700 16px/1.25 var(--font-sans); color: var(--text-strong); }
+/* The Production card looks like Dynamics 365: its dark app bar with the app launcher, then the Dynamics icon and a Fluent blue button */
+.env { --d365-navy: #002050; --d365-blue: #0f6cbd; --d365-blue-hover: #115ea3; display: grid; overflow: hidden; container-type: inline-size; border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--white); color: var(--text); transition: border-color var(--norm) var(--ease-out); }
+.env:hover { border-color: var(--d365-navy); text-decoration: none; }
+.d365-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; background: var(--d365-navy); color: var(--white); font: 700 14px/1 var(--font-sans); white-space: nowrap; }
+.d365-bar .waffle { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.d365-app { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, 0.4); font-weight: 400; }
+@container (max-width: 330px) { .d365-app { display: none; } }
+.d365-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 18px; }
+.d365-logo { width: 40px; height: 40px; }
+.env b { display: block; font: 700 17px/1.25 var(--font-sans); color: var(--text-strong); }
 .env .code { display: block; margin-top: 3px; }
-.env p { grid-column: 2 / -1; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.env p { grid-column: 2 / -1; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
 /* Production's warning: its own line, an alert icon hung beside the text */
 .env p.warn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: start; margin-top: 2px; padding-top: 0; border-top: 0; font-weight: 700; color: var(--warn); }
 .env .warn .ic { width: 16px; height: 16px; margin-top: 2.5px; }
-.env .chev { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
-.env:hover .chev { transform: translateX(2px); color: var(--cobalt); }
+.d365-go { grid-column: 2 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 14px; padding: 0 16px; border-radius: 6px; background: var(--d365-blue); color: var(--white); font: 700 14px/1 var(--font-sans); white-space: nowrap; transition: background var(--fast) var(--ease); }
+.d365-go .ic { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
+.env:hover .d365-go { background: var(--d365-blue-hover); }
+.env:hover .d365-go .ic { transform: translateX(2px); }
+@container (max-width: 300px) { .d365-body { grid-template-columns: minmax(0, 1fr); } .env p, .d365-go { grid-column: 1; } }
 @media (max-width: 980px) { .env-wrap { grid-template-columns: minmax(0, 1fr); } }
 
 .card { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
@@ -887,11 +899,14 @@ button { cursor: pointer; }
         <p>You have the steps. Open D365 and complete the task, with the procedure guide open beside it.</p>
       </div>
       <a class="env" data-link="productionEnvironment">
-        <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
-        <span><b>D365 Production</b><span class="code">Live system</span><span class="sr"> (opens in a new tab)</span></span>
-        <svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
-        <p>Where your day-to-day work happens.</p>
-        <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><span class="sr">Warning: </span>Every transaction you enter here is real.</span></p>
+        <span class="d365-bar" aria-hidden="true"><svg class="waffle" viewBox="0 0 16 16"><path d="M1 1h3v3H1zM6.5 1h3v3h-3zM12 1h3v3h-3zM1 6.5h3v3H1zM6.5 6.5h3v3h-3zM12 6.5h3v3h-3zM1 12h3v3H1zM6.5 12h3v3h-3zM12 12h3v3h-3z"/></svg><span>Dynamics 365</span><span class="d365-app">Finance and Operations</span></span>
+        <span class="d365-body">
+          <svg class="d365-logo" viewBox="0 0 96 96" aria-hidden="true"><use href="#logo-d365"/></svg>
+          <span><b>D365 Production</b><span class="code">Live system</span><span class="sr"> (opens in a new tab)</span></span>
+          <p>Where your day-to-day work happens.</p>
+          <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><span class="sr">Warning: </span>Every transaction you enter here is real.</span></p>
+          <span class="d365-go" aria-hidden="true">Open D365 Production<svg class="ic"><use href="#i-arrow"/></svg></span>
+        </span>
       </a>
     </div>
   </section>
@@ -1462,9 +1477,21 @@ button { cursor: pointer; }
   function renderTabs() {
     const counts = { all: 0 };
     GUIDES.forEach((g) => { if (matches(g, false)) { counts.all++; counts[g.area] = (counts[g.area] || 0) + 1; } });
-    const tabs = [["all", "All", "All"], ...Object.entries(AREAS).map(([k, a]) => [k, a.name, a.code])];
-    $("#areaTabs").innerHTML = tabs.map(([k, label, short]) => `
-      <button class="tab" type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${lib.area === k}" tabindex="${lib.area === k ? 0 : -1}" aria-controls="libList" aria-label="${esc(label)}, ${counts[k] || 0}"><span class="tl">${esc(label)}</span><span class="ts">${esc(short)}</span> <span class="ct">${counts[k] || 0}</span></button>`).join("");
+    const bar = $("#areaTabs");
+    if (!bar.children.length) {
+      // An area whose label is its name (Procurement, RCTI, Tax) has no code to show, as on the area cards
+      const tabs = [["all", "All", "All"], ...Object.entries(AREAS).map(([k, a]) => [k, a.label === a.name ? a.name : a.code, a.code])];
+      bar.innerHTML = tabs.map(([k, label, short]) => `
+      <button class="tab" type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="libList"${k === "all" ? "" : ` title="${esc(AREAS[k].label)}"`}><span class="tl">${esc(label)}</span><span class="ts">${esc(short)}</span> <span class="ct"></span></button>`).join("");
+    }
+    // Update the buttons in place, so a clicked tab keeps its focus without a keyboard focus ring
+    $$("[data-tab]", bar).forEach((b) => {
+      const k = b.dataset.tab, count = counts[k] || 0;
+      b.setAttribute("aria-selected", lib.area === k);
+      b.tabIndex = lib.area === k ? 0 : -1;
+      b.setAttribute("aria-label", `${k === "all" ? "All" : AREAS[k].label}, ${count}`);
+      b.querySelector(".ct").textContent = count;
+    });
     fitTabs();
   }
 
