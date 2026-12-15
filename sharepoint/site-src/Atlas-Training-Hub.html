@@ -52,6 +52,7 @@
 .trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--sky); color: var(--ink-900); }
 .js .trn-spine { animation: trn-rise 620ms var(--ease-out) both; animation-delay: calc(var(--i) * 18ms + 120ms); }
 @keyframes trn-rise { from { opacity: 0; transform: translateY(18px); } }
+@media (max-width: 759px) { .trn-rows { flex-wrap: nowrap; padding-bottom: 10px; } .trn-set { flex: none; } }
 @media (max-width: 599px) { .trn-spine { --w: 18px; } .trn-books { gap: 2px; } .trn-rows { gap: 20px 14px; } .trn-shelf { padding: 14px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .js .trn-spine { animation: none; } .trn-spine { transition: none; } }
 
@@ -73,7 +74,7 @@
 /* ---------- The library ---------- */
 .trn-lib-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
 .trn-lib-bar > * { min-width: 0; }
-@media (min-width: 900px) { .trn-lib-bar { grid-template-columns: minmax(0, 1fr) 340px; align-items: end; } }
+@media (min-width: 1100px) { .trn-lib-bar { grid-template-columns: minmax(0, 1fr) 320px; align-items: end; } }
 .trn-lib-bar .tabs { border-bottom: 0; }
 .trn-tabs-wrap { border-bottom: 1px solid var(--line); }
 .tab .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
@@ -265,6 +266,7 @@
       <div role="tabpanel" aria-labelledby="trnTabsLabel" id="trnPanel">
         <span class="sr" id="trnTabsLabel">Procedure guides</span>
         <div class="trn-results" id="trnResults"></div>
+        <div class="trn-more-row" id="trnMoreRow" hidden><button class="btn ghost" type="button" id="trnMore"></button></div>
         <div class="empty" id="trnEmpty" hidden>
           <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
           <b id="trnEmptyT">No guide matches that search</b>
@@ -480,7 +482,8 @@
     </a>`).join("");
 
   /* ---------- The library: tabs, search and results ---------- */
-  const state = { area: "all", q: "" };
+  const state = { area: "all", q: "", all: false };
+  const LIMIT = 12;
   const tabsEl = $("#trnTabs");
   tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, D.areas[k].name, guidesIn(k).length]))
     .map(([k, label, c], i) => `<button class="tab" role="tab" type="button" data-area="${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(label)}<span class="count">${c}</span></button>`).join("");
@@ -509,7 +512,10 @@
   const results = $("#trnResults"), empty = $("#trnEmpty"), count = $("#trnCount"), clear = $("#trnClear");
   function render() {
     const list = matches();
-    results.innerHTML = list.map(card).join("");
+    const capped = !state.all && !state.q.trim() && state.area === "all" && list.length > LIMIT;
+    results.innerHTML = (capped ? list.slice(0, LIMIT) : list).map(card).join("");
+    $("#trnMoreRow").hidden = !capped;
+    if (capped) $("#trnMore").innerHTML = `Show all ${list.length} guides${icon("i-chev-d")}`;
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
     const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;
@@ -542,6 +548,7 @@
   $("#trnHeroForm").addEventListener("submit", (e) => { e.preventDefault(); toLibrary(); });
   $("#trnLibForm").addEventListener("submit", (e) => e.preventDefault());
   $$(".trn-hchip").forEach((b) => b.addEventListener("click", () => { setQuery(b.dataset.q); toLibrary(); }));
+  $("#trnMore").addEventListener("click", () => { state.all = true; render(); const c = results.children[LIMIT]; if (c) c.focus(); });
   clear.addEventListener("click", () => { setQuery(""); libQ.focus(); });
   $("#trnEmptySearch").addEventListener("click", () => Atlas.openSearch(state.q));
   function selectArea(k, scroll) {

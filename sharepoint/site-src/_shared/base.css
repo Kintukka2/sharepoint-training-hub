@@ -215,7 +215,7 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 
 /* ---------- Search field ---------- */
 .field { position: relative; display: flex; align-items: center; }
-.field .ic { position: absolute; left: 14px; color: var(--ink-500); pointer-events: none; }
+.field > .ic { position: absolute; left: 14px; color: var(--ink-500); pointer-events: none; }
 .field input { width: 100%; min-height: 48px; padding: 12px 14px 12px 44px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--white); color: var(--text-strong); font-size: 16px; transition: border-color var(--fast) var(--ease); }
 .field input::placeholder { color: var(--ink-500); }
 .field input:hover { border-color: var(--ink-700); }
@@ -442,3 +442,4 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .ask-strip h2 { font-size: 1.25rem; }
 .ask-strip p { color: var(--muted); margin-top: 4px; }
 .ask-strip .row { justify-content: flex-start; }
+.eyebrow .live-dot { margin-right: 4px; }

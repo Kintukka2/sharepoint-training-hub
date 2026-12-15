@@ -231,7 +231,7 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 
 /* ---------- Search field ---------- */
 .field { position: relative; display: flex; align-items: center; }
-.field .ic { position: absolute; left: 14px; color: var(--ink-500); pointer-events: none; }
+.field > .ic { position: absolute; left: 14px; color: var(--ink-500); pointer-events: none; }
 .field input { width: 100%; min-height: 48px; padding: 12px 14px 12px 44px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--white); color: var(--text-strong); font-size: 16px; transition: border-color var(--fast) var(--ease); }
 .field input::placeholder { color: var(--ink-500); }
 .field input:hover { border-color: var(--ink-700); }
@@ -458,6 +458,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .ask-strip h2 { font-size: 1.25rem; }
 .ask-strip p { color: var(--muted); margin-top: 4px; }
 .ask-strip .row { justify-content: flex-start; }
+.eyebrow .live-dot { margin-right: 4px; }
 
 
 /* =====================================================================
@@ -503,6 +504,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--sky); color: var(--ink-900); }
 .js .trn-spine { animation: trn-rise 620ms var(--ease-out) both; animation-delay: calc(var(--i) * 18ms + 120ms); }
 @keyframes trn-rise { from { opacity: 0; transform: translateY(18px); } }
+@media (max-width: 759px) { .trn-rows { flex-wrap: nowrap; padding-bottom: 10px; } .trn-set { flex: none; } }
 @media (max-width: 599px) { .trn-spine { --w: 18px; } .trn-books { gap: 2px; } .trn-rows { gap: 20px 14px; } .trn-shelf { padding: 14px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .js .trn-spine { animation: none; } .trn-spine { transition: none; } }
 
@@ -524,7 +526,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 /* ---------- The library ---------- */
 .trn-lib-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
 .trn-lib-bar > * { min-width: 0; }
-@media (min-width: 900px) { .trn-lib-bar { grid-template-columns: minmax(0, 1fr) 340px; align-items: end; } }
+@media (min-width: 1100px) { .trn-lib-bar { grid-template-columns: minmax(0, 1fr) 320px; align-items: end; } }
 .trn-lib-bar .tabs { border-bottom: 0; }
 .trn-tabs-wrap { border-bottom: 1px solid var(--line); }
 .tab .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
@@ -837,6 +839,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <div role="tabpanel" aria-labelledby="trnTabsLabel" id="trnPanel">
         <span class="sr" id="trnTabsLabel">Procedure guides</span>
         <div class="trn-results" id="trnResults"></div>
+        <div class="trn-more-row" id="trnMoreRow" hidden><button class="btn ghost" type="button" id="trnMore"></button></div>
         <div class="empty" id="trnEmpty" hidden>
           <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
           <b id="trnEmptyT">No guide matches that search</b>
@@ -1366,7 +1369,7 @@ window.Atlas = (function () {
     if (el.closest("[data-nobind]")) return;
     const texts = [];
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(".sr, kbd, .tag, .pg-pill, .badge, svg")) texts.push(walk.currentNode);
+    while (walk.nextNode()) if (/\S/.test(walk.currentNode.nodeValue) && !walk.currentNode.parentElement.closest(".sr, kbd, .tag, .pg-pill, .badge, svg")) texts.push(walk.currentNode);
     let word = false;
     for (let i = texts.length - 1; i >= 0; i--) {
       const t = texts[i].nodeValue;
@@ -1701,7 +1704,8 @@ window.Atlas = (function () {
     </a>`).join("");
 
   /* ---------- The library: tabs, search and results ---------- */
-  const state = { area: "all", q: "" };
+  const state = { area: "all", q: "", all: false };
+  const LIMIT = 12;
   const tabsEl = $("#trnTabs");
   tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, D.areas[k].name, guidesIn(k).length]))
     .map(([k, label, c], i) => `<button class="tab" role="tab" type="button" data-area="${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(label)}<span class="count">${c}</span></button>`).join("");
@@ -1730,7 +1734,10 @@ window.Atlas = (function () {
   const results = $("#trnResults"), empty = $("#trnEmpty"), count = $("#trnCount"), clear = $("#trnClear");
   function render() {
     const list = matches();
-    results.innerHTML = list.map(card).join("");
+    const capped = !state.all && !state.q.trim() && state.area === "all" && list.length > LIMIT;
+    results.innerHTML = (capped ? list.slice(0, LIMIT) : list).map(card).join("");
+    $("#trnMoreRow").hidden = !capped;
+    if (capped) $("#trnMore").innerHTML = `Show all ${list.length} guides${icon("i-chev-d")}`;
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
     const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;
@@ -1763,6 +1770,7 @@ window.Atlas = (function () {
   $("#trnHeroForm").addEventListener("submit", (e) => { e.preventDefault(); toLibrary(); });
   $("#trnLibForm").addEventListener("submit", (e) => e.preventDefault());
   $$(".trn-hchip").forEach((b) => b.addEventListener("click", () => { setQuery(b.dataset.q); toLibrary(); }));
+  $("#trnMore").addEventListener("click", () => { state.all = true; render(); const c = results.children[LIMIT]; if (c) c.focus(); });
   clear.addEventListener("click", () => { setQuery(""); libQ.focus(); });
   $("#trnEmptySearch").addEventListener("click", () => Atlas.openSearch(state.q));
   function selectArea(k, scroll) {

@@ -72,7 +72,7 @@ window.Atlas = (function () {
     if (el.closest("[data-nobind]")) return;
     const texts = [];
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(".sr, kbd, .tag, .pg-pill, .badge, svg")) texts.push(walk.currentNode);
+    while (walk.nextNode()) if (/\S/.test(walk.currentNode.nodeValue) && !walk.currentNode.parentElement.closest(".sr, kbd, .tag, .pg-pill, .badge, svg")) texts.push(walk.currentNode);
     let word = false;
     for (let i = texts.length - 1; i >= 0; i--) {
       const t = texts[i].nodeValue;
