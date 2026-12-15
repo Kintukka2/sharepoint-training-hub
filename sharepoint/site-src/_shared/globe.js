@@ -758,7 +758,7 @@
         }
       }
 
-      // the hub: WiseTech Global, Sydney
+      // the hub: WiseTech Global (Sydney)
       this.project(hubV, p);
       if (p[2] > 0) {
         const depthA = clamp(p[2] * 2.2, 0, 1);
