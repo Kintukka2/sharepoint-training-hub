@@ -173,11 +173,17 @@ Phase 1 ships with native web parts plus PnP Modern Search. It delivers everythi
 
 | Limit | Effect on the homepage |
 | --- | --- |
-| No data calls or APIs, no browser storage | No personal content: the greeting by name, resume card, path progress and Action required are removed |
+| No data calls or APIs; browser storage documented as unavailable | No personal content: the greeting by name, resume card, path progress and Action required are removed. Storage is used only as an optional extra (below) |
 | Content lives in the file | The library list, learning paths, sessions and change notices are data inside the page; refresh them from the library export, or move sessions and change notices to native Events and News pages |
 | Forms cannot submit | Search runs on Enter and the button; suggestions go to a Microsoft Forms link |
 | No comments, likes, news promotion, scheduling or co-authoring | Feedback goes through the suggestion form |
 | Uploaded HTML does not take the site theme | The page carries the WiseTech Global design itself |
+
+**Browser storage as an optional extra.** A page may try to save small, unimportant state in the browser, such as bookmarks or checklist ticks, but it must work fully without it. Every read and write sits in a try/catch, and the page tells people their changes last only until they leave only when storage turns out to be blocked. The Training Hub bookmarks already work this way (`sharepoint/src/training-hub.html`). The first upload shows whether SharePoint's frame allows storage at all. Either way:
+
+- Saved state lives in one browser on one device: it doesn't follow a person between devices and is lost when browser data is cleared.
+- Anything that has to be tracked per person, such as course completion, belongs in the learning platform, which records it and reports to managers. The hub links to it.
+- The Start here checklist for new starters is split by stage (Day 1, Week 1, Month 1), and each item says how to tell it's done (for example, "You're set up when D365 Production opens for you"), so people can see where they're up to without saved ticks.
 
 PnP Modern Search and SPFx remain the route for a live, personalized library later (phase 2).
 

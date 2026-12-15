@@ -15,4 +15,4 @@ SharePoint HTML pages for WiseTech Global's Atlas Program (Dynamics 365 training
 
 ## SharePoint HTML page limits
 
-The page runs in a sandboxed frame: inline script only, no fetch or APIs, no browser storage, no form submission, 10 MB at most. Links inside the site open with `CONFIG.linkTarget`; links outside it open in a new tab.
+The page runs in a sandboxed frame: inline script only, no fetch or APIs, no form submission, 10 MB at most. Browser storage only as an optional extra: Microsoft documents it as unavailable, so wrap every read and write in try/catch, make the page work fully without it, never store anything important there, and tell people their changes won't be kept only when storage turns out to be blocked (the bookmarks in `training-hub.html` show the pattern). Links inside the site open with `CONFIG.linkTarget`; links outside it open in a new tab.

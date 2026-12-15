@@ -116,6 +116,6 @@ All milestones, dates and role-card text are sample content.
 
 ## What SharePoint HTML pages allow
 
-SharePoint renders the page in a sandboxed frame under its own header and navigation. Scripts must be inside the file, the page cannot fetch data or call APIs, browser storage is unavailable, forms cannot submit, and the HTML file can be up to 10 MB. Comments, likes, news promotion, scheduling, co-authoring and page templates are not available. Source: [Create, upload, edit, and publish HTML pages in SharePoint](https://support.microsoft.com/en-us/sharepoint/create-edit-publish-html-pages).
+SharePoint renders the page in a sandboxed frame under its own header and navigation. Scripts must be inside the file, the page cannot fetch data or call APIs, browser storage is documented as unavailable (pages use it only as an optional extra, see `CLAUDE.md`), forms cannot submit, and the HTML file can be up to 10 MB. Comments, likes, news promotion, scheduling, co-authoring and page templates are not available. Source: [Create, upload, edit, and publish HTML pages in SharePoint](https://support.microsoft.com/en-us/sharepoint/create-edit-publish-html-pages).
 
 So the page holds no personal content (no greeting by name, resume card, progress or "action required"), and the guide list is data inside the file: update `PGS` when guides are added or renamed.
