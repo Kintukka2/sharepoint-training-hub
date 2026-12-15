@@ -489,8 +489,8 @@
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
-    [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"],
-    [D.d365Users, "D365 users", "i-people"]
+    [D.d365Users, "D365 users", "i-people"],
+    [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
   $("#homeStats").innerHTML = stats.map(([n, l, ic], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span></li>`).join("");
 
