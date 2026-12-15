@@ -61,15 +61,28 @@
 
 /* ---------- Stats ---------- */
 .home-stats { border-bottom: 1px solid var(--line); }
-.home-stats ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 900px) { .home-stats ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.home-stats li { padding: clamp(20px, 3vw, 32px) clamp(12px, 2vw, 24px); border-left: 1px solid var(--line); }
-.home-stats li:nth-child(odd) { border-left: 0; }
-@media (max-width: 899px) { .home-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); } }
-@media (min-width: 900px) { .home-stats li:nth-child(odd) { border-left: 1px solid var(--line); } .home-stats li:first-child { border-left: 0; } }
-.home-stats .stat-l { display: flex; align-items: center; gap: 8px; }
+/* Stats: one row each on phones, two columns up to 1100px, four above. Labels stay on one line. */
+.home-stats ul { display: grid; grid-template-columns: minmax(0, 1fr); }
+.home-stats li { padding: 16px 4px; border-top: 1px solid var(--line); }
+.home-stats li:first-child { border-top: 0; }
+.home-stats .stat { display: flex; align-items: baseline; gap: 16px; }
+.home-stats .stat-n { min-width: 3.2ch; font-size: 2.25rem; }
+.home-stats .stat-l { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .home-stats .stat-l .ic { width: 16px; height: 16px; color: var(--cobalt); }
-@media (max-width: 419px) { .home-stats .stat-l .ic { display: none; } .home-stats li { padding-inline: 12px; } }
+@media (min-width: 480px) {
+  .home-stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-stats li { padding: clamp(20px, 3vw, 32px) clamp(12px, 2vw, 24px); border-left: 1px solid var(--line); }
+  .home-stats li:nth-child(odd) { border-left: 0; }
+  .home-stats li:nth-child(2) { border-top: 0; }
+  .home-stats .stat { display: grid; gap: 4px; }
+  .home-stats .stat-n { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
+}
+@media (min-width: 1100px) {
+  .home-stats ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-stats li { border-top: 0; }
+  .home-stats li:nth-child(odd) { border-left: 1px solid var(--line); }
+  .home-stats li:first-child { border-left: 0; }
+}
 
 /* ---------- Three doors ---------- */
 .home-doors { display: grid; gap: 16px; }
@@ -476,8 +489,8 @@
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
-    [D.pgs.length, "Procedure guides", "i-book"],
-    [Object.keys(D.areas).length, "Business areas", "i-layers"]
+    [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"],
+    [D.d365Users, "D365 users", "i-people"]
   ];
   $("#homeStats").innerHTML = stats.map(([n, l, ic], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span></li>`).join("");
 
