@@ -443,11 +443,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .foot-col ul { display: grid; gap: 4px; }
 .foot-col a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--white); font-size: 15px; }
 .foot-col a .ic { width: 14px; height: 14px; color: rgba(255, 255, 255, 0.5); }
-.sheet-index { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+.sheet-index { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 24px; }
 .sheet-index ol { display: grid; grid-template-columns: repeat(6, 18px); gap: 4px; }
 .sheet-index li { height: 18px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.28); }
 .sheet-index li.is-here { background: var(--accent); border-color: var(--accent); }
-.sheet-index span { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+.sheet-index span { white-space: nowrap; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
 .foot-base { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 20px; border-top: 1px solid var(--on-dark-line); font-size: 14px; color: rgba(255, 255, 255, 0.72); }
 .foot-base .logo { width: 132px; height: 22px; color: var(--white); fill: currentColor; }
 .foot-base .reviewed { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -466,7 +466,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
    ===================================================================== */
 
 /* ---------- Hero ---------- */
-.trn-hero .hero-grid { align-items: end; }
+.trn-hero .hero-grid { align-items: center; }
+.trn-enter .ic { position: static; }
 .trn-search { position: relative; max-width: 560px; }
 .trn-search .field input { min-height: 56px; padding-right: 92px; font-size: 17px; border-color: var(--white); }
 .trn-search .field .ic { width: 22px; height: 22px; }
@@ -484,10 +485,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .trn-shelf-head .eyebrow { color: var(--sky); }
 .trn-shelf-head small { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--on-dark-muted); white-space: nowrap; }
-.trn-rows { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 18px; padding: 22px 4px 0; overflow-x: auto; scrollbar-width: thin; }
+.trn-rows { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 14px; padding: 22px 4px 0; overflow-x: auto; scrollbar-width: thin; }
 .trn-set { display: grid; justify-items: start; gap: 8px; }
 .trn-books { display: flex; align-items: flex-end; gap: 3px; padding: 0 4px; border-bottom: 3px solid #4a5a78; }
-.trn-spine { --w: 22px; position: relative; display: flex; justify-content: center; align-items: flex-end; width: var(--w); height: var(--h, 120px); padding-bottom: 8px; border-radius: 3px 3px 1px 1px; background: var(--bg); color: var(--fg); text-decoration: none; transition: transform var(--norm) var(--spring), filter var(--fast) var(--ease); }
+.trn-spine { --w: 21px; position: relative; display: flex; justify-content: center; align-items: flex-end; width: var(--w); height: var(--h, 120px); padding-bottom: 8px; border-radius: 3px 3px 1px 1px; background: var(--bg); color: var(--fg); text-decoration: none; transition: transform var(--norm) var(--spring), filter var(--fast) var(--ease); }
 .trn-spine::before { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.5; }
 .trn-spine::after { content: ""; position: absolute; left: 3px; right: 3px; top: 15px; height: 1px; background: currentColor; opacity: 0.35; }
 .trn-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px/1 var(--font-mono); letter-spacing: 0.08em; white-space: nowrap; }
@@ -506,19 +507,23 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 @media (prefers-reduced-motion: reduce) { .js .trn-spine { animation: none; } .trn-spine { transition: none; } }
 
 /* ---------- Collections ---------- */
-.trn-cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.trn-cols { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .trn-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trn-cols > :first-child { grid-column: span 2; } }
+@media (min-width: 960px) { .trn-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.trn-cols > :first-child .stat-n { font-size: 3.25rem; }
 .trn-col { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
 .trn-col-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .trn-col .stat-n { font-size: 2.5rem; }
 .trn-col h3 { font-size: 1.0625rem; }
 .trn-col p { margin-top: 4px !important; }
 .trn-col .trn-col-l { margin-top: auto; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.trn-tip { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
-.trn-tip p { flex: 1; color: var(--ink-700); }
+.trn-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
+.trn-tip p { flex: 1 1 240px; color: var(--ink-700); }
 .trn-tip b { color: var(--text-strong); }
 
 /* ---------- The library ---------- */
-.trn-lib-bar { display: grid; gap: 14px; margin-bottom: 18px; }
+.trn-lib-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
+.trn-lib-bar > * { min-width: 0; }
 @media (min-width: 900px) { .trn-lib-bar { grid-template-columns: minmax(0, 1fr) 340px; align-items: end; } }
 .trn-lib-bar .tabs { border-bottom: 0; }
 .trn-tabs-wrap { border-bottom: 1px solid var(--line); }
@@ -527,7 +532,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-status p { color: var(--muted); font-size: 15px; }
 .trn-status b { color: var(--text-strong); }
 .trn-results { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
-.trn-pg { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px 18px 14px; overflow: hidden; }
+.trn-pg { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px 18px 14px; overflow: hidden; }
 .trn-pg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pill); }
 .trn-pg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .trn-pg-n { display: flex; align-items: baseline; gap: 4px; font: 500 2rem/1 var(--font-mono); letter-spacing: -0.03em; color: var(--text-strong); }
@@ -554,6 +559,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-people { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .trn-people .avatar-stack .avatar { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
 .trn-people small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.trn-people small span { display: block; white-space: nowrap; }
 .trn-see { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; font-weight: 700; font-size: 14px; color: var(--ink-900); white-space: nowrap; transition: border-color var(--fast) var(--ease); }
 .trn-see:hover { border-color: var(--ink-700); }
 .trn-area:target { border-color: var(--accent-strong); }
@@ -974,7 +980,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   </section>
 
   <!-- ===================== ASK STRIP ===================== -->
-  <section class="section tight" aria-labelledby="askTitle">
+  <section class="section tight" style="padding-top:0" aria-labelledby="askTitle">
     <div class="wrap">
       <div class="ask-strip">
         <span class="tile lg tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
@@ -1671,8 +1677,7 @@ window.Atlas = (function () {
     const a = D.areas[k];
     const books = guidesIn(k).map((g) => {
       const h = 96 + ((+g.num * 53) % 52) + Math.min(g.title.length, 40) * 0.4;
-      const w = g.title.length > 30 ? "--w:26px;" : "";
-      return `<a class="trn-spine" data-pg="${g.num}" data-num="${g.num}" style="--bg:${a.pill[0]};--fg:${a.pill[1]};--h:${Math.round(h)}px;--i:${n++};${w}" aria-label="PG ${g.num} ${esc(g.title)}, ${esc(a.name)}"><span aria-hidden="true">${g.num}</span></a>`;
+      return `<a class="trn-spine" data-pg="${g.num}" data-num="${g.num}" style="--bg:${a.pill[0]};--fg:${a.pill[1]};--h:${Math.round(h)}px;--i:${n++}" aria-label="PG ${g.num} ${esc(g.title)}, ${esc(a.name)}"><span aria-hidden="true">${g.num}</span></a>`;
     }).join("");
     return `<div class="trn-set"><div class="trn-books">${books}</div><span class="trn-set-label" aria-hidden="true">${esc(a.code)}</span></div>`;
   }).join("");
@@ -1775,7 +1780,7 @@ window.Atlas = (function () {
       <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(a.name)}</h3><small>${esc(a.code)} · ${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
       <p>${esc(a.blurb)}</p>
       <div class="trn-area-foot">
-        <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${esc(a.bpo.join(" and "))}</small></div>
+        <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map((p) => `<span>${esc(p)}</span>`).join("")}</small></div>
         <button class="trn-see" type="button" data-see="${k}">See guides${icon("i-arrow", "ic sm")}</button>
       </div>
     </article>`;
@@ -1796,7 +1801,7 @@ window.Atlas = (function () {
       <span class="tile sm">${icon(p.icon)}</span>
       <div><q>${esc(p.t)}</q><small>Example · ${esc(D.areas[p.area].name)}</small></div>
       <button class="trn-copy" type="button" data-copy="${i}" aria-label="Copy prompt: ${esc(p.t)}">${icon("i-file-text")}<span>Copy</span></button>
-    </li>`).join("");
+    </li>`).join("").replace(/>\s+</g, "><");
   function copyText(text) {
     try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text)); } catch (e) { /* fall through */ }
     return Promise.resolve(fallbackCopy(text));

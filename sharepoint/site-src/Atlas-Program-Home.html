@@ -26,12 +26,15 @@
 .home-search kbd { display: none; }
 @media (min-width: 600px) { .home-search kbd { display: inline-flex; } }
 .home-search .btn { flex: none; }
+@media (max-width: 479px) { .home-search .btn { display: none; } .home-search { padding-right: 12px; } }
+.hero .eyebrow .live-dot, .home-live .eyebrow .live-dot { margin-right: 4px; }
 .home-popular { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px !important; }
 .home-popular > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
 .home-popular .chip { background: transparent; border-color: var(--on-dark-line-2); color: var(--white); }
 .home-popular .chip:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
 
 .home-globe { position: relative; width: 100%; max-width: 600px; margin-inline: auto; }
+@media (max-width: 959px) { .home-globe { max-width: 520px; } .home-globe-stage { aspect-ratio: 1 / 0.86; } }
 .home-globe-stage { position: relative; aspect-ratio: 1 / 0.92; }
 .home-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; border-radius: var(--radius); }
 .home-globe canvas:focus { outline: none; }
@@ -46,8 +49,8 @@
 .home-replay { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); font-size: 14px; font-weight: 500; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .home-replay:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
 .home-replay .ic { width: 16px; height: 16px; }
-.home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
-.home-cc { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); color: var(--on-dark-muted); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--norm) var(--ease); }
+.home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+.home-cc { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); color: var(--on-dark-muted); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--norm) var(--ease); }
 .home-cc:hover, .home-cc.is-focus { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.05); }
 .home-cc .code { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px dashed var(--on-dark-line-2); font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); transition: background var(--norm) var(--ease), color var(--norm) var(--ease), border-color var(--norm) var(--ease); }
 .home-cc b { display: block; font-size: 14px; font-weight: 500; color: inherit; }
@@ -66,10 +69,11 @@
 @media (min-width: 900px) { .home-stats li:nth-child(odd) { border-left: 1px solid var(--line); } .home-stats li:first-child { border-left: 0; } }
 .home-stats .stat-l { display: flex; align-items: center; gap: 8px; }
 .home-stats .stat-l .ic { width: 16px; height: 16px; color: var(--cobalt); }
+@media (max-width: 419px) { .home-stats .stat-l .ic { display: none; } .home-stats li { padding-inline: 12px; } }
 
 /* ---------- Three doors ---------- */
 .home-doors { display: grid; gap: 16px; }
-@media (min-width: 900px) { .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1100px) { .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 .home-door { --door: var(--sky); position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; min-height: 260px; padding: clamp(22px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--text); text-decoration: none; overflow: hidden; isolation: isolate; transition: border-color var(--fast) var(--ease); }
 .home-door::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--door); transform: translateY(101%); transition: transform var(--slow) var(--ease-out); }
 .home-door:hover { text-decoration: none; border-color: var(--ink-900); }
@@ -89,6 +93,7 @@
 .home-door.mint { --door: var(--mint); }
 .home-door.sky { --door: var(--sky); }
 .home-door.peach { --door: var(--peach); }
+@media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-door::before { transition: none; } }
 
 /* ---------- What's new ---------- */
@@ -119,6 +124,7 @@
 .home-country small { display: block; color: var(--muted); font-size: 14px; }
 .home-country .when { font: 500 13px/1.3 var(--font-mono); color: var(--ink-700); text-align: right; white-space: nowrap; }
 .home-country .when .tag { margin-top: 2px; }
+@media (max-width: 599px) { .home-country { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; } .home-country .when { grid-column: 2; text-align: left; } }
 .home-next { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius); background: var(--midnight); color: var(--on-dark); position: relative; overflow: hidden; isolation: isolate; }
 .home-next .eyebrow { color: var(--accent); }
 .home-next h3 { color: var(--white); font-size: 1.375rem; }
@@ -159,7 +165,8 @@
 .home-chat-foot { padding: 12px 16px; border-top: 1px solid var(--on-dark-line); font-size: 13px; color: var(--on-dark-muted); }
 
 /* ---------- Business process owners ---------- */
-.home-owners { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.home-owners { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.home-owners > li { display: grid; }
 .home-owner { display: flex; align-items: center; gap: 14px; padding: 14px; }
 .home-owner .avatar { width: 56px; height: 56px; }
 .home-owner b { display: block; color: var(--text-strong); }
@@ -248,18 +255,18 @@
       <div class="home-doors">
         <a class="home-door mint" data-link="support" data-reveal style="--i:0">
           <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="home-door-no">Sheet 04 · Support</span></div>
-          <div><h3>Something’s broken in D365</h3><p>Ask AVA, check the FAQs or submit a support request, and find out who to ask.</p></div>
-          <span class="home-door-go">Get unstuck<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <div><h3>D365 not working?</h3><p>Ask AVA, check the FAQs or submit a support request, and find out who to ask.</p></div>
+          <span class="home-door-go"><span>Get unstuck</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
         <a class="home-door sky" data-link="training" data-reveal style="--i:1">
           <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="home-door-no">Sheet 03 · Training</span></div>
           <div><h3>Find a guide</h3><p>Every procedure guide by business area, plus quick reference guides, recordings and templates.</p></div>
-          <span class="home-door-go">Open the library<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="home-door-go"><span>Open the library</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
         <a class="home-door peach" data-link="start" data-reveal style="--i:2">
           <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Sheet 02 · Start here</span></div>
           <div><h3>I’m new here</h3><p>Your first weeks with D365, one small step at a time, with nothing you don’t need yet.</p></div>
-          <span class="home-door-go">Take the first step<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="home-door-go"><span>Take the first step</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </div>
@@ -514,10 +521,10 @@
   ];
   const chat = $("#homeChat");
   const bubble = ([who, text, cite]) => `<div class="home-msg ${who}">${who === "ava" ? `<span class="tile tone-violet">${icon("i-ava")}</span>` : ""}<div class="home-bubble">${esc(text)}${cite ? `<br><span class="cite">${icon("i-book", "ic sm")}${esc(cite)}</span>` : ""}</div></div>`;
-  if (Atlas.reduced) {
-    chat.innerHTML = SCRIPT[0].map(bubble).join("");
-  } else {
-    let k = 0, timer = null, inView = false;
+  // The first exchange is there from the start, so the window is never empty; the rest play in turn
+  chat.innerHTML = SCRIPT[0].map(bubble).join("");
+  if (!Atlas.reduced) {
+    let k = 1, timer = null, inView = false;
     const wait = (ms) => new Promise((r) => (timer = setTimeout(r, ms)));
     const trim = () => { while (chat.children.length > 6) chat.firstElementChild.remove(); };
     async function run() {
@@ -555,7 +562,7 @@
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", violet: "var(--violet)", ink: "var(--sky-100)" };
-  const layout = { training: "wide", support: "", start: "", news: "", about: "wide" };
+  const layout = { training: "wide", support: "", start: "", news: "", about: "" };
   const order = ["training", "support", "start", "news", "about"];
   $("#homeBento").innerHTML = order.map((key, i) => {
     const p = D.pages.find((x) => x.key === key);
