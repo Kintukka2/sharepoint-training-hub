@@ -1,0 +1,10 @@
+{
+  "_about": "Retired pages that keep their URL as a pointer to their new home, so bookmarks and links in old emails keep working. tools/build.py writes sharepoint/site/<file>.html for each. Upload each over its old page, using the rename-then-upload steps in docs/site/PUBLISHING.md.",
+  "pages": [
+    { "file": "Frequently-Asked-Questions", "old": "Frequently Asked Questions", "to": "support", "hash": "faqs", "why": "The FAQs now live in the Atlas Support Hub, searchable and grouped by topic." },
+    { "file": "Communication-News", "old": "News Blog", "to": "news", "why": "Every Atlas update is now in one timeline on Atlas News, with filters for outages, process changes and go-lives." },
+    { "file": "Communication-Archive", "old": "Archived News", "to": "news", "hash": "archive", "why": "Older updates, including the UK pilot posts, are in the archive on Atlas News." },
+    { "file": "Business-Process-Owners", "old": "Business Process Owners", "to": "about", "hash": "people", "why": "The business process owners are listed on About Atlas, with the areas they own." },
+    { "file": "Project-Atlas", "old": "Project Atlas", "to": "about", "why": "The program's story, milestones and people are on About Atlas." }
+  ]
+}

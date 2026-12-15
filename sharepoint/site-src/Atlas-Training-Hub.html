@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Training Hub</title>
+<meta name="description" content="Every D365 procedure guide, quick reference guide, recording and template at WiseTech Global, on one shelf. Search by task, guide number or owner.">
+<!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
+<style>
+/* @include _shared/base.css */
+
+/* =====================================================================
+   SHEET 03 · ATLAS TRAINING HUB: the library (accent Sky)
+   Signature: the shelf, every procedure guide as a book spine.
+   ===================================================================== */
+
+/* ---------- Hero ---------- */
+.trn-hero .hero-grid { align-items: center; }
+.trn-enter .ic { position: static; }
+.trn-search { position: relative; max-width: 560px; }
+.trn-search .field input { min-height: 56px; padding-right: 92px; font-size: 17px; border-color: var(--white); }
+.trn-search .field .ic { width: 22px; height: 22px; }
+.trn-search .trn-enter { position: absolute; right: 10px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 7px; background: var(--ink-100); color: var(--ink-700); font: 500 12px/1 var(--font-mono); }
+.trn-pop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.trn-pop > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
+.trn-hchip { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 999px; color: var(--white); font-size: 14px; white-space: nowrap; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.trn-hchip:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
+.trn-hchip b { font: 500 13px/1 var(--font-mono); color: var(--sky); margin-right: 6px; }
+.trn-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 6px; font: 500 13px/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--on-dark-muted); }
+.trn-facts b { color: var(--white); font-weight: 500; }
+
+/* ---------- The shelf ---------- */
+.trn-shelf { position: relative; padding: 18px 18px 14px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(20, 30, 48, 0.72); }
+.trn-shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.trn-shelf-head .eyebrow { color: var(--sky); }
+.trn-shelf-head small { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--on-dark-muted); white-space: nowrap; }
+.trn-rows { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 14px; padding: 22px 4px 0; overflow-x: auto; scrollbar-width: thin; }
+.trn-set { display: grid; justify-items: start; gap: 8px; }
+.trn-books { display: flex; align-items: flex-end; gap: 3px; padding: 0 4px; border-bottom: 3px solid #4a5a78; }
+.trn-spine { --w: 21px; position: relative; display: flex; justify-content: center; align-items: flex-end; width: var(--w); height: var(--h, 120px); padding-bottom: 8px; border-radius: 3px 3px 1px 1px; background: var(--bg); color: var(--fg); text-decoration: none; transition: transform var(--norm) var(--spring), filter var(--fast) var(--ease); }
+.trn-spine::before { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.5; }
+.trn-spine::after { content: ""; position: absolute; left: 3px; right: 3px; top: 15px; height: 1px; background: currentColor; opacity: 0.35; }
+.trn-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px/1 var(--font-mono); letter-spacing: 0.08em; white-space: nowrap; }
+.trn-spine:hover, .trn-spine:focus-visible, .trn-spine.is-hot { transform: translateY(-12px); text-decoration: none; }
+.trn-spine:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.trn-rows.is-filtering .trn-spine:not(.is-match) { filter: saturate(0.15) brightness(0.55); }
+.trn-rows.is-filtering .trn-spine.is-match { transform: translateY(-8px); }
+.trn-set-label { font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--on-dark-muted); }
+.trn-card-cat { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 12px; border: 1px dashed var(--on-dark-line-2); border-radius: 8px; font: 500 13px/1.3 var(--font-mono); color: var(--on-dark-muted); white-space: nowrap; overflow: hidden; }
+.trn-card-cat b { color: var(--white); font-weight: 500; }
+.trn-card-cat .trn-cat-t { overflow: hidden; text-overflow: ellipsis; }
+.trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--sky); color: var(--ink-900); }
+.js .trn-spine { animation: trn-rise 620ms var(--ease-out) both; animation-delay: calc(var(--i) * 18ms + 120ms); }
+@keyframes trn-rise { from { opacity: 0; transform: translateY(18px); } }
+@media (max-width: 759px) { .trn-rows { flex-wrap: nowrap; padding-bottom: 10px; } .trn-set { flex: none; } }
+@media (max-width: 599px) { .trn-spine { --w: 18px; } .trn-books { gap: 2px; } .trn-rows { gap: 20px 14px; } .trn-shelf { padding: 14px 12px 12px; } }
+@media (prefers-reduced-motion: reduce) { .js .trn-spine { animation: none; } .trn-spine { transition: none; } }
+
+/* ---------- Collections ---------- */
+.trn-cols { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .trn-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trn-cols > :first-child { grid-column: span 2; } }
+@media (min-width: 960px) { .trn-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.trn-cols > :first-child .stat-n { font-size: 3.25rem; }
+.trn-col { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+.trn-col-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trn-col .stat-n { font-size: 2.5rem; }
+.trn-col h3 { font-size: 1.0625rem; }
+.trn-col p { margin-top: 4px !important; }
+.trn-col .trn-col-l { margin-top: auto; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.trn-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
+.trn-tip p { flex: 1 1 240px; color: var(--ink-700); }
+.trn-tip b { color: var(--text-strong); }
+
+/* ---------- The library ---------- */
+.trn-lib-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
+.trn-lib-bar > * { min-width: 0; }
+@media (min-width: 1100px) { .trn-lib-bar { grid-template-columns: minmax(0, 1fr) 320px; align-items: end; } }
+.trn-lib-bar .tabs { border-bottom: 0; }
+.trn-tabs-wrap { border-bottom: 1px solid var(--line); }
+.tab .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.trn-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.trn-status p { color: var(--muted); font-size: 15px; }
+.trn-status b { color: var(--text-strong); }
+.trn-results { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.trn-pg { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px 18px 14px; overflow: hidden; }
+.trn-pg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pill); }
+.trn-pg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.trn-pg-n { display: flex; align-items: baseline; gap: 4px; font: 500 2rem/1 var(--font-mono); letter-spacing: -0.03em; color: var(--text-strong); }
+.trn-pg-n small { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--muted); }
+.trn-pg h3 { font-size: 1.0625rem; line-height: 1.3; }
+.trn-pg h3 mark, .trn-pg .trn-own mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
+.trn-pg-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.trn-own { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.trn-own > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trn-open { display: inline-flex; align-items: center; gap: 6px; flex: none; font-weight: 700; color: var(--cobalt); }
+.trn-pg:hover .trn-open .ic { transform: translateY(1px); }
+.trn-open .ic { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
+.trn-more-row { display: flex; justify-content: center; margin-top: 20px; }
+
+/* ---------- Business areas ---------- */
+.trn-areas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.trn-area { display: flex; flex-direction: column; gap: 14px; }
+.trn-area-top { display: flex; align-items: center; gap: 14px; }
+.trn-area-top .tile { background: var(--bg); color: var(--fg); }
+.trn-area-top h3 { font-size: 1.125rem; }
+.trn-area-top small { display: block; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
+.trn-area > p { margin-top: 0 !important; }
+.trn-area-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.trn-people { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.trn-people .avatar-stack .avatar { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
+.trn-people small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.trn-people small span { display: block; white-space: nowrap; }
+.trn-see { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; font-weight: 700; font-size: 14px; color: var(--ink-900); white-space: nowrap; transition: border-color var(--fast) var(--ease); }
+.trn-see:hover { border-color: var(--ink-700); }
+.trn-area:target { border-color: var(--accent-strong); }
+
+/* ---------- Learn your way (bento) ---------- */
+.trn-bento { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .trn-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .trn-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } .trn-b-wide { grid-column: span 2; } }
+.trn-b { display: grid; grid-template-rows: 150px auto; padding: 0; overflow: hidden; }
+.trn-b-art { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--subtle); }
+.trn-b-body { padding: 18px 20px 20px; }
+.trn-b-body .row { justify-content: space-between; }
+.trn-b-body h3 { margin-top: 10px; }
+.trn-when { display: flex; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--ink-700); }
+.trn-when b { flex: none; font: 500 12px/1.6 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); }
+/* QRG art: a fan of one-page cards */
+.trn-qrg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0; }
+.trn-qrg i { display: block; width: 92px; height: 118px; margin: 0 -14px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--white); transform: rotate(var(--r)) translateY(var(--y)); transition: transform var(--norm) var(--spring); }
+.trn-qrg i::before { content: ""; display: block; margin: 12px 10px 8px; height: 8px; border-radius: 2px; background: var(--violet); }
+.trn-qrg i::after { content: ""; display: block; margin: 0 10px; height: 52px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: repeating-linear-gradient(transparent 0 9px, var(--line) 9px 10px); opacity: 0.9; }
+.trn-b:hover .trn-qrg i { transform: rotate(calc(var(--r) * 1.6)) translateY(calc(var(--y) - 6px)); }
+/* Recording art: a player */
+.trn-player { position: absolute; inset: 22px 28px; display: grid; place-items: center; border-radius: 8px; background: var(--midnight); }
+.trn-player .tile { background: var(--peach); transition: transform var(--norm) var(--spring); }
+.trn-b:hover .trn-player .tile { transform: scale(1.08); }
+.trn-player::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); }
+.trn-player::before { content: ""; position: absolute; z-index: 1; left: 14px; bottom: 12px; height: 3px; width: 38%; border-radius: 2px; background: var(--peach); }
+/* Simulation art: a cursor clicking through a form */
+.trn-sim { position: absolute; inset: 22px 28px; display: grid; gap: 8px; align-content: center; padding: 14px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--white); }
+.trn-sim i { display: block; height: 12px; border-radius: 3px; background: var(--ink-100); }
+.trn-sim i:nth-child(2) { width: 70%; }
+.trn-sim i.btnish { width: 64px; height: 20px; background: var(--cobalt); }
+.trn-sim svg { position: absolute; right: 30%; bottom: 14px; width: 22px; height: 22px; color: var(--ink-900); fill: var(--white); animation: trn-click 3.2s var(--ease) infinite; }
+@keyframes trn-click { 0%, 100% { transform: translate(26px, 12px); } 45%, 60% { transform: translate(-58px, -4px); } 52% { transform: translate(-58px, -4px) scale(0.85); } }
+/* Template art: a sheet */
+.trn-sheet { position: absolute; inset: 22px 28px; display: grid; grid-template-columns: 40px repeat(4, 1fr); grid-auto-rows: 1fr; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--white); }
+.trn-sheet i { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trn-sheet i.h { background: var(--mint); }
+.trn-sheet i.c { background: var(--ink-50); }
+@media (prefers-reduced-motion: reduce) { .trn-sim svg { animation: none; } .trn-qrg i, .trn-player .tile { transition: none; } }
+
+/* ---------- Prompt library ---------- */
+.trn-prompts { display: grid; gap: clamp(24px, 4vw, 48px); }
+@media (min-width: 1000px) { .trn-prompts { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); align-items: start; } }
+.trn-prompt-intro .lead { margin-top: 14px; color: var(--on-dark-muted); }
+.trn-prompt-intro .steps { margin-top: 24px; }
+.trn-prompt-intro .hero-actions { margin-top: 24px !important; }
+.trn-plist { display: grid; gap: 10px; }
+.trn-prompt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 14px 14px 16px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.03); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.trn-prompt:hover { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.06); }
+.trn-prompt .tile { background: rgba(167, 207, 248, 0.14); color: var(--sky); }
+.trn-prompt q { display: block; color: var(--white); font-size: 16px; line-height: 1.45; quotes: "“" "”"; }
+.trn-prompt small { display: block; margin-top: 4px; font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); }
+.trn-copy { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); font-weight: 700; font-size: 14px; white-space: nowrap; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.trn-copy:hover { border-color: var(--white); }
+.trn-copy.is-done { background: var(--sky); border-color: var(--sky); color: var(--ink-900); }
+.trn-copy .ic { width: 16px; height: 16px; }
+@media (max-width: 539px) { .trn-prompt { grid-template-columns: minmax(0, 1fr); } .trn-prompt .tile { display: none; } .trn-copy { justify-self: start; } }
+
+/* ---------- Suggest ---------- */
+.trn-suggest { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.trn-sug { display: flex; gap: 16px; align-items: flex-start; }
+.trn-sug h3 { padding-right: 28px; }
+.trn-review { display: inline-flex; align-items: center; margin-top: 10px; padding: 3px 8px; border: 1px dashed var(--warn); border-radius: 6px; font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.04em; color: var(--warn); }
+</style>
+</head>
+<body data-page="training" data-accent="sky" data-reviewed="2026-12-15">
+<!-- @include _shared/shell.html -->
+<main id="main">
+
+  <!-- ===================== HERO: the shelf ===================== -->
+  <section class="hero trn-hero" aria-labelledby="trnTitle">
+    <svg class="hero-contours" data-contours="3" aria-hidden="true"></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="sheet-tag"><span class="sheet-no">Sheet 03</span><span>Atlas Training Hub</span></p>
+        <h1 class="h-display" id="trnTitle">Find the guide for <span class="hero-highlight">the&nbsp;job</span></h1>
+        <p class="lead">Every procedure guide, quick reference guide, recording and template for Dynamics 365, on one shelf. Search by task, guide number or owner.</p>
+        <form class="trn-search" role="search" id="trnHeroForm">
+          <label class="sr" for="trnHeroQ">Search the procedure guides</label>
+          <div class="field">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="trnHeroQ" placeholder="Try “vendor invoices” or 301" autocomplete="off" spellcheck="false">
+            <span class="trn-enter" aria-hidden="true">Enter <svg class="ic sm"><use href="#i-arrow"/></svg></span>
+          </div>
+        </form>
+        <div class="trn-pop" aria-label="Popular searches">
+          <span>Popular</span>
+          <button class="trn-hchip" type="button" data-q="301"><b>301</b>Vendor Invoices</button>
+          <button class="trn-hchip" type="button" data-q="Month-End">Month end</button>
+          <button class="trn-hchip" type="button" data-q="Intercompany">Intercompany</button>
+          <button class="trn-hchip" type="button" data-q="Procurement">Purchasing</button>
+        </div>
+        <p class="trn-facts" id="trnFacts" aria-hidden="true"></p>
+      </div>
+      <div class="hero-art">
+        <div class="trn-shelf">
+          <div class="trn-shelf-head">
+            <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The shelf</p>
+            <small id="trnShelfCount"></small>
+          </div>
+          <nav class="trn-rows" id="trnShelf" aria-label="Procedure guides on the shelf"></nav>
+          <p class="trn-card-cat" id="trnCat" aria-hidden="true"><span class="trn-cat-no">PG</span><span class="trn-cat-t">Point at a spine to read its title</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="hero-coords" aria-hidden="true">Sheet 03 · The library</p>
+  </section>
+
+  <!-- ===================== COLLECTIONS ===================== -->
+  <section class="section tight" aria-labelledby="colTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The collections</p>
+          <h2 id="colTitle">Five ways to learn a D365 task</h2>
+        </div>
+        <a class="more" data-link="trainingLibrary">Browse the whole library<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="trn-cols" id="trnCols"></div>
+      <div class="trn-tip" data-reveal>
+        <span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span>
+        <p><b>Download templates here, not from email or Teams.</b> The folder always holds the current version.</p>
+        <a class="more" data-link="templates">Templates<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THE LIBRARY ===================== -->
+  <section class="band section" id="library" aria-labelledby="libTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Procedure guides</p>
+          <h2 id="libTitle">The library</h2>
+          <p>Step-by-step instructions for each D365 process, numbered by area. Every guide opens as a PDF.</p>
+        </div>
+        <a class="more" data-link="procedureGuides">Open the folder<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="trn-lib-bar">
+        <div class="trn-tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Business areas" id="trnTabs"></div>
+        </div>
+        <form class="field" role="search" id="trnLibForm">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr" for="trnLibQ">Search by number, title, area or owner</label>
+          <input type="search" id="trnLibQ" placeholder="Number, title, area or owner" autocomplete="off" spellcheck="false">
+        </form>
+      </div>
+      <div class="trn-status">
+        <p id="trnCount" aria-live="polite"></p>
+        <button class="chip" type="button" id="trnClear" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>Clear search</button>
+      </div>
+      <div role="tabpanel" aria-labelledby="trnTabsLabel" id="trnPanel">
+        <span class="sr" id="trnTabsLabel">Procedure guides</span>
+        <div class="trn-results" id="trnResults"></div>
+        <div class="trn-more-row" id="trnMoreRow" hidden><button class="btn ghost" type="button" id="trnMore"></button></div>
+        <div class="empty" id="trnEmpty" hidden>
+          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <b id="trnEmptyT">No guide matches that search</b>
+          <p>Search the whole of Atlas, or ask AVA to find the right steps for you.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn sm" type="button" id="trnEmptySearch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Search all of Atlas</button>
+            <a class="btn sm ghost" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BUSINESS AREAS ===================== -->
+  <section class="section" id="areas" aria-labelledby="areasTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Business areas</p>
+          <h2 id="areasTitle">Start from the part of the business you work in</h2>
+          <p>Each area has its own guides and its own business process owners: the people who decide how the process works.</p>
+        </div>
+        <a class="more" data-link="about" data-hash="people">Meet the owners<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="trn-areas" id="trnAreas"></div>
+    </div>
+  </section>
+
+  <!-- ===================== LEARN YOUR WAY ===================== -->
+  <section class="band section" aria-labelledby="wayTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Beyond the guides</p>
+          <h2 id="wayTitle">Learn your way</h2>
+          <p>A procedure guide holds every step. These help you remember them, see them done and practise them.</p>
+        </div>
+      </div>
+      <div class="trn-bento">
+        <a class="card trn-b trn-b-wide" data-link="quickReference" data-reveal style="--i:0">
+          <div class="trn-b-art" aria-hidden="true"><div class="trn-qrg"><i style="--r:-9deg;--y:10px"></i><i style="--r:-3deg;--y:0px"></i><i style="--r:3deg;--y:-4px"></i><i style="--r:9deg;--y:6px"></i></div></div>
+          <div class="trn-b-body">
+            <div class="row"><span class="tag" style="background:var(--violet);color:var(--ink-900)">QRG</span><span class="tag" id="trnQrgCount"></span></div>
+            <h3>Quick reference guides</h3>
+            <p>One-page summaries of a task to keep beside you while you work.</p>
+            <p class="trn-when"><b>Use when</b><span>you know the process and want the key steps at a glance.</span></p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card trn-b" data-link="recordings" data-reveal style="--i:1">
+          <div class="trn-b-art" aria-hidden="true"><div class="trn-player"><span class="tile"><svg class="ic"><use href="#i-play"/></svg></span></div></div>
+          <div class="trn-b-body">
+            <div class="row"><span class="tag" style="background:var(--peach);color:var(--ink-900)">Video</span></div>
+            <h3>Training recordings</h3>
+            <p>Recorded sessions to watch at your own pace.</p>
+            <p class="trn-when"><b>Use when</b><span>you missed a live session or want a refresher.</span></p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card trn-b" data-link="simulations" data-reveal style="--i:2">
+          <div class="trn-b-art" aria-hidden="true"><div class="trn-sim"><i></i><i></i><i></i><i class="btnish"></i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4.04 4.65a.45.45 0 0 1 .61-.61l15 6.06a.45.45 0 0 1-.04.85l-5.86 1.74a2 2 0 0 0-1.35 1.35l-1.74 5.86a.45.45 0 0 1-.85.04z"/></svg></div></div>
+          <div class="trn-b-body">
+            <div class="row"><span class="tag" style="background:var(--cobalt-050);color:var(--cobalt)">Sim</span></div>
+            <h3>Simulations</h3>
+            <p>Click through a D365 task, with no risk to real data.</p>
+            <p class="trn-when"><b>Use when</b><span>you want to practise before you do it for real.</span></p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card trn-b" data-link="templates" data-reveal style="--i:3">
+          <div class="trn-b-art" aria-hidden="true"><div class="trn-sheet" id="trnSheetArt"></div></div>
+          <div class="trn-b-body">
+            <div class="row"><span class="tag" style="background:var(--mint);color:var(--ink-900)">Template</span></div>
+            <h3>Templates</h3>
+            <p>The current upload templates, in one folder.</p>
+            <p class="trn-when"><b>Use when</b><span>you're preparing data to load into D365.</span></p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card trn-b" data-link="trainingLibrary" data-reveal style="--i:4">
+          <div class="trn-b-art" aria-hidden="true"><div class="trn-qrg" style="gap:10px"><span class="tile lg tone-sky"><svg class="ic"><use href="#i-layers"/></svg></span></div></div>
+          <div class="trn-b-body">
+            <div class="row"><span class="tag">All folders</span></div>
+            <h3>The whole training library</h3>
+            <p>Every folder in one place, including older material.</p>
+            <p class="trn-when"><b>Use when</b><span>you know the file you want and where it lives.</span></p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROMPT LIBRARY ===================== -->
+  <!-- Example prompts for AVA. They're phrasings to copy, not answers: AVA answers from the approved guides. -->
+  <section class="section band-dark on-dark" id="prompts" aria-labelledby="promptTitle">
+    <div class="wrap trn-prompts">
+      <div class="trn-prompt-intro">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Prompt library</p>
+        <h2 class="h2" id="promptTitle">Ask AVA the way you'd ask a colleague</h2>
+        <p class="lead">AVA answers from the approved procedure guides, in a private chat in Microsoft Teams. Copy an example, then change the details to fit your task.</p>
+        <ol class="steps">
+          <li class="step"><span class="step-n">1</span><div><b>Copy a prompt</b><small>Pick the one closest to what you're doing.</small></div></li>
+          <li class="step"><span class="step-n">2</span><div><b>Fill in the brackets</b><small>Add the field, the cost or the task you mean.</small></div></li>
+          <li class="step"><span class="step-n">3</span><div><b>Paste it into AVA</b><small>She replies with the steps and the guide they come from.</small></div></li>
+        </ol>
+        <div class="hero-actions"><a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Open AVA in Teams</a></div>
+      </div>
+      <ul class="trn-plist" id="trnPrompts" aria-label="Example prompts"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== SUGGEST ===================== -->
+  <section class="section" aria-labelledby="sugTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Help us improve</p>
+          <h2 id="sugTitle">Missing a guide, or found a wrong one?</h2>
+        </div>
+      </div>
+      <div class="trn-suggest">
+        <a class="card trn-sug" data-link="suggestionForm" data-optional>
+          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+          <div>
+            <h3>Suggest a guide</h3>
+            <p>Tell us about a task that needs a guide, a quick reference guide or a recording.</p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card trn-sug" data-link="supportForm">
+          <span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <div>
+            <h3>Report an out-of-date guide</h3>
+            <p>Use the support form. Include the guide number, for example PG 301, and what has changed.</p>
+          </div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ASK STRIP ===================== -->
+  <section class="section tight" style="padding-top:0" aria-labelledby="askTitle">
+    <div class="wrap">
+      <div class="ask-strip">
+        <span class="tile lg tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
+        <div>
+          <h2 id="askTitle">Still can't find it?</h2>
+          <p>Search all of Atlas, ask AVA, or raise a support request.</p>
+        </div>
+        <div class="row">
+          <button class="btn ghost" type="button" data-cmdk><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Search Atlas</button>
+          <a class="btn ghost" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
+          <a class="btn" data-link="support"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Atlas Support Hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include _shared/footer.html -->
+<script>/* @include _shared/data.js */</script>
+<script>/* @include _shared/shell.js */</script>
+<script>
+(() => {
+  "use strict";
+  const { D, $, $$, esc, icon, initials } = Atlas;
+  const PHOTOS = {} /* @photos */;
+  const AREA_KEYS = Object.keys(D.areas);
+  const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, "-");
+  const avatar = (n, cls = "avatar sm") => {
+    const p = PHOTOS[slug(n)];
+    return `<span class="${cls}" title="${esc(n)}">${p ? `<img src="${p}" alt="" loading="lazy">` : esc(initials(n))}</span>`;
+  };
+  const guidesIn = (k) => D.pgs.filter((g) => g.area === k);
+  Atlas.prose.add(".trn-when span, .trn-tip p, .trn-pg h3, .trn-prompt q, .trn-people small");
+
+  /* ---------- Facts and counts ---------- */
+  $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span><span><b>${D.collections.length}</b> collections</span>`;
+  $("#trnShelfCount").textContent = `${D.pgs.length} guides · ${AREA_KEYS.length} areas`;
+  const qrg = D.collections.find((c) => c.key === "quickReference");
+  if (qrg) $("#trnQrgCount").textContent = `${qrg.count} in the folder`;
+  $("#trnSheetArt").innerHTML = Array.from({ length: 25 }, (_, i) => `<i class="${i < 5 ? "h" : i % 5 === 0 ? "c" : ""}"></i>`).join("");
+
+  /* ---------- The shelf ---------- */
+  const shelf = $("#trnShelf"), cat = $("#trnCat");
+  let n = 0;
+  shelf.innerHTML = AREA_KEYS.map((k) => {
+    const a = D.areas[k];
+    const books = guidesIn(k).map((g) => {
+      const h = 96 + ((+g.num * 53) % 52) + Math.min(g.title.length, 40) * 0.4;
+      return `<a class="trn-spine" data-pg="${g.num}" data-num="${g.num}" style="--bg:${a.pill[0]};--fg:${a.pill[1]};--h:${Math.round(h)}px;--i:${n++}" aria-label="PG ${g.num} ${esc(g.title)}, ${esc(a.name)}"><span aria-hidden="true">${g.num}</span></a>`;
+    }).join("");
+    return `<div class="trn-set"><div class="trn-books">${books}</div><span class="trn-set-label" aria-hidden="true">${esc(a.code)}</span></div>`;
+  }).join("");
+  const defaultCat = cat.innerHTML;
+  const showCat = (el) => {
+    if (!el) { cat.innerHTML = defaultCat; return; }
+    const g = D.pgs.find((x) => x.num === el.dataset.num), a = D.areas[g.area];
+    cat.innerHTML = `<span class="trn-cat-no">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(a.name)}</span>`;
+  };
+  shelf.addEventListener("pointerover", (e) => showCat(e.target.closest(".trn-spine")));
+  shelf.addEventListener("focusin", (e) => showCat(e.target.closest(".trn-spine")));
+  shelf.addEventListener("pointerleave", () => showCat(document.activeElement && document.activeElement.closest && document.activeElement.closest(".trn-spine")));
+  shelf.addEventListener("focusout", () => setTimeout(() => { if (!shelf.contains(document.activeElement)) showCat(null); }, 0));
+
+  /* ---------- Collections ---------- */
+  $("#trnCols").innerHTML = D.collections.map((c, i) => `
+    <a class="card trn-col" data-link="${c.key}" data-reveal style="--i:${i}">
+      <div class="trn-col-top"><span class="tile sm tone-${c.tone}">${icon(c.icon)}</span><span class="tag">${esc(c.short)}</span></div>
+      <div><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></div>
+      <div class="stat"><span class="stat-n" data-count="${c.count}">${c.count}</span><span class="trn-col-l">Items in the folder</span></div>
+    </a>`).join("");
+
+  /* ---------- The library: tabs, search and results ---------- */
+  const state = { area: "all", q: "", all: false };
+  const LIMIT = 12;
+  const tabsEl = $("#trnTabs");
+  tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, D.areas[k].name, guidesIn(k).length]))
+    .map(([k, label, c], i) => `<button class="tab" role="tab" type="button" data-area="${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(label)}<span class="count">${c}</span></button>`).join("");
+  const tabCtl = Atlas.tabs(tabsEl, (t) => { state.area = t.dataset.area; render(); });
+
+  const norm = (s) => s.toLowerCase();
+  const terms = () => state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = (g) => { const a = D.areas[g.area]; return norm(`${g.num} pg ${g.num} ${g.title} ${a.name} ${a.code} ${a.bpo.join(" ")}`); };
+  const markText = (text) => {
+    let h = esc(text);
+    terms().filter((t) => t.length > 1).forEach((t) => { h = h.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig"), "<mark>$1</mark>"); });
+    return h;
+  };
+  function matches() {
+    const ts = terms();
+    return D.pgs.filter((g) => (state.area === "all" || g.area === state.area) && ts.every((t) => hay(g).includes(t)));
+  }
+  function card(g, i) {
+    const a = D.areas[g.area];
+    return `<a class="card trn-pg" data-pg="${g.num}" style="--pill:${a.pill[0]}">
+      <div class="trn-pg-top"><span class="trn-pg-n"><small>PG</small>${markText(g.num)}</span><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></div>
+      <h3>${markText(g.title)}</h3>
+      <div class="trn-pg-foot"><span class="trn-own">${a.bpo.map((p) => avatar(p, "avatar sm")).join("")}<span>${markText(a.bpo.join(" and "))}</span></span><span class="trn-open">${icon("i-file-text")}PDF</span></div>
+    </a>`;
+  }
+  const results = $("#trnResults"), empty = $("#trnEmpty"), count = $("#trnCount"), clear = $("#trnClear");
+  function render() {
+    const list = matches();
+    const capped = !state.all && !state.q.trim() && state.area === "all" && list.length > LIMIT;
+    results.innerHTML = (capped ? list.slice(0, LIMIT) : list).map(card).join("");
+    $("#trnMoreRow").hidden = !capped;
+    if (capped) $("#trnMore").innerHTML = `Show all ${list.length} guides${icon("i-chev-d")}`;
+    empty.hidden = list.length > 0;
+    clear.hidden = !state.q.trim();
+    const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;
+    if (state.q.trim()) {
+      count.innerHTML = list.length ? `<b>${list.length}</b> ${list.length === 1 ? "guide matches" : "guides match"} “${esc(state.q.trim())}”${esc(where)}` : `No guides match “${esc(state.q.trim())}”${esc(where)}`;
+      $("#trnEmptyT").textContent = `No guide matches “${state.q.trim()}”${where}`;
+    } else {
+      count.innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "guide" : "guides"}${esc(where)}`;
+      $("#trnEmptyT").textContent = "No guide matches that search";
+    }
+    Atlas.refresh(results);
+    shelfFilter(list);
+  }
+  function shelfFilter(list) {
+    const on = !!state.q.trim() || state.area !== "all";
+    shelf.classList.toggle("is-filtering", on);
+    const set = new Set(list.map((g) => g.num));
+    $$(".trn-spine", shelf).forEach((s) => s.classList.toggle("is-match", set.has(s.dataset.num)));
+  }
+  const heroQ = $("#trnHeroQ"), libQ = $("#trnLibQ");
+  function setQuery(q, from) {
+    state.q = q;
+    if (from !== heroQ) heroQ.value = q;
+    if (from !== libQ) libQ.value = q;
+    render();
+  }
+  heroQ.addEventListener("input", () => setQuery(heroQ.value, heroQ));
+  libQ.addEventListener("input", () => setQuery(libQ.value, libQ));
+  const toLibrary = () => $("#library").scrollIntoView({ behavior: Atlas.reduced ? "auto" : "smooth", block: "start" });
+  $("#trnHeroForm").addEventListener("submit", (e) => { e.preventDefault(); toLibrary(); });
+  $("#trnLibForm").addEventListener("submit", (e) => e.preventDefault());
+  $$(".trn-hchip").forEach((b) => b.addEventListener("click", () => { setQuery(b.dataset.q); toLibrary(); }));
+  $("#trnMore").addEventListener("click", () => { state.all = true; render(); const c = results.children[LIMIT]; if (c) c.focus(); });
+  clear.addEventListener("click", () => { setQuery(""); libQ.focus(); });
+  $("#trnEmptySearch").addEventListener("click", () => Atlas.openSearch(state.q));
+  function selectArea(k, scroll) {
+    const t = $(`.tab[data-area="${k}"]`, tabsEl);
+    if (!t) return;
+    tabCtl.select(t);
+    t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (scroll) toLibrary();
+  }
+
+  /* ---------- Business areas ---------- */
+  $("#trnAreas").innerHTML = AREA_KEYS.map((k, i) => {
+    const a = D.areas[k], c = guidesIn(k).length;
+    return `<article class="card trn-area" id="area-${k}" data-reveal style="--i:${i % 3}">
+      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(a.name)}</h3><small>${esc(a.code)} · ${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
+      <p>${esc(a.blurb)}</p>
+      <div class="trn-area-foot">
+        <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map((p) => `<span>${esc(p)}</span>`).join("")}</small></div>
+        <button class="trn-see" type="button" data-see="${k}">See guides${icon("i-arrow", "ic sm")}</button>
+      </div>
+    </article>`;
+  }).join("");
+  $$("[data-see]").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.see, true)));
+
+  /* ---------- Prompt library (examples) ---------- */
+  const PROMPTS = [
+    { t: "Walk me through raising a purchase requisition.", area: "proc", icon: "i-cart" },
+    { t: "Which financial dimensions do I use for [the cost]?", area: "r2r", icon: "i-field" },
+    { t: "What does the field [field name] mean on a vendor invoice?", area: "p2p", icon: "i-receipt" },
+    { t: "What are the steps for a bank reconciliation?", area: "r2r", icon: "i-chart" },
+    { t: "How do I post a daily general journal?", area: "r2r", icon: "i-book" },
+    { t: "Which procedure guide covers month-end accruals?", area: "r2r", icon: "i-search" }
+  ];
+  $("#trnPrompts").innerHTML = PROMPTS.map((p, i) => `
+    <li class="trn-prompt" data-reveal style="--i:${i}">
+      <span class="tile sm">${icon(p.icon)}</span>
+      <div><q>${esc(p.t)}</q><small>Example · ${esc(D.areas[p.area].name)}</small></div>
+      <button class="trn-copy" type="button" data-copy="${i}" aria-label="Copy prompt: ${esc(p.t)}">${icon("i-file-text")}<span>Copy</span></button>
+    </li>`).join("").replace(/>\s+</g, "><");
+  function copyText(text) {
+    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text)); } catch (e) { /* fall through */ }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+    const p = PROMPTS[+b.dataset.copy];
+    copyText(p.t).then((ok) => {
+      if (!ok) { Atlas.toast("Couldn't copy here: select the prompt and copy it"); return; }
+      Atlas.toast("Prompt copied. Paste it into AVA");
+      b.classList.add("is-done");
+      $("span", b).textContent = "Copied";
+      setTimeout(() => { b.classList.remove("is-done"); $("span", b).textContent = "Copy"; }, 2200);
+    });
+  }));
+
+  /* ---------- Deep links: #area-<key> preselects that area ---------- */
+  function fromHash() {
+    const m = /^#area-(\w+)$/.exec(location.hash);
+    if (m && D.areas[m[1]]) selectArea(m[1]);
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  render();
+  fromHash();
+
+  /* ---------- Unset links: hidden on the live site, flagged in a review copy ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    $$("[data-optional]").forEach((el) => {
+      if (!el.hasAttribute("data-unset")) return;
+      if (!Atlas.local) { el.hidden = true; return; }
+      $("div", el).insertAdjacentHTML("beforeend", `<span class="trn-review">Link to add: ${esc(el.dataset.link)}</span>`);
+    });
+  });
+})();
+</script>
+</body>
+</html>

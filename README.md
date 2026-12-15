@@ -6,6 +6,10 @@ Live preview of the homepage: https://claude.ai/artifact/JaF5CzfGopBHiwbvLhaFMm 
 
 | Path | What it is |
 | --- | --- |
+| [`sharepoint/site/`](sharepoint/site) | **The Atlas site to upload:** the six-page rebuild of the whole Atlas SharePoint site (Home, Start here, Training Hub, Support Hub, News, About) and five "this page has moved" pointers, one self-contained file each. Open `Atlas-Program-Home.html` from disk to click through the whole site |
+| [`sharepoint/site-src/`](sharepoint/site-src) | Their sources. Shared parts (styles, header, footer, runtime, content data, link registry, the rollout globe) are in `_shared/` |
+| [`docs/site/`](docs/site) | The Atlas site's design guide, link, content and migration registers, publishing runbook and QA checklist. Start with [`docs/site/README.md`](docs/site/README.md) |
+| [`tools/check-layout.mjs`](tools/check-layout.mjs) | Checks the built site pages for lone words and sideways scrolling at ten widths from 360 to 1440px |
 | [`sharepoint/atlas-training-hub.html`](sharepoint/atlas-training-hub.html) | **The file to upload.** The homepage as a SharePoint HTML page, with fonts embedded. Built from the source below |
 | [`sharepoint/src/atlas-training-hub.html`](sharepoint/src/atlas-training-hub.html) | The page source to edit: styles, content data and the settings block |
 | [`sharepoint/fonts/`](sharepoint/fonts) | DM Sans and DM Mono (WiseTech Global brand typefaces), Latin subset, WOFF2 |

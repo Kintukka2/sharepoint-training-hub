@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Atlas</title>
+<meta name="description" content="The Atlas Program: moving WiseTech Global's finance onto Dynamics 365, country by country. Its story so far and the people behind it.">
+<!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
+<style>
+/* @include _shared/base.css */
+
+/* =====================================================================
+   ABOUT ATLAS (sheet 06): the story and the people. Classes prefixed abt-
+   ===================================================================== */
+
+/* ---------- Hero: the program orbit ---------- */
+.abt-hero .hero-grid { padding-block: clamp(40px, 6vw, 96px); }
+.abt-tagline { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); font: 500 13px/1.35 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+.abt-tagline .ic { color: var(--accent); width: 18px; height: 18px; }
+.abt-orbit-wrap { display: grid; justify-items: center; gap: 20px; }
+.abt-orbit { position: relative; width: min(100%, 520px); aspect-ratio: 1; }
+.abt-ring { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); translate: -50% -50%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); animation: abt-spin var(--dur) linear infinite; animation-direction: var(--dir, normal); }
+.abt-ring.r-dash { border-style: dashed; border-color: rgba(255, 255, 255, 0.3); }
+.abt-slot { position: absolute; inset: 0; pointer-events: none; }
+.abt-hold { position: absolute; left: 50%; top: 0; pointer-events: auto; }
+.abt-av { --av: 40px; width: var(--av); height: var(--av); border-radius: 9px; font-size: 13px; border: 2px solid var(--hero-bg); animation: abt-spin var(--dur) linear infinite; animation-direction: var(--cdir, reverse); cursor: pointer; transition: border-color var(--fast) var(--ease), scale var(--norm) var(--ease-out); }
+.abt-av:hover, .abt-av:focus-visible { border-color: var(--white); scale: 1.12; }
+.abt-av img { width: 100%; height: 100%; object-fit: cover; }
+.abt-orbit:hover .abt-ring, .abt-orbit:hover .abt-av, .abt-orbit:focus-within .abt-ring, .abt-orbit:focus-within .abt-av { animation-play-state: paused; }
+@keyframes abt-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .abt-ring, .abt-av { animation: none; } }
+.abt-you { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.abt-you .tile { width: 64px; height: 64px; background: var(--peach); font: 700 17px/1 var(--font-sans); color: var(--ink-900); }
+.abt-you small { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
+.abt-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-size: 14px; color: var(--on-dark-muted); }
+.abt-legend li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.abt-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
+.abt-orbit [data-tip]::after { z-index: 40; }
+@media (max-width: 479px) { .abt-av { --av: 30px; font-size: 11px; border-radius: 7px; } .abt-you .tile { width: 52px; height: 52px; } }
+
+/* ---------- Banner strip ---------- */
+.abt-banner { padding-top: clamp(24px, 3vw, 40px); }
+.abt-banner img { width: 100%; height: auto; border-radius: var(--radius); }
+@media (max-width: 719px) { .abt-banner { display: none; } }
+
+/* ---------- Numbers: 2, then 3, then 5 columns, never a stat alone on its row ---------- */
+.abt-stats { display: grid; gap: 1px; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.abt-stats .stat { padding: clamp(18px, 2.4vw, 28px); background: var(--white); align-content: start; }
+.abt-stats .stat:nth-child(5) { grid-column: span 2; }
+@media (min-width: 600px) { .abt-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .abt-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } .abt-stats .stat:nth-child(5) { grid-column: auto; } }
+.abt-stats .stat-n { color: var(--wtg-blue); }
+.abt-stats .stat-l { max-width: 18ch; }
+
+/* ---------- Journey ---------- */
+.abt-scroll { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 12px; border-radius: var(--radius); }
+.abt-scroll:focus-visible { outline-offset: 4px; }
+.abt-nav { display: flex; gap: 8px; }
+@media (max-width: 719px) { .abt-nav { display: none; } }
+.abt-ms { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(264px, 1fr); gap: 16px; padding-top: 44px; min-width: 100%; }
+.abt-ms::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 2px; background: var(--line-2); border-radius: 2px; }
+.abt-fill { position: absolute; left: 0; top: 14px; height: 2px; width: var(--fill, 0px); background: var(--wtg-blue); border-radius: 2px; transform-origin: left; transform: scaleX(0); transition: transform 1.4s var(--ease-out); }
+.abt-ms.in .abt-fill { transform: scaleX(1); }
+.abt-m { position: relative; scroll-snap-align: start; display: grid; align-content: start; gap: 8px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
+.abt-m:hover { border-color: var(--ink-700); }
+.abt-m::before { content: ""; position: absolute; left: 20px; top: -37px; width: 14px; height: 14px; border-radius: 4px; background: var(--white); border: 2px solid var(--ink-400); }
+.abt-m.done::before { background: var(--wtg-blue); border-color: var(--wtg-blue); }
+.abt-m.here::before { background: var(--peach); border-color: var(--wtg-blue); width: 18px; height: 18px; left: 18px; top: -39px; }
+.abt-m.next { border-style: dashed; background: transparent; }
+.abt-m.next::before { border-style: dashed; }
+.abt-when { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.abt-m.done .abt-when, .abt-m.here .abt-when { color: var(--wtg-blue); }
+.abt-m h3 { font-size: 1.0625rem; line-height: 1.3; }
+.abt-m p { color: var(--muted); font-size: 15px; }
+.abt-here { position: absolute; top: -44px; left: 44px; white-space: nowrap; }
+.abt-m .tl-tile { width: 32px; height: 32px; border-radius: 8px; }
+.abt-m .tl-tile .ic { width: 16px; height: 16px; }
+@media (max-width: 719px) {
+  .abt-scroll { overflow: visible; }
+  .abt-ms { grid-auto-flow: row; grid-auto-columns: auto; padding-top: 0; padding-left: 40px; gap: 14px; }
+  .abt-ms::before { left: 14px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .abt-fill { left: 14px; top: 0; width: 2px; height: var(--fillv, 0px); transform: scaleY(0); transform-origin: top; }
+  .abt-ms.in .abt-fill { transform: scaleY(1); }
+  .abt-m::before { left: -33px; top: 22px; }
+  .abt-m.here::before { left: -35px; top: 20px; }
+  .abt-here { position: static; justify-self: start; }
+}
+
+/* ---------- What changes for you ---------- */
+.abt-change .card { display: grid; gap: 14px; align-content: start; padding-right: 48px; }
+.abt-change .card .tile { width: 48px; height: 48px; }
+.abt-change h3 { font-size: 1.1875rem; }
+
+/* ---------- How the program is run: layers ---------- */
+.abt-layers { display: grid; gap: 10px; }
+.abt-layer { display: grid; gap: 14px; align-items: center; margin-inline: var(--inset, 0); padding: 18px 20px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.04); transition: border-color var(--fast) var(--ease); }
+.abt-layer:hover { border-color: var(--on-dark-line-2); }
+@media (min-width: 820px) { .abt-layer { grid-template-columns: 200px minmax(0, 1fr) auto; } }
+.abt-layer .lv { display: flex; align-items: center; gap: 12px; }
+.abt-layer .lv span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.7); }
+.abt-layer h3 { color: var(--white); font-size: 1.0625rem; }
+.abt-layer p { color: var(--on-dark-muted); font-size: 15px; }
+.abt-layer .avatar-stack .avatar { border-color: var(--midnight); margin-left: -6px; }
+.abt-layer .avatar-stack .avatar:first-child { margin-left: 0; }
+.abt-layer .more-n { font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); margin-left: 10px; align-self: center; white-space: nowrap; }
+.abt-layer.you { background: var(--peach); border-color: var(--peach); }
+.abt-layer.you h3, .abt-layer.you p, .abt-layer.you .lv span { color: var(--ink-900); }
+@media (min-width: 820px) { .abt-layer:nth-child(2) { --inset: 24px; } .abt-layer:nth-child(3) { --inset: 48px; } .abt-layer:nth-child(4) { --inset: 72px; } }
+.abt-run-head { color: var(--white); }
+
+/* ---------- People ---------- */
+.abt-ptools { display: grid; gap: 14px; margin-bottom: 28px; }
+@media (min-width: 900px) { .abt-ptools { grid-template-columns: 1fr minmax(280px, 360px); align-items: center; } }
+.abt-group + .abt-group { margin-top: 40px; }
+.abt-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.abt-group-head h3 { font-size: 1.25rem; }
+.abt-group-head p { color: var(--muted); font-size: 15px; }
+.abt-people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.abt-person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
+.abt-person:hover { border-color: var(--ink-700); }
+.abt-person.flash { border-color: var(--wtg-blue); outline: 2px solid var(--wtg-blue); outline-offset: 1px; }
+.abt-person .avatar { width: 56px; height: 56px; }
+.abt-person .avatar.t-sponsor { background: var(--violet); }
+.abt-person .avatar.t-leadership { background: var(--sky-100); }
+.abt-person .avatar.t-bpo { background: var(--mint); }
+.abt-person h4 { font-size: 1rem; line-height: 1.3; }
+.abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.abt-person .ptags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.abt-person .plinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 14px; font-weight: 500; }
+.abt-person .plinks a { display: inline-flex; align-items: center; gap: 6px; }
+.abt-person .plinks .ic { width: 15px; height: 15px; }
+.abt-none { margin-top: 8px; }
+
+/* ---------- Kudos ---------- */
+.abt-kudos .marquee + .marquee { margin-top: 12px; }
+.abt-kchip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.04); color: var(--white); font-weight: 500; white-space: nowrap; }
+.abt-kchip .tile { width: 32px; height: 32px; border-radius: 8px; }
+.abt-kchip .tile .ic { width: 16px; height: 16px; }
+
+/* ---------- Review markers (only on review copies opened from disk) ---------- */
+.abt-review { margin-left: 6px; vertical-align: 2px; display: inline-flex; align-items: center; padding: 2px 7px; border: 1px dashed var(--warn); border-radius: 6px; color: var(--warn); background: var(--white); font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.on-dark .abt-review { background: transparent; color: var(--peach); border-color: var(--peach); }
+</style>
+</head>
+<body data-page="about" data-accent="ink" data-reviewed="2026-12-15">
+<!-- @include _shared/shell.html -->
+<main id="main">
+
+  <!-- ============ HERO: the program orbit ============ -->
+  <section class="hero abt-hero" aria-labelledby="abtTitle">
+    <svg class="hero-contours" data-contours="6" aria-hidden="true"></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="sheet-tag"><span class="sheet-no">Sheet 06</span><span>About Atlas</span></p>
+        <h1 class="h-display" id="abtTitle">The Atlas Program</h1>
+        <p class="lead">Atlas moves WiseTech Global's finance onto Dynamics 365, one country at a time. Here's where it started, where it's up to and the people who make it happen.</p>
+        <p class="abt-tagline"><svg class="ic" aria-hidden="true"><use href="#i-atlas"/></svg>Bringing the WiseTech Finance Vision to Life</p>
+        <div class="hero-actions">
+          <a class="btn inverse lg" href="#people"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg>Meet the people</a>
+          <a class="btn outline-dark lg" href="#journey"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>See the journey</a>
+        </div>
+      </div>
+      <div class="hero-art abt-orbit-wrap">
+        <!-- Everyone in the program, by how close they sit to your day-to-day work: business process owners
+             nearest, then the leadership team, then sponsorship. Select a face to find them below. -->
+        <div class="abt-orbit" id="abtOrbit" role="group" aria-label="The Atlas Program team. Select a person to find them in the directory below"></div>
+        <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
+      </div>
+    </div>
+    <p class="hero-coords" aria-hidden="true">Sheet 06 · 33.87° S 151.21° E</p>
+  </section>
+
+  <!-- Atlas Program banner (approved artwork) -->
+  <div class="wrap abt-banner">
+    <img src="images/atlas-program-banner.svg" width="1440" height="123" alt="Atlas Program: Bringing the WiseTech Finance Vision to Life. WiseTech Global">
+  </div>
+
+  <!-- ============ NUMBERS: every figure comes from ATLAS_DATA ============ -->
+  <section class="section tight" aria-labelledby="numTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>Atlas in numbers</p><h2 id="numTitle">Where the program stands today</h2></div>
+        <p class="muted" id="numAsAt"></p>
+      </div>
+      <div class="abt-stats" id="abtStats"></div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY: milestones, confirmed only (ATLAS_DATA.milestones) ============ -->
+  <section class="section band" id="journey" aria-labelledby="journeyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>The journey so far</p><h2 id="journeyTitle">From a pilot to five countries</h2><p>Each milestone is confirmed. The next rollouts appear here once their dates are approved.</p></div>
+        <div class="row"><a class="more" data-link="news">All updates on Atlas News<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="abt-nav"><button class="icon-btn" type="button" data-ms="-1" aria-label="Earlier milestones" aria-controls="abtScroll"><svg class="ic" aria-hidden="true" style="rotate:180deg"><use href="#i-arrow"/></svg></button><button class="icon-btn" type="button" data-ms="1" aria-label="Later milestones" aria-controls="abtScroll"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+      </div>
+      <div class="abt-scroll" id="abtScroll" tabindex="0" role="region" aria-label="Milestones, scroll sideways">
+        <ol class="abt-ms" id="abtMs"><li class="abt-fill" aria-hidden="true" role="presentation"></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT CHANGES FOR YOU ============ -->
+  <section class="section abt-change" aria-labelledby="changeTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>What changes for you</p><h2 id="changeTitle">One system, one way of working, one place for help</h2></div>
+      </div>
+      <div class="grid g-3">
+        <a class="card" data-link="home" data-reveal style="--i:0">
+          <span class="tile tone-sky100"><svg class="ic lg" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <div><h3>One system for finance</h3><p>Each country moves onto Dynamics 365 in turn, so finance teams work in the same system with the same data.</p></div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card" data-link="training" data-reveal style="--i:1">
+          <span class="tile tone-sky"><svg class="ic lg" aria-hidden="true"><use href="#i-steps"/></svg></span>
+          <div><h3>Standard steps for every task</h3><p>Procedure guides set out each process step by step, owned by the business process owner for that area.</p></div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+        <a class="card" data-link="support" data-reveal style="--i:2">
+          <span class="tile tone-mint"><svg class="ic lg" aria-hidden="true"><use href="#i-support"/></svg></span>
+          <div><h3>Help in one place</h3><p>The Training Hub, the Support Hub and AVA in Microsoft Teams, all a click away from every Atlas page.</p></div>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW THE PROGRAM IS RUN ============ -->
+  <section class="section band-dark on-dark" aria-labelledby="runTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Four layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
+      </div>
+      <ol class="abt-layers" id="abtLayers"></ol>
+    </div>
+  </section>
+
+  <!-- ============ PEOPLE (titles aren't on the old site, so they're left out until confirmed) ============ -->
+  <section class="section" id="people" aria-labelledby="peopleTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="peopleTitle">Who's behind Atlas</h2><p>Find who owns a process, or who to ask about the rollout.</p></div>
+      </div>
+      <div class="abt-ptools">
+        <div class="chips" role="group" aria-label="Show people by group" id="abtChips"></div>
+        <label class="field"><span class="sr">Search people by name or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name or area, like R2R" autocomplete="off"></label>
+      </div>
+      <p class="sr" id="abtCount" aria-live="polite"></p>
+      <div id="abtGroups"></div>
+      <div class="empty abt-none" id="abtNone" hidden><svg class="ic lg" aria-hidden="true"><use href="#i-people"/></svg><b>No one matches that search</b><span>Try a first name, or an area such as O2C or Tax.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ KUDOS: decorative thank-yous, no names ============ -->
+  <section class="section band-dark on-dark abt-kudos" aria-labelledby="kudosTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>Kudos</p><h2 id="kudosTitle">Thank you to everyone who helped</h2><p>Every go-live took finance teams, testers, trainers and owners going above and beyond.</p></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true" style="--dur:46s"><div class="marquee-track" id="kudos1"></div></div>
+    <div class="marquee reverse" aria-hidden="true" style="--dur:52s"><div class="marquee-track" id="kudos2"></div></div>
+  </section>
+
+  <!-- ============ ASK STRIP ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="ask-strip">
+        <span class="tile lg tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <div><h2>Questions about the rollout?</h2><p>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a>. For help with D365 itself, the Support Hub has you covered.</p></div>
+        <div class="row"><a class="btn" data-link="support"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Atlas Support Hub</a><a class="btn ghost" data-link="news">Atlas News</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include _shared/footer.html -->
+<script>/* @include _shared/data.js */</script>
+<script>/* @include _shared/shell.js */</script>
+<script>
+(() => {
+  "use strict";
+  const PHOTOS = {} /* @photos */;
+  const D = window.ATLAS_DATA, A = window.Atlas, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
+  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
+  const review = (txt) => (A.local ? ` <span class="abt-review">${esc(txt)}</span>` : "");
+
+  /* ---------- People: one card per person, Gareth Kirkby holds two groups ---------- */
+  const GROUP_KEYS = ["sponsor", "leadership", "bpo"];
+  const people = [];
+  D.people.forEach((p) => {
+    const have = people.find((x) => x.name === p.name);
+    if (have) {
+      have.groups.push(p.group);
+      have.owns = have.owns || p.owns;
+      have.areas = have.areas || p.areas;
+      have.photo = have.photo || p.photo;
+      have.verify = have.verify || p.verify;
+      return;
+    }
+    people.push(Object.assign({}, p, { groups: [p.group] }));
+  });
+  const inGroup = (g) => people.filter((p) => p.groups.includes(g));
+  const SHORT = { sponsor: "Sponsorship", leadership: "Leadership", bpo: "Business process owner" };
+  const avatar = (p, cls = "") => {
+    const img = p.photo && PHOTOS[p.photo];
+    return `<span class="avatar ${cls} t-${p.groups[0]}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
+  };
+
+  /* ---------- Hero orbit ---------- */
+  const RINGS = [
+    { g: "sponsor", d: 96, dur: 150, dir: "normal", tone: "tone-violet", dash: true },
+    { g: "leadership", d: 71, dur: 120, dir: "reverse", tone: "tone-sky100" },
+    { g: "bpo", d: 45, dur: 90, dir: "normal", tone: "tone-mint" }
+  ];
+  const orbit = $("#abtOrbit");
+  const placed = new Set();
+  orbit.innerHTML = RINGS.map((r) => {
+    const list = inGroup(r.g).filter((p) => !placed.has(p.name));
+    list.forEach((p) => placed.add(p.name));
+    const step = 360 / list.length, start = r.g === "leadership" ? step / 2 : 0;
+    return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
+      const a = start + i * step;
+      const img = p.photo && PHOTOS[p.photo];
+      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av ${r.tone}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
+    }).join("")}</div>`;
+  }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
+  $("#abtLegend").innerHTML = RINGS.map((r) => `<li><i class="${r.tone}"></i>${esc(D.groups[r.g].name)} <b>${inGroup(r.g).length}</b></li>`).join("") + `<li><i class="tone-peach"></i>You</li>`;
+  orbit.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-person]");
+    if (b) findPerson(b.dataset.person);
+  });
+
+  /* ---------- Numbers ---------- */
+  const entities = D.countries.reduce((n, c) => n + (c.entities || 0), 0);
+  const updates = D.posts.filter((p) => !p.archive).length;
+  // Australia's entity list still needs confirming (verify: true in data.js), so the entity count carries a review tag.
+  const STATS = [
+    [D.countries.length, "countries live on Dynamics 365"],
+    [entities, "legal entities live in D365", D.countries.some((c) => c.verify) ? "Verify" : ""],
+    [D.pgs.length, "procedure guides in the library"],
+    [Object.keys(D.areas).length, "business areas with an owner"],
+    [updates, "updates published on Atlas News"]
+  ];
+  $("#abtStats").innerHTML = STATS.map(([n, l, v]) => `<div class="stat"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${esc(l)}${v ? review(v) : ""}</span></div>`).join("");
+  $("#numAsAt").textContent = `Project status updated ${A.fmtDate(D.statusUpdated)}`;
+
+  /* ---------- Journey ---------- */
+  const ms = D.milestones;
+  const hereIdx = ms.map((m) => m.kind !== "next").lastIndexOf(true);
+  const KIND_ICON = { pilot: "i-flag", comms: "i-bell", site: "i-monitor", live: "i-globe", next: "i-route" };
+  const track = $("#abtMs");
+  track.insertAdjacentHTML("beforeend", ms.map((m, i) => {
+    const cls = m.kind === "next" ? "next" : i === hereIdx ? "here" : "done";
+    return `<li class="abt-m ${cls}" ${i === hereIdx ? 'aria-current="step"' : ""}>${i === hereIdx ? '<span class="tag accent abt-here">You are here</span>' : ""}<div class="row" style="gap:10px"><span class="tile tl-tile ${m.kind === "live" ? "tone-mint" : m.kind === "next" ? "tone-line" : "tone-sky100"}">${icon(KIND_ICON[m.kind] || "i-flag")}</span><span class="abt-when">${esc(m.label)}</span></div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></li>`;
+  }).join(""));
+  const scroller = $("#abtScroll");
+  function placeFill() {
+    const here = $$(".abt-m", track)[hereIdx];
+    if (!here) return;
+    track.style.setProperty("--fill", here.offsetLeft + 27 + "px");
+    track.style.setProperty("--fillv", here.offsetTop + 31 + "px");
+  }
+  // The track travels along with the line, so "You are here" ends up in view
+  function toHere() {
+    const here = $$(".abt-m", track)[hereIdx];
+    if (!here || scroller.scrollWidth <= scroller.clientWidth) return;
+    scroller.scrollTo({ left: Math.max(0, here.offsetLeft + here.offsetWidth - scroller.clientWidth + 24), behavior: A.reduced ? "auto" : "smooth" });
+  }
+  placeFill();
+  window.addEventListener("resize", placeFill);
+  if (document.fonts) document.fonts.ready.then(placeFill);
+  if (A.reduced || !("IntersectionObserver" in window)) { track.classList.add("in"); setTimeout(toHere, 0); }
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { placeFill(); track.classList.add("in"); io.disconnect(); setTimeout(toHere, 500); } }), { threshold: 0.3 });
+    io.observe(track);
+  }
+  $$("[data-ms]").forEach((b) => b.addEventListener("click", () => {
+    const step = ($(".abt-m", track).offsetWidth + 16) * +b.dataset.ms;
+    scroller.scrollBy({ left: step, behavior: A.reduced ? "auto" : "smooth" });
+  }));
+
+  /* ---------- How the program is run ---------- */
+  const LAYERS = [
+    { g: "sponsor", n: "01", tone: "tone-violet", bg: "violet" },
+    { g: "leadership", n: "02", tone: "tone-sky100", bg: "sky-100" },
+    { g: "bpo", n: "03", tone: "tone-mint", bg: "mint" }
+  ];
+  const stack = (list, max, bg) => `<div class="row" style="gap:0"><div class="avatar-stack">${list.slice(0, max).map((p) => {
+    const img = p.photo && PHOTOS[p.photo];
+    return `<span class="avatar sm" title="${esc(p.name)}" style="background:var(--${bg})">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
+  }).join("")}</div>${list.length > max ? `<span class="more-n">+${list.length - max}</span>` : ""}</div>`;
+  $("#abtLayers").innerHTML = LAYERS.map((l) => {
+    const list = inGroup(l.g);
+    return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.g === "bpo" ? "i-handshake" : l.g === "leadership" ? "i-compass" : "i-flag")}</span><span>${l.n} · ${list.length} people</span></div><div><h3>${esc(D.groups[l.g].name)}</h3><p>${esc(D.groups[l.g].blurb)}</p></div>${stack(list, 5, l.bg)}</li>`;
+  }).join("") + `<li class="abt-layer you" data-reveal style="--i:3"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>04 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
+
+  /* ---------- People directory ---------- */
+  let filter = "all";
+  const chips = $("#abtChips"), search = $("#abtSearch"), groupsEl = $("#abtGroups");
+  const CHIPS = [["all", "Everyone", people.length]].concat(GROUP_KEYS.map((g) => [g, D.groups[g].name, inGroup(g).length]));
+  chips.innerHTML = CHIPS.map(([k, n, c]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${k === "all"}">${esc(n)}<span class="count">${c}</span></button>`).join("");
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-g]");
+    if (!b) return;
+    filter = b.dataset.g;
+    $$("[data-g]", chips).forEach((x) => x.setAttribute("aria-pressed", x === b));
+    render();
+  });
+  search.addEventListener("input", render);
+
+  const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
+  const dirUrl = A.url("peopleSearch");
+  function card(p) {
+    const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
+    const meta = [p.owns && `Owns ${p.owns}`, p.role].filter(Boolean).join(". ");
+    // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
+    return `<article class="abt-person" data-name="${esc(p.name)}">
+      ${avatar(p)}
+      <div>
+        <h4>${esc(p.name)}${p.verify ? review("Verify") : ""}</h4>
+        <div class="pgroups">${groups}</div>
+        ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
+        ${p.areas ? `<div class="ptags">${areaPills(p)}</div>` : ""}
+        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${dirUrl ? `<a href="${esc(dirUrl + encodeURIComponent(p.name))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : ""}</div>
+      </div>
+    </article>`;
+  }
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const match = (p) => !q || [p.name, p.owns || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
+    const shown = new Set();
+    let total = 0;
+    groupsEl.innerHTML = GROUP_KEYS.map((g) => {
+      if (filter !== "all" && filter !== g) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
+      const list = inGroup(g).filter((p) => (filter !== "all" || !shown.has(p.name)) && match(p));
+      list.forEach((p) => shown.add(p.name));
+      total += list.length;
+      if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
+      const id = g === "bpo" ? ' id="business-process-owners"' : "";
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3><p>${esc(D.groups[g].blurb)}</p></div><div class="abt-people">${list.map(card).join("")}</div></section>`;
+    }).join("");
+    $("#abtNone").hidden = total > 0;
+    $("#abtCount").textContent = `${shown.size} ${shown.size === 1 ? "person" : "people"} shown`;
+    A.refresh(groupsEl);
+  }
+  render();
+
+  function findPerson(name) {
+    filter = "all";
+    $$("[data-g]", chips).forEach((x) => x.setAttribute("aria-pressed", x.dataset.g === "all"));
+    search.value = name;
+    render();
+    const el = $(`.abt-person[data-name="${CSS.escape(name)}"]`, groupsEl);
+    if (!el) return;
+    $("#people").scrollIntoView({ behavior: A.reduced ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 2200);
+    A.toast(`Showing ${name}`);
+  }
+  if (location.hash === "#business-process-owners") {
+    setTimeout(() => { const el = document.getElementById("business-process-owners"); if (el) el.scrollIntoView(); }, 50);
+  }
+
+  /* ---------- Kudos marquee (decorative) ---------- */
+  const KUDOS = [["Thank you", "tone-peach"], ["Great teamwork", "tone-mint"], ["Above and beyond", "tone-violet"], ["Problem solved", "tone-sky"], ["Brilliant support", "tone-peach"], ["Big help this week", "tone-mint"]];
+  const chip = ([t, tone], i) => `<span class="abt-kchip"><span class="tile ${tone}">${icon(i % 2 ? "i-star" : "i-heart")}</span>${esc(t)}</span>`;
+  const row = (list) => { const h = list.map(chip).join(""); return h + h; };
+  $("#kudos1").innerHTML = row(KUDOS.concat(KUDOS));
+  $("#kudos2").innerHTML = row(KUDOS.slice(3).concat(KUDOS.slice(0, 3), KUDOS.slice(1), KUDOS.slice(0, 1)));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Program Home</title>
+<meta name="description" content="The Atlas Program home: everything you need for Dynamics 365 at WiseTech Global, from guides and help to news, project status and the people behind the program.">
+<!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
+<style>
+/* @include _shared/base.css */
+
+/* =====================================================================
+   SHEET 01 · ATLAS PROGRAM HOME: the globe, the front door
+   Page styles, prefixed home-
+   ===================================================================== */
+
+/* ---------- Hero: copy, search and the rollout globe ---------- */
+.home-hero .hero-grid { padding-block: clamp(36px, 5vw, 72px) clamp(40px, 5vw, 64px); }
+@media (min-width: 960px) { .home-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.home-hero h1 { max-width: 15ch; }
+.home-search { position: relative; display: flex; align-items: center; gap: 8px; max-width: 560px; margin-top: 28px !important; padding: 6px 6px 6px 16px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
+.home-search:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+.home-search > .ic { color: var(--ink-500); }
+.home-search input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: none; color: var(--ink-900); font-size: 17px; }
+.home-search input::placeholder { color: var(--ink-500); }
+.home-search kbd { display: none; }
+@media (min-width: 600px) { .home-search kbd { display: inline-flex; } }
+.home-search .btn { flex: none; }
+@media (max-width: 479px) { .home-search .btn { display: none; } .home-search { padding-right: 12px; } }
+.hero .eyebrow .live-dot, .home-live .eyebrow .live-dot { margin-right: 4px; }
+.home-popular { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px !important; }
+.home-popular > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
+.home-popular .chip { background: transparent; border-color: var(--on-dark-line-2); color: var(--white); }
+.home-popular .chip:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
+
+.home-globe { position: relative; width: 100%; max-width: 600px; margin-inline: auto; }
+@media (max-width: 959px) { .home-globe { max-width: 520px; } .home-globe-stage { aspect-ratio: 1 / 0.86; } }
+.home-globe-stage { position: relative; aspect-ratio: 1 / 0.92; }
+.home-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; border-radius: var(--radius); }
+.home-globe canvas:focus { outline: none; }
+.home-globe canvas.kb:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.home-globe canvas.is-dragging { cursor: grabbing !important; }
+.home-tip { position: absolute; left: 0; top: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; background: var(--ink-900); color: var(--white); font-size: 13px; pointer-events: none; white-space: nowrap; }
+.home-tip b { font-weight: 700; }
+.home-tip span { color: var(--mint); font: 500 12px/1.3 var(--font-mono); }
+.home-globe-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.home-globe-bar .eyebrow { color: var(--on-dark-muted); }
+.home-tally { font: 500 13px/1 var(--font-mono); color: var(--mint); }
+.home-replay { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); font-size: 14px; font-weight: 500; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.home-replay:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
+.home-replay .ic { width: 16px; height: 16px; }
+.home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+.home-cc { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); color: var(--on-dark-muted); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--norm) var(--ease); }
+.home-cc:hover, .home-cc.is-focus { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.05); }
+.home-cc .code { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px dashed var(--on-dark-line-2); font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); transition: background var(--norm) var(--ease), color var(--norm) var(--ease), border-color var(--norm) var(--ease); }
+.home-cc b { display: block; font-size: 14px; font-weight: 500; color: inherit; }
+.home-cc small { display: block; font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-dark-muted); }
+.home-cc.is-live { color: var(--white); }
+.home-cc.is-live .code { background: var(--mint); border: 1px solid var(--mint); color: var(--ink-900); }
+.home-cc.is-live small { color: var(--mint); }
+
+/* ---------- Stats ---------- */
+.home-stats { border-bottom: 1px solid var(--line); }
+.home-stats ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .home-stats ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-stats li { padding: clamp(20px, 3vw, 32px) clamp(12px, 2vw, 24px); border-left: 1px solid var(--line); }
+.home-stats li:nth-child(odd) { border-left: 0; }
+@media (max-width: 899px) { .home-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); } }
+@media (min-width: 900px) { .home-stats li:nth-child(odd) { border-left: 1px solid var(--line); } .home-stats li:first-child { border-left: 0; } }
+.home-stats .stat-l { display: flex; align-items: center; gap: 8px; }
+.home-stats .stat-l .ic { width: 16px; height: 16px; color: var(--cobalt); }
+@media (max-width: 419px) { .home-stats .stat-l .ic { display: none; } .home-stats li { padding-inline: 12px; } }
+
+/* ---------- Three doors ---------- */
+.home-doors { display: grid; gap: 16px; }
+@media (min-width: 1100px) { .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.home-door { --door: var(--sky); position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; min-height: 260px; padding: clamp(22px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--text); text-decoration: none; overflow: hidden; isolation: isolate; transition: border-color var(--fast) var(--ease); }
+.home-door::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--door); transform: translateY(101%); transition: transform var(--slow) var(--ease-out); }
+.home-door:hover { text-decoration: none; border-color: var(--ink-900); }
+.home-door:hover::before { transform: translateY(0); }
+.home-door-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-door .tile { background: var(--door); }
+.home-door:hover .tile { background: var(--ink-900); color: var(--white); }
+.home-door-no { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.home-door:hover .home-door-no { color: var(--ink-800); }
+.home-door h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.12; letter-spacing: -0.015em; }
+.home-door p { margin-top: 10px; color: var(--ink-600); }
+.home-door:hover p { color: var(--ink-800); }
+.home-door-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 700; color: var(--ink-900); }
+.home-door:hover .home-door-go { border-color: rgba(14, 23, 38, 0.2); }
+.home-door-go .ic { transition: transform var(--norm) var(--ease-out); }
+.home-door:hover .home-door-go .ic { transform: translateX(4px); }
+.home-door.mint { --door: var(--mint); }
+.home-door.sky { --door: var(--sky); }
+.home-door.peach { --door: var(--peach); }
+@media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .home-door::before { transition: none; } }
+
+/* ---------- What's new ---------- */
+.home-news { display: grid; gap: 16px; }
+@media (min-width: 900px) { .home-news { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.home-post { display: flex; flex-direction: column; gap: 12px; }
+.home-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.home-post time { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.home-post h3 { padding-right: 24px; }
+.home-post p { margin-top: 0 !important; flex: 1; }
+.home-post .more { margin-top: 4px; }
+.home-kind { display: inline-flex; align-items: center; gap: 6px; }
+.home-kind .ic { width: 14px; height: 14px; }
+
+/* ---------- Project status ---------- */
+.home-status { display: grid; gap: 20px; }
+@media (min-width: 1000px) { .home-status { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.home-live { padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.home-live-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.home-live-head .eyebrow { color: var(--ok); }
+.home-live h3 { margin-top: 14px; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.15; }
+.home-live h3 b { font-family: var(--font-mono); font-weight: 500; }
+.home-live > p { margin-top: 8px; color: var(--muted); }
+.home-countries { margin-top: 18px; border-top: 1px solid var(--line); }
+.home-country { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.home-country .code { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--mint); font: 500 14px/1 var(--font-mono); color: var(--ink-900); }
+.home-country b { display: block; color: var(--text-strong); }
+.home-country small { display: block; color: var(--muted); font-size: 14px; }
+.home-country .when { font: 500 13px/1.3 var(--font-mono); color: var(--ink-700); text-align: right; white-space: nowrap; }
+.home-country .when .tag { margin-top: 2px; }
+@media (max-width: 599px) { .home-country { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; } .home-country .when { grid-column: 2; text-align: left; } }
+.home-next { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius); background: var(--midnight); color: var(--on-dark); position: relative; overflow: hidden; isolation: isolate; }
+.home-next .eyebrow { color: var(--accent); }
+.home-next h3 { color: var(--white); font-size: 1.375rem; }
+.home-next p { color: var(--on-dark-muted); }
+.home-next-ask { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--on-dark-line); }
+.home-next-ask b { display: block; color: var(--white); }
+.home-next-ask small { display: block; color: var(--on-dark-muted); font-size: 14px; margin-top: 2px; }
+.home-next-ask a { color: var(--sky); font-weight: 500; }
+.home-asat { font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- AVA band ---------- */
+.home-ava { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
+@media (min-width: 960px) { .home-ava { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.home-ava h2 { margin-top: 12px; }
+.home-ava .lead { margin-top: 14px; }
+.home-ava .steps { margin-top: 24px; }
+.home-chat { border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--ink-900); overflow: hidden; }
+.home-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--on-dark-line); }
+.home-chat-head b { display: block; color: var(--white); font-size: 15px; }
+.home-chat-head small { display: block; color: var(--on-dark-muted); font-size: 12px; }
+.home-chat-head .tag { margin-left: auto; }
+.home-chat-body { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; height: 380px; padding: 16px; overflow: hidden; }
+.home-msg { display: flex; gap: 10px; align-items: flex-end; max-width: 88%; animation: home-in 420ms var(--ease-out) both; }
+.home-msg.me { align-self: flex-end; flex-direction: row-reverse; }
+.home-msg .tile { width: 28px; height: 28px; border-radius: 7px; }
+.home-msg .tile .ic { width: 16px; height: 16px; }
+.home-bubble { padding: 10px 12px; border-radius: var(--radius); font-size: 14px; line-height: 1.45; }
+.home-msg.ava .home-bubble { background: rgba(255, 255, 255, 0.08); color: var(--white); border: 1px solid var(--on-dark-line); }
+.home-msg.me .home-bubble { background: var(--violet); color: var(--ink-900); }
+.home-bubble .cite { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(198, 255, 209, 0.14); color: var(--mint); font: 500 12px/1.3 var(--font-mono); }
+.home-typing { display: inline-flex; gap: 4px; padding: 12px; }
+.home-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-dark-muted); animation: home-dot 1s var(--ease) infinite; }
+.home-typing i:nth-child(2) { animation-delay: 0.15s; }
+.home-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes home-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+@keyframes home-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .home-msg { animation: none; } .home-typing i { animation: none; } }
+.home-chat-foot { padding: 12px 16px; border-top: 1px solid var(--on-dark-line); font-size: 13px; color: var(--on-dark-muted); }
+
+/* ---------- Business process owners ---------- */
+.home-owners { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.home-owners > li { display: grid; }
+.home-owner { display: flex; align-items: center; gap: 14px; padding: 14px; }
+.home-owner .avatar { width: 56px; height: 56px; }
+.home-owner b { display: block; color: var(--text-strong); }
+.home-owner small { display: block; color: var(--muted); font-size: 14px; }
+.home-owner .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+/* ---------- Explore the atlas: the other sheets ---------- */
+.home-bento { display: grid; gap: 16px; }
+@media (min-width: 760px) { .home-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-sheet.wide { grid-column: span 2; } }
+@media (min-width: 1100px) { .home-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .home-sheet.wide { grid-column: span 2; } }
+.home-sheet { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 240px; padding: clamp(22px, 2.4vw, 28px); border: 1px solid var(--midnight); border-radius: var(--radius); background: var(--midnight); color: var(--white); text-decoration: none; overflow: hidden; isolation: isolate; transition: border-color var(--fast) var(--ease); }
+.home-sheet:hover { text-decoration: none; border-color: var(--tint); }
+.home-sheet svg.hero-contours path { stroke: var(--tint); }
+.home-sheet.ink { background: var(--wtg-blue); border-color: var(--wtg-blue); }
+.home-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-sheet .no { font: 500 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--font-mono); letter-spacing: -0.04em; color: var(--tint); }
+.home-sheet .tile { background: var(--tint); color: var(--ink-900); }
+.home-sheet h3 { color: var(--white); font-size: 1.375rem; }
+.home-sheet p { margin-top: 6px; color: var(--on-dark-muted); max-width: 44ch; }
+.home-sheet .more { margin-top: 14px; color: var(--tint); }
+.home-sheet:hover .more .ic { transform: translateX(3px); }
+
+/* ---------- Review markers (local review copies only) ---------- */
+.home-review { display: inline-flex; padding: 2px 6px; border: 1px dashed currentColor; border-radius: 6px; font: 500 11px/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+</style>
+</head>
+<body data-page="home" data-accent="cobalt" data-reviewed="2026-12-15">
+<!-- @include _shared/shell.html -->
+<main id="main">
+
+  <!-- ============ Hero: search the site, and the rollout globe ============ -->
+  <section class="hero home-hero" aria-labelledby="homeTitle">
+    <svg class="hero-contours" data-contours="1" aria-hidden="true"></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="sheet-tag"><span class="sheet-no">Sheet 01</span><span>Atlas Program Home</span></p>
+        <h1 class="h-display" id="homeTitle">Everything you need for D365, <span class="hero-highlight">in one place</span></h1>
+        <p class="lead">Guides, help, news and the people behind the Atlas Program, for everyone who works in Dynamics 365 at WiseTech Global.</p>
+        <div class="home-search" role="search">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr" for="homeQ">Search Atlas</label>
+          <input id="homeQ" type="text" placeholder="Search guides, FAQs and people" autocomplete="off" spellcheck="false">
+          <kbd data-kbd>Ctrl K</kbd>
+          <button class="btn" type="button" id="homeGo">Search</button>
+        </div>
+        <div class="home-popular">
+          <span>Popular</span>
+          <button class="chip" type="button" data-q="301">PG 301</button>
+          <button class="chip" type="button" data-q="Vendor invoices">Vendor invoices</button>
+          <button class="chip" type="button" data-q="Financial dimensions">Financial dimensions</button>
+          <button class="chip" type="button" data-q="Month-End">Month end</button>
+        </div>
+      </div>
+
+      <!-- The rollout globe (after ui-ux-design/live-globe): a beam leaves WiseTech Global in Sydney for each
+           live country, which lights up as it lands. Confirmed live countries only (ATLAS_DATA.countries).
+           Proposed countries stay off: SHOW_PROPOSED in the script. -->
+      <div class="hero-art home-globe">
+        <div class="home-globe-stage">
+          <canvas id="homeGlobe" tabindex="0" role="img" aria-label="Globe showing the countries live on Dynamics 365. Drag to turn it, or use the arrow keys."></canvas>
+          <div class="home-tip" id="homeTip" hidden></div>
+        </div>
+        <div class="home-globe-bar">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live on D365 <span class="home-tally" id="homeTally" aria-hidden="true"></span></p>
+          <button class="home-replay" type="button" id="homeReplay"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Replay the rollout</button>
+        </div>
+        <ul class="home-chips" id="homeChips" aria-label="Countries live on D365"></ul>
+      </div>
+    </div>
+    <p class="hero-coords" aria-hidden="true">33.87° S · 151.21° E · Sydney</p>
+  </section>
+
+  <!-- ============ The program in numbers ============ -->
+  <section class="home-stats" aria-label="The Atlas Program in numbers">
+    <div class="wrap">
+      <ul id="homeStats"></ul>
+    </div>
+  </section>
+
+  <!-- ============ Three doors ============ -->
+  <section class="section" aria-labelledby="doorsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>Start from what you need</p><h2 id="doorsTitle">Where would you like to go?</h2></div>
+      </div>
+      <div class="home-doors">
+        <a class="home-door mint" data-link="support" data-reveal style="--i:0">
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="home-door-no">Sheet 04 · Support</span></div>
+          <div><h3>D365 not working?</h3><p>Ask AVA, check the FAQs or submit a support request, and find out who to ask.</p></div>
+          <span class="home-door-go"><span>Get unstuck</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="home-door sky" data-link="training" data-reveal style="--i:1">
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="home-door-no">Sheet 03 · Training</span></div>
+          <div><h3>Find a guide</h3><p>Every procedure guide by business area, plus quick reference guides, recordings and templates.</p></div>
+          <span class="home-door-go"><span>Open the library</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="home-door peach" data-link="start" data-reveal style="--i:2">
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Sheet 02 · Start here</span></div>
+          <div><h3>I’m new here</h3><p>Your first weeks with D365, one small step at a time, with nothing you don’t need yet.</p></div>
+          <span class="home-door-go"><span>Take the first step</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ What's new ============ -->
+  <section class="section band" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>Atlas News</p><h2 id="newsTitle">What’s new</h2><p>The latest updates on D365: outages, process changes and go-lives.</p></div>
+        <a class="more" data-link="news">All news<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="home-news" id="homeNews"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT STATUS ============
+       Every D365 user sees this, so it holds confirmed information only (CLAUDE.md content rules): what is live,
+       and what comes next in general terms. Before a change here is published, Mark Dunham endorses project
+       status content and rollout communications need Sehgal's sign-off. The countries, dates and "what's next"
+       come from ATLAS_DATA (countries, whatsNext, statusUpdated); update statusUpdated with every change.
+       Australia's legal entity count is marked verify in data.js: confirm it before publishing. -->
+  <section class="section" id="status" aria-labelledby="statusTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>Project status</p><h2 id="statusTitle">Where the Atlas Program is up to</h2></div>
+        <p class="home-asat" id="homeAsat"></p>
+      </div>
+      <div class="home-status">
+        <article class="home-live" aria-labelledby="liveTitle">
+          <div class="home-live-head"><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live now</p></div>
+          <h3 id="liveTitle"><b id="homeLiveCount"></b> countries are live on D365</h3>
+          <p id="homeLiveLead"></p>
+          <ul class="home-countries" id="homeCountries"></ul>
+        </article>
+        <article class="home-next" aria-labelledby="nextTitle">
+          <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
+          <p class="eyebrow">What’s next</p>
+          <h3 id="nextTitle">Acceleration mode</h3>
+          <p id="homeNext"></p>
+          <div class="home-next-ask">
+            <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <p><b>Questions about the rollout?</b><small>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a></small></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVA ============ -->
+  <section class="section band-dark on-dark" id="ava" aria-labelledby="avaTitle">
+    <div class="wrap home-ava">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Atlas Virtual Assistant</p>
+        <h2 class="h2" id="avaTitle">Stuck on a task? Ask AVA</h2>
+        <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers only from approved procedure guides, works with your own access and never changes anything in D365.</p>
+        <ol class="steps">
+          <li class="step"><span class="step-n">1</span><div><b>Install AVA in Teams</b><small>It takes a few seconds, from the button below.</small></div></li>
+          <li class="step"><span class="step-n">2</span><div><b>Describe what you’re stuck on</b><small>A task, a field you don’t recognise or an error you can’t get past.</small></div></li>
+          <li class="step"><span class="step-n">3</span><div><b>Follow the approved steps</b><small>Answers cite the procedure guide they come from.</small></div></li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams</a>
+          <a class="btn outline-dark" data-link="support">More help in the Support Hub</a>
+        </div>
+      </div>
+      <figure class="home-chat" aria-labelledby="chatCap">
+        <div class="home-chat-head">
+          <span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg></span>
+          <div><b>AVA</b><small>Atlas Virtual Assistant</small></div>
+          <span class="tag dark">Example</span>
+        </div>
+        <div class="home-chat-body" id="homeChat" aria-hidden="true"></div>
+        <figcaption class="home-chat-foot" id="chatCap">An example of the kind of question AVA helps with. Real answers cite the approved procedure guide they come from.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Business process owners: legacy links point at #business-process-owners ============ -->
+  <section class="section" id="business-process-owners" aria-labelledby="bpoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>Who owns what</p><h2 id="bpoTitle">Business process owners</h2><p>They decide how each process works in D365. Ask them how, and why.</p></div>
+        <a class="more" data-link="about" data-hash="people">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="home-owners" id="homeOwners"></ul>
+    </div>
+  </section>
+
+  <!-- ============ Explore the atlas: the other five sheets ============ -->
+  <section class="section band" aria-labelledby="exploreTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>The atlas</p><h2 id="exploreTitle">Six sheets, one atlas</h2><p>Each Atlas page is a sheet with its own number and colour, so you always know where you are.</p></div>
+      </div>
+      <div class="home-bento" id="homeBento"></div>
+    </div>
+  </section>
+
+  <!-- ============ Still need help? ============ -->
+  <section class="section tight" aria-labelledby="askTitle">
+    <div class="wrap">
+      <div class="ask-strip">
+        <span class="tile lg tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+        <div><h2 id="askTitle">Still can’t find what you need?</h2><p>Submit a D365 support request, or ask AVA for the steps.</p></div>
+        <div class="row">
+          <a class="btn" data-link="supportForm">Submit a support request</a>
+          <a class="btn ghost" data-link="ava">Ask AVA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include _shared/footer.html -->
+<script>/* @include _shared/data.js */</script>
+<script>/* @include _shared/shell.js */</script>
+<script>/* @include _shared/vendor/d3-array.min.js */</script>
+<script>/* @include _shared/vendor/d3-geo.min.js */</script>
+<script>/* @include _shared/vendor/topojson-client.min.js */</script>
+<script>/* @include _shared/vendor/countries-110m.js */</script>
+<script>/* @include _shared/globe.js */</script>
+<script>
+(function () {
+  "use strict";
+  const { D, $, $$, esc, icon, fmtDate, initials } = Atlas;
+  const PHOTOS = {} /* @photos */;
+  // Proposed (not yet confirmed) countries stay off the globe: CLAUDE.md content rules. Switch on only once
+  // they're confirmed, endorsed by Mark Dunham and signed off by Sehgal, and add them to WAVE2 below.
+  const SHOW_PROPOSED = false;
+  const WAVE2 = [];
+
+  Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
+
+  /* ---------- Hero search: hands the typed text to the site search ---------- */
+  const q = $("#homeQ");
+  const go = () => { Atlas.openSearch(q.value); q.value = ""; };
+  q.addEventListener("input", () => { if (q.value.trim()) go(); });
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+  $("#homeGo").addEventListener("click", go);
+  $$(".home-popular [data-q]").forEach((b) => b.addEventListener("click", () => Atlas.openSearch(b.dataset.q)));
+
+  /* ---------- Data derived once ---------- */
+  const live = D.countries;
+  const entities = live.reduce((n, c) => n + (c.entities || 0), 0);
+  const when = (c) => (c.live ? fmtDate(c.live) : c.when);
+  const shortWhen = (c) => (c.live ? fmtDate(c.live, "short") : "Pilot");
+
+  /* ---------- The globe ---------- */
+  const chips = new Map();
+  const tally = $("#homeTally");
+  let lit = 0;
+  const tick = () => (tally.textContent = `${lit} / ${live.length}`);
+  $("#homeChips").innerHTML = live.map((c) => `<li><button class="home-cc" type="button" data-iso="${c.iso}" aria-label="${esc(c.name)}, live ${esc(when(c))}"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${esc(shortWhen(c))}</small></span></button></li>`).join("");
+  $$("#homeChips .home-cc").forEach((b) => chips.set(b.dataset.iso, b));
+  tick();
+
+  const tip = $("#homeTip");
+  let globe = null;
+  try {
+    globe = new LiveGlobe($("#homeGlobe"), {
+      hub: D.hub,
+      live: live.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat })),
+      wave2: SHOW_PROPOSED ? WAVE2 : [],
+      onLit(id) {
+        const b = chips.get(id);
+        if (!b || b.classList.contains("is-live")) return;
+        b.classList.add("is-live");
+        lit++;
+        tick();
+      },
+      onFocus(id) { chips.forEach((b, k) => b.classList.toggle("is-focus", k === id)); },
+      onHover(id, pos) {
+        chips.forEach((b, k) => b.classList.toggle("is-focus", k === id));
+        if (!id || !pos) { tip.hidden = true; return; }
+        const c = live.find((x) => x.iso === id);
+        if (!c) { tip.hidden = true; return; }
+        tip.innerHTML = `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>`;
+        tip.hidden = false;
+        const stage = tip.parentElement.getBoundingClientRect();
+        const x = Math.min(pos.x + 14, stage.width - tip.offsetWidth - 4);
+        tip.style.transform = `translate(${Math.max(4, x)}px, ${pos.y + 14}px)`;
+      }
+    });
+  } catch (e) {
+    // Without the globe (an old browser, say) the country list below still says everything
+    $("#homeGlobe").hidden = true;
+    chips.forEach((b) => b.classList.add("is-live"));
+    lit = live.length;
+    tick();
+  }
+  chips.forEach((b, id) => {
+    b.addEventListener("click", () => globe && globe.focus(id));
+    b.addEventListener("pointerenter", () => globe && globe.highlight(id));
+    b.addEventListener("pointerleave", () => globe && globe.highlight(null));
+    b.addEventListener("focus", () => globe && globe.highlight(id));
+    b.addEventListener("blur", () => globe && globe.highlight(null));
+  });
+  $("#homeReplay").addEventListener("click", () => {
+    if (!globe) return;
+    lit = 0;
+    chips.forEach((b) => b.classList.remove("is-live", "is-focus"));
+    tick();
+    globe.replay();
+  });
+
+  /* ---------- Stats ---------- */
+  const stats = [
+    [live.length, "Countries live on D365", "i-globe"],
+    [entities, "Legal entities in D365", "i-landmark"],
+    [D.pgs.length, "Procedure guides", "i-book"],
+    [Object.keys(D.areas).length, "Business areas", "i-layers"]
+  ];
+  $("#homeStats").innerHTML = stats.map(([n, l, ic], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span></li>`).join("");
+
+  /* ---------- What's new ---------- */
+  const posts = D.posts.filter((p) => !p.archive).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  $("#homeNews").innerHTML = posts.map((p, i) => {
+    const k = D.postKinds[p.kind];
+    const href = Atlas.postUrl(p);
+    return `<article class="card home-post" data-reveal style="--i:${i}">
+      <div class="home-post-meta"><span class="tag home-kind tone-${k.tone}">${icon(k.icon)}${esc(k.one)}</span><time datetime="${p.date}">${fmtDate(p.date, "short")}</time></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      ${href ? `<a class="more" href="${esc(href)}" data-post>Read the post${icon("i-arrow")}</a>` : `<a class="more" data-link="news">See it on Atlas News${icon("i-arrow")}</a>`}
+    </article>`;
+  }).join("");
+  $$("#homeNews a[data-post]").forEach((a) => { a.target = Atlas.local ? "_self" : Atlas.REG.linkTarget; });
+
+  /* ---------- Project status ---------- */
+  $("#homeAsat").innerHTML = `Updated <time datetime="${D.statusUpdated}">${fmtDate(D.statusUpdated)}</time>`;
+  $("#homeLiveCount").textContent = live.length;
+  const latest = live.filter((c) => c.live).sort((a, b) => b.live.localeCompare(a.live));
+  const newest = latest.filter((c) => c.live === latest[0].live);
+  $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live on ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+  $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when">${c.live ? `<time datetime="${c.live}">${fmtDate(c.live, "short")}</time>` : `<span class="tag">Pilot</span>`}</span></li>`).join("");
+  $("#homeNext").textContent = D.whatsNext;
+
+  /* ---------- AVA: an example chat, after Magic UI's animated list ---------- */
+  const SCRIPT = [
+    [
+      ["me", "How do I raise a purchase requisition?"],
+      ["ava", "I can take you through it step by step. Which legal entity are you buying for?", "PG 303 Procurement (Purchase Requisitions)"]
+    ],
+    [
+      ["me", "Which financial dimensions do I use for a software subscription?"],
+      ["ava", "Let’s work it out together. Tell me your cost centre and what the subscription is for, and I’ll check the approved guidance."]
+    ],
+    [
+      ["me", "My vendor invoice won’t post. What should I check?"],
+      ["ava", "Let’s go through the usual causes one at a time, starting with the invoice’s match to its purchase order.", "PG 301 Vendor Invoices"]
+    ]
+  ];
+  const chat = $("#homeChat");
+  const bubble = ([who, text, cite]) => `<div class="home-msg ${who}">${who === "ava" ? `<span class="tile tone-violet">${icon("i-ava")}</span>` : ""}<div class="home-bubble">${esc(text)}${cite ? `<br><span class="cite">${icon("i-book", "ic sm")}${esc(cite)}</span>` : ""}</div></div>`;
+  // The first exchange is there from the start, so the window is never empty; the rest play in turn
+  chat.innerHTML = SCRIPT[0].map(bubble).join("");
+  if (!Atlas.reduced) {
+    let k = 1, timer = null, inView = false;
+    const wait = (ms) => new Promise((r) => (timer = setTimeout(r, ms)));
+    const trim = () => { while (chat.children.length > 6) chat.firstElementChild.remove(); };
+    async function run() {
+      while (true) {
+        if (!inView || document.hidden) { await wait(600); continue; }
+        const convo = SCRIPT[k % SCRIPT.length];
+        for (const m of convo) {
+          if (m[0] === "ava") {
+            chat.insertAdjacentHTML("beforeend", `<div class="home-msg ava home-wait"><span class="tile tone-violet">${icon("i-ava")}</span><div class="home-bubble home-typing"><i></i><i></i><i></i></div></div>`);
+            trim();
+            await wait(1300);
+            const w = chat.querySelector(".home-wait");
+            if (w) w.remove();
+          }
+          chat.insertAdjacentHTML("beforeend", bubble(m));
+          trim();
+          await wait(m[0] === "me" ? 900 : 2600);
+        }
+        k++;
+      }
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => (inView = es[0].isIntersecting)).observe(chat);
+    else inView = true;
+    run();
+  }
+
+  /* ---------- Business process owners ---------- */
+  const seen = new Set();
+  const bpos = D.people.filter((p) => p.group === "bpo" && !seen.has(p.name) && seen.add(p.name));
+  $("#homeOwners").innerHTML = bpos.map((p, i) => {
+    const photo = p.photo && PHOTOS[p.photo];
+    const pills = (p.areas || []).map((a) => { const ar = D.areas[a]; return `<span class="pg-pill" style="background:${ar.pill[0]};color:${ar.pill[1]}">${esc(ar.code)}</span>`; }).join("");
+    return `<li data-reveal style="--i:${i % 3}"><a class="card home-owner" data-link="about" data-hash="people"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(p.owns)}</small>${pills ? `<span class="pills">${pills}</span>` : ""}</span></a></li>`;
+  }).join("");
+
+  /* ---------- Explore the atlas ---------- */
+  const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", violet: "var(--violet)", ink: "var(--sky-100)" };
+  const layout = { training: "wide", support: "", start: "", news: "", about: "" };
+  const order = ["training", "support", "start", "news", "about"];
+  $("#homeBento").innerHTML = order.map((key, i) => {
+    const p = D.pages.find((x) => x.key === key);
+    return `<a class="home-sheet ${layout[key]} ${p.accent === "ink" ? "ink" : ""}" data-link="${key}" style="--tint:${TINT[p.accent]};--i:${i % 3}" data-reveal>
+      <svg class="hero-contours" data-contours="${20 + i}" data-peaks="2" aria-hidden="true"></svg>
+      <div class="home-sheet-top"><span class="no" aria-hidden="true">${p.sheet}</span><span class="tile">${icon(p.icon)}</span></div>
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><span class="more">Open sheet ${p.sheet}${icon("i-arrow")}</span></div>
+    </a>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>
