@@ -1395,10 +1395,11 @@ window.Atlas = (function () {
   document.documentElement.classList.add("js");
 
   /* ---------- Links ----------
-     Inside SharePoint every key resolves to its registry URL. Opened from disk or localhost (a review copy),
+     Inside SharePoint every key resolves to its registry URL. Opened from disk or localhost, or built with
+     --review (a review copy),
      the six Atlas pages point at the built files next to each other, so the whole site can be clicked through. */
   const site = REG.siteUrl.replace(/\/+$/, "");
-  const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const local = REG.review === true || location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const PAGE_KEYS = new Set(["home", "start", "training", "support", "news", "about"]);
   function url(key, hash) {
     const e = REG.links[key];

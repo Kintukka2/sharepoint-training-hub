@@ -134,7 +134,7 @@ def link_keys(text):
     return keys
 
 
-def build_site_page(src_path, reg, uses):
+def build_site_page(src_path, reg, uses, out_dir=None):
     src = src_path.read_text(encoding="utf-8")
     page = include(src)
     page, count = FONTS_MARKER.subn(lambda m: font_css(), page)
@@ -154,8 +154,9 @@ def build_site_page(src_path, reg, uses):
     size = len(page.encode("utf-8"))
     if size > MAX_BYTES:
         raise SystemExit(f"{src_path.name} is {size / 1048576:.1f} MB, over SharePoint's 10 MB limit")
-    SITE_OUT.mkdir(parents=True, exist_ok=True)
-    out = SITE_OUT / src_path.name
+    out_dir = out_dir or SITE_OUT
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / src_path.name
     out.write_text(page, encoding="utf-8")
     return out, page
 
@@ -225,7 +226,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", type=pathlib.Path, help="also write each page's artifact preview fragment into this folder")
     parser.add_argument("--only", help="build only the pages whose file name contains this text")
+    parser.add_argument("--review", type=pathlib.Path, help="write a review copy of the Atlas site into this folder: pages link to each other's files and show review tags; Home is also index.html")
     args = parser.parse_args()
+    if args.review:
+        reg = load_registry()
+        reg["review"] = True
+        for src_path in sorted(SITE_SRC.glob("*.html")):
+            out, page = build_site_page(src_path, reg, {}, args.review)
+            print(f"wrote {out} ({len(page.encode('utf-8')) / 1024:.0f} KB)")
+        (args.review / "index.html").write_bytes((args.review / "Atlas-Program-Home.html").read_bytes())
+        raise SystemExit(0)
     reg = load_registry() if SITE_SRC.is_dir() else None
     uses = {}
     for src_path in sorted(SITE_SRC.glob("*.html")) if reg else []:
