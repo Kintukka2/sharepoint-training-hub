@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here</title>
+<meta name="description" content="Your first weeks with Dynamics 365 at WiseTech Global: a simple route, one step at a time, with your area's first guides, the words you'll hear and who to ask.">
+<!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
+<style>
+/* @include _shared/base.css */
+
+/* =====================================================================
+   START HERE (Sheet 02, peach): the route. Calm, one step at a time.
+   Page classes are prefixed st-.
+   ===================================================================== */
+
+/* ---------- Hero ---------- */
+.st-hero .hero-copy h1 { max-width: 13ch; }
+.st-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px !important; }
+.st-facts li { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
+.st-facts b { color: var(--white); font-weight: 500; }
+.st-facts .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+
+/* The trail map: the page's signature */
+.st-trail { position: relative; aspect-ratio: 560 / 420; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.03); overflow: hidden; }
+.st-trail svg.st-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-grat { stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; }
+.st-route { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.st-prog { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-dasharray 900ms var(--ease-out); }
+.st-draw { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; }
+.js .st-draw { animation: st-draw 1.8s var(--ease-out) 200ms both; }
+@keyframes st-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.st-wp rect { fill: var(--midnight); stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; transition: fill var(--norm) var(--ease), stroke var(--norm) var(--ease); }
+.st-wp path { fill: none; stroke: var(--ink-900); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity var(--norm) var(--ease); }
+.st-wp.is-done rect { fill: var(--accent); stroke: var(--accent); }
+.st-wp.is-done path { opacity: 1; }
+.st-you { transition: transform 900ms var(--ease-out); }
+.st-you .st-you-core { fill: var(--accent); }
+.st-you .st-you-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: st-ping 2.2s var(--ease-out) infinite; }
+@keyframes st-ping { 0% { transform: scale(0.7); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
+.st-lbl { position: absolute; display: grid; gap: 2px; padding: 6px 9px; border-radius: 7px; background: var(--midnight); border: 1px solid var(--on-dark-line-2); white-space: nowrap; transform: translate(-50%, calc(-100% - 16px)); transition: border-color var(--norm) var(--ease); }
+.st-lbl span { font: 500 11px/1.1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.st-lbl b { font-size: 14px; line-height: 1.2; color: var(--white); font-weight: 500; }
+.st-lbl.is-here { border-color: var(--accent); }
+.st-lbl.below { transform: translate(-50%, 16px); }
+.st-here-tag { position: absolute; padding: 4px 8px; border-radius: 6px; background: var(--accent); color: var(--ink-900); font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; transform: translate(-50%, 18px); transition: left 900ms var(--ease-out), top 900ms var(--ease-out); pointer-events: none; }
+.st-compass { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.6); font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.st-legend { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 16px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); }
+.st-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.st-legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--accent); }
+.st-legend i.dash { border-top: 2px dotted rgba(255, 255, 255, 0.6); }
+@media (max-width: 520px) { .st-lbl b { font-size: 12px; } .st-lbl { padding: 4px 7px; } .st-legend { display: none; } }
+@media (prefers-reduced-motion: reduce) { .js .st-draw { animation: none; } .st-you .st-you-ring { animation: none; opacity: 0; } .st-prog, .st-you, .st-here-tag { transition: none; } }
+
+/* ---------- Route checklist ---------- */
+.st-summary { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; padding: 18px 20px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.st-summary-txt { flex: 1 1 240px; }
+.st-summary-txt b { display: block; font-size: 1.125rem; color: var(--text-strong); }
+.st-summary-txt small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.st-route-grid { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 960px) { .st-route-grid { grid-template-columns: 300px minmax(0, 1fr); } }
+.st-stages { display: grid; gap: 8px; }
+@media (min-width: 600px) and (max-width: 959px) { .st-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .st-stages { position: sticky; top: calc(var(--head-h) + 16px); } }
+.st-stage { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.st-stage:hover { border-color: var(--ink-700); }
+.st-stage[aria-selected="true"] { border-color: var(--ink-900); background: var(--accent-soft); }
+.st-stage .ring { --size: 48px; }
+.st-stage .ring circle { stroke-width: 5; }
+.st-stage .ring-label { font-size: 12px; }
+.st-stage-t { min-width: 0; }
+.st-stage-t span { display: block; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-strong); }
+.st-stage-t b { display: block; margin-top: 3px; color: var(--text-strong); white-space: nowrap; }
+.st-stage-t small { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; }
+@media (min-width: 600px) and (max-width: 959px) { .st-stage { flex-direction: column; align-items: flex-start; } }
+.st-panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.st-panel-head { display: flex; align-items: flex-start; gap: 16px; padding: clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
+.st-panel-head h3 { margin-top: 8px; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
+.st-panel-head p:not(.eyebrow) { margin-top: 6px; color: var(--muted); }
+.st-items { display: grid; }
+.st-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 18px clamp(18px, 2.4vw, 28px); border-top: 1px solid var(--line); transition: background var(--norm) var(--ease); }
+.st-item:first-child { border-top: 0; }
+.st-item.is-done { background: var(--accent-soft); }
+.st-box { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px 0; cursor: pointer; }
+.st-box input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.st-boxv { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--field-line); border-radius: 6px; background: var(--white); transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--norm) var(--spring); }
+.st-boxv svg { width: 16px; height: 16px; fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 260ms var(--ease-out) 60ms; }
+.st-box:hover .st-boxv { border-color: var(--ink-800); }
+.st-box input:focus-visible + .st-boxv { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.st-box input:checked + .st-boxv { background: var(--accent-strong); border-color: var(--accent-strong); transform: scale(1.06); }
+.st-box input:checked + .st-boxv svg { stroke-dashoffset: 0; }
+.st-item-t { display: block; font-weight: 700; color: var(--text-strong); cursor: pointer; }
+.st-item-d { margin-top: 4px; color: var(--ink-600); font-size: 15px; }
+.st-item-done { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.st-item-done .ic { width: 16px; height: 16px; margin-top: 2px; color: var(--accent-strong); }
+.st-item-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+.st-item-links a { font-size: 15px; }
+.st-warn { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 13px; font-weight: 500; }
+.st-warn .ic { width: 14px; height: 14px; }
+.st-review { display: inline-flex; align-items: center; padding: 2px 7px; border: 1px dashed var(--warn); border-radius: 6px; color: var(--warn); font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.st-done-msg { display: flex; align-items: center; gap: 12px; padding: 16px clamp(18px, 2.4vw, 28px); border-top: 1px solid var(--line); color: var(--ok); font-weight: 500; }
+
+/* ---------- Your area ---------- */
+.st-area-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.st-area-pick .chip { min-height: 44px; }
+.st-area-pick .chip .mono { font-size: 12px; letter-spacing: 0.04em; }
+.st-area-body { display: grid; gap: 20px; }
+@media (min-width: 1024px) { .st-area-body { grid-template-columns: minmax(0, 1fr) 320px; } }
+.st-guides { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.st-guide { display: grid; gap: 10px; align-content: start; padding: 20px; min-height: 196px; }
+.st-guide-n { font: 500 2.75rem/1 var(--font-mono); letter-spacing: -0.03em; color: var(--text-strong); }
+.st-guide-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.st-guide b { font-size: 1.0625rem; line-height: 1.3; color: var(--text-strong); }
+.st-guide small { color: var(--muted); font-size: 14px; }
+.st-guide .st-step { font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.st-guide.is-opened { border-color: var(--accent-strong); }
+.st-owners { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.st-owners h3 { font-size: 1.0625rem; }
+.st-owners > p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.st-owner-list { display: grid; gap: 12px; margin-top: 16px; }
+.st-owner { display: flex; align-items: center; gap: 12px; }
+.st-owner b { display: block; color: var(--text-strong); }
+.st-owner small { display: block; color: var(--muted); font-size: 13px; }
+.st-owners .more { margin-top: 18px; }
+.st-area-empty { padding: 28px; }
+
+/* ---------- Videos ---------- */
+.st-video { padding: 0; overflow: hidden; }
+.st-poster { position: relative; aspect-ratio: 16 / 9; background: var(--midnight); overflow: hidden; isolation: isolate; }
+.st-poster svg.hero-contours path { stroke: var(--accent); }
+.st-play { position: absolute; left: 20px; bottom: 18px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius); background: var(--accent); color: var(--ink-900); transition: transform var(--norm) var(--spring); }
+.st-play .ic { width: 22px; height: 22px; fill: currentColor; }
+a.st-video:hover .st-play { transform: scale(1.08); }
+.st-poster .st-vlabel { position: absolute; top: 16px; left: 20px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.st-video-body { padding: 18px 20px 22px; }
+.st-video-body h3 { font-size: 1.125rem; }
+.st-video-body p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.st-video-body .st-review { margin-top: 10px; }
+
+/* ---------- Glossary flip cards ---------- */
+.st-gloss-tools { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.st-gloss-tools .field { flex: 1 1 280px; max-width: 420px; }
+.st-gloss-count { color: var(--muted); font-size: 15px; }
+.st-gloss { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.st-flip { display: block; width: 100%; padding: 0; text-align: left; perspective: 1000px; border-radius: var(--radius); }
+.st-flip-in { display: grid; transition: transform 560ms var(--ease-out); transform-style: preserve-3d; }
+.st-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; min-height: 176px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: border-color var(--fast) var(--ease); }
+.st-flip:hover .st-face { border-color: var(--ink-700); }
+.st-front .st-term { font: 700 1.5rem/1.15 var(--font-sans); letter-spacing: -0.01em; color: var(--text-strong); }
+.st-front .st-full { color: var(--muted); font-size: 15px; }
+.st-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-strong); }
+.st-hint .ic { width: 14px; height: 14px; }
+.st-back { transform: rotateY(180deg); background: var(--midnight); border-color: var(--midnight); }
+.st-flip:hover .st-back { border-color: var(--midnight); }
+.st-back b { color: var(--accent); font-size: 15px; }
+.st-back span.st-def { color: var(--white); font-size: 15px; line-height: 1.5; }
+.st-back .st-hint { color: var(--accent); }
+.st-flip[aria-pressed="true"] .st-flip-in { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .st-flip-in { transform: none !important; transition: none; }
+  .st-face { transition: opacity var(--norm) var(--ease); }
+  .st-back { transform: none; opacity: 0; }
+  .st-flip[aria-pressed="true"] .st-back { opacity: 1; }
+  .st-flip[aria-pressed="true"] .st-front { opacity: 0; }
+}
+
+/* ---------- Practise safely ---------- */
+.st-envs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.st-env { display: grid; gap: 14px; align-content: start; }
+.st-env-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.st-env h3 { font-size: 1.25rem; }
+.st-env ul { display: grid; gap: 8px; }
+.st-env li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-600); font-size: 15px; }
+.st-env li .ic { width: 18px; height: 18px; margin-top: 2px; }
+.st-env.is-live { border-color: var(--warn); }
+.st-env.is-live li .ic { color: var(--warn); }
+.st-env.is-uat li .ic { color: var(--ok); }
+.st-env .st-env-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 4px; }
+
+/* ---------- Self-check ---------- */
+.st-quiz { max-width: 760px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.st-q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.st-q-count { font: 500 13px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.st-pips { display: flex; gap: 6px; }
+.st-pips span { width: 22px; height: 8px; border-radius: 3px; background: var(--line); transition: background var(--norm) var(--ease); }
+.st-pips span.is-right { background: var(--ok); }
+.st-pips span.is-wrong { background: var(--warn); }
+.st-pips span.is-now { background: var(--ink-900); }
+.st-q { margin-top: 18px; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.25; }
+.st-opts { display: grid; gap: 10px; margin-top: 20px; }
+.st-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--white); text-align: left; font-weight: 500; color: var(--text-strong); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.st-opt:hover:not(:disabled) { border-color: var(--ink-800); }
+.st-opt:disabled { cursor: default; }
+.st-opt .st-key { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line-2); font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.st-opt.is-right { border-color: var(--ok); background: var(--ok-bg); }
+.st-opt.is-right .st-key { background: var(--ok); border-color: var(--ok); color: var(--white); }
+.st-opt.is-wrong { border-color: var(--warn); background: var(--warn-bg); }
+.st-opt.is-wrong .st-key { background: var(--warn); border-color: var(--warn); color: var(--white); }
+.st-feedback { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--subtle); border: 1px solid var(--line); }
+.st-feedback b { display: block; color: var(--text-strong); }
+.st-feedback p { margin-top: 4px; color: var(--ink-600); font-size: 15px; }
+.st-feedback .more { margin-top: 8px; }
+.st-q-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+.st-result { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.st-result .ring { --size: 96px; }
+.st-result .ring-label { font-size: 20px; }
+.st-result-t { flex: 1 1 260px; }
+.st-result-t h3 { font-size: 1.375rem; }
+.st-result-t p { margin-top: 6px; color: var(--muted); }
+
+/* ---------- Who to ask ---------- */
+.st-ask { display: grid; gap: 14px; align-content: start; }
+.st-ask h3 { font-size: 1.125rem; }
+.st-ask p { margin-top: 0; }
+.st-ask .st-asks { display: grid; gap: 6px; margin-top: 2px; }
+.st-ask .st-asks li { display: flex; gap: 8px; font-size: 15px; color: var(--ink-600); }
+.st-ask .st-asks li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 2px; background: var(--accent-strong); }
+</style>
+</head>
+<body data-page="start" data-accent="peach" data-reviewed="2026-12-15">
+<!-- @include _shared/shell.html -->
+<main id="main">
+
+  <!-- ===== Hero: the trail map ===== -->
+  <section class="hero st-hero" aria-labelledby="stTitle">
+    <svg class="hero-contours" data-contours="2" aria-hidden="true"></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="sheet-tag"><span class="sheet-no">Sheet 02</span><span>Start here</span></p>
+        <h1 class="h-display" id="stTitle">Your first weeks with D365</h1>
+        <p class="lead">You don't need to learn everything at once. Follow the route one stage at a time, tick off each step when it's done, and ask for help whenever you need it.</p>
+        <div class="hero-actions">
+          <a class="btn inverse lg" href="#route">Start the route<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn outline-dark lg" href="#glossary">Learn the words</a>
+        </div>
+        <ul class="st-facts" aria-label="The route at a glance">
+          <li><span class="dot" aria-hidden="true"></span><b>3</b> stages</li>
+          <li><span class="dot" aria-hidden="true"></span><b id="stFactSteps">13</b> small steps</li>
+          <li><span class="dot" aria-hidden="true"></span>Help at every stage</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div class="st-trail" id="stTrail" role="img" aria-label="A route map from Day 1 to Month 1, showing how far along you are">
+          <svg class="st-map" viewBox="0 0 560 420" aria-hidden="true">
+            <defs>
+              <mask id="stReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="420">
+                <path class="st-draw" id="stDraw" d=""/>
+              </mask>
+            </defs>
+            <g id="stGrat"></g>
+            <g mask="url(#stReveal)">
+              <path class="st-route" id="stRoute" d="M70 340 C 150 344 168 262 288 228 S 412 186 430 136 S 462 86 494 82"/>
+              <path class="st-prog" id="stProg" d=""/>
+            </g>
+            <g id="stWps"></g>
+            <g class="st-you" id="stYou"><rect class="st-you-ring" x="-10" y="-10" width="20" height="20" rx="6"/><rect class="st-you-core" x="-8" y="-8" width="16" height="16" rx="5"/></g>
+          </svg>
+          <div id="stLbls"></div>
+          <span class="st-here-tag" id="stHereTag">You are here</span>
+          <p class="st-compass"><svg class="ic sm" aria-hidden="true"><use href="#i-compass"/></svg>Your route</p>
+          <p class="st-legend"><span><i aria-hidden="true"></i>Your progress</span><span><i class="dash" aria-hidden="true"></i>Still to go</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="hero-coords" aria-hidden="true">Sheet 02 · Day 1 → Month 1</p>
+  </section>
+
+  <!-- ===== The route checklist ===== -->
+  <section class="section" id="route" aria-labelledby="routeTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Your route</p>
+          <h2 id="routeTitle">Three stages, one step at a time</h2>
+          <p>Tick off each step when it's done. Each one tells you how to know you've finished, and you can come back any time.</p>
+        </div>
+      </div>
+      <div class="st-summary">
+        <div class="ring" style="--size:64px" id="stAllRing"></div>
+        <div class="st-summary-txt">
+          <b id="stAllText">0 of 13 steps done</b>
+          <small id="stStoreNote"></small>
+        </div>
+        <button class="btn sm ghost" type="button" id="stReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Start again</button>
+      </div>
+      <div class="st-route-grid">
+        <div class="st-stages" role="tablist" aria-label="Stages" id="stStages"></div>
+        <div id="stPanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Your area in three guides =====
+       The three guides per area are a first pick (ATLAS_DATA.starterGuides): business process owners confirm each list. -->
+  <section class="section band" id="area" aria-labelledby="areaTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Your area</p>
+          <h2 id="areaTitle">Your area in three guides</h2>
+          <p>Pick the part of the business you work in. These three procedure guides are the best place to begin, and your business process owner is the person to ask about how it all works.</p>
+        </div>
+      </div>
+      <div class="st-area-pick" id="stAreaPick" role="group" aria-label="Business areas"></div>
+      <div id="stAreaBody" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== Short videos ===== -->
+  <section class="section" id="videos" aria-labelledby="vidTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Watch</p>
+          <h2 id="vidTitle">Short videos to get you going</h2>
+          <p>Each one opens in Microsoft Stream in a new tab.</p>
+        </div>
+        <a class="more" data-link="recordings">All training recordings<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid g-3" id="stVideos"></div>
+    </div>
+  </section>
+
+  <!-- ===== Glossary ===== -->
+  <section class="section band-accent" id="glossary" aria-labelledby="glossTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Glossary</p>
+          <h2 id="glossTitle">The words you'll hear most</h2>
+          <p>Select a card to see what a word means, and select it again to flip it back.</p>
+        </div>
+      </div>
+      <div class="st-gloss-tools">
+        <label class="field">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="stGlossQ" placeholder="Filter the glossary, like PO or ledger" autocomplete="off" aria-label="Filter the glossary">
+        </label>
+        <p class="st-gloss-count" id="stGlossCount" aria-live="polite"></p>
+      </div>
+      <div class="st-gloss" id="stGloss"></div>
+    </div>
+  </section>
+
+  <!-- ===== Practise safely ===== -->
+  <section class="section" id="practise" aria-labelledby="pracTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Practise safely</p>
+          <h2 id="pracTitle">Know which D365 you're in</h2>
+          <p>There are two copies of D365. Practise in one, do real work in the other.</p>
+        </div>
+      </div>
+      <div class="st-envs">
+        <article class="card st-env is-uat" data-reveal>
+          <div class="st-env-top"><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="tag ok">Practice</span></div>
+          <div><h3>UAT, the practice copy</h3><p>Use it to try a task before you do it for real, or to follow along with training.</p></div>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Nothing you enter here is real, so mistakes don't matter</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Nothing you do here affects the books</span></li>
+          </ul>
+          <div class="st-env-links" id="stUatLinks"></div>
+        </article>
+        <article class="card st-env is-live" data-reveal style="--i:1">
+          <div class="st-env-top"><span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="tag warn"><span class="live-dot" aria-hidden="true"></span>Live system</span></div>
+          <div><h3>Production, the real thing</h3><p>Where your everyday work happens, once you know the steps.</p></div>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Every transaction you enter here is real</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Follow the procedure guide, and ask before you guess</span></li>
+          </ul>
+          <div class="st-env-links"><a class="btn sm ghost" data-link="d365Production">Open D365 Production<svg class="ic" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Self-check ===== -->
+  <section class="section band" id="check" aria-labelledby="checkTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Self-check</p>
+          <h2 id="checkTitle">Five questions on the essentials</h2>
+          <p>A quick check that the basics have landed. Nothing is recorded or sent anywhere.</p>
+        </div>
+      </div>
+      <div class="st-quiz" id="stQuiz"></div>
+    </div>
+  </section>
+
+  <!-- ===== Who to ask ===== -->
+  <section class="section" id="ask" aria-labelledby="askTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Who to ask</p>
+          <h2 id="askTitle">Three ways to get an answer</h2>
+          <p>Nobody expects you to know it all. Pick the one that fits your question.</p>
+        </div>
+      </div>
+      <div class="grid g-3">
+        <a class="card st-ask" data-link="ava" data-reveal>
+          <span class="tile tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg></span>
+          <div><h3>AVA, in Microsoft Teams</h3><p>Quick how-to answers from approved procedure guides, in a private chat.</p></div>
+          <ul class="st-asks"><li>How do I do this task?</li><li>What does this field mean?</li></ul>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+        <a class="card st-ask" data-link="about" data-hash="people" data-reveal style="--i:1">
+          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
+          <div><h3>Your business process owner</h3><p>The person who decides how your process works in D365.</p></div>
+          <ul class="st-asks"><li>Why does it work this way?</li><li>Which process applies here?</li></ul>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="card st-ask" data-link="supportForm" data-reveal style="--i:2">
+          <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+          <div><h3>The D365 support form</h3><p>For anything that isn't working, or a guide that looks out of date.</p></div>
+          <ul class="st-asks"><li>Something's broken in D365</li><li>I can't get into D365</li></ul>
+          <svg class="ic card-go" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Ask strip ===== -->
+  <section class="section tight" aria-labelledby="stripTitle">
+    <div class="wrap">
+      <div class="ask-strip">
+        <span class="tile lg tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span>
+        <div>
+          <h2 id="stripTitle">Not sure what to do next?</h2>
+          <p>Ask AVA in Teams, or tell us where you're stuck with a support request.</p>
+        </div>
+        <div class="row">
+          <a class="btn" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a>
+          <a class="btn ghost" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include _shared/footer.html -->
+<script>/* @include _shared/data.js */</script>
+<script>/* @include _shared/shell.js */</script>
+<script>
+(function () {
+  "use strict";
+  const A = window.Atlas, D = A.D, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
+  const PHOTOS = {} /* @photos */;
+  const has = (k) => !!A.url(k);
+  A.prose.add(".st-item-t, .st-item-d, .st-item-done, .st-guide b, .st-def, .st-full, .st-q, .st-opt, .st-feedback b, .st-summary-txt b, .st-owner b");
+
+  /* ---------- The route ----------
+     links: [text, registry key, hash]. requires: the item only shows when that link is set
+     (in a review copy opened from disk it shows with a "Link to add" tag). auto: ticked by the page itself. */
+  const STAGES = [
+    { key: "day1", label: "Day 1", title: "Get set up", blurb: "Access, sign-in and help, so nothing blocks you later.", items: [
+      { id: "access", t: "Get your D365 access", d: "Your manager requests it for you with the D365 user maintenance form.", done: "Done when you can sign in to D365.", links: [["Open the user maintenance form", "userMaintenanceForm"]], note: "Restricted: only managers and approvers can open the form." },
+      { id: "signin", t: "Sign in to D365 Production", d: "Have a look around first. This is the live system, so don't change anything yet.", done: "Done when D365 Production opens for you.", links: [["Open D365 Production", "d365Production"]], warn: "Live system: every transaction you enter here is real" },
+      { id: "ava", t: "Install AVA in Microsoft Teams", d: "AVA answers how-to questions from approved procedure guides, in a private chat.", done: "Done when AVA replies to “How do I use AVA?”", links: [["Install AVA", "ava"]] },
+      { id: "help", t: "Know where help is", d: "The Atlas Support Hub has the support form, the FAQs and who to ask.", done: "Done when you've found the support form on the Support Hub.", links: [["Visit the Support Hub", "support"]] }
+    ] },
+    { key: "week1", label: "Week 1", title: "Learn the basics", blurb: "A short course, your own area and some safe practice.", items: [
+      { id: "video", t: "Watch the welcome video", d: "A short introduction to the Atlas Program and D365.", done: "Done when you've watched it to the end.", links: [["Watch the video", "introVideo"]], requires: "introVideo" },
+      { id: "basics", t: "Take the D365 Basics course", d: "The essentials of finding your way around D365, at your own pace.", done: "Done when the course shows as complete.", links: [["Start D365 Basics", "d365Basics"]], requires: "d365Basics" },
+      { id: "area", t: "Find your business area", d: "Pick the part of the business you work in, further down this page.", done: "Done when you've picked your area. This one ticks itself.", anchor: ["Pick your area", "#area"], auto: true },
+      { id: "guides", t: "Open your three guides", d: "Skim the three procedure guides for your area. You'll come back to them when you need them.", done: "Done when you've opened all three. This one ticks itself.", anchor: ["See your guides", "#area"], auto: true },
+      { id: "practise", t: "Practise somewhere safe", d: "Try a task in a simulation or in UAT, where nothing you enter is real.", done: "Done when you've finished one practice task.", links: [["Open the simulations", "simulations"], ["Open D365 UAT", "d365Uat"]] }
+    ] },
+    { key: "month1", label: "Month 1", title: "Find your feet", blurb: "Know the people, the news and where to look things up.", items: [
+      { id: "bpo", t: "Meet your business process owner", d: "They decide how your process works in D365. Ask them how, and why.", done: "Done when you know who owns your area.", links: [["See the owners", "about", "people"]] },
+      { id: "news", t: "Know where changes are announced", d: "Outages, process changes and go-lives are on Atlas News, and in a banner at the top of every Atlas page while they apply.", done: "Done when you've read the latest update.", links: [["Read Atlas News", "news"]] },
+      { id: "quiz", t: "Take the self-check", d: "Five quick questions on the essentials. Nothing is recorded.", done: "Done when you've answered all five. This one ticks itself.", anchor: ["Take the self-check", "#check"], auto: true },
+      { id: "library", t: "Bookmark the Training Hub", d: "Every procedure guide, quick reference guide, recording and template is there.", done: "Done when it's in your browser's bookmarks.", links: [["Open the Training Hub", "training"]] }
+    ] }
+  ];
+  // Hide steps whose only link isn't set yet (shown, tagged, in a review copy)
+  STAGES.forEach((s) => (s.items = s.items.filter((it) => !it.requires || has(it.requires) || A.local)));
+  const ALL = STAGES.flatMap((s) => s.items);
+
+  let state = A.store.get("start", null) || {};
+  state = { done: Array.isArray(state.done) ? state.done : [], area: state.area || "", opened: Array.isArray(state.opened) ? state.opened : [], quiz: !!state.quiz };
+  const save = () => A.store.set("start", state);
+  const isDone = (id) => state.done.includes(id);
+  const stageDone = (s) => s.items.filter((it) => isDone(it.id)).length;
+
+  /* ---------- Progress rings ---------- */
+  const C = 2 * Math.PI * 21;
+  const ringHTML = (label) => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-track" cx="24" cy="24" r="21"/><circle class="ring-fill" cx="24" cy="24" r="21" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${C.toFixed(2)}"/></svg><span class="ring-label">${label}</span>`;
+  function setRing(el, frac, label) {
+    if (!el.firstChild) el.innerHTML = ringHTML(label);
+    el.querySelector(".ring-fill").style.strokeDashoffset = (C * (1 - frac)).toFixed(2);
+    el.querySelector(".ring-label").textContent = label;
+  }
+
+  /* ---------- Render the stages ---------- */
+  const linkHTML = ([text, key, hash], cls = "more") => {
+    const set = has(key);
+    if (!set && !A.local) return "";
+    const ext = set ? !A.isInternal(A.url(key)) : false;
+    return `<a class="${cls}" data-link="${key}"${hash ? ` data-hash="${hash}"` : ""}>${esc(text)}${icon(ext ? "i-external" : "i-arrow")}</a>${set ? "" : ' <span class="st-review">Link to add</span>'}`;
+  };
+  function renderStages() {
+    $("#stStages").innerHTML = STAGES.map((s) => `
+      <button class="st-stage" type="button" role="tab" id="st-tab-${s.key}" aria-controls="st-panel-${s.key}" aria-selected="false" tabindex="-1">
+        <span class="ring" data-ring="${s.key}"></span>
+        <span class="st-stage-t"><span>${s.label}</span><b>${esc(s.title)}</b><small data-stcount="${s.key}"></small></span>
+      </button>`).join("");
+    $("#stPanels").innerHTML = STAGES.map((s) => `
+      <div class="st-panel" role="tabpanel" id="st-panel-${s.key}" aria-labelledby="st-tab-${s.key}" hidden tabindex="0">
+        <div class="st-panel-head">
+          <span class="tile tone-peach">${icon(s.key === "day1" ? "i-key" : s.key === "week1" ? "i-cap" : "i-flag")}</span>
+          <div><p class="eyebrow">${s.label}</p><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p></div>
+        </div>
+        <ul class="st-items">${s.items.map((it) => `
+          <li class="st-item" data-item="${it.id}">
+            <label class="st-box"><input type="checkbox" id="st-c-${it.id}" data-check="${it.id}" aria-describedby="st-d-${it.id}"><span class="st-boxv" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="sr">Mark as done: ${esc(it.t)}</span></label>
+            <div>
+              <label class="st-item-t" for="st-c-${it.id}">${esc(it.t)}</label>
+              <p class="st-item-d" id="st-d-${it.id}">${esc(it.d)}</p>
+              ${it.warn ? `<p class="st-warn">${icon("i-alert")}${esc(it.warn)}</p>` : ""}
+              ${it.note ? `<p class="st-item-done">${icon("i-lock")}<span>${esc(it.note)}</span></p>` : ""}
+              <p class="st-item-done">${icon("i-check")}<span>${esc(it.done)}</span></p>
+              <div class="st-item-links">${(it.links || []).map((l) => linkHTML(l)).join("")}${it.anchor ? `<a class="more" href="${it.anchor[1]}">${esc(it.anchor[0])}${icon("i-arrow")}</a>` : ""}</div>
+            </div>
+          </li>`).join("")}</ul>
+        <p class="st-done-msg" data-stdone="${s.key}" hidden>${icon("i-check")}<span>${esc(s.label)} is done. Nice work.</span></p>
+      </div>`).join("");
+    $$("[data-check]").forEach((cb) => cb.addEventListener("change", () => toggle(cb.dataset.check, cb.checked, true)));
+  }
+  const tabsApi = (() => { renderStages(); return A.tabs($("#stStages")); })();
+
+  function toggle(id, on, byUser) {
+    const was = isDone(id);
+    if (on && !was) state.done.push(id);
+    if (!on && was) state.done = state.done.filter((x) => x !== id);
+    save();
+    const s = STAGES.find((x) => x.items.some((it) => it.id === id));
+    const before = s ? stageDone(s) - (on && !was ? 1 : 0) + (!on && was ? 1 : 0) : 0;
+    update();
+    if (byUser !== false && s && on && !was && stageDone(s) === s.items.length && before < s.items.length) A.toast(`${s.label} is done. Nice work.`);
+  }
+
+  function currentStage() { return STAGES.find((s) => stageDone(s) < s.items.length) || null; }
+
+  function update() {
+    const doneN = ALL.filter((it) => isDone(it.id)).length;
+    $$("[data-check]").forEach((cb) => { cb.checked = isDone(cb.dataset.check); cb.closest(".st-item").classList.toggle("is-done", cb.checked); });
+    STAGES.forEach((s) => {
+      const n = stageDone(s), t = s.items.length;
+      setRing($(`[data-ring="${s.key}"]`), n / t, `${n}/${t}`);
+      $(`[data-stcount="${s.key}"]`).textContent = n === t ? "All done" : `${n} of ${t} done`;
+      $(`[data-stdone="${s.key}"]`).hidden = n !== t;
+    });
+    setRing($("#stAllRing"), doneN / ALL.length, `${Math.round((doneN / ALL.length) * 100)}%`);
+    $("#stAllText").textContent = doneN === ALL.length ? "Route complete: you've done every step" : `${doneN} of ${ALL.length} steps done`;
+    $("#stFactSteps").textContent = ALL.length;
+    trail(doneN / ALL.length);
+  }
+
+  $("#stStoreNote").textContent = A.store.ok ? "Your ticks are saved in this browser, so you can pick up where you left off." : "Your ticks reset when you leave this page, so keep it open while you work through a stage.";
+  $("#stReset").addEventListener("click", () => {
+    state = { done: [], area: state.area, opened: [], quiz: false };
+    save();
+    update();
+    renderArea();
+    tabsApi.select($("#st-tab-day1"));
+    A.toast("Your route is clear: start again from Day 1");
+  });
+
+  /* ---------- The trail map (hero) ---------- */
+  const route = $("#stRoute"), prog = $("#stProg"), draw = $("#stDraw");
+  const T = route.getTotalLength();
+  prog.setAttribute("d", route.getAttribute("d"));
+  draw.setAttribute("d", route.getAttribute("d"));
+  draw.style.strokeDasharray = `${T} ${T}`;
+  draw.style.setProperty("--len", T);
+  const WPS = STAGES.map((s, i) => {
+    const at = [0.02, 0.5, 1][i] * T, p = route.getPointAtLength(at);
+    return { s, x: p.x, y: p.y, at };
+  });
+  $("#stGrat").innerHTML = Array.from({ length: 13 }, (_, i) => `<path class="st-grat" d="M${(i + 1) * 40} 0V420"/>`).join("") + Array.from({ length: 10 }, (_, i) => `<path class="st-grat" d="M0 ${(i + 1) * 40}H560"/>`).join("");
+  $("#stWps").innerHTML = WPS.map((w) => `<g class="st-wp" data-wp="${w.s.key}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})"><rect x="-9" y="-9" width="18" height="18" rx="5"/><path d="M-4 0.5l3 3 5-6"/></g>`).join("");
+  $("#stLbls").innerHTML = WPS.map((w, i) => `<span class="st-lbl${i === 0 ? "" : ""}" data-lbl="${w.s.key}" style="left:${((w.x / 560) * 100).toFixed(2)}%;top:${((w.y / 420) * 100).toFixed(2)}%"><span>${w.s.label}</span><b>${esc(w.s.title)}</b></span>`).join("");
+  function trail(frac) {
+    const dist = Math.max(0.001, frac) * T;
+    prog.style.strokeDasharray = `${dist.toFixed(1)} ${(T + 10).toFixed(1)}`;
+    const cur = currentStage();
+    const at = cur ? Math.min(WPS.find((w) => w.s === cur).at + (stageDone(cur) / cur.items.length) * (cur === STAGES[2] ? 0 : (WPS[STAGES.indexOf(cur) + 1].at - WPS.find((w) => w.s === cur).at)), T) : T;
+    const p = route.getPointAtLength(Math.max(frac * T, at === T ? T : Math.min(at, frac * T + 1) ));
+    const y = route.getPointAtLength(frac * T);
+    $("#stYou").setAttribute("transform", `translate(${y.x.toFixed(1)} ${y.y.toFixed(1)})`);
+    const tag = $("#stHereTag");
+    tag.style.left = `${((y.x / 560) * 100).toFixed(2)}%`;
+    tag.style.top = `${((y.y / 420) * 100).toFixed(2)}%`;
+    tag.textContent = cur ? "You are here" : "Route complete";
+    STAGES.forEach((s) => {
+      const full = stageDone(s) === s.items.length;
+      $(`[data-wp="${s.key}"]`).classList.toggle("is-done", full);
+      $(`[data-lbl="${s.key}"]`).classList.toggle("is-here", s === cur);
+    });
+    $("#stTrail").setAttribute("aria-label", `A route map from Day 1 to Month 1. ${cur ? `You're on ${cur.label}: ${cur.title}.` : "You've finished the route."} ${Math.round(frac * 100)}% of the steps are done.`);
+    void p;
+  }
+
+  /* ---------- Your area in three guides ---------- */
+  const AREAS = Object.entries(D.areas);
+  $("#stAreaPick").innerHTML = AREAS.map(([k, a]) => `<button class="chip" type="button" data-area="${k}" aria-pressed="false"><span class="mono">${esc(a.code)}</span>${esc(a.name)}</button>`).join("");
+  $$("[data-area]").forEach((b) => b.addEventListener("click", () => {
+    state.area = b.dataset.area;
+    save();
+    if (!isDone("area")) toggle("area", true, false);
+    renderArea();
+  }));
+  function person(name) {
+    const p = D.people.find((x) => x.name === name && x.group === "bpo") || D.people.find((x) => x.name === name) || { name };
+    const photo = p.photo && PHOTOS[p.photo];
+    return `<div class="st-owner"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(name))}</span><div><b>${esc(name)}</b><small>${esc(p.owns ? `Business process owner, ${p.owns}` : "Business process owner")}</small></div></div>`;
+  }
+  function renderArea() {
+    $$("[data-area]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.area === state.area));
+    const body = $("#stAreaBody");
+    if (!state.area || !D.areas[state.area]) {
+      body.innerHTML = `<div class="empty st-area-empty">${icon("i-compass", "ic lg")}<b>Pick your area above</b><span>Your first three guides and your business process owner will appear here.</span></div>`;
+      A.refresh(body);
+      return;
+    }
+    const a = D.areas[state.area];
+    const nums = (D.starterGuides[state.area] || []).filter((n) => D.pgs.some((g) => g.num === n));
+    body.innerHTML = `<div class="st-area-body">
+      <div class="st-guides">${nums.map((n, i) => {
+        const g = D.pgs.find((x) => x.num === n), ga = D.areas[g.area], opened = state.opened.includes(n);
+        return `<a class="card st-guide${opened ? " is-opened" : ""}" data-pg="${n}" data-open="${n}">
+          <span class="st-guide-top"><span class="st-step">Guide ${i + 1} of ${nums.length}</span>${opened ? `<span class="tag ok">${icon("i-check", "ic sm")}Opened</span>` : `<span class="pg-pill" style="background:${ga.pill[0]};color:${ga.pill[1]}">${esc(ga.code)}</span>`}</span>
+          <span class="st-guide-n">${n}</span>
+          <b>${esc(g.title)}</b>
+          <small>Procedure guide · PDF</small>
+        </a>`;
+      }).join("")}</div>
+      <aside class="st-owners" aria-label="Business process owners for ${esc(a.name)}">
+        <h3>Who owns ${esc(a.name)}</h3>
+        <p>${esc(a.blurb)} Ask them how a process works, and why.</p>
+        <div class="st-owner-list">${a.bpo.map(person).join("")}</div>
+        <a class="more" data-link="about" data-hash="people">See all the owners${icon("i-arrow")}</a>
+      </aside>
+    </div>`;
+    $$("[data-open]", body).forEach((el) => el.addEventListener("click", () => {
+      const n = el.dataset.open;
+      if (!state.opened.includes(n)) state.opened.push(n);
+      save();
+      if (nums.every((x) => state.opened.includes(x)) && !isDone("guides")) toggle("guides", true, false);
+      setTimeout(renderArea, 300);
+    }));
+    A.refresh(body);
+  }
+
+  /* ---------- Videos ---------- */
+  const VIDEOS = [
+    { key: "introVideo", title: "Welcome to Atlas", text: "What the Atlas Program is, and where D365 fits into your work.", seed: 21 },
+    { key: "avaVideo", title: "Meet AVA", text: "How to ask AVA for help, and what she can do for you.", seed: 22 },
+    { key: "navigateVideo", title: "Finding your way around D365", text: "The menus, workspaces and search you'll use every day.", seed: 23 }
+  ].filter((v) => has(v.key) || A.local);
+  if (!VIDEOS.length) $("#videos").hidden = true;
+  else {
+    $("#stVideos").innerHTML = VIDEOS.map((v, i) => `<a class="card st-video" data-link="${v.key}" data-reveal style="--i:${i}">
+      <span class="st-poster"><svg class="hero-contours" data-contours="${v.seed}" data-peaks="2" aria-hidden="true"></svg><span class="st-vlabel">Video ${i + 1}</span><span class="st-play">${icon("i-play")}</span></span>
+      <span class="st-video-body" style="display:block"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p>${has(v.key) ? "" : '<span class="st-review">Link to add</span>'}</span>
+    </a>`).join("");
+  }
+
+  /* ---------- Glossary ---------- */
+  function renderGloss() {
+    const q = $("#stGlossQ").value.trim().toLowerCase();
+    const list = D.glossary.filter((g) => !q || `${g.term} ${g.full} ${g.def}`.toLowerCase().includes(q));
+    $("#stGlossCount").textContent = q ? `${list.length} of ${D.glossary.length} words` : `${D.glossary.length} words`;
+    $("#stGloss").innerHTML = list.length ? list.map((g) => `
+      <button class="st-flip" type="button" aria-pressed="false">
+        <span class="st-flip-in">
+          <span class="st-face st-front"><span class="st-term">${esc(g.term)}</span><span class="st-full">${esc(g.full)}</span><span class="st-hint">${icon("i-refresh")}Show the meaning</span></span>
+          <span class="st-face st-back" aria-hidden="true"><b>${esc(g.full)}</b><span class="st-def">${esc(g.def)}</span><span class="st-hint">${icon("i-refresh")}Flip back</span></span>
+        </span>
+      </button>`).join("") : `<div class="empty" style="grid-column:1/-1">${icon("i-search", "ic lg")}<b>No words match “${esc(q)}”</b><span>Try another word, or search the whole site.</span></div>`;
+    $$(".st-flip").forEach((b) => b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on);
+      b.querySelector(".st-front").setAttribute("aria-hidden", on);
+      b.querySelector(".st-back").setAttribute("aria-hidden", !on);
+    }));
+    A.refresh($("#stGloss"));
+  }
+  $("#stGlossQ").addEventListener("input", renderGloss);
+  renderGloss();
+
+  /* ---------- Practise safely: UAT links ---------- */
+  $("#stUatLinks").innerHTML = linkHTML(["Open D365 UAT", "d365Uat"], "btn sm ghost") + linkHTML(["Try a simulation", "simulations"], "more");
+
+  /* ---------- Self-check ---------- */
+  const QUIZ = [
+    { q: "Something in D365 isn't working. What do you do?", opts: ["Submit a D365 support request", "Message a colleague and wait", "Try again in Production until it works"], a: 0, why: "Raise a request with the D365 support form, whether it's a technical problem or a bug. Include what you were doing, the legal entity and a screenshot.", link: ["Open the support form", "supportForm"] },
+    { q: "Who decides how a process works in D365?", opts: ["AVA", "The business process owner for that area", "Whoever entered the last transaction"], a: 1, why: "Business process owners own how each process works. AVA answers from the procedure guides they approve.", link: ["See the owners", "about", "people"] },
+    { q: "Where can you practise a task without affecting the books?", opts: ["Production", "Either one", "UAT"], a: 2, why: "UAT is the practice copy. In Production, every transaction you enter is real.", link: null },
+    { q: "What is a PG?", opts: ["A procedure guide", "A payment group", "A purchase gateway"], a: 0, why: "Procedure guides give step-by-step instructions for one D365 process, numbered by area: the 300s cover Procure to Pay and Procurement, for example.", link: ["Browse the guides", "training"] },
+    { q: "Where should you get an upload template from?", opts: ["An old email", "The D365 Templates folder", "A copy a colleague shared in Teams"], a: 1, why: "Always download templates from the D365 Templates folder, so you're working from the current version.", link: ["Open the templates", "templates"] }
+  ];
+  let qi = 0, answers = [];
+  function renderQuiz() {
+    const box = $("#stQuiz");
+    const pips = `<span class="st-pips" aria-hidden="true">${QUIZ.map((_, i) => `<span class="${i < answers.length ? (answers[i] ? "is-right" : "is-wrong") : i === qi ? "is-now" : ""}"></span>`).join("")}</span>`;
+    if (qi >= QUIZ.length) {
+      const score = answers.filter(Boolean).length;
+      const msg = score === QUIZ.length ? "Full marks. You know where everything is." : score >= 3 ? "Nicely done. Have another look at the ones you missed." : "A good start. Have another read of the route, then try again.";
+      box.innerHTML = `<div class="st-q-top"><span class="st-q-count">Your result</span>${pips}</div>
+        <div class="st-result" style="margin-top:20px"><div class="ring" id="stQuizRing"></div><div class="st-result-t"><h3>${score} out of ${QUIZ.length}</h3><p>${esc(msg)}</p></div></div>
+        <div class="st-q-actions"><button class="btn ghost" type="button" id="stQuizAgain">${icon("i-refresh")}Try again</button></div>`;
+      setRing($("#stQuizRing"), 0, `${score}/${QUIZ.length}`);
+      requestAnimationFrame(() => requestAnimationFrame(() => setRing($("#stQuizRing"), score / QUIZ.length, `${score}/${QUIZ.length}`)));
+      $("#stQuizAgain").addEventListener("click", () => { qi = 0; answers = []; renderQuiz(); $("#stQuiz .st-opt").focus(); });
+      if (!isDone("quiz")) toggle("quiz", true, false);
+      A.refresh(box);
+      return;
+    }
+    const Q = QUIZ[qi];
+    box.innerHTML = `<div class="st-q-top"><span class="st-q-count">Question ${qi + 1} of ${QUIZ.length}</span>${pips}</div>
+      <h3 class="st-q" id="stQ">${esc(Q.q)}</h3>
+      <div class="st-opts" role="group" aria-labelledby="stQ">${Q.opts.map((o, i) => `<button class="st-opt" type="button" data-opt="${i}"><span class="st-key" aria-hidden="true">${"ABC"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+      <div id="stFb" aria-live="polite"></div>`;
+    $$(".st-opt", box).forEach((b) => b.addEventListener("click", () => {
+      const pick = +b.dataset.opt, right = pick === Q.a;
+      answers[qi] = right;
+      $$(".st-opt", box).forEach((x) => { x.disabled = true; const k = +x.dataset.opt; if (k === Q.a) x.classList.add("is-right"); else if (k === pick) x.classList.add("is-wrong"); });
+      $("#stFb").innerHTML = `<div class="st-feedback"><b>${right ? "That's right" : `Not quite: it's ${esc(Q.opts[Q.a].charAt(0).toLowerCase() + Q.opts[Q.a].slice(1))}`}</b><p>${esc(Q.why)}</p>${Q.link ? linkHTML(Q.link) : ""}</div>
+        <div class="st-q-actions"><button class="btn" type="button" id="stNext">${qi + 1 < QUIZ.length ? "Next question" : "See your result"}${icon("i-arrow")}</button></div>`;
+      $("#stNext").addEventListener("click", () => { qi++; renderQuiz(); const f = $("#stQuiz .st-opt") || $("#stQuizAgain"); if (f) f.focus(); });
+      A.refresh($("#stFb"));
+      $("#stNext").focus();
+    }));
+    A.refresh(box);
+  }
+  renderQuiz();
+
+  /* ---------- Start ---------- */
+  renderArea();
+  update();
+  const first = currentStage() || STAGES[0];
+  tabsApi.select($(`#st-tab-${first.key}`));
+})();
+</script>
+</body>
+</html>

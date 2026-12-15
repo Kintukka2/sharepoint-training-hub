@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas News</title>
+<meta name="description" content="Every Atlas update in one place: D365 outages, process changes, go-lives and releases, newest first.">
+<!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
+<style>
+/* @include _shared/base.css */
+
+/* =====================================================================
+   ATLAS NEWS (Sheet 05): the logbook. Dispatches, date stamps, violet.
+   Classes are prefixed nws-.
+   ===================================================================== */
+
+/* Post kinds: tile and tag colours. Ink text on the light tints, white on cobalt: all above 4.5:1 */
+.nws-k-outage { --k: var(--peach); --k-ink: var(--ink-900); }
+.nws-k-process { --k: var(--sky); --k-ink: var(--ink-900); }
+.nws-k-golive { --k: var(--mint); --k-ink: var(--ink-900); }
+.nws-k-release { --k: var(--violet); --k-ink: var(--ink-900); }
+.nws-k-site { --k: var(--cobalt); --k-ink: var(--white); }
+.nws-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--k); color: var(--k-ink); font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.nws-tag .ic { width: 14px; height: 14px; }
+.nws-stamp { font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.nws-review { display: inline-flex; align-items: center; padding: 2px 7px; border: 1px dashed var(--warn); border-radius: var(--radius-sm); color: var(--warn); font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+
+/* ---------- Hero ---------- */
+.nws-hero .h-display { max-width: 12ch; }
+.nws-hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px !important; font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); }
+.nws-hero-meta b { color: var(--white); font-weight: 500; }
+
+/* The dispatch stack: the latest three posts as stacked cards (after ui-ux-design's card stack, flattened:
+   no glass, no shadows. Depth comes from the cards stepping back and darkening). */
+.nws-stack { position: relative; max-width: 520px; margin-inline: auto; padding-top: 40px; }
+.nws-deck { position: relative; height: 300px; }
+@media (min-width: 480px) { .nws-deck { height: 280px; } }
+.nws-card { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 22px 22px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--text); transform-origin: 50% 0; transition: transform 520ms var(--ease-out), opacity 360ms var(--ease), background 360ms var(--ease); }
+.nws-card[data-slot="0"] { z-index: 3; transform: none; }
+.nws-card[data-slot="1"] { z-index: 2; transform: translateY(-18px) scale(0.95); background: var(--ink-100); }
+.nws-card[data-slot="2"] { z-index: 1; transform: translateY(-36px) scale(0.9); background: var(--ink-200); }
+.nws-card[data-slot="1"] > *, .nws-card[data-slot="2"] > * { opacity: 0; transition: opacity 200ms var(--ease); }
+.nws-card[data-slot="0"] > * { opacity: 1; transition: opacity 360ms var(--ease) 160ms; }
+.nws-card.is-leaving { z-index: 4; transform: translateY(28px) scale(0.98); opacity: 0; }
+.nws-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nws-card h2 { margin-top: 16px; font: 700 1.375rem/1.25 var(--font-sans); letter-spacing: -0.01em; }
+.nws-card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.nws-card-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.nws-card-foot .nws-stamp { color: var(--ink-500); }
+.nws-card-foot a { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
+.nws-card-foot a .ic { width: 16px; height: 16px; }
+.nws-perf { position: absolute; left: 22px; right: 22px; top: -1px; height: 1px; border-top: 1px dashed var(--line-2); }
+.nws-ctrls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.nws-ctrls .nws-pos { font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; color: var(--on-dark-muted); }
+.nws-ctrls .nws-pos b { color: var(--white); font-weight: 500; }
+.nws-btns { display: flex; gap: 6px; }
+.nws-btns button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); border: 1px solid var(--on-dark-line-2); color: var(--white); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.nws-btns button:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
+.nws-btns .ic { width: 18px; height: 18px; }
+.nws-prev .ic { transform: rotate(180deg); }
+.nws-bar { height: 2px; margin-top: 14px; border-radius: 2px; background: var(--on-dark-line); overflow: hidden; }
+.nws-bar span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.nws-bar span.run { animation: nws-fill var(--dwell, 6000ms) linear forwards; }
+.nws-stack.is-paused .nws-bar span { animation-play-state: paused; }
+@keyframes nws-fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .nws-card, .nws-card > * { transition: none; } .nws-bar { display: none; } }
+
+/* ---------- Right now: the outage panel ---------- */
+.nws-now { display: grid; gap: 20px; }
+@media (min-width: 900px) { .nws-now { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.nws-status { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-status.is-warn { background: var(--warn-bg); border-color: #f3c7a6; }
+.nws-status .tile { width: 52px; height: 52px; }
+.nws-status .tile .ic { width: 24px; height: 24px; }
+.nws-status h3 { font-size: 1.375rem; line-height: 1.2; }
+.nws-status p { margin-top: 6px; color: var(--ink-600); }
+.nws-status .nws-stamp { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--ink-600); }
+.nws-status .row { margin-top: 16px; }
+.nws-how { padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-how h3 { font-size: 1.125rem; }
+.nws-how .steps { margin-top: 16px; }
+
+/* ---------- Activity strip: a month-by-month heat strip ---------- */
+.nws-activity { padding: clamp(18px, 2.5vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-act-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.nws-act-head h3 { font-size: 1.125rem; }
+.nws-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.nws-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-600); white-space: nowrap; }
+.nws-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--k); }
+.nws-grid { display: grid; grid-template-columns: repeat(var(--months), minmax(0, 1fr)); gap: 4px; margin-top: 22px; align-items: end; }
+.nws-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; min-height: 64px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.nws-sq { width: min(100%, 22px); aspect-ratio: 1; border-radius: 4px; background: var(--k); border: 1px solid rgba(14, 23, 38, 0.12); transition: transform var(--fast) var(--ease), outline-color var(--fast) var(--ease); outline: 2px solid transparent; outline-offset: 1px; }
+.nws-sq:hover, .nws-sq.is-hot { transform: scale(1.18); outline-color: var(--ink-900); }
+.nws-sq:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; transform: scale(1.18); }
+.nws-empty-m { width: 6px; height: 6px; border-radius: 2px; background: var(--ink-200); }
+.nws-mlab { margin-top: 8px; text-align: center; font: 500 10px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+.nws-mlab .long { display: none; }
+@media (min-width: 720px) { .nws-mlab .long { display: inline; } .nws-mlab .short { display: none; } .nws-mlab { font-size: 11px; } }
+.nws-years { display: grid; grid-template-columns: repeat(var(--months), minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+.nws-years span { font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--ink-600); border-left: 1px solid var(--line-2); padding: 4px 0 0 6px; }
+.nws-peek { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 48px; margin-top: 16px; padding: 10px 14px; border-radius: var(--radius); background: var(--subtle); border: 1px solid var(--line); font-size: 15px; }
+.nws-peek b { color: var(--ink-900); }
+.nws-peek .muted { font-size: 14px; }
+
+/* ---------- Stats by kind ---------- */
+.nws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-bottom: 28px; }
+.nws-stat { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-stat .tile { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; background: var(--k); color: var(--k-ink); }
+.nws-stat .tile .ic { width: 18px; height: 18px; }
+.nws-stat .stat-n { font-size: 1.75rem; }
+.nws-stat .stat-l { font-size: 14px; white-space: nowrap; }
+
+/* ---------- The timeline ---------- */
+.nws-tools { display: grid; gap: 14px; margin-bottom: 8px; }
+@media (min-width: 1024px) { .nws-tools { grid-template-columns: minmax(260px, 340px) 1fr; align-items: center; } }
+.nws-tools .chips { gap: 6px; }
+.nws-chip-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); border: 1px solid rgba(14, 23, 38, 0.16); }
+.chip[aria-pressed="true"] .nws-chip-dot { border-color: rgba(255, 255, 255, 0.6); }
+.nws-count { margin: 18px 0 8px; font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nws-log { display: grid; }
+.nws-month { position: sticky; top: var(--head-h); z-index: 2; display: flex; align-items: baseline; gap: 12px; padding: 14px 0 10px; background: var(--page); border-bottom: 1px solid var(--line); }
+.band .nws-month { background: var(--subtle); }
+.nws-month h3 { font-size: 1.125rem; }
+.nws-month span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.nws-entries { position: relative; padding: 18px 0 8px; }
+.nws-entries::before { content: ""; position: absolute; left: 21px; top: 18px; bottom: 26px; width: 1px; background: var(--line-2); }
+.nws-entry { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-bottom: 22px; scroll-margin-top: calc(var(--head-h) + 64px); }
+.nws-entry .tile { position: relative; z-index: 1; width: 44px; height: 44px; background: var(--k); color: var(--k-ink); }
+.nws-body { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease), background var(--slow) var(--ease); }
+.nws-body:hover { border-color: var(--ink-700); }
+.nws-entry.is-flash .nws-body { border-color: var(--accent-strong); background: var(--accent-soft); }
+.nws-meta { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.nws-body h4 { margin-top: 10px; font: 700 1.125rem/1.3 var(--font-sans); color: var(--text-strong); }
+.nws-body h4 mark { background: var(--violet); color: var(--ink-900); border-radius: 3px; padding: 0 2px; }
+.nws-body p { margin-top: 6px; color: var(--ink-600); font-size: 15px; max-width: 70ch; }
+.nws-body .more { margin-top: 12px; font-size: 14px; }
+@media (min-width: 720px) {
+  .nws-entries::before { left: 135px; }
+  .nws-entry { grid-template-columns: 112px 44px minmax(0, 1fr); gap: 0 24px; }
+  .nws-when { display: block !important; padding-top: 12px; text-align: right; }
+  .nws-body .nws-stamp.nws-inline { display: none; }
+}
+.nws-when { display: none; }
+@media (max-width: 479px) {
+  .nws-entries::before { left: 17px; }
+  .nws-entry { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+  .nws-entry .tile { width: 36px; height: 36px; border-radius: 8px; }
+  .nws-entry .tile .ic { width: 18px; height: 18px; }
+  .nws-body { padding: 14px; }
+  .nws-body h4 { font-size: 1rem; }
+}
+/* Footer sheet label: let it drop under the squares rather than strand a word (promote to shared) */
+.sheet-index { flex-wrap: wrap; }
+.sheet-index span { white-space: nowrap; }
+.nws-when b { display: block; font: 500 1.5rem/1 var(--font-mono); color: var(--text-strong); letter-spacing: -0.02em; }
+.nws-when span { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.nws-none { margin-top: 24px; }
+
+/* ---------- Archive ---------- */
+.nws-arch-list { display: grid; gap: 10px; }
+.nws-arch-item { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-arch-item b { color: var(--ink-900); }
+.nws-arch-item a { margin-left: auto; }
+.acc summary .nws-sum { display: grid; gap: 4px; }
+.acc summary small { font-weight: 400; color: var(--muted); font-size: 14px; }
+
+/* ---------- Stay in the loop ---------- */
+.nws-loop .card { display: flex; flex-direction: column; gap: 14px; }
+.nws-loop .card h3 { margin-top: 2px; }
+.nws-loop .card .more { margin-top: auto; padding-top: 6px; }
+.nws-review-card { border-style: dashed; }
+</style>
+</head>
+<body data-page="news" data-accent="violet" data-reviewed="2026-12-15">
+<!-- @include _shared/shell.html -->
+<main id="main">
+
+  <!-- HERO: Sheet 05, with the dispatch stack -->
+  <section class="hero nws-hero" aria-labelledby="nwsTitle">
+    <svg class="hero-contours" data-contours="5" aria-hidden="true"></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="sheet-tag"><span class="sheet-no">Sheet 05</span><span>Atlas News</span></p>
+        <h1 class="h-display" id="nwsTitle">What's changed in D365</h1>
+        <p class="lead">Every Atlas update in one logbook: planned outages, process changes, go-lives and new releases, newest first.</p>
+        <div class="hero-actions">
+          <a class="btn inverse lg" href="#timeline"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Read the logbook</a>
+          <a class="btn outline-dark lg" href="#now"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Check for outages</a>
+        </div>
+        <p class="nws-hero-meta" id="nwsHeroMeta"></p>
+      </div>
+      <div class="hero-art">
+        <div class="nws-stack" id="nwsStack" role="region" aria-roledescription="carousel" aria-label="Latest dispatches">
+          <div class="nws-deck" id="nwsDeck" aria-live="off"></div>
+          <div class="nws-ctrls">
+            <p class="nws-pos" id="nwsPos" aria-hidden="true"></p>
+            <div class="nws-btns">
+              <button class="nws-prev" type="button" id="nwsPrev" aria-label="Previous dispatch"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+              <button type="button" id="nwsPause" aria-label="Pause the dispatches"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" id="nwsPauseIc"><path d="M9 5v14M15 5v14"/></svg></button>
+              <button type="button" id="nwsNext" aria-label="Next dispatch"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+            </div>
+          </div>
+          <div class="nws-bar" aria-hidden="true"><span id="nwsBar"></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="hero-coords" aria-hidden="true">Sheet 05 · Logbook · 33.87° S 151.21° E</p>
+  </section>
+
+  <!-- RIGHT NOW: the outage panel. Reads ATLAS_DATA.notices with the same date logic as the banner -->
+  <section class="band section tight" id="now" aria-labelledby="nowTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Right now</p><h2 id="nowTitle">Is D365 available?</h2></div>
+      </div>
+      <div class="nws-now">
+        <article class="nws-status" id="nwsStatus" aria-live="polite"></article>
+        <article class="nws-how" aria-labelledby="howTitle">
+          <h3 id="howTitle">How outages are announced</h3>
+          <ol class="steps">
+            <li class="step"><span class="step-n">1</span><div><b>A post here on Atlas News</b><small>With the date, the time window and what to do before it starts.</small></div></li>
+            <li class="step"><span class="step-n">2</span><div><b>A banner on every Atlas page</b><small>It shows at the top of each page while the outage applies.</small></div></li>
+            <li class="step"><span class="step-n">3</span><div><b>Save your work before it starts</b><small>Anything unsaved when D365 goes offline may need to be entered again.</small></div></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY: a month-by-month heat strip of every post -->
+  <section class="section tight" aria-labelledby="actTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>The logbook at a glance</p><h2 id="actTitle">Every update, month by month</h2><p>One square per post. Select a square to jump to it in the timeline.</p></div>
+      </div>
+      <div class="nws-activity">
+        <div class="nws-act-head">
+          <h3>Posts since the pilot</h3>
+          <div class="nws-legend" id="nwsLegend"></div>
+        </div>
+        <div class="nws-grid" id="nwsGrid"></div>
+        <div class="nws-years" id="nwsYears" aria-hidden="true"></div>
+        <p class="nws-peek" id="nwsPeek"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg><span class="muted">Point at a square to see its post.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE TIMELINE -->
+  <section class="band section" id="timeline" aria-labelledby="tlTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>The logbook</p><h2 id="tlTitle">Every Atlas update</h2><p>Filter by type or search for a topic. Each entry links to the full post.</p></div>
+      </div>
+      <div class="nws-stats" id="nwsStats"></div>
+      <div class="nws-tools">
+        <label class="field" for="nwsSearch"><span class="sr">Search the updates</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="nwsSearch" placeholder="Search updates, like outage or purchasing" autocomplete="off"></label>
+        <div class="chips" id="nwsChips" role="group" aria-label="Filter by type"></div>
+      </div>
+      <p class="nws-count" id="nwsCount" aria-live="polite"></p>
+      <div class="nws-log" id="nwsLog"></div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE: the UK pilot posts -->
+  <section class="section" id="archive" aria-labelledby="archTitle">
+    <div class="wrap narrow">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Archive</p><h2 id="archTitle">Before the Australian go-live</h2><p>Updates from the pilot period, kept for reference.</p></div>
+      </div>
+      <div id="nwsArchive"></div>
+    </div>
+  </section>
+
+  <!-- STAY IN THE LOOP -->
+  <section class="band section" aria-labelledby="loopTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Stay in the loop</p><h2 id="loopTitle">Never miss a change</h2></div>
+      </div>
+      <div class="grid g-3 nws-loop" id="nwsLoop">
+        <div class="card" data-loop="teams" data-reveal>
+          <span class="tile tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <h3>Follow the Atlas Teams channel</h3>
+          <p>Questions, quick updates and conversation with the Atlas team as things change.</p>
+          <a class="more" data-link="teamsChannel">Open the channel<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="card" data-reveal style="--i:1">
+          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <h3>See how a change affects your steps</h3>
+          <p>When a process changes, its procedure guide is updated. Open the current guide in the Atlas Training Hub.</p>
+          <a class="more" data-link="training">Go to the Training Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="card" data-reveal style="--i:2">
+          <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+          <h3>Not sure what a change means for you?</h3>
+          <p>Ask AVA, check the FAQs or raise a request: the Atlas Support Hub has every route to an answer.</p>
+          <a class="more" data-link="support">Go to the Support Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK STRIP -->
+  <section class="section tight" aria-labelledby="askTitle">
+    <div class="wrap">
+      <div class="ask-strip">
+        <span class="tile lg tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg></span>
+        <div><h2 id="askTitle">Something changed and D365 isn't working?</h2><p>Tell the Atlas team with the support form, or ask AVA how the process works now.</p></div>
+        <div class="row"><a class="btn" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a request</a><a class="btn ghost" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include _shared/footer.html -->
+<script>/* @include _shared/data.js */</script>
+<script>/* @include _shared/shell.js */</script>
+<script>
+(() => {
+  "use strict";
+  const A = window.Atlas, D = A.D, { $, $$, esc, icon } = A;
+  const KINDS = D.postKinds;
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  A.prose.add(".nws-card h2, .nws-card p, .nws-body h4, .nws-body p, .nws-status h3, .nws-status p, .ask-strip h2, .ask-strip p, .nws-peek b");
+
+  // Posts, newest first, each with a stable id for its timeline entry
+  const posts = D.posts.map((p, i) => Object.assign({ id: `post-${p.date}-${i}` }, p)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const current = posts.filter((p) => !p.archive);
+  const archived = posts.filter((p) => p.archive);
+  const stamp = (iso) => A.fmtDate(iso, "short").toUpperCase();
+  const tag = (k) => `<span class="nws-tag nws-k-${k}">${icon(KINDS[k].icon)}${esc(KINDS[k].one)}</span>`;
+  const review = (p) => (A.local && (p.verify || !p.file) ? `<span class="nws-review" title="Review copy only: check this post before publishing">${p.file ? "Verify" : "Link to add"}</span>` : "");
+  const readLink = (p, cls = "more") => { const u = A.postUrl(p); return u ? `<a class="${cls}" href="${esc(u)}" target="${A.local ? "_blank" : A.REG.linkTarget}"${A.local ? ' rel="noopener"' : ""}>Read the post${icon("i-arrow")}</a>` : ""; };
+
+  /* ---------- Hero meta ---------- */
+  const latest = current[0];
+  $("#nwsHeroMeta").innerHTML = `<span><b>${current.length}</b> updates</span><span>Latest <b>${esc(stamp(latest.date))}</b></span><span>Since <b>${esc(A.fmtDate(posts[posts.length - 1].date, "month").toUpperCase())}</b></span>`;
+
+  /* ---------- The dispatch stack ---------- */
+  const deck = $("#nwsDeck"), stack = $("#nwsStack");
+  const three = current.slice(0, 3);
+  deck.innerHTML = three.map((p, i) => `
+    <article class="nws-card" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${three.length}">
+      <span class="nws-perf" aria-hidden="true"></span>
+      <div class="nws-card-top">${tag(p.kind)}<span class="nws-stamp">${esc(stamp(p.date))}</span></div>
+      <h2>${esc(p.title)}</h2>
+      <p>${esc(p.summary)}</p>
+      <div class="nws-card-foot"><span class="nws-stamp">Dispatch ${String(i + 1).padStart(2, "0")} of ${String(three.length).padStart(2, "0")}</span>${readLink(p) || `<a href="#${p.id}" data-jump="${p.id}">See it in the logbook${icon("i-arrow")}</a>`}</div>
+    </article>`).join("");
+  const cards = $$(".nws-card", deck);
+  let front = 0, paused = A.reduced, hover = false, timer = 0;
+  const DWELL = 6000;
+  function place() {
+    cards.forEach((c, i) => {
+      const slot = (i - front + cards.length) % cards.length;
+      c.dataset.slot = slot;
+      const on = slot === 0;
+      c.setAttribute("aria-hidden", on ? "false" : "true");
+      c.inert = !on;
+    });
+    $("#nwsPos").innerHTML = `<b>${String(front + 1).padStart(2, "0")}</b> / ${String(cards.length).padStart(2, "0")} · Latest dispatches`;
+    restartBar();
+  }
+  function go(dir, manual) {
+    const leaving = cards[front];
+    front = (front + dir + cards.length) % cards.length;
+    if (!A.reduced && dir > 0) {
+      leaving.classList.add("is-leaving");
+      setTimeout(() => leaving.classList.remove("is-leaving"), 380);
+    }
+    deck.setAttribute("aria-live", manual ? "polite" : "off");
+    place();
+  }
+  const bar = $("#nwsBar");
+  function restartBar() {
+    clearTimeout(timer);
+    bar.classList.remove("run");
+    if (paused || A.reduced) return;
+    void bar.offsetWidth;
+    bar.style.setProperty("--dwell", DWELL + "ms");
+    bar.classList.add("run");
+    timer = setTimeout(tick, DWELL);
+  }
+  function tick() { if (hover || document.hidden) { timer = setTimeout(tick, 800); return; } go(1, false); }
+  function setPaused(p) {
+    paused = p;
+    stack.classList.toggle("is-paused", p);
+    const b = $("#nwsPause");
+    b.setAttribute("aria-label", p ? "Play the dispatches" : "Pause the dispatches");
+    $("#nwsPauseIc").innerHTML = p ? '<path d="M7 4.5v15a.5.5 0 0 0 .76.43l12-7.5a.5.5 0 0 0 0-.86l-12-7.5A.5.5 0 0 0 7 4.5Z"/>' : '<path d="M9 5v14M15 5v14"/>';
+    restartBar();
+  }
+  $("#nwsPrev").addEventListener("click", () => go(-1, true));
+  $("#nwsNext").addEventListener("click", () => go(1, true));
+  $("#nwsPause").addEventListener("click", () => setPaused(!paused));
+  stack.addEventListener("pointerenter", () => { hover = true; stack.classList.add("is-paused"); });
+  stack.addEventListener("pointerleave", () => { hover = false; if (!paused) stack.classList.remove("is-paused"); });
+  stack.addEventListener("focusin", () => { hover = true; stack.classList.add("is-paused"); });
+  stack.addEventListener("focusout", () => { hover = false; if (!paused) stack.classList.remove("is-paused"); });
+  stack.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(1, true); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1, true); } });
+  // Swipe sideways to move through the stack
+  let sx = null;
+  deck.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+  deck.addEventListener("pointerup", (e) => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1, true); });
+  setPaused(A.reduced);
+  place();
+
+  /* ---------- Right now ---------- */
+  const today = A.today();
+  const active = D.notices.find((n) => (n.start <= today && today <= n.end) || /demo-notice/.test(location.hash));
+  const lastOutage = current.find((p) => p.kind === "outage");
+  const st = $("#nwsStatus");
+  if (active) {
+    st.classList.add("is-warn");
+    st.innerHTML = `<span class="tile tone-peach">${icon("i-alert")}</span><div><p class="nws-stamp"><span class="live-dot" aria-hidden="true"></span>Notice in effect</p><h3>${esc(active.title)}</h3><p>${esc(active.text)}</p>${active.link ? `<div class="row"><a class="btn sm" data-link="${esc(active.link)}">${esc(active.linkText || "Read more")}</a></div>` : ""}</div>`;
+  } else {
+    st.innerHTML = `<span class="tile tone-mint">${icon("i-check")}</span><div><p class="nws-stamp"><span class="live-dot" aria-hidden="true"></span>As of ${esc(stamp(today))}</p><h3>No planned outages right now</h3><p>When one is planned, it shows here and in a banner at the top of every Atlas page while it applies.</p>${lastOutage ? `<div class="row"><a class="more" href="#${lastOutage.id}" data-jump="${lastOutage.id}">See the last outage post<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>` : ""}</div>`;
+  }
+
+  /* ---------- Activity strip ---------- */
+  const ym = (iso) => iso.slice(0, 7);
+  const first = ym(posts[posts.length - 1].date), last = ym(posts[0].date);
+  const months = [];
+  for (let [y, m] = first.split("-").map(Number); `${y}-${String(m).padStart(2, "0")}` <= last; m === 12 ? (y++, (m = 1)) : m++) months.push(`${y}-${String(m).padStart(2, "0")}`);
+  const grid = $("#nwsGrid");
+  grid.style.setProperty("--months", months.length);
+  $("#nwsYears").style.setProperty("--months", months.length);
+  grid.innerHTML = months.map((mo) => {
+    const ps = posts.filter((p) => ym(p.date) === mo).slice().reverse();
+    const [y, m] = mo.split("-").map(Number);
+    return `<div><div class="nws-col">${ps.length ? ps.map((p) => `<button type="button" class="nws-sq nws-k-${p.kind}" data-post="${p.id}" aria-label="${esc(`${A.fmtDate(p.date)}, ${KINDS[p.kind].one}: ${p.title}`)}"></button>`).join("") : '<span class="nws-empty-m" aria-hidden="true"></span>'}</div><div class="nws-mlab" aria-hidden="true"><span class="long">${MON[m - 1]}</span><span class="short">${String(m).padStart(2, "0")}</span></div></div>`;
+  }).join("");
+  // Year labels, each starting at its first month column
+  $("#nwsYears").innerHTML = months.map((mo, i) => (i === 0 || mo.endsWith("-01") ? `<span style="grid-column:${i + 1} / span ${Math.min(12, months.length - i)}">${mo.slice(0, 4)}</span>` : "")).join("");
+  const kindsUsed = Object.keys(KINDS).filter((k) => posts.some((p) => p.kind === k));
+  $("#nwsLegend").innerHTML = kindsUsed.map((k) => `<span class="nws-k-${k}"><i aria-hidden="true"></i>${esc(KINDS[k].name)}</span>`).join("");
+  const peek = $("#nwsPeek");
+  const byId = Object.fromEntries(posts.map((p) => [p.id, p]));
+  function showPeek(id) {
+    const p = byId[id];
+    if (!p) return;
+    peek.innerHTML = `${tag(p.kind)}<span class="nws-stamp">${esc(stamp(p.date))}</span><b>${esc(p.title)}</b>`;
+  }
+  grid.addEventListener("pointerover", (e) => { const b = e.target.closest(".nws-sq"); if (b) showPeek(b.dataset.post); });
+  grid.addEventListener("focusin", (e) => { const b = e.target.closest(".nws-sq"); if (b) showPeek(b.dataset.post); });
+  grid.addEventListener("click", (e) => { const b = e.target.closest(".nws-sq"); if (b) jump(b.dataset.post); });
+
+  /* ---------- Stats by kind ---------- */
+  $("#nwsStats").innerHTML = kindsUsed.map((k) => `<div class="nws-stat nws-k-${k}"><span class="tile">${icon(KINDS[k].icon)}</span><span class="stat-n" data-count="${current.filter((p) => p.kind === k).length}">0</span><span class="stat-l">${esc(KINDS[k].name)}</span></div>`).join("");
+
+  /* ---------- The timeline ---------- */
+  let kind = "all", q = "";
+  const chips = $("#nwsChips");
+  chips.innerHTML = [`<button class="chip" type="button" data-kind="all" aria-pressed="true">All<span class="count">${current.length}</span></button>`]
+    .concat(kindsUsed.filter((k) => current.some((p) => p.kind === k)).map((k) => `<button class="chip nws-k-${k}" type="button" data-kind="${k}" aria-pressed="false"><span class="nws-chip-dot" aria-hidden="true"></span>${esc(KINDS[k].name)}<span class="count">${current.filter((p) => p.kind === k).length}</span></button>`)).join("");
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    kind = b.dataset.kind;
+    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c === b));
+    render();
+  });
+  const input = $("#nwsSearch");
+  input.addEventListener("input", () => { q = input.value.trim(); render(); });
+  const hl = (text) => {
+    let h = esc(text);
+    q.split(/\s+/).filter((t) => t.length > 1).forEach((t) => { h = h.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig"), "<mark>$1</mark>"); });
+    return h;
+  };
+  const entry = (p) => {
+    const [y, m, d] = p.date.split("-").map(Number);
+    return `<article class="nws-entry nws-k-${p.kind}" id="${p.id}">
+      <p class="nws-when" aria-hidden="true"><b>${String(d).padStart(2, "0")}</b><span>${MON[m - 1]} ${y}</span></p>
+      <span class="tile">${icon(KINDS[p.kind].icon)}</span>
+      <div class="nws-body">
+        <div class="nws-meta">${tag(p.kind)}<span class="nws-stamp nws-inline">${esc(stamp(p.date))}</span><span class="sr">${esc(A.fmtDate(p.date))}</span>${review(p)}</div>
+        <h4>${hl(p.title)}</h4>
+        <p>${esc(p.summary)}</p>
+        ${readLink(p)}
+      </div>
+    </article>`;
+  };
+  function render() {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = current.filter((p) => (kind === "all" || p.kind === kind) && terms.every((t) => `${p.title} ${p.summary} ${KINDS[p.kind].name} ${A.fmtDate(p.date)}`.toLowerCase().includes(t)));
+    const groups = [];
+    list.forEach((p) => { const k = ym(p.date); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push((g = { k, items: [] })); g.items.push(p); });
+    const log = $("#nwsLog");
+    log.innerHTML = groups.length
+      ? groups.map((g) => `<section aria-label="${esc(A.fmtDate(g.k + "-01", "month"))}"><div class="nws-month"><h3>${esc(A.fmtDate(g.k + "-01", "month"))}</h3><span>${g.items.length} ${g.items.length === 1 ? "update" : "updates"}</span></div><div class="nws-entries">${g.items.map(entry).join("")}</div></section>`).join("")
+      : `<div class="empty nws-none"><span class="tile tone-violet">${icon("i-search")}</span><b>No updates match</b><p>Try another word, or show every type.</p><button class="btn sm ghost" type="button" id="nwsReset">Clear the filters</button></div>`;
+    const filtered = kind !== "all" || q;
+    $("#nwsCount").textContent = filtered ? `Showing ${list.length} of ${current.length} updates` : `${current.length} updates, newest first`;
+    const r = $("#nwsReset");
+    if (r) r.addEventListener("click", reset);
+    A.refresh(log);
+  }
+  function reset() {
+    kind = "all"; q = ""; input.value = "";
+    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.kind === "all"));
+    render();
+  }
+
+  /* ---------- Jump to a post (from the strip, the stack or the status panel) ---------- */
+  function jump(id) {
+    const p = byId[id];
+    if (!p) return;
+    if (p.archive) {
+      const d = $("#nwsArchive details");
+      if (d) d.open = true;
+    } else if (!$("#" + CSS.escape(id))) reset();
+    const el = $("#" + CSS.escape(id));
+    if (!el) return;
+    el.scrollIntoView({ behavior: A.reduced ? "auto" : "smooth", block: "start" });
+    el.classList.add("is-flash");
+    setTimeout(() => el.classList.remove("is-flash"), 1800);
+    const link = el.querySelector("a");
+    setTimeout(() => (link || el).focus({ preventScroll: true }), A.reduced ? 0 : 500);
+    if (!link) { el.tabIndex = -1; }
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-jump]");
+    if (!a) return;
+    e.preventDefault();
+    jump(a.dataset.jump);
+  });
+
+  /* ---------- Archive ---------- */
+  $("#nwsArchive").innerHTML = archived.length ? `<details class="acc" id="archiveList">
+      <summary><span class="nws-sum"><span>The UK pilot</span><small>${archived.length} updates · ${esc(A.fmtDate(archived[archived.length - 1].date, "month"))} to ${esc(A.fmtDate(archived[0].date, "month"))}</small></span><span class="acc-icon" aria-hidden="true">${icon("i-plus", "ic sm")}</span></summary>
+      <div class="acc-body"><div class="nws-arch-list">${archived.map((p) => `<div class="nws-arch-item nws-k-${p.kind}" id="${p.id}"><span class="nws-stamp">${esc(stamp(p.date))}</span><b>${esc(p.title)}</b>${review(p)}${readLink(p)}</div>`).join("")}</div></div>
+    </details>` : "";
+  if (/^#archive/.test(location.hash)) { const d = $("#archiveList"); if (d) d.open = true; }
+
+  /* ---------- Stay in the loop: hide the Teams card until its link is set (shown in review copies) ---------- */
+  const teams = $('[data-loop="teams"]');
+  if (!A.url("teamsChannel")) {
+    if (A.local) { teams.classList.add("nws-review-card"); teams.querySelector("h3").insertAdjacentHTML("afterend", '<span class="nws-review">Link to add: teamsChannel</span>'); }
+    else teams.remove();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
