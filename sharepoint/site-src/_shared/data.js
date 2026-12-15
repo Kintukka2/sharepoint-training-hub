@@ -1,0 +1,245 @@
+/* =====================================================================
+   ATLAS_DATA: the shared content every Atlas page reads.
+   One copy, so a guide, a person or a post changes in one place.
+   Sources are named next to each block. Anything marked verify: true
+   must be checked on the site before publishing (see docs/site/CONTENT-REGISTER.md).
+   ===================================================================== */
+window.ATLAS_DATA = (function () {
+  "use strict";
+
+  /* ---------- The six pages, in navigation order ----------
+     sheet: the page's plate number in the atlas. accent: its colour (see DESIGN.md). */
+  const pages = [
+    { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
+    { key: "start", sheet: "02", nav: "Start here", title: "Start here", accent: "peach", icon: "i-flag", blurb: "Your first weeks with D365, one small step at a time." },
+    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
+    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get unstuck: AVA, FAQs, the support form and who to ask." },
+    { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
+    { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
+  ];
+
+  /* ---------- Business areas and their procedure guides ----------
+     Source: the Atlas Training Hub (sharepoint/src/atlas-training-hub.html), matching the
+     D365 Procedure Guides library. pill: [background, text], each at 4.5:1 or more. */
+  const areas = {
+    a2r: { name: "Acquire to Retire", code: "A2R", icon: "i-desk", pill: ["#7251aa", "#ffffff"], bpo: ["Sarah Ge", "Joe Turner"], blurb: "Fixed assets, capital development and leasing." },
+    o2c: { name: "Order to Cash", code: "O2C", icon: "i-wallet", pill: ["#498208", "#ffffff"], bpo: ["Christopher Clarke"], blurb: "Customers, invoices, payments and collections." },
+    p2p: { name: "Procure to Pay", code: "P2P", icon: "i-receipt", pill: ["#c74f10", "#ffffff"], bpo: ["Ghada Boulos"], blurb: "Vendors, vendor invoices and payments." },
+    proc: { name: "Procurement", code: "Proc.", icon: "i-cart", pill: ["#9e6c00", "#ffffff"], bpo: ["Wayne Louys", "Ghada Boulos"], blurb: "Purchase requisitions, agreements and RLPOs." },
+    rcti: { name: "RCTI", code: "RCTI", icon: "i-handshake", pill: ["#ffebc0", "#7f5f1a"], bpo: ["Christopher Clarke", "Ghada Boulos"], blurb: "Recipient-created tax invoices and netting." },
+    r2r: { name: "Record to Report", code: "R2R", icon: "i-chart", pill: ["#d5e7f5", "#0068b8"], bpo: ["Sarah Ge", "Joe Turner"], blurb: "The ledger, intercompany, month end and reporting." },
+    tax: { name: "Tax", code: "Tax", icon: "i-landmark", pill: ["#a4262c", "#ffffff"], bpo: ["Gareth Kirkby", "Eric Yuen"], blurb: "Direct and indirect tax in D365." }
+  };
+
+  // [guide number, area, title, file name when it isn't "<number>-<title> PG.pdf"]
+  const pgs = [
+    ["100", "a2r", "Fixed Assets"],
+    ["101", "a2r", "Capital Development"],
+    ["102", "a2r", "Asset Leasing"],
+    ["200", "o2c", "Customer Onboarding and Maintenance"],
+    ["210", "o2c", "Customer Invoices"],
+    ["211", "o2c", "Subscription Billing"],
+    ["220", "o2c", "Customer Payments"],
+    ["230", "o2c", "Collections"],
+    ["240", "o2c", "Direct Debit"],
+    ["300", "p2p", "Vendor Onboarding and Maintenance"],
+    ["301", "p2p", "Vendor Invoices"],
+    ["302", "p2p", "Vendor Payments"],
+    ["303", "proc", "Procurement (Purchase Requisitions)"],
+    ["304", "proc", "Procurement (Purchase Agreements)"],
+    ["305", "proc", "RLPO (Reverse-Logic POs)"],
+    ["398", "rcti", "RCTI and RCI"],
+    ["399", "rcti", "Customer and Supplier Netting"],
+    ["400", "r2r", "General Ledger Reports"],
+    ["402", "r2r", "Daily General Journal"],
+    ["406", "r2r", "Ledger Settlement"],
+    ["410", "r2r", "Bank Reconciliation"],
+    ["420", "r2r", "Intercompany Accounting & Reconciliation"],
+    ["421", "r2r", "Intercompany Recharge"],
+    ["422", "r2r", "Intercompany Settlement"],
+    ["430", "r2r", "Month-End Accruals"],
+    ["431", "r2r", "Prepaid Expense and Deferral Process", "431-Prepaid Expense and Deferral Process.pdf"],
+    ["432", "r2r", "Deferred Revenue Accounting"],
+    ["433", "r2r", "Foreign Currency Revaluation"],
+    ["434", "r2r", "Reporting Currency Adjustment Journal (RCAJ)"],
+    ["440", "r2r", "Payroll Accounting"],
+    ["441", "r2r", "Manpower Recharge"],
+    ["450", "r2r", "Financial Reporting"],
+    ["500", "tax", "Tax"]
+  ].map(([num, area, title, file]) => ({ num, area, title, file: file || `${num}-${title} PG.pdf` }));
+
+  // The guides a new starter in each area should open first (Start here, "Your area in three guides").
+  // A first pick for review: business process owners confirm each list.
+  const starterGuides = {
+    a2r: ["100", "102", "101"],
+    o2c: ["200", "210", "220"],
+    p2p: ["300", "301", "302"],
+    proc: ["303", "304", "305"],
+    rcti: ["398", "399", "302"],
+    r2r: ["402", "430", "450"],
+    tax: ["500", "301", "210"]
+  };
+
+  /* ---------- Other library collections ----------
+     Item names inside these folders aren't in the audit, so pages link to the folder.
+     count: items in the folder at the 15 Dec 2026 audit. */
+  const collections = [
+    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "sky", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
+    { key: "quickReference", name: "Quick reference guides", short: "QRG", icon: "i-file-text", tone: "violet", count: 14, blurb: "One-page summaries to keep beside you while you work." },
+    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "peach", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
+    { key: "templates", name: "Templates", short: "Template", icon: "i-sheet", tone: "mint", count: 8, blurb: "The current upload templates, so nobody works from an old copy." },
+    { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
+  ];
+
+  /* ---------- Project status: countries live on D365 ----------
+     Source: the Training Hub's COUNTRIES (Finland and South Africa from "D365 is Live for Finland and
+     South Africa", 23 Oct 2026; Australia from "D365 is Live for Australia", 1 Apr 2026; NZ and UK pilots).
+     Confirmed information only: Mark Dunham endorses status content before it changes.
+     iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
+  const countries = [
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04-01", entities: 14, note: "All Australian ledgers, apart from Containerchain AU and CCES.", verify: true },
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "", when: "Pilot, live before Australia", entities: 1, note: "One of the two pilot entities, with the United Kingdom." },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "", when: "Pilot, live before Australia", entities: 1, note: "One of the two pilot entities, with New Zealand." },
+    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10-01", entities: 1, note: "Wave 1, with South Africa." },
+    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10-01", entities: 1, note: "Wave 1, with Finland." }
+  ];
+  const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global, Sydney" };
+  const statusUpdated = "2026-10-26";
+  const whatsNext = "The Atlas Program is moving into acceleration mode for the remaining countries. Updates appear here once they're confirmed.";
+
+  /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
+  const milestones = [
+    { when: "2025-06", label: "Jun 2025", title: "The UK pilot", text: "Atlas starts with pilot teams in the United Kingdom and New Zealand.", kind: "pilot" },
+    { when: "2025-08", label: "Aug 2025", title: "Communications go live", text: "Regular Atlas updates start, from outages to process changes.", kind: "comms" },
+    { when: "2025-12", label: "Dec 2025", title: "A new home for Atlas", text: "The Atlas SharePoint site becomes the one place for D365 help.", kind: "site" },
+    { when: "2026-04", label: "1 Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
+    { when: "2026-10", label: "1 Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
+    { when: "next", label: "Next", title: "Acceleration mode", text: "The remaining countries follow. Dates appear here once confirmed.", kind: "next" }
+  ];
+
+  /* ---------- People ----------
+     Source: the current Atlas Program Home (audit, 15 Dec 2026), names as typed there, with two corrections to
+     confirm in the staff directory: "Mark Durham" (Mark Dunham in the project rules) and "Gareth Kirby"
+     (Gareth Kirkby on the Training Hub). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
+     so they're left out until confirmed. */
+  const people = [
+    { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", verify: true },
+    { name: "Zi Chen", group: "sponsor" },
+    { name: "Imraan Khan", group: "sponsor" },
+    { name: "Caroline Pham", group: "sponsor" },
+    { name: "Matt Fielder", group: "sponsor" },
+    { name: "Neil Werry", group: "leadership" },
+    { name: "Sally Vukoja", group: "leadership" },
+    { name: "Jun Hung Lee", group: "leadership", mail: "Jun.Lee@wisetechglobal.com", role: "Rollout contact" },
+    { name: "Jerry Lui", group: "leadership" },
+    { name: "Trent Walsh", group: "leadership" },
+    { name: "Chris Spiropoulos", group: "leadership" },
+    { name: "Ken Lee", group: "leadership" },
+    { name: "Adam Buckle", group: "leadership" },
+    { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications" },
+    { name: "Mark Dunham", group: "leadership", mail: "Mark.Dunham@wisetechglobal.com", role: "Rollout contact, endorses project status", verify: true },
+    { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true },
+    { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner" },
+    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge" },
+    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke" },
+    { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"] },
+    { name: "Jason Canning", group: "bpo", owns: "Treasury" },
+    { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen" },
+    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby" }
+  ];
+  const groups = {
+    sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
+    bpo: { name: "Business process owners", blurb: "Own how each process works in D365. Ask them how, and why." }
+  };
+
+  /* ---------- News posts ----------
+     Source: the audit's News Blog and Archive (15 Dec 2026). file: the post's page, under commsCurrent unless
+     folder says otherwise. kind: outage | process | golive | release | site. Summaries are written from each
+     post's title only: check them against the posts before publishing (verify: true). */
+  const posts = [
+    { date: "2026-10-23", kind: "golive", title: "D365 is live for Finland and South Africa", summary: "Wave 1 is live: finance and procure-to-pay for both entities now run in D365.", file: "", verify: true },
+    { date: "2026-05-05", kind: "release", title: "You'll see a D365 notification", summary: "What the new D365 notification means and what to do when you see it.", file: "Comms Update - 2026-05-05.aspx" },
+    { date: "2026-04-20", kind: "outage", title: "D365 offline on 20 April", summary: "A planned outage window for D365 maintenance.", file: "Comms Update - 2026-04-20.aspx" },
+    { date: "2026-04-01", kind: "golive", title: "D365 is live for Australia", summary: "All Australian ledgers now operate in D365, apart from Containerchain AU and CCES.", file: "Comms Update - 2026-04-01.aspx" },
+    { date: "2026-03-25", kind: "process", title: "Upcoming changes to purchasing: what you need to know", summary: "How purchasing changes, and what it means for your requests.", file: "Comms Update - 2026-03-25A.aspx", verify: true },
+    { date: "2026-03-06", kind: "process", title: "Upcoming changes to our procurement process from 1 April", summary: "The procurement process changes on 1 April. Here's what's different.", file: "Comms Update - 2026-03-06.aspx" },
+    { date: "2026-02-20", kind: "release", title: "New Financial Dimension Decision Support Tool", summary: "A guide to choosing the right financial dimensions. AVA now answers these questions too.", file: "Comms Update - 2026-02-20.aspx" },
+    { date: "2026-02-16", kind: "outage", title: "D365 offline on 16 February", summary: "A planned outage window for D365 maintenance.", file: "Comms Update - 2026-02-16.aspx" },
+    { date: "2026-01-28", kind: "process", title: "New steps for purchase requisitions and purchase orders", summary: "The updated steps for raising PRs and POs.", file: "Comms Update - 2026-01-28.aspx" },
+    { date: "2026-01-27", kind: "outage", title: "D365 offline on 27 January", summary: "A planned outage window for D365 maintenance.", file: "Comms Update - 2026-01-27.aspx" },
+    { date: "2026-01-19", kind: "outage", title: "D365 offline on 19 January", summary: "A planned outage window for D365 maintenance.", file: "Atlas News - 2026-01-12.aspx", folder: "newsPosts", verify: true },
+    { date: "2025-12-16", kind: "release", title: "Financial Reporting procedure guide published", summary: "PG 450 Financial Reporting is now in the library.", file: "Comms Update - 2025-12-16.aspx" },
+    { date: "2025-12-10", kind: "outage", title: "D365 offline on 10 December", summary: "A planned outage window for D365 maintenance.", file: "Comms Update - 2025-12-10.aspx" },
+    { date: "2025-12-02", kind: "site", title: "A new home for Atlas", summary: "The Atlas SharePoint site becomes the home for D365 help and updates.", file: "Comms Update - 2025-12-02.aspx" },
+    { date: "2025-11-28", kind: "outage", title: "Change freeze", summary: "A change freeze for D365 over the period in the post.", file: "Comms Update - 2025-11-28.aspx" },
+    { date: "2025-09-29", kind: "outage", title: "D365 offline on 29 September", summary: "A planned outage window for D365 maintenance.", file: "Comms Update - 2025-09-29.aspx", verify: true },
+    { date: "2025-09-23", kind: "golive", title: "Welcome to Atlas: Australian holding companies", summary: "The Australian holding companies join Atlas.", file: "Comms Update - 2025-09-23.aspx", verify: true },
+    { date: "2025-08-18", kind: "outage", title: "D365 offline on 18 August", summary: "A planned outage window for D365 maintenance.", file: "Comms Update - 2025-08-18.aspx", verify: true },
+    { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01a.aspx", folder: "commsArchive", archive: true, verify: true },
+    { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
+    { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
+  ];
+  const postKinds = {
+    outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
+    process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },
+    golive: { name: "Go-lives", one: "Go-live", icon: "i-globe", tone: "mint" },
+    release: { name: "Releases", one: "Release", icon: "i-sparkles", tone: "violet" },
+    site: { name: "Site updates", one: "Site update", icon: "i-monitor", tone: "cobalt" }
+  };
+
+  /* ---------- Notices: the banner at the top of every page ----------
+     Shows from start to end (inclusive, YYYY-MM-DD) on the pages listed (or every page when pages is empty).
+     tone: info | warn. The example is outside its dates so it never shows; add #demo-notice to a page's
+     address to preview the banner. */
+  const notices = [
+    { id: "example-outage", start: "2026-01-01", end: "2026-01-02", tone: "warn", pages: [], title: "D365 is offline on Saturday from 8 am to 2 pm AEST", text: "Save your work before then.", link: "news", linkText: "Read the notice" }
+  ];
+
+  /* ---------- FAQs ----------
+     The General answers come from the Training Hub's support section and the site's own features. The current
+     FAQ page's area answers (P2P 7, O2C 5, R2R 3, Tax 2, P2A 5) migrate here after the content refresh, rewritten
+     in the present tense (see CONTENT-REGISTER.md). links: [text, data-link key] pairs shown under the answer. */
+  const faqs = [
+    { q: "Where do I find the guide for my task?", a: "Search the Atlas Training Hub by task, guide number or owner, or pick your business area. Each procedure guide opens as a PDF from the D365 Procedure Guides library.", area: "general", links: [["Open the Training Hub", "training"]] },
+    { q: "Who do I ask about how a process works?", a: "The business process owner for that area. Owners are listed with every business area and next to each procedure guide.", area: "general", links: [["See the owners", "about"]] },
+    { q: "Something in D365 isn't working", a: "Raise a request with the D365 support form, whether it's a technical problem or a bug. Include what you were doing, the legal entity and a screenshot.", area: "general", links: [["Submit a support request", "supportForm"]] },
+    { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 301, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
+    { q: "How do I get access, or change someone's access?", a: "Managers and approvers request access changes with the D365 user maintenance form. It's restricted, so ask your manager if you can't open it.", area: "access", links: [["Open the user maintenance form", "userMaintenanceForm"]] },
+    { q: "What's the difference between UAT and Production?", a: "Production is the live system: every transaction you enter there is real. UAT is a practice copy for testing and training, so nothing you do there affects the books.", area: "general", links: [["Open D365 Production", "d365Production"]] },
+    { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Install AVA in Teams", "ava"]] },
+    { q: "Which financial dimensions do I use?", a: "Ask AVA: she walks you through the right dimensions for the transaction. The Financial Dimension Decision Support Tool is being replaced by AVA.", area: "ava", links: [["Ask AVA", "ava"]] },
+    { q: "I missed a live training session", a: "Watch the training recordings whenever you need a refresher or missed a session.", area: "training", links: [["Open the recordings", "recordings"]] },
+    { q: "Where do I get the current upload template?", a: "Always download templates from the D365 Templates folder, not from email or Teams, so you're working from the current version.", area: "training", links: [["Open the templates", "templates"]] },
+    { q: "When is D365 offline?", a: "Planned outages are announced on Atlas News and shown in a banner at the top of every Atlas page while they apply.", area: "general", links: [["See Atlas News", "news"]] },
+    { q: "Is my country live on D365?", a: "Australia, New Zealand, the United Kingdom, Finland and South Africa are live. Other countries appear on the Atlas home page once their dates are confirmed.", area: "general", links: [["See project status", "home"]] }
+  ];
+  const faqTopics = {
+    general: "General",
+    access: "Access",
+    ava: "AVA",
+    training: "Training"
+  };
+
+  /* ---------- Glossary (Start here, Support, search) ---------- */
+  const glossary = [
+    { term: "D365", full: "Microsoft Dynamics 365 Finance and Operations", def: "The finance system WiseTech Global is moving to through the Atlas Program." },
+    { term: "Atlas", full: "The Atlas Program", def: "WiseTech Global's program to move finance onto D365, country by country." },
+    { term: "Legal entity", full: "Company in D365", def: "Each company has its own code in D365, such as 101A. You choose it before you enter a transaction." },
+    { term: "Financial dimensions", full: "Coding on a transaction", def: "Extra coding, such as cost centre, that says where a cost or revenue belongs. AVA helps you choose them." },
+    { term: "PR", full: "Purchase requisition", def: "A request to buy something. Once approved, it becomes a purchase order." },
+    { term: "PO", full: "Purchase order", def: "The approved order sent to a vendor. Invoices are matched against it." },
+    { term: "PG", full: "Procedure guide", def: "Step-by-step instructions for one D365 process, numbered by area: 100s A2R, 200s O2C, 300s P2P and Procurement, 400s R2R, 500 Tax." },
+    { term: "QRG", full: "Quick reference guide", def: "A short summary of a task to keep beside you while you work." },
+    { term: "BPO", full: "Business process owner", def: "The person who decides how a process works in D365. Ask them how, and why." },
+    { term: "UAT", full: "User acceptance testing", def: "The practice copy of D365. Nothing you enter there is real." },
+    { term: "Production", full: "Live D365", def: "The real system. Every transaction you enter here counts." },
+    { term: "AVA", full: "Atlas Virtual Assistant", def: "A chat assistant in Microsoft Teams that answers from approved procedure guides." },
+    { term: "RCTI", full: "Recipient-created tax invoice", def: "A tax invoice the buyer creates on the supplier's behalf, under an agreement." },
+    { term: "RLPO", full: "Reverse-logic purchase order", def: "A purchase order raised after the invoice arrives, for agreed cases only." },
+    { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
+  ];
+
+  return { pages, areas, pgs, starterGuides, collections, countries, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+})();

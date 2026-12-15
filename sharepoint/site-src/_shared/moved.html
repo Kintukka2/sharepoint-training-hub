@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This page has moved</title>
+<meta name="description" content="{{OLD}} has moved to {{NEW}}.">
+<!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
+<style>
+/* @include _shared/base.css */
+.moved { min-height: 62vh; display: grid; place-items: center; padding-block: 64px; }
+.moved-card { position: relative; overflow: hidden; width: min(640px, 100%); padding: clamp(28px, 5vw, 48px); border-radius: var(--radius); background: var(--midnight); color: var(--white); isolation: isolate; }
+.moved-card h1 { margin-top: 16px; color: var(--white); font: 700 clamp(1.75rem, 1.3rem + 2vw, 2.5rem)/1.1 var(--font-sans); letter-spacing: -0.02em; }
+.moved-card p { margin-top: 12px; color: var(--on-dark-muted); }
+.moved-route { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; font: 500 13px/1.4 var(--font-mono); }
+.moved-route span { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--on-dark-line-2); }
+.moved-route .new { background: var(--accent); border-color: var(--accent); color: var(--ink-900); }
+.moved-route .old { text-decoration: line-through; color: var(--on-dark-muted); }
+</style>
+</head>
+<body data-page="" data-accent="cobalt">
+<!-- @include _shared/shell.html -->
+<main id="main" class="wrap moved">
+  <!-- {{FILE}}.aspx: retired in the Atlas rebuild. {{WHY}} -->
+  <div class="moved-card">
+    <svg class="hero-contours" data-contours="7" data-peaks="2" aria-hidden="true"></svg>
+    <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>This page has moved</p>
+    <h1>{{OLD}} is now part of {{NEW}}</h1>
+    <p>{{WHY}} Update your bookmark when you get there.</p>
+    <div class="moved-route" aria-hidden="true"><span class="old">{{OLD}}</span><svg class="ic sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="new">{{NEW}}</span></div>
+    <div class="hero-actions"><a class="btn inverse lg" data-link="{{TO}}" data-hash="{{HASH}}">Go to {{NEW}}<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</main>
+<!-- @include _shared/footer.html -->
+<script>/* @include _shared/data.js */</script>
+<script>/* @include _shared/shell.js */</script>
+</body>
+</html>

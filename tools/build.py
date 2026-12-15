@@ -10,9 +10,19 @@ sharepoint/<page>.html: the single file to upload to Site Pages.
 
 With --preview, also writes a body-only copy of each page into DIR for the Claude artifact preview, which
 supplies its own document wrapper.
+
+The Atlas site (sharepoint/site-src, one file per SharePoint page) builds the same way into sharepoint/site,
+with three more steps: `<!-- @include path -->` and `/* @include path */` pull in the shared files in
+site-src/_shared (styles, header, footer, data, runtime), `{} /* @links */` becomes the link registry
+(_shared/links.json), and every link key a page uses must exist in the registry or the build fails. It also
+writes the "page has moved" pointers listed in site-src/moved.json and docs/site/LINK-REGISTER.md.
+
+    python3 tools/build.py --only Atlas-Training-Hub   # build one page (any part of its file name)
 """
 import argparse
 import base64
+import html
+import json
 import pathlib
 import re
 
@@ -25,6 +35,12 @@ FONTS_MARKER = re.compile(r"^[ \t]*<!-- @fonts:.*?-->[ \t]*\n", re.M)
 PHOTOS = IMAGES / "bpo"
 PHOTOS_MARKER = "{} /* @photos */"
 IMAGE_REF = re.compile(r'(src="|url\(")images/([\w.-]+)"')
+SITE_SRC = ROOT / "sharepoint" / "site-src"
+SITE_OUT = ROOT / "sharepoint" / "site"
+REGISTER_DOC = ROOT / "docs" / "site" / "LINK-REGISTER.md"
+INCLUDE = re.compile(r"(?:<!--|/\*) @include ([\w./-]+) (?:-->|\*/)")
+LINKS_MARKER = "{} /* @links */"
+MAX_BYTES = 10 * 1024 * 1024
 IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"}
 
 FACES = [
@@ -83,11 +99,149 @@ def build_preview(page, path):
     path.write_text(head.strip() + "\n" + body.strip() + "\n", encoding="utf-8")
 
 
+def load_registry():
+    reg = json.loads((SITE_SRC / "_shared" / "links.json").read_text(encoding="utf-8"))
+    reg.pop("_about", None)
+    return reg
+
+
+def include(text, depth=0):
+    if depth > 5:
+        raise SystemExit("@include nested too deep")
+    def sub(m):
+        path = SITE_SRC / m.group(1)
+        if not path.is_file():
+            raise SystemExit(f"missing include {path.relative_to(ROOT)}")
+        body = path.read_text(encoding="utf-8")
+        if path.suffix == ".js" and "</script" in body.lower():
+            raise SystemExit(f"{path.name} contains </script, which would end the inline script early")
+        return include(body, depth + 1)
+    return INCLUDE.sub(sub, text)
+
+
+LINK_USES = [
+    re.compile(r'data-link="([A-Za-z]\w*)"'),
+    re.compile(r"\b(?:Atlas\.)?url\(\s*[\"']([A-Za-z]\w*)[\"']"),
+    re.compile(r'\blink:\s*"([A-Za-z]\w*)"'),
+    re.compile(r'\["[^"\]]* [^"\]]*",\s*"([A-Za-z]\w*)"\]'),  # ["Link text", "key"] pairs, as in the FAQ links
+]
+
+
+def link_keys(text):
+    keys = set()
+    for rx in LINK_USES:
+        keys.update(rx.findall(text))
+    return keys
+
+
+def build_site_page(src_path, reg, uses):
+    src = src_path.read_text(encoding="utf-8")
+    page = include(src)
+    page, count = FONTS_MARKER.subn(lambda m: font_css(), page)
+    if count != 1:
+        raise SystemExit(f"expected one @fonts marker in {src_path.name}, found {count}")
+    if LINKS_MARKER not in page:
+        raise SystemExit(f"{src_path.name} does not include the shared runtime (no {LINKS_MARKER})")
+    keys = link_keys(page)
+    unknown = sorted(k for k in keys if k not in reg["links"])
+    if unknown:
+        raise SystemExit(f"{src_path.name} uses link keys missing from links.json: {', '.join(unknown)}")
+    for k in keys:
+        uses.setdefault(k, set()).add(src_path.stem)
+    page = page.replace(LINKS_MARKER, json.dumps(reg, ensure_ascii=False, separators=(",", ":")))
+    page = IMAGE_REF.sub(image_uri, page)
+    page = page.replace(PHOTOS_MARKER, photos_js())
+    size = len(page.encode("utf-8"))
+    if size > MAX_BYTES:
+        raise SystemExit(f"{src_path.name} is {size / 1048576:.1f} MB, over SharePoint's 10 MB limit")
+    SITE_OUT.mkdir(parents=True, exist_ok=True)
+    out = SITE_OUT / src_path.name
+    out.write_text(page, encoding="utf-8")
+    return out, page
+
+
+def build_moved(reg, uses):
+    """One small page per retired URL, pointing at its new home (site-src/moved.json)."""
+    spec = SITE_SRC / "moved.json"
+    if not spec.is_file():
+        return []
+    template = (SITE_SRC / "_shared" / "moved.html").read_text(encoding="utf-8")
+    outs = []
+    for m in json.loads(spec.read_text(encoding="utf-8"))["pages"]:
+        if m["to"] not in reg["links"]:
+            raise SystemExit(f"moved.json: {m['file']} points at unknown link key {m['to']}")
+        uses.setdefault(m["to"], set()).add(m["file"])
+        text = template
+        for k, v in {"FILE": m["file"], "OLD": m["old"], "TO": m["to"], "HASH": m.get("hash", ""), "NEW": reg["links"][m["to"]]["label"], "WHY": m["why"]}.items():
+            text = text.replace("{{" + k + "}}", html.escape(v, quote=True))
+        tmp = SITE_SRC / f"_moved_{m['file']}.html"
+        try:
+            tmp.write_text(text, encoding="utf-8")
+            out, page = build_site_page(tmp, reg, {})
+        finally:
+            tmp.unlink(missing_ok=True)
+        final = SITE_OUT / f"{m['file']}.html"
+        out.replace(final)
+        outs.append((final, page))
+    return outs
+
+
+def write_register(reg, uses):
+    pages = {p.stem for p in SITE_SRC.glob("*.html")}
+    lines = [
+        "# Atlas link register",
+        "",
+        "Generated by `tools/build.py` from `sharepoint/site-src/_shared/links.json`. Don't edit this file: change the registry and rebuild.",
+        "",
+        f"Site: {reg['siteUrl']} · links inside the site open with `{reg['linkTarget']}`, links outside it open in a new tab.",
+        "",
+        "Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify** needs checking on the site; **todo** isn't set yet, so the link shows as inactive.",
+        "",
+    ]
+    counts = {}
+    for e in reg["links"].values():
+        counts[e["status"]] = counts.get(e["status"], 0) + 1
+    lines.append("| Status | Links |\n| --- | --- |")
+    for st in ("live", "verify", "todo"):
+        lines.append(f"| {st} | {counts.get(st, 0)} |")
+    lines.append("")
+    groups = {}
+    for key, e in reg["links"].items():
+        groups.setdefault(e["group"], []).append((key, e))
+    for g, entries in groups.items():
+        lines += [f"## {g}", "", "| Key | Label | Target | Status | Used on | Note |", "| --- | --- | --- | --- | --- | --- |"]
+        for key, e in entries:
+            target = f"`{e['path']}`" if e.get("path") else (f"<{e['url']}>" if e.get("url") else "*not set*")
+            used = ", ".join(sorted(uses.get(key, []))) or "*not used yet*"
+            note = e.get("note", "").replace("|", "\\|")
+            lines.append(f"| `{key}` | {e['label']} | {target} | {e['status']} | {used} | {note} |")
+        lines.append("")
+    REGISTER_DOC.parent.mkdir(parents=True, exist_ok=True)
+    REGISTER_DOC.write_text("\n".join(lines), encoding="utf-8")
+    return REGISTER_DOC
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", type=pathlib.Path, help="also write each page's artifact preview fragment into this folder")
+    parser.add_argument("--only", help="build only the pages whose file name contains this text")
     args = parser.parse_args()
+    reg = load_registry() if SITE_SRC.is_dir() else None
+    uses = {}
+    for src_path in sorted(SITE_SRC.glob("*.html")) if reg else []:
+        if args.only and args.only.lower() not in src_path.stem.lower():
+            continue
+        out, page = build_site_page(src_path, reg, uses)
+        print(f"wrote {out.relative_to(ROOT)} ({len(page.encode('utf-8')) / 1024:.0f} KB)")
+        if args.preview:
+            build_preview(page, args.preview / "site" / src_path.name)
+    if reg and not args.only:
+        for out, page in build_moved(reg, uses):
+            print(f"wrote {out.relative_to(ROOT)} ({len(page.encode('utf-8')) / 1024:.0f} KB)")
+        print(f"wrote {write_register(reg, uses).relative_to(ROOT)}")
     for src_path in sorted(SRC_DIR.glob("*.html")):
+        if args.only and args.only.lower() not in src_path.stem.lower():
+            continue
         out, page = build_page(src_path)
         print(f"wrote {out.relative_to(ROOT)} ({len(page.encode('utf-8')) / 1024:.0f} KB)")
         if args.preview:
