@@ -6,6 +6,10 @@
  *
  * Needs d3-array, d3-geo, topojson-client and window.WORLD_110M (all in vendor/).
  *
+ * Atlas version (Atlas Program Home): brought into the WiseTech Global Design System, so it draws with
+ * solid fills and strokes only: no gradients, glows or shadows. Colours come from the brand palette
+ * (Sky dots, Mint for live countries, Violet for the hub). It pauses while off screen or in a hidden tab.
+ *
  *   const globe = new LiveGlobe(canvas, { hub, live, wave2, onHover, onLit, onFocus });
  *   globe.focus(id)        rotate to a country
  *   globe.highlight(id)    glow a country (null to clear)
@@ -20,11 +24,14 @@
   const TAU = Math.PI * 2;
 
   const COLORS = {
-    dot: [150, 178, 232],
-    live: [74, 222, 128],
+    dot: [167, 207, 248], // Sky
+    live: [198, 255, 209], // Mint
+    liveHot: [236, 255, 240],
     wave: [176, 190, 214],
-    beam: [140, 240, 190],
-    hub: [120, 170, 255],
+    beam: [198, 255, 209],
+    hub: [183, 179, 255], // Violet
+    ocean: "#0e1726", // Ink 900, a step darker than the Midnight hero
+    rim: [167, 207, 248],
   };
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
@@ -74,6 +81,13 @@
       this.last = this.start;
       this.replay();
       this.frame = this.frame.bind(this);
+      this.running = true;
+      // Pause while the globe is off screen or the tab is hidden, and resume where it left off
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((es) => { this.onScreen = es[0].isIntersecting; this.wake(); }, { rootMargin: "80px" }).observe(canvas);
+      }
+      this.onScreen = true;
+      document.addEventListener("visibilitychange", () => this.wake());
       requestAnimationFrame(this.frame);
     }
 
@@ -381,10 +395,26 @@
     /* ---------- frame ---------- */
 
     frame(now) {
+      if (!this.onScreen || document.hidden) {
+        this.running = false;
+        this.pausedAt = now;
+        return;
+      }
       const dt = Math.min(48, now - this.last);
       this.last = now;
       this.update(now, dt);
       this.draw(now);
+      requestAnimationFrame(this.frame);
+    }
+
+    wake() {
+      if (this.running || !this.onScreen || document.hidden) return;
+      this.running = true;
+      const gap = performance.now() - (this.pausedAt || performance.now());
+      // shift the timeline so a paused rollout carries on rather than jumping ahead
+      this.seqStart += gap;
+      this.live.forEach((c) => { if (c.litAt != null) c.litAt += gap; });
+      this.last = performance.now();
       requestAnimationFrame(this.frame);
     }
 
@@ -446,22 +476,17 @@
       const ctx = this.ctx, R = this.R, cx = this.cx, cy = this.cy;
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // outer glow
-      let g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.45);
-      g.addColorStop(0, "rgba(70,130,255,0.32)");
-      g.addColorStop(0.35, "rgba(50,100,230,0.12)");
-      g.addColorStop(1, "rgba(40,80,200,0)");
-      ctx.fillStyle = g;
+      // neatline: a hairline ring around the globe, like the border of a map sheet
+      ctx.strokeStyle = rgba(COLORS.rim, 0.16);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 6]);
       ctx.beginPath();
-      ctx.arc(cx, cy, R * 1.45, 0, TAU);
-      ctx.fill();
+      ctx.arc(cx, cy, R * 1.16, 0, TAU);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-      // ocean body, lit from the upper left
-      g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "#14233f");
-      g.addColorStop(0.7, "#0a1426");
-      g.addColorStop(1, "#070d1a");
-      ctx.fillStyle = g;
+      // ocean body: one solid fill
+      ctx.fillStyle = COLORS.ocean;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, TAU);
       ctx.fill();
@@ -469,22 +494,19 @@
       // graticule
       ctx.beginPath();
       this.path(d3.geoGraticule10());
-      ctx.strokeStyle = "rgba(120,160,255,0.06)";
+      ctx.strokeStyle = "rgba(167,207,248,0.08)";
       ctx.lineWidth = 0.6;
       ctx.stroke();
 
       this.drawDots(now);
       this.drawCountries(now);
 
-      // rim light
-      g = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R * 1.02);
-      g.addColorStop(0, "rgba(90,150,255,0)");
-      g.addColorStop(0.85, "rgba(90,150,255,0.22)");
-      g.addColorStop(1, "rgba(150,195,255,0.75)");
-      ctx.fillStyle = g;
+      // rim: a solid hairline edge
+      ctx.strokeStyle = rgba(COLORS.rim, 0.42);
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(cx, cy, R * 1.02, 0, TAU);
-      ctx.fill();
+      ctx.arc(cx, cy, R, 0, TAU);
+      ctx.stroke();
 
       this.drawArcs(now);
       this.drawMarkers(now);
@@ -521,7 +543,7 @@
       }
       for (let i = 0; i < lit.length; i += 5) {
         const a = (0.35 + 0.65 * lit[i + 2]) * lit[i + 3];
-        ctx.fillStyle = rgba(lit[i + 4] ? [190, 255, 215] : COLORS.live, a);
+        ctx.fillStyle = rgba(lit[i + 4] ? COLORS.liveHot : COLORS.live, a);
         const ss = s * 1.25;
         ctx.fillRect(lit[i] - ss / 2, lit[i + 1] - ss / 2, ss, ss);
       }
@@ -546,12 +568,9 @@
           this.path(c.feature);
           ctx.fillStyle = rgba(COLORS.live, (hot ? 0.34 : 0.16) * c.lit);
           ctx.fill();
-          ctx.shadowColor = rgba(COLORS.live, 0.9);
-          ctx.shadowBlur = hot ? 16 : 8;
           ctx.strokeStyle = rgba(COLORS.live, (hot ? 1 : 0.75) * c.lit);
           ctx.lineWidth = hot ? 1.8 : 1.1;
           ctx.stroke();
-          ctx.shadowBlur = 0;
         } else {
           const breathe = 0.5 + 0.5 * Math.sin(now / 900 + c.index);
           const pm = this.previewMix;
@@ -562,14 +581,11 @@
           ctx.fillStyle = `rgba(255,255,255,${(hot ? 0.3 : 0.16) * pm + (hot ? 0.22 : 0.05) * (1 - pm)})`;
           ctx.fill();
           if (pm < 0.5) ctx.setLineDash([3, 3]);
-          ctx.shadowColor = "rgba(255,255,255,0.9)";
-          ctx.shadowBlur = (hot ? 16 : 8) * pm;
           const off = hot ? 0.95 : 0.35 + 0.25 * breathe;
           const on = hot ? 1 : 0.8;
           ctx.strokeStyle = `rgba(255,255,255,${off + (on - off) * pm})`;
           ctx.lineWidth = hot ? 1.8 : 0.9 + 0.3 * pm;
           ctx.stroke();
-          ctx.shadowBlur = 0;
           ctx.setLineDash([]);
         }
       }
@@ -618,14 +634,14 @@
       }
       this.lerpPoint(pts, head, p);
       if (!this.occluded(p)) {
-        const r = width * 3.2;
-        const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
-        g.addColorStop(0, "rgba(255,255,255,0.95)");
-        g.addColorStop(0.35, rgba(color, 0.7));
-        g.addColorStop(1, rgba(color, 0));
-        ctx.fillStyle = g;
+        // the head: a solid bright dot ringed in the beam colour
+        ctx.fillStyle = rgba(color, 0.35);
         ctx.beginPath();
-        ctx.arc(p[0], p[1], r, 0, TAU);
+        ctx.arc(p[0], p[1], width * 2.2, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], width * 1.05, 0, TAU);
         ctx.fill();
       }
     }
@@ -703,13 +719,10 @@
             ctx.arc(p[0], p[1], rs + k * rs * 5, 0, TAU);
             ctx.stroke();
           }
-          ctx.fillStyle = rgba([220, 255, 232], depthA * c.lit);
-          ctx.shadowColor = rgba(COLORS.live, 1);
-          ctx.shadowBlur = hot ? 14 : 8;
+          ctx.fillStyle = rgba(COLORS.liveHot, depthA * c.lit);
           ctx.beginPath();
           ctx.arc(p[0], p[1], hot ? rs * 0.75 : rs * 0.55, 0, TAU);
           ctx.fill();
-          ctx.shadowBlur = 0;
         } else {
           const a = (0.35 + 0.65 * this.previewMix) * depthA;
           ctx.strokeStyle = rgba(hot ? [255, 255, 255] : COLORS.wave, hot ? 1 : a);
@@ -738,13 +751,10 @@
         ctx.beginPath();
         ctx.arc(p[0], p[1], rs + pulse * rs * 3.5, 0, TAU);
         ctx.stroke();
-        ctx.fillStyle = rgba([235, 244, 255], depthA);
-        ctx.shadowColor = rgba(COLORS.hub, 1);
-        ctx.shadowBlur = 16;
+        ctx.fillStyle = rgba([236, 235, 255], depthA);
         ctx.beginPath();
         ctx.arc(p[0], p[1], rs * 0.8, 0, TAU);
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
     }
 
@@ -776,7 +786,7 @@
         this.project(vec(c.lon, c.lat, 1), p);
         if (p[2] < 0.25) continue;
         const a = clamp((p[2] - 0.25) * 3, 0, 1) * (c.status === "live" ? c.lit : 1);
-        if (c.status === "live") label(c.name, p[0], p[1], a * (hot ? 1 : 0.9), hot ? [220, 255, 232] : COLORS.live, "rgba(6,20,14,0.72)");
+        if (c.status === "live") label(c.name, p[0], p[1], a * (hot ? 1 : 0.9), hot ? COLORS.liveHot : COLORS.live, "rgba(14,23,38,0.86)");
         else label(`${c.name} · Wave 2`, p[0], p[1], a, [225, 232, 245], "rgba(10,16,30,0.8)");
       }
 
@@ -788,13 +798,13 @@
         const w = ctx.measureText(text).width + 12, h = fs + 8;
         const lx = p[0] - w - 10, ly = p[1] + 6;
         ctx.globalAlpha = a;
-        ctx.fillStyle = "rgba(8,16,36,0.82)";
+        ctx.fillStyle = "rgba(14,23,38,0.86)";
         ctx.strokeStyle = rgba(COLORS.hub, 0.6);
         ctx.beginPath();
         ctx.roundRect(lx, ly, w, h, 6);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = "#dce8ff";
+        ctx.fillStyle = "#ecebff";
         ctx.fillText(text, lx + 6, ly + h / 2 + 0.5);
         ctx.globalAlpha = 1;
       }
