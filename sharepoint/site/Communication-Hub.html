@@ -443,11 +443,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .foot-col ul { display: grid; gap: 4px; }
 .foot-col a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--white); font-size: 15px; }
 .foot-col a .ic { width: 14px; height: 14px; color: rgba(255, 255, 255, 0.5); }
-.sheet-index { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+.sheet-index { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 24px; }
 .sheet-index ol { display: grid; grid-template-columns: repeat(6, 18px); gap: 4px; }
 .sheet-index li { height: 18px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.28); }
 .sheet-index li.is-here { background: var(--accent); border-color: var(--accent); }
-.sheet-index span { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+.sheet-index span { white-space: nowrap; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
 .foot-base { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 20px; border-top: 1px solid var(--on-dark-line); font-size: 14px; color: rgba(255, 255, 255, 0.72); }
 .foot-base .logo { width: 132px; height: 22px; color: var(--white); fill: currentColor; }
 .foot-base .reviewed { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -484,8 +484,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 /* The dispatch stack: the latest three posts as stacked cards (after ui-ux-design's card stack, flattened:
    no glass, no shadows. Depth comes from the cards stepping back and darkening). */
 .nws-stack { position: relative; max-width: 520px; margin-inline: auto; padding-top: 40px; }
-.nws-deck { position: relative; height: 300px; }
-@media (min-width: 480px) { .nws-deck { height: 280px; } }
+.nws-deck { position: relative; height: 290px; }
+@media (min-width: 480px) { .nws-deck { height: 250px; } }
 .nws-card { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 22px 22px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--text); transform-origin: 50% 0; transition: transform 520ms var(--ease-out), opacity 360ms var(--ease), background 360ms var(--ease); }
 .nws-card[data-slot="0"] { z-index: 3; transform: none; }
 .nws-card[data-slot="1"] { z-index: 2; transform: translateY(-18px) scale(0.95); background: var(--ink-100); }
@@ -502,8 +502,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .nws-card-foot a .ic { width: 16px; height: 16px; }
 .nws-perf { position: absolute; left: 22px; right: 22px; top: -1px; height: 1px; border-top: 1px dashed var(--line-2); }
 .nws-ctrls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
-.nws-ctrls .nws-pos { font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; color: var(--on-dark-muted); }
+.nws-ctrls .nws-pos { white-space: nowrap; font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; color: var(--on-dark-muted); }
 .nws-ctrls .nws-pos b { color: var(--white); font-weight: 500; }
+.nws-pos .nws-pos-l { display: none; }
+@media (min-width: 480px) { .nws-pos .nws-pos-l { display: inline; } }
 .nws-btns { display: flex; gap: 6px; }
 .nws-btns button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); border: 1px solid var(--on-dark-line-2); color: var(--white); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .nws-btns button:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
@@ -522,6 +524,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .nws-status { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
 .nws-status.is-warn { background: var(--warn-bg); border-color: #f3c7a6; }
 .nws-status .tile { width: 52px; height: 52px; }
+@media (max-width: 599px) { .nws-status { grid-template-columns: 1fr; gap: 14px; } }
+.nws-stamp .live-dot { margin-inline: 3px 2px; }
 .nws-status .tile .ic { width: 24px; height: 24px; }
 .nws-status h3 { font-size: 1.375rem; line-height: 1.2; }
 .nws-status p { margin-top: 6px; color: var(--ink-600); }
@@ -554,12 +558,12 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .nws-peek .muted { font-size: 14px; }
 
 /* ---------- Stats by kind ---------- */
-.nws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-bottom: 28px; }
-.nws-stat { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-.nws-stat .tile { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; background: var(--k); color: var(--k-ink); }
+.nws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 12px; margin-bottom: 28px; }
+.nws-stat { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-stat .tile { width: 36px; height: 36px; border-radius: 8px; background: var(--k); color: var(--k-ink); }
 .nws-stat .tile .ic { width: 18px; height: 18px; }
 .nws-stat .stat-n { font-size: 1.75rem; }
-.nws-stat .stat-l { font-size: 14px; white-space: nowrap; }
+.nws-stat .stat-l { grid-column: 1 / -1; font-size: 14px; white-space: nowrap; }
 
 /* ---------- The timeline ---------- */
 .nws-tools { display: grid; gap: 14px; margin-bottom: 8px; }
@@ -620,6 +624,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .nws-loop .card h3 { margin-top: 2px; }
 .nws-loop .card .more { margin-top: auto; padding-top: 6px; }
 .nws-review-card { border-style: dashed; }
+.nws-loop .nws-review { align-self: flex-start; }
 </style>
 </head>
 <body data-page="news" data-accent="violet" data-reviewed="2026-12-15">
@@ -837,7 +842,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <section class="section" id="archive" aria-labelledby="archTitle">
     <div class="wrap narrow">
       <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Archive</p><h2 id="archTitle">Before the Australian go-live</h2><p>Updates from the pilot period, kept for reference.</p></div>
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Archive</p><h2 id="archTitle">From the UK pilot</h2><p>The first Atlas updates, sent to the pilot teams and kept here for reference.</p></div>
       </div>
       <div id="nwsArchive"></div>
     </div>
@@ -853,7 +858,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div class="card" data-loop="teams" data-reveal>
           <span class="tile tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <h3>Follow the Atlas Teams channel</h3>
-          <p>Questions, quick updates and conversation with the Atlas team as things change.</p>
+          <p>Join the conversation with the Atlas team in Microsoft Teams.</p>
           <a class="more" data-link="teamsChannel">Open the channel<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-reveal style="--i:1">
@@ -1578,7 +1583,7 @@ window.Atlas = (function () {
       c.setAttribute("aria-hidden", on ? "false" : "true");
       c.inert = !on;
     });
-    $("#nwsPos").innerHTML = `<b>${String(front + 1).padStart(2, "0")}</b> / ${String(cards.length).padStart(2, "0")} · Latest dispatches`;
+    $("#nwsPos").innerHTML = `<b>${String(front + 1).padStart(2, "0")}</b> / ${String(cards.length).padStart(2, "0")}<span class="nws-pos-l"> · Latest dispatches</span>`;
     restartBar();
   }
   function go(dir, manual) {
@@ -1651,7 +1656,7 @@ window.Atlas = (function () {
     return `<div><div class="nws-col">${ps.length ? ps.map((p) => `<button type="button" class="nws-sq nws-k-${p.kind}" data-post="${p.id}" aria-label="${esc(`${A.fmtDate(p.date)}, ${KINDS[p.kind].one}: ${p.title}`)}"></button>`).join("") : '<span class="nws-empty-m" aria-hidden="true"></span>'}</div><div class="nws-mlab" aria-hidden="true"><span class="long">${MON[m - 1]}</span><span class="short">${String(m).padStart(2, "0")}</span></div></div>`;
   }).join("");
   // Year labels, each starting at its first month column
-  $("#nwsYears").innerHTML = months.map((mo, i) => (i === 0 || mo.endsWith("-01") ? `<span style="grid-column:${i + 1} / span ${Math.min(12, months.length - i)}">${mo.slice(0, 4)}</span>` : "")).join("");
+  $("#nwsYears").innerHTML = months.map((mo, i) => (i === 0 || mo.endsWith("-01") ? `<span style="grid-column:${i + 1} / span ${months.filter((x) => x.slice(0, 4) === mo.slice(0, 4)).length}">${mo.slice(0, 4)}</span>` : "")).join("");
   const kindsUsed = Object.keys(KINDS).filter((k) => posts.some((p) => p.kind === k));
   $("#nwsLegend").innerHTML = kindsUsed.map((k) => `<span class="nws-k-${k}"><i aria-hidden="true"></i>${esc(KINDS[k].name)}</span>`).join("");
   const peek = $("#nwsPeek");
@@ -1666,7 +1671,7 @@ window.Atlas = (function () {
   grid.addEventListener("click", (e) => { const b = e.target.closest(".nws-sq"); if (b) jump(b.dataset.post); });
 
   /* ---------- Stats by kind ---------- */
-  $("#nwsStats").innerHTML = kindsUsed.map((k) => `<div class="nws-stat nws-k-${k}"><span class="tile">${icon(KINDS[k].icon)}</span><span class="stat-n" data-count="${current.filter((p) => p.kind === k).length}">0</span><span class="stat-l">${esc(KINDS[k].name)}</span></div>`).join("");
+  $("#nwsStats").innerHTML = kindsUsed.map((k) => `<div class="nws-stat nws-k-${k}"><span class="tile">${icon(KINDS[k].icon)}</span><span class="stat-n" data-count="${current.filter((p) => p.kind === k).length}">${current.filter((p) => p.kind === k).length}</span><span class="stat-l">${esc(KINDS[k].name)}</span></div>`).join("");
 
   /* ---------- The timeline ---------- */
   let kind = "all", q = "";
@@ -1747,7 +1752,7 @@ window.Atlas = (function () {
 
   /* ---------- Archive ---------- */
   $("#nwsArchive").innerHTML = archived.length ? `<details class="acc" id="archiveList">
-      <summary><span class="nws-sum"><span>The UK pilot</span><small>${archived.length} updates · ${esc(A.fmtDate(archived[archived.length - 1].date, "month"))} to ${esc(A.fmtDate(archived[0].date, "month"))}</small></span><span class="acc-icon" aria-hidden="true">${icon("i-plus", "ic sm")}</span></summary>
+      <summary><span class="nws-sum"><span>Pilot updates</span><small>${archived.length} updates · ${esc(A.fmtDate(archived[archived.length - 1].date, "month"))} to ${esc(A.fmtDate(archived[0].date, "month"))}</small></span><span class="acc-icon" aria-hidden="true">${icon("i-plus", "ic sm")}</span></summary>
       <div class="acc-body"><div class="nws-arch-list">${archived.map((p) => `<div class="nws-arch-item nws-k-${p.kind}" id="${p.id}"><span class="nws-stamp">${esc(stamp(p.date))}</span><b>${esc(p.title)}</b>${review(p)}${readLink(p)}</div>`).join("")}</div></div>
     </details>` : "";
   if (/^#archive/.test(location.hash)) { const d = $("#archiveList"); if (d) d.open = true; }
