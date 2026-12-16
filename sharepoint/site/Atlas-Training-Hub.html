@@ -539,7 +539,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 /* The library: compact rows grouped by business area, like the D365 Procedure Guides library */
 .trn-results { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
 .trn-group + .trn-group .trn-group-h { border-top: 1px solid var(--line); }
-.trn-group-h { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--subtle); font-size: 14px; font-weight: 700; color: var(--text-strong); }
+/* Each stream heading shows or hides its guides */
+.trn-group-hd { font: inherit; }
+.trn-group-h { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 16px; background: var(--subtle); font-size: 14px; font-weight: 700; color: var(--text-strong); text-align: left; transition: background var(--fast) var(--ease); }
+.trn-group-h:hover { background: var(--ink-100); }
+.trn-group-h .trn-chev { margin-left: auto; width: 18px; height: 18px; color: var(--ink-500); transition: rotate var(--norm) var(--ease-out); }
+.trn-group-h[aria-expanded="false"] .trn-chev { rotate: -90deg; }
+.trn-status-acts { gap: 8px; }
 .trn-group-h .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
 .trn-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n o pdf" "t t t"; align-items: center; gap: 6px 12px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; transition: background var(--fast) var(--ease); }
 .trn-row:hover { background: var(--accent-soft); text-decoration: none; }
@@ -846,7 +852,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       </div>
       <div class="trn-status">
         <p id="trnCount" aria-live="polite"></p>
-        <button class="chip" type="button" id="trnClear" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>Clear search</button>
+        <div class="row trn-status-acts"><button class="chip" type="button" id="trnClear" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>Clear search</button><button class="chip" type="button" id="trnFold" hidden></button></div>
       </div>
       <div role="tabpanel" aria-labelledby="trnTabsLabel" id="trnPanel">
         <span class="sr" id="trnTabsLabel">Procedure guides</span>
@@ -872,7 +878,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div>
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Business areas</p>
           <h2 id="areasTitle">Start from the part of the business you work in</h2>
-          <p>Each area has its own guides and its own business process owners: the people who decide how the process works.</p>
+          <p>Each area has its own guides and its own business process owners: the people who know how the process works best.</p>
         </div>
         <a class="more" data-link="about" data-hash="people">Meet the owners<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -1264,7 +1270,7 @@ window.ATLAS_DATA = (function () {
   const groups = {
     sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
-    bpo: { name: "Business process owners", blurb: "Own how each process works in D365. Ask them how, and why." }
+    bpo: { name: "Business process owners", blurb: "Know each process in D365 best. Ask them how, and why." }
   };
 
   /* ---------- News posts ----------
@@ -1345,7 +1351,7 @@ window.ATLAS_DATA = (function () {
     { term: "PO", full: "Purchase order", def: "The approved order sent to a vendor. Invoices are matched against it." },
     { term: "PG", full: "Procedure guide", def: "Step-by-step instructions for one D365 process, numbered by area: 100s A2R, 200s O2C, 300s P2P and Procurement, 400s R2R, 500 Tax." },
     { term: "QRG", full: "Quick reference guide", def: "A short summary of a task to keep beside you while you work." },
-    { term: "BPO", full: "Business process owner", def: "The person who decides how a process works in D365. Ask them how, and why." },
+    { term: "BPO", full: "Business process owner", def: "The person who knows how a process works in D365 best. Ask them how, and why." },
     { term: "UAT", full: "User acceptance testing", def: "The practice copy of D365. Nothing you enter there is real." },
     { term: "Production", full: "Live D365", def: "The real system. Every transaction you enter here counts." },
     { term: "AVA", full: "Atlas Virtual Assistant", def: "A chat assistant in Microsoft Teams that answers from approved procedure guides." },
@@ -1772,7 +1778,9 @@ window.Atlas = (function () {
     </a>`).join("");
 
   /* ---------- The library: tabs, search and results ---------- */
-  const state = { area: "all", q: "", all: false };
+  // closed: the streams you collapsed, remembered between visits where the browser allows it (Atlas.store, an optional
+  // extra). searchClosed: the ones collapsed during a search, which aren't saved; a new search clears them.
+  const state = { area: "all", q: "", all: false, closed: new Set(Atlas.store.get("library-closed", [])), searchClosed: new Set() };
   const LIMIT = 12;
   const tabsEl = $("#trnTabs");
   tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, Atlas.areaLabel(D.areas[k]), guidesIn(k).length]))
@@ -1801,15 +1809,44 @@ window.Atlas = (function () {
     </a>`;
   }
   const results = $("#trnResults"), empty = $("#trnEmpty"), count = $("#trnCount"), clear = $("#trnClear");
+  // Stream sections expand and collapse. Toggling doesn't re-render, so focus stays put; a new search reopens them all
+  const fold = $("#trnFold");
+  function updateFold() {
+    const heads = $$(".trn-group-h", results);
+    fold.hidden = heads.length < 2;
+    const anyOpen = heads.some((h) => h.getAttribute("aria-expanded") === "true");
+    fold.innerHTML = anyOpen ? `${icon("i-chev-d")}Collapse all` : `${icon("i-chev-r")}Expand all`;
+    fold.dataset.action = anyOpen ? "close" : "open";
+  }
+  function setOpen(head, open) {
+    head.setAttribute("aria-expanded", open);
+    $("#" + head.getAttribute("aria-controls")).hidden = !open;
+    const set = state.q.trim() ? state.searchClosed : state.closed;
+    if (open) set.delete(head.dataset.fold); else set.add(head.dataset.fold);
+    if (set === state.closed) Atlas.store.set("library-closed", Array.from(state.closed));
+  }
+  results.addEventListener("click", (e) => {
+    const head = e.target.closest("[data-fold]");
+    if (!head) return;
+    setOpen(head, head.getAttribute("aria-expanded") !== "true");
+    updateFold();
+  });
+  fold.addEventListener("click", () => {
+    const open = fold.dataset.action === "open";
+    $$(".trn-group-h", results).forEach((h) => setOpen(h, open));
+    updateFold();
+  });
   function render() {
     const list = matches();
     // Every match shows, grouped under its business area, like the library folder
     results.innerHTML = AREA_KEYS.map((k) => [k, list.filter((g) => g.area === k)]).filter(([, l]) => l.length).map(([k, l]) => {
       const a = D.areas[k];
-      return `<div class="trn-group" role="group" aria-label="${esc(a.name)}"><p class="trn-group-h"><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>${esc(a.name)}<span class="count">${l.length}</span></p>${l.map(row).join("")}</div>`;
+      const open = !(state.q.trim() ? state.searchClosed : state.closed).has(k);
+      return `<div class="trn-group"><h3 class="trn-group-hd"><button class="trn-group-h" type="button" data-fold="${k}" aria-expanded="${open}" aria-controls="trn-grp-${k}"><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>${esc(a.name)}<span class="count">${l.length}</span>${icon("i-chev-d", "ic trn-chev")}</button></h3><div class="trn-group-rows" id="trn-grp-${k}" role="group" aria-label="${esc(a.name)}"${open ? "" : " hidden"}>${l.map(row).join("")}</div></div>`;
     }).join("");
     results.hidden = !list.length;
     $("#trnMoreRow").hidden = true;
+    updateFold();
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
     const where = state.area === "all" ? "" : ` in ${Atlas.areaLabel(D.areas[state.area])}`;
@@ -1831,6 +1868,7 @@ window.Atlas = (function () {
   }
   const heroQ = $("#trnHeroQ"), libQ = $("#trnLibQ");
   function setQuery(q, from) {
+    if (q.trim() !== state.q.trim()) state.searchClosed.clear(); // a new search shows every match; your saved layout returns when you clear it
     state.q = q;
     if (from !== heroQ) heroQ.value = q;
     if (from !== libQ) libQ.value = q;
