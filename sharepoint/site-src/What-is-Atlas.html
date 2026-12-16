@@ -171,8 +171,8 @@
       </div>
       <div class="hero-art abt-orbit-wrap">
         <!-- Everyone in the program, by how close they sit to your day-to-day work: business process owners
-             nearest, then the program team and BAU Support (one ring, two colours), then the leadership team, then
-             sponsorship. Select a face to find them below. -->
+             nearest, then the program team and BAU Support (one ring, two colours), then the leadership team with
+             the sponsor (one ring, two colours). Select a face to find them below. -->
         <div class="abt-orbit" id="abtOrbit" role="group" aria-label="The Atlas Program team. Select a person to find them in the directory below"></div>
         <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
       </div>
@@ -321,10 +321,9 @@
 
   /* ---------- Hero orbit ---------- */
   const RINGS = [
-    { gs: ["sponsor"], d: 97, dur: 150, dir: "normal", dash: true },
-    { gs: ["leadership"], d: 84, dur: 130, dir: "reverse" },
-    { gs: ["program", "bau"], d: 62, dur: 110, dir: "normal" },
-    { gs: ["bpo"], d: 40, dur: 90, dir: "reverse" }
+    { gs: ["sponsor", "leadership"], d: 90, dur: 140, dir: "reverse" },
+    { gs: ["program", "bau"], d: 66, dur: 110, dir: "normal" },
+    { gs: ["bpo"], d: 42, dur: 90, dir: "reverse" }
   ];
   // The legend keeps the program team and BAU Support apart, though they share a ring
   const LEGEND = ["sponsor", "leadership", "program", "bau", "bpo"];
@@ -333,7 +332,7 @@
   orbit.innerHTML = RINGS.map((r) => {
     const list = [];
     r.gs.forEach((g) => inGroup(g).forEach((p) => { if (!placed.has(p.name)) { placed.add(p.name); list.push(Object.assign({ ring: RING_OF[g] }, p)); } }));
-    const step = 360 / list.length, start = r.gs[0] === "sponsor" ? 32 : step / 2;
+    const step = 360 / list.length, start = step / 2;
     return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
       const a = start + i * step;
       const img = p.photo && PHOTOS[p.photo];
