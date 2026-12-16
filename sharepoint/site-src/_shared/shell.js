@@ -56,13 +56,10 @@ window.Atlas = (function () {
     const g = D.pgs.find((p) => p.num === num);
     return g ? site + encodeURI(REG.links.procedureGuideFiles.path + g.file) : "";
   };
-  // A person's directory link: people search filtered to them (their profile card first) when their directory
-  // object ID and email are known, otherwise a text search for their name.
-  const personUrl = (p) => {
-    if (p.oid && p.mail && REG.tenantId) return url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`);
-    const base = url("peopleSearch");
-    return base ? base + encodeURIComponent(p.name) : "";
-  };
+  // A person's directory link: people search filtered to them, with their profile card first. It needs their
+  // directory object ID and email (oid, mail in data.js); without them there's no link, since a plain name search
+  // finds documents, not the person.
+  const personUrl = (p) => (p.oid && p.mail && REG.tenantId ? url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`) : "");
   const postUrl = (p) => (p.file ? site + encodeURI(REG.links[p.folder || "commsCurrent"].path + p.file) : "");
   function applyLinks(root = document) {
     $$("a[data-link]", root).forEach((a) => setLink(a, url(a.dataset.link, a.dataset.hash), a.dataset.link));

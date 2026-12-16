@@ -424,7 +424,7 @@
         <div class="pgroups">${groups}</div>
         ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
         ${p.areas ? `<div class="ptags">${areaPills(p)}</div>` : ""}
-        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : ""}</div>
+        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : review("Link to add")}</div>
       </div>
     </article>`;
   }

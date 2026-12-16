@@ -45,6 +45,6 @@
     "siteContents": { "group": "Site", "label": "Site contents", "path": "/_layouts/15/viewlsts.aspx", "status": "live" },
     "siteSearch": { "group": "Site", "label": "SharePoint search (append the query)", "path": "/_layouts/15/search.aspx/siteall?q=", "status": "live" },
     "peopleCard": { "group": "Site", "label": "People search filtered to one person (append their pp value)", "url": "https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=", "status": "live", "note": "Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js" },
-    "peopleSearch": { "group": "Site", "label": "People search (append a name)", "url": "https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=", "status": "live", "note": "Fallback for people without a directory ID yet: a text search for their name" }
+    "peopleSearch": { "group": "Site", "label": "People search (append a name)", "url": "https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=", "status": "live", "note": "Not used: a plain name search finds documents, not the person. Directory links use peopleCard" }
   }
 }

@@ -128,7 +128,7 @@ window.ATLAS_DATA = (function () {
      oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
      people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
-     is <oid>@<tenant>|<email>. Without them, the link searches for the name. */
+     is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
     { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", verify: true },
     { name: "Zi Chen", group: "sponsor" },
@@ -147,7 +147,7 @@ window.ATLAS_DATA = (function () {
     { name: "Mark Dunham", group: "leadership", mail: "Mark.Dunham@wisetechglobal.com", role: "Rollout contact, endorses project status", verify: true },
     { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true },
     { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner" },
-    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos" },
+    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
     { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
     { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"] },
