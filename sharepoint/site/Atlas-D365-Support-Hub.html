@@ -545,7 +545,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 
 .sup-chat { border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--white); color: var(--text); overflow: hidden; }
 .sup-chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-.sup-chat-head .tile { width: 36px; height: 36px; border-radius: 8px; background: var(--violet); }
+/* AVA's photo: a rounded square, like every avatar. Embedded once in the header, reused beside her replies */
+.sup-ava-pic { display: block; flex: none; width: 36px; height: 36px; border-radius: 8px; overflow: hidden; background: var(--violet); }
+.sup-ava-pic img { width: 100%; height: 100%; object-fit: cover; }
+.sup-msg.ava > small { display: flex; align-items: center; gap: 6px; }
+.sup-msg.ava > small .sup-ava-pic { width: 18px; height: 18px; border-radius: 5px; }
 .sup-chat-head b { display: block; color: var(--ink-900); }
 .sup-chat-head small { display: block; color: var(--muted); font-size: 13px; }
 .sup-chat-head .tag { margin-left: auto; }
@@ -842,64 +846,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <p class="hero-coords" aria-hidden="true">Help desk · 33.87° S 151.21° E</p>
   </section>
 
-  <!-- ===================== Ask AVA ===================== -->
-  <section class="section sup-ava on-dark" id="ava" aria-labelledby="avaTitle">
-    <div class="wrap">
-      <div class="sup-ava-grid">
-        <div data-reveal>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Atlas Virtual Assistant</p>
-          <h2 class="h2" id="avaTitle" style="margin-top:10px">Ask AVA first</h2>
-          <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
-          <ul class="sup-trust">
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Approved answers only</b>Answers come only from approved procedure guides, with the guide, topic and pages cited.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Your own access</b>She can't see anything you can't.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Read only</b>She never changes anything in D365.</span></li>
-          </ul>
-          <div class="sup-ava-steps">
-            <h3>Get started</h3>
-            <ol class="steps">
-              <li class="step"><span class="step-n">1</span><div><b>Install AVA</b><small>Add her to Microsoft Teams. It takes a few seconds.</small></div></li>
-              <li class="step"><span class="step-n">2</span><div><b>Ask her anything</b><small>Start with “How do I use AVA?”, or describe the D365 task you're stuck on.</small></div></li>
-              <li class="step"><span class="step-n">3</span><div><b>Follow the approved steps</b><small>Each answer names the guide it comes from, so you can open it.</small></div></li>
-            </ol>
-          </div>
-          <div class="hero-actions">
-            <a class="btn inverse lg" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams</a>
-            <a class="btn outline-dark lg" data-link="supportForm">Trouble installing her?</a>
-          </div>
-        </div>
-
-        <div data-reveal style="--i:1">
-          <div class="sup-chat" aria-labelledby="chatTitle">
-            <div class="sup-chat-head">
-              <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg></span>
-              <span><b id="chatTitle">AVA</b><small>Atlas Virtual Assistant · Microsoft Teams</small></span>
-              <span class="tag accent">Example</span>
-            </div>
-            <div class="sup-chat-body" id="chatBody">
-              <div class="sup-msg me"><small>You</small>How do I enter a vendor invoice?</div>
-              <div class="sup-msg ava"><small>AVA</small>That's covered step by step in the Vendor Invoices guide. Here it is:
-                <a class="sup-cite" data-pg="301"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>PG 301 Vendor Invoices</b><small>Procedure guide · Procure to Pay</small></span></a>
-              </div>
-              <div class="sup-msg me"><small>You</small>Which financial dimensions do I use?</div>
-              <div class="sup-msg ava"><small>AVA</small>Tell me the legal entity and what the cost is for, and I'll walk you through the right dimensions.</div>
-            </div>
-            <div class="sup-chat-foot"><span>An example conversation</span><button type="button" id="chatReplay"><svg class="ic sm" aria-hidden="true"><use href="#i-refresh"/></svg>Replay</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sup-when">
-        <h3 class="sup-when-h">Use AVA when</h3>
-        <div class="grid g-3">
-          <div class="sup-when-card" data-reveal><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><b>You're not sure how to complete a task</b><p>Numbered steps for the task, taken from the right procedure guide.</p></div>
-          <div class="sup-when-card" data-reveal style="--i:1"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-field"/></svg></span><b>You don't know what a field means</b><p>Clear answers, with coding help from her specialist agents.</p></div>
-          <div class="sup-when-card" data-reveal style="--i:2"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><b>The process isn't working as expected</b><p>She points you to the right fix, or to the support form if you still need one.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== Before you raise a request ===================== -->
   <section class="section band" id="before" aria-labelledby="prepTitle">
     <div class="wrap">
@@ -935,6 +881,64 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
             <a class="btn" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a>
             <button class="btn ghost" type="button" id="copyTemplate"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Copy a checklist</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Ask AVA ===================== -->
+  <section class="section sup-ava on-dark" id="ava" aria-labelledby="avaTitle">
+    <div class="wrap">
+      <div class="sup-ava-grid">
+        <div data-reveal>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Atlas Virtual Assistant</p>
+          <h2 class="h2" id="avaTitle" style="margin-top:10px">Ask AVA first</h2>
+          <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
+          <ul class="sup-trust">
+            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Approved answers only</b>Answers come only from approved procedure guides, with the guide, topic and pages cited.</span></li>
+            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Your own access</b>She can't see anything you can't.</span></li>
+            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Read only</b>She never changes anything in D365.</span></li>
+          </ul>
+          <div class="sup-ava-steps">
+            <h3>Get started</h3>
+            <ol class="steps">
+              <li class="step"><span class="step-n">1</span><div><b>Install AVA</b><small>Add her to Microsoft Teams. It takes a few seconds.</small></div></li>
+              <li class="step"><span class="step-n">2</span><div><b>Ask her anything</b><small>Start with “How do I use AVA?”, or describe the D365 task you're stuck on.</small></div></li>
+              <li class="step"><span class="step-n">3</span><div><b>Follow the approved steps</b><small>Each answer names the guide it comes from, so you can open it.</small></div></li>
+            </ol>
+          </div>
+          <div class="hero-actions">
+            <a class="btn inverse lg" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams</a>
+            <a class="btn outline-dark lg" data-link="supportForm">Trouble installing her?</a>
+          </div>
+        </div>
+
+        <div data-reveal style="--i:1">
+          <div class="sup-chat" aria-labelledby="chatTitle">
+            <div class="sup-chat-head">
+              <span class="sup-ava-pic sup-ava-head"><img src="data:image/jpeg;base64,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" alt=""></span>
+              <span><b id="chatTitle">AVA</b><small>Atlas Virtual Assistant · Microsoft Teams</small></span>
+              <span class="tag accent">Example</span>
+            </div>
+            <div class="sup-chat-body" id="chatBody">
+              <div class="sup-msg me"><small>You</small>How do I enter a vendor invoice?</div>
+              <div class="sup-msg ava"><small>AVA</small>That's covered step by step in the Vendor Invoices guide. Here it is:
+                <a class="sup-cite" data-pg="301"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>PG 301 Vendor Invoices</b><small>Procedure guide · Procure to Pay</small></span></a>
+              </div>
+              <div class="sup-msg me"><small>You</small>Which financial dimensions do I use?</div>
+              <div class="sup-msg ava"><small>AVA</small>Tell me the legal entity and what the cost is for, and I'll walk you through the right dimensions.</div>
+            </div>
+            <div class="sup-chat-foot"><span>An example conversation</span><button type="button" id="chatReplay"><svg class="ic sm" aria-hidden="true"><use href="#i-refresh"/></svg>Replay</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sup-when">
+        <h3 class="sup-when-h">Use AVA when</h3>
+        <div class="grid g-3">
+          <div class="sup-when-card" data-reveal><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><b>You're not sure how to complete a task</b><p>Numbered steps for the task, taken from the right procedure guide.</p></div>
+          <div class="sup-when-card" data-reveal style="--i:1"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-field"/></svg></span><b>You don't know what a field means</b><p>Clear answers, with coding help from her specialist agents.</p></div>
+          <div class="sup-when-card" data-reveal style="--i:2"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><b>The process isn't working as expected</b><p>She points you to the right fix, or to the support form if you still need one.</p></div>
         </div>
       </div>
     </div>
@@ -1922,6 +1926,12 @@ window.Atlas = (function () {
     <span class="sup-owner-name">${esc(a.name)}<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></span>
     <span class="sup-owner-who">${a.bpo.map(esc).join(" and ")}</span></div>`).join("");
 })();
+  (function () {
+    const head = document.querySelector(".sup-ava-head img");
+    if (!head) return;
+    const src = head.getAttribute("src");
+    document.querySelectorAll(".sup-msg.ava > small").forEach((l) => l.insertAdjacentHTML("afterbegin", `<span class="sup-ava-pic" aria-hidden="true"><img src="${src}" alt=""></span>`));
+  })();
 </script>
 </body>
 </html>
