@@ -13,13 +13,13 @@ Actions: **Rebuild** (a new HTML page on the same URL) · **New** (a new page) �
 | `Atlas-D365-Support-Hub.aspx` | 1,188 | Rebuild, retitled Atlas Support Hub | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | ☐ |
 | `Communication-Hub.aspx` | 75 | Rebuild, retitled Atlas News | Atlas News | `Communication-Hub.html` | ☐ |
 | `What-is-Atlas.aspx` | 78 | Rebuild, retitled About Atlas (publish first, to prove the steps) | About Atlas | `What-is-Atlas.html` | ☐ |
-| — | — | New | Start here | `Atlas-Start-Here.html` → `Atlas-Start-Here.aspx` | ☐ |
+| — | — | New | Getting started | `Atlas-Getting-Started.html` → `Atlas-Getting-Started.aspx` | ☐ |
 | `Frequently-Asked-Questions.aspx` | 393 | Pointer | Atlas Support Hub, FAQs | `Frequently-Asked-Questions.html` | ☐ |
 | `Communication-News.aspx` | — | Pointer | Atlas News | `Communication-News.html` | ☐ |
 | `Communication-Archive.aspx` | 29 | Pointer | Atlas News, archive | `Communication-Archive.html` | ☐ |
 | `Business-Process-Owners.aspx` | — | Pointer | About Atlas, people | `Business-Process-Owners.html` | ☐ |
 | `Project-Atlas.aspx` (old home, last edited Dec 2025) | — | Pointer | About Atlas | `Project-Atlas.html` | ☐ |
-| `Training/Home.aspx`, `Training/Support.aspx`, `Training/Training-resources.aspx`, `Training/Hypercare-support.aspx` | — | Archive | Start here and the Support Hub cover them | — | ☐ |
+| `Training/Home.aspx`, `Training/Support.aspx`, `Training/Training-resources.aspx`, `Training/Hypercare-support.aspx` | — | Archive | Getting started and the Support Hub cover them | — | ☐ |
 | `Trainers/Trainers.aspx` | — | Move | Program team site | — | ☐ |
 | `Staging/` (about 17 pages, including `Staging/Atlas-Photo-Gallery.aspx`) | — | Archive, then delete | Nothing links to them once the new pages are live | — | ☐ |
 | `atlas-training-hub.html`, `D365 Training Hub WiseTech Global.html` (stray uploads) | — | Delete | The POC upload, replaced by the new Training Hub | — | ☐ |
@@ -49,7 +49,7 @@ The `#business-process-owners` jump on the home page URL is kept: Atlas Program 
 | Training › D365 Templates | 8 | Keep, now linked | `templates` | ☐ |
 | Training › D365 Training Recordings | 2 | Keep, now linked | `recordings` | ☐ |
 | Training › D365 Recordings | 0 | Merge into Training Recordings, then delete | — | ☐ |
-| Training › D365 Simulations | 1 | Keep, now linked from Start here and the Training Hub | `simulations` | ☐ |
+| Training › D365 Simulations | 1 | Keep, now linked from Getting started and the Training Hub | `simulations` | ☐ |
 | Training › AVA Documentation | 1 folder | Keep | `avaDocs` | ☐ |
 | Training › D365 Briefing Sessions (AU, NZ, UK) | 3 folders | Keep the files, drop the tiles: move any useful recordings into Training Recordings | — | ☐ |
 | Atlas-Program (Program Documents) | 11,729 | Move | Program team site | ☐ |
@@ -69,7 +69,7 @@ The `#business-process-owners` jump on the home page URL is kept: Atlas Program 
 
 | Old menu item | Action | Done |
 | --- | --- | --- |
-| Home, Training › Training Hub, Training › Support Hub | Replace with the six pages: Home, Start here, Training, Support, News, About | ☐ |
+| Home, Training › Training Hub, Training › Support Hub | Replace with the six pages: Home, Getting started, Training, Support, News, About | ☐ |
 | Training › AVA | Keep as a link from Support, Training, Home and the footer (not in the menu) | ☐ |
 | Program › Program Documents, vendor libraries; Admin › Security | Move to the program team site | ☐ |
 | Training › Trainers › Resources | Move to the program team site | ☐ |

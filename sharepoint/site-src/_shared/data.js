@@ -11,7 +11,7 @@ window.ATLAS_DATA = (function () {
      sheet: the page's plate number in the atlas. accent: its colour (see DESIGN.md). */
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
-    { key: "start", sheet: "02", nav: "Start here", title: "Start here", accent: "peach", icon: "i-flag", blurb: "Your first weeks with D365, one small step at a time." },
+    { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first weeks with D365, one small step at a time." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
     { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get unstuck: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
@@ -68,7 +68,7 @@ window.ATLAS_DATA = (function () {
     ["500", "tax", "Tax"]
   ].map(([num, area, title, file]) => ({ num, area, title, file: file || `${num}-${title} PG.pdf` }));
 
-  // The guides a new starter in each area should open first (Start here, "Your area in three guides").
+  // The guides a new starter in each area should open first (Getting started, "Your area in three guides").
   // A first pick for review: business process owners confirm each list.
   const starterGuides = {
     a2r: ["100", "102", "101"],
@@ -225,7 +225,7 @@ window.ATLAS_DATA = (function () {
     training: "Training"
   };
 
-  /* ---------- Glossary (Start here, Support, search) ---------- */
+  /* ---------- Glossary (Getting started, Support, search) ---------- */
   const glossary = [
     { term: "D365", full: "Microsoft Dynamics 365 Finance and Operations", def: "The finance system WiseTech Global is moving to through the Atlas Program." },
     { term: "Atlas", full: "The Atlas Program", def: "WiseTech Global's program to move finance onto D365, country by country." },

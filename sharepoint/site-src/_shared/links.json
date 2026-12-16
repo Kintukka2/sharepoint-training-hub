@@ -10,7 +10,7 @@
     "support": { "group": "Atlas pages", "label": "Atlas Support Hub", "path": "/SitePages/Atlas-D365-Support-Hub.aspx", "status": "live", "note": "Title changes to Atlas Support Hub; the URL keeps D365" },
     "news": { "group": "Atlas pages", "label": "Atlas News", "path": "/SitePages/Communication-Hub.aspx", "status": "live", "note": "Reuses the Communication Hub URL" },
     "about": { "group": "Atlas pages", "label": "About Atlas", "path": "/SitePages/What-is-Atlas.aspx", "status": "live", "note": "Reuses the What is Atlas? URL" },
-    "start": { "group": "Atlas pages", "label": "Start here", "path": "/SitePages/Atlas-Start-Here.aspx", "status": "todo", "note": "New page: create it with this file name" },
+    "start": { "group": "Atlas pages", "label": "Getting started", "path": "/SitePages/Atlas-Getting-Started.aspx", "status": "todo", "note": "New page: create it with this file name" },
 
     "procedureGuides": { "group": "Training library", "label": "D365 Procedure Guides", "path": "/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides", "status": "live" },
     "procedureGuideFiles": { "group": "Training library", "label": "Procedure guide files (folder prefix for each PG's PDF)", "path": "/Training/D365 Procedure Guides/", "status": "live", "note": "Used with each guide's file name to build its link" },

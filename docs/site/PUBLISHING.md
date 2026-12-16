@@ -39,7 +39,7 @@ SharePoint gives an uploaded HTML file its own `.html` address, so it can't simp
 | 1 | `What-is-Atlas.html` | `What-is-Atlas` | About Atlas |
 | 2 | `Atlas-Program-Home.html` | `Atlas-Program-Home` (then **Make homepage**) | Atlas Program Home |
 | 3 | `Atlas-D365-Support-Hub.html` | `Atlas-D365-Support-Hub` | Atlas Support Hub |
-| 4 | `Atlas-Start-Here.html` | `Atlas-Start-Here` (new, no legacy page) | Start here |
+| 4 | `Atlas-Getting-Started.html` | `Atlas-Getting-Started` (new, no legacy page) | Getting started |
 | 5 | `Communication-Hub.html` | `Communication-Hub` | Atlas News |
 | 6 | `Atlas-Training-Hub.html` | `Atlas-Training-Hub` | Atlas Training Hub |
 | 7 | `Frequently-Asked-Questions.html` and the other four pointers | Their old names | This page has moved |
@@ -60,7 +60,7 @@ Retitling in SharePoint never changes a URL, so Atlas Support Hub keeps `Atlas-D
 
 ## After all six are live
 
-- [ ] Set the site navigation to the six pages: Home, Start here, Training, Support, News, About (Site settings → Navigation). Remove every other item (see the migration register).
+- [ ] Set the site navigation to the six pages: Home, Getting started, Training, Support, News, About (Site settings → Navigation). Remove every other item (see the migration register).
 - [ ] Archive the legacy pages (`…-legacy.aspx`) and the Staging folder once nobody reports a broken link for two weeks.
 - [ ] Fix the comms post template so new posts link to the live pages.
 - [ ] Announce the new site (rollout communications need Sehgal's sign-off).
