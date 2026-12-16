@@ -16,7 +16,7 @@ The end-user side of the Atlas SharePoint site, rebuilt as six SharePoint HTML p
 ```
 /sites/Atlas  (site homepage)
 ├── 01 Atlas Program Home      SitePages/Atlas-Program-Home.aspx       the globe: the way in to everything
-├── 02 Start here              SitePages/Atlas-Start-Here.aspx         new: the first weeks with D365
+├── 02 Getting started              SitePages/Atlas-Getting-Started.aspx         new: the first weeks with D365
 ├── 03 Atlas Training Hub      SitePages/Atlas-Training-Hub.aspx       the library: every guide and resource
 ├── 04 Atlas Support Hub       SitePages/Atlas-D365-Support-Hub.aspx   the help desk: get unstuck
 ├── 05 Atlas News              SitePages/Communication-Hub.aspx        the logbook: what changed, when
@@ -35,8 +35,8 @@ Pointers ("this page has moved")
 | From | Main links out |
 | --- | --- |
 | Every page | Header: the six pages, site search (Ctrl K), Get help (support form). Footer: the six pages, the four help routes, the five library collections. The outage banner when one applies |
-| Home | The three doors (Support, Training, Start here), latest news, project status, AVA, the owners (About), the other five sheets |
-| Start here | Access (user maintenance form), D365 Production and UAT, AVA, D365 Basics and the videos, the three guides for your area, the glossary, simulations, Support, About |
+| Home | The three doors (Support, Training, Getting started), latest news, project status, AVA, the owners (About), the other five sheets |
+| Getting started | Access (user maintenance form), D365 Production and UAT, AVA, D365 Basics and the videos, the three guides for your area, the glossary, simulations, Support, About |
 | Training Hub | Every procedure guide PDF, the quick reference guides, recordings, templates and simulations folders, AVA prompts, suggest a guide, Support |
 | Support Hub | The support form, the user maintenance form, AVA, the FAQs' links, the owners (About), the rollout contacts, Training |
 | News | Each post, Support, Training, the Teams channel |
@@ -69,7 +69,7 @@ sharepoint/site-src/
 │   ├── globe.js        the rollout globe (Home)
 │   └── vendor/         d3 and the world map for the globe (LICENSES.md)
 ├── Atlas-Program-Home.html
-├── Atlas-Start-Here.html
+├── Atlas-Getting-Started.html
 ├── Atlas-Training-Hub.html
 ├── Atlas-D365-Support-Hub.html
 ├── Communication-Hub.html

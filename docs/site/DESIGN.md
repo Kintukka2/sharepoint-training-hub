@@ -18,7 +18,7 @@ The shared parts (header, search, notice banner, footer, cards, buttons, type) n
 | Sheet | Page | File (`sharepoint/site-src/`) | Accent | Personality | Signature component |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Atlas Program Home | `Atlas-Program-Home.html` | Cobalt, on Midnight | The globe: the program at a glance | The live rollout globe (from `ui-ux-design/live-globe`), three big doors, a search that opens the whole site |
-| 02 | Start here | `Atlas-Start-Here.html` | Peach | A route: calm, one step at a time | A trail map of the first weeks, with a checklist that saves where it can |
+| 02 | Getting started | `Atlas-Getting-Started.html` | Peach | A route: calm, one step at a time | A trail map of the first weeks, with a checklist that saves where it can |
 | 03 | Atlas Training Hub | `Atlas-Training-Hub.html` | Sky | The library: find and open a guide | A shelf of guide spines by area, and an instant, filtered library |
 | 04 | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | Mint | The help desk: get unstuck fast | A "what's happening?" triage that routes you to the right help |
 | 05 | Atlas News | `Communication-Hub.html` | Violet | The logbook: what changed, when | A filterable timeline of dispatches, with outages called out |

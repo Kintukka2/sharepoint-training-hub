@@ -39,7 +39,7 @@ Run this for each page before it's published, and again after any change to the 
 - [ ] Every link goes where it says. Links inside the site open the whole page; links outside open a new tab.
 - [ ] Unset links are hidden on the published page (a dashed "Link to add" tag shows only in the review copy opened from disk).
 - [ ] Site search (Ctrl K, ⌘ K or `/`) opens from the page and finds a guide by number.
-- [ ] Deep links land: `#faq-3` on Support, `#area-o2c` on Training, `#people` on About, `#glossary` on Start here, `#archive` on News.
+- [ ] Deep links land: `#faq-3` on Support, `#area-o2c` on Training, `#people` on About, `#glossary` on Getting started, `#archive` on News.
 - [ ] Storage is an optional extra: the page works fully with it blocked, and only then says that ticks won't be kept.
 
 ## Devices

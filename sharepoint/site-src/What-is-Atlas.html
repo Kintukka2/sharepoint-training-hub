@@ -23,8 +23,9 @@
 .abt-ring.r-dash { border-style: dashed; border-color: rgba(255, 255, 255, 0.3); }
 .abt-slot { position: absolute; inset: 0; pointer-events: none; }
 .abt-hold { position: absolute; left: 50%; top: 0; pointer-events: auto; }
-.abt-av { --av: 40px; width: var(--av); height: var(--av); border-radius: 9px; font-size: 13px; border: 2px solid var(--hero-bg); animation: abt-spin var(--dur) linear infinite; animation-direction: var(--cdir, reverse); cursor: pointer; transition: border-color var(--fast) var(--ease), scale var(--norm) var(--ease-out); }
-.abt-av:hover, .abt-av:focus-visible { border-color: var(--white); scale: 1.12; }
+/* Every face looks the same (photo, or initials on white); the border's colour says which group they're in */
+.abt-av { --av: 40px; width: var(--av); height: var(--av); border-radius: 9px; font-size: 13px; background: var(--white); color: var(--ink-900); border: 0; outline: 3px solid var(--ring); outline-offset: 2px; animation: abt-spin var(--dur) linear infinite; animation-direction: var(--cdir, reverse); cursor: pointer; transition: outline-color var(--fast) var(--ease), scale var(--norm) var(--ease-out); }
+.abt-av:hover, .abt-av:focus-visible { outline-color: var(--white); scale: 1.12; }
 .abt-av img { width: 100%; height: 100%; object-fit: cover; }
 .abt-orbit:hover .abt-ring, .abt-orbit:hover .abt-av, .abt-orbit:focus-within .abt-ring, .abt-orbit:focus-within .abt-av { animation-play-state: paused; }
 @keyframes abt-spin { to { rotate: 360deg; } }
@@ -34,7 +35,8 @@
 .abt-you small { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
 .abt-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-size: 14px; color: var(--on-dark-muted); }
 .abt-legend li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.abt-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.abt-legend i { width: 14px; height: 14px; border-radius: 4px; border: 3px solid var(--ring); background: transparent; }
+.abt-legend i.you { border: 0; background: var(--peach); }
 .abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
 .abt-orbit [data-tip]::after { z-index: 40; }
 @media (max-width: 479px) { .abt-av { --av: 30px; font-size: 11px; border-radius: 7px; } .abt-you .tile { width: 52px; height: 52px; } }
@@ -310,9 +312,9 @@
 
   /* ---------- Hero orbit ---------- */
   const RINGS = [
-    { g: "sponsor", d: 96, dur: 150, dir: "normal", tone: "tone-violet", dash: true },
-    { g: "leadership", d: 71, dur: 120, dir: "reverse", tone: "tone-sky100" },
-    { g: "bpo", d: 45, dur: 90, dir: "normal", tone: "tone-mint" }
+    { g: "sponsor", d: 96, dur: 150, dir: "normal", ring: "var(--violet)", dash: true },
+    { g: "leadership", d: 71, dur: 120, dir: "reverse", ring: "var(--sky)" },
+    { g: "bpo", d: 45, dur: 90, dir: "normal", ring: "var(--mint)" }
   ];
   const orbit = $("#abtOrbit");
   const placed = new Set();
@@ -323,10 +325,10 @@
     return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
       const a = start + i * step;
       const img = p.photo && PHOTOS[p.photo];
-      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av ${r.tone}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
+      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${r.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
   }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
-  $("#abtLegend").innerHTML = RINGS.map((r) => `<li><i class="${r.tone}"></i>${esc(D.groups[r.g].name)} <b>${inGroup(r.g).length}</b></li>`).join("") + `<li><i class="tone-peach"></i>You</li>`;
+  $("#abtLegend").innerHTML = RINGS.map((r) => `<li><i style="--ring:${r.ring}"></i>${esc(D.groups[r.g].name)} <b>${inGroup(r.g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
   orbit.addEventListener("click", (e) => {
     const b = e.target.closest("[data-person]");
     if (b) findPerson(b.dataset.person);
@@ -411,7 +413,6 @@
   search.addEventListener("input", render);
 
   const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
-  const dirUrl = A.url("peopleSearch");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
     const meta = [p.owns && `Owns ${p.owns}`, p.role].filter(Boolean).join(". ");
@@ -423,7 +424,7 @@
         <div class="pgroups">${groups}</div>
         ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
         ${p.areas ? `<div class="ptags">${areaPills(p)}</div>` : ""}
-        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${dirUrl ? `<a href="${esc(dirUrl + encodeURIComponent(p.name))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : ""}</div>
+        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : review("Link to add")}</div>
       </div>
     </article>`;
   }

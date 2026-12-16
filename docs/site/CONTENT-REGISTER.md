@@ -16,17 +16,17 @@ Every section of every page: where its content comes from, who owns it, and what
 
 | Data | Used on | Source | Owner | Status |
 | --- | --- | --- | --- | --- |
-| `areas`, `pgs` (33 procedure guides, file names, area colours) | Home, Start here, Training, search | The current Training Hub, matching the D365 Procedure Guides library | Training team | Ready |
-| `starterGuides` (three guides per area for new starters) | Start here | A first pick | Each area's BPO | Verify |
+| `areas`, `pgs` (33 procedure guides, file names, area colours) | Home, Getting started, Training, search | The current Training Hub, matching the D365 Procedure Guides library | Training team | Ready |
+| `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
 | `countries` (5 live countries, dates, entity counts) | Home, About, search | The Finland and South Africa go-live post (23 Oct 2026), the Australia go-live post (1 Apr 2026), the NZ and UK pilots | Mark Dunham | Verify Australia's 14 entities: they come from a Teams message, not a go-live notice |
 | `whatsNext`, `statusUpdated` | Home | The current Training Hub | Mark Dunham | Ready, re-endorse on change |
 | `milestones` | About | Go-live posts and the comms history | Mark Dunham | Verify the June 2025 pilot wording |
-| `people` (sponsors, leadership, BPOs) | Home, About, Support, search | The current home page | Program office | Verify: Mark Dunham vs "Mark Durham", Gareth Kirkby vs "Gareth Kirby", what "P2A" means for Tiffany Han. No titles until confirmed |
+| `people` (sponsors, leadership, BPOs) | Home, About, Support, search | The current home page | Program office | Verify: what "P2A" means for Tiffany Han (Mark Dunham and Gareth Kirkby are confirmed by their work emails). No titles until confirmed. Everyone has a directory object ID and email (`oid`, `mail`), so "Find in the directory" opens their profile card; add both for anyone new |
 | `posts` (21 posts) | News, Home, search | The audit's News Blog and Archive lists | Comms | Verify: summaries are written from titles only; check the posts marked `verify`; add the Finland and South Africa post's page |
 | `notices` | Every page (banner), News | — | Comms | Add one for each planned outage |
 | `faqs` (12 general answers) | Support, search | The current Training Hub's support section and the site's own features | Support team | Verify; the area FAQs (P2P 7, O2C 5, R2R 3, Tax 2, P2A 5) are to add, rewritten in the present tense |
-| `glossary` (15 terms) | Start here, search | Written for the site | Training team | Verify the definitions |
+| `glossary` (15 terms) | Getting started, search | Written for the site | Training team | Verify the definitions |
 
 ## Atlas Program Home (sheet 01)
 
@@ -41,7 +41,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | AVA band | Approved AVA copy from the Training Hub; the chat is labelled Example | Example |
 | Business process owners (`#business-process-owners`) | `people` | Verify names |
 
-## Start here (sheet 02)
+## Getting started (sheet 02)
 
 | Section | Content source | Status |
 | --- | --- | --- |

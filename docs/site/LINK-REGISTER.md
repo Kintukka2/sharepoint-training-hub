@@ -8,33 +8,33 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Status | Links |
 | --- | --- |
-| live | 19 |
-| verify | 6 |
+| live | 21 |
+| verify | 5 |
 | todo | 9 |
 
 ## Atlas pages
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `home` | Atlas Program Home | `/SitePages/Atlas-Program-Home.aspx` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Also the site homepage (/sites/Atlas) |
-| `training` | Atlas Training Hub | `/SitePages/Atlas-Training-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
-| `support` | Atlas Support Hub | `/SitePages/Atlas-D365-Support-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, Frequently-Asked-Questions, What-is-Atlas | Title changes to Atlas Support Hub; the URL keeps D365 |
-| `news` | Atlas News | `/SitePages/Communication-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Archive, Communication-Hub, Communication-News, What-is-Atlas | Reuses the Communication Hub URL |
-| `about` | About Atlas | `/SitePages/What-is-Atlas.aspx` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Business-Process-Owners, Communication-Hub, Project-Atlas, What-is-Atlas | Reuses the What is Atlas? URL |
-| `start` | Start here | `/SitePages/Atlas-Start-Here.aspx` | todo | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | New page: create it with this file name |
+| `home` | Atlas Program Home | `/SitePages/Atlas-Program-Home.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Also the site homepage (/sites/Atlas) |
+| `training` | Atlas Training Hub | `/SitePages/Atlas-Training-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `support` | Atlas Support Hub | `/SitePages/Atlas-D365-Support-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, Frequently-Asked-Questions, What-is-Atlas | Title changes to Atlas Support Hub; the URL keeps D365 |
+| `news` | Atlas News | `/SitePages/Communication-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Archive, Communication-Hub, Communication-News, What-is-Atlas | Reuses the Communication Hub URL |
+| `about` | About Atlas | `/SitePages/What-is-Atlas.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Business-Process-Owners, Communication-Hub, Project-Atlas, What-is-Atlas | Reuses the What is Atlas? URL |
+| `start` | Getting started | `/SitePages/Atlas-Getting-Started.aspx` | todo | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | New page: create it with this file name |
 
 ## Training library
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `procedureGuides` | D365 Procedure Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `procedureGuides` | D365 Procedure Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
 | `procedureGuideFiles` | Procedure guide files (folder prefix for each PG's PDF) | `/Training/D365 Procedure Guides/` | live | *not used yet* | Used with each guide's file name to build its link |
-| `quickReference` | D365 Quick Reference Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides` | verify | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404 |
-| `templates` | D365 Templates | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
-| `recordings` | D365 Training Recordings | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings` | verify | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Merge the empty D365 Recordings folder into this one |
-| `simulations` | D365 Simulations | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations` | verify | Atlas-Start-Here, Atlas-Training-Hub |  |
+| `quickReference` | D365 Quick Reference Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides` | verify | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404 |
+| `templates` | D365 Templates | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `recordings` | D365 Training Recordings | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings` | verify | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Merge the empty D365 Recordings folder into this one |
+| `simulations` | D365 Simulations | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations` | verify | Atlas-Getting-Started, Atlas-Training-Hub |  |
 | `avaDocs` | AVA Documentation | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation` | verify | *not used yet* |  |
-| `trainingLibrary` | Training library (all folders) | `/Training/Forms/AllItems.aspx` | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `trainingLibrary` | Training library (all folders) | `/Training/Forms/AllItems.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
 | `decisionTool` | Financial Dimension Decision Support Tool (PDF) | `/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf` | verify | *not used yet* | Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used |
 
 ## News
@@ -50,25 +50,25 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `supportForm` | D365 support request (Microsoft Forms) | <https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu> | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
-| `userMaintenanceForm` | D365 user maintenance (restricted, Microsoft Forms) | <https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu> | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Restricted: managers and approvers request access changes here |
+| `supportForm` | D365 support request (Microsoft Forms) | <https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `userMaintenanceForm` | D365 user maintenance (restricted, Microsoft Forms) | <https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Restricted: managers and approvers request access changes here |
 | `suggestionForm` | Suggest a guide or improvement | *not set* | todo | Atlas-Training-Hub | A Microsoft Form for content requests and site feedback |
 
 ## Systems
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `d365Production` | D365 Production | <https://wtg.operations.dynamics.com/> | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Live system: every transaction is real |
-| `d365Uat` | D365 UAT (practice environment) | *not set* | todo | Atlas-Start-Here | The UAT URL for practice exercises |
-| `ava` | AVA in Microsoft Teams | <https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8> | live | Atlas-D365-Support-Hub, Atlas-Program-Home, Atlas-Start-Here, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `d365Production` | D365 Production | <https://wtg.operations.dynamics.com/> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Live system: every transaction is real |
+| `d365Uat` | D365 UAT (practice environment) | *not set* | todo | Atlas-Getting-Started | The UAT URL for practice exercises |
+| `ava` | AVA in Microsoft Teams | <https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
 
 ## Learning
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `d365Basics` | D365 Basics course | *not set* | todo | Atlas-Start-Here | Its launch link in the learning platform |
+| `d365Basics` | D365 Basics course | *not set* | todo | Atlas-Getting-Started | Its launch link in the learning platform |
 | `learningPlatform` | Learning platform (course completion and tracking) | *not set* | todo | *not used yet* |  |
-| `introVideo` | Welcome to Atlas video | *not set* | todo | Atlas-Start-Here | Stream link, about 2 minutes |
+| `introVideo` | Welcome to Atlas video | *not set* | todo | Atlas-Getting-Started | Stream link, about 2 minutes |
 | `avaVideo` | Meet AVA video | *not set* | todo | *not used yet* | About 30 seconds, from the 26 Oct 2026 meeting actions |
 | `navigateVideo` | Finding your way around D365 video | *not set* | todo | *not used yet* |  |
 
@@ -84,4 +84,5 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 | --- | --- | --- | --- | --- | --- |
 | `siteContents` | Site contents | `/_layouts/15/viewlsts.aspx` | live | *not used yet* |  |
 | `siteSearch` | SharePoint search (append the query) | `/_layouts/15/search.aspx/siteall?q=` | live | *not used yet* |  |
-| `peopleSearch` | People search (append a name) | <https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=> | verify | What-is-Atlas |  |
+| `peopleCard` | People search filtered to one person (append their pp value) | <https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Opens with the person's profile card first. pp is <directory object ID>@<tenantId>\|<email>, built by Atlas.personUrl() for people with oid and mail in data.js |
+| `peopleSearch` | People search (append a name) | <https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=> | live | *not used yet* | Not used: a plain name search finds documents, not the person. Directory links use peopleCard |

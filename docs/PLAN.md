@@ -185,7 +185,7 @@ Phase 1 ships with native web parts plus PnP Modern Search. It delivers everythi
 
 - Saved state lives in one browser on one device: it doesn't follow a person between devices and is lost when browser data is cleared.
 - Anything that has to be tracked per person, such as course completion, belongs in the learning platform, which records it and reports to managers. The hub links to it.
-- The Start here checklist for new starters is split by stage (Day 1, Week 1, Month 1), and each item says how to tell it's done (for example, "You're set up when D365 Production opens for you"), so people can see where they're up to without saved ticks.
+- The Getting started checklist for new starters is split by stage (Day 1, Week 1, Month 1), and each item says how to tell it's done (for example, "You're set up when D365 Production opens for you"), so people can see where they're up to without saved ticks.
 
 PnP Modern Search and SPFx remain the route for a live, personalized library later (phase 2).
 
@@ -302,9 +302,9 @@ Five pages reuse an existing URL, because people have bookmarked them. A page's 
 | Atlas Support Hub | `Atlas-D365-Support-Hub.aspx` | Atlas D365 Support Hub, Frequently Asked Questions, the Decision Support Tool | A "What do you need?" picker (something broken: support form; access change: User Maintenance form; how do I: guide or AVA; who decides: business process owner), a "before you raise a ticket" checklist, the FAQs searchable and tabbed by area and rewritten in the present tense, and the AVA section. Cost Centre Approvers and Super Users become searchable tables once their data is ready; there are no "Coming soon" buttons |
 | Atlas News | `Communication-Hub.aspx` | Communication Hub, News Blog, Archived News, the duplicate News Posts | A timeline filtered by type (Outages, Process changes, Go-lives, Releases), an upcoming outages strip, and the archive grouped by period, with the UK pilot posts included. Each entry has one link |
 | About Atlas | `What-is-Atlas.aspx` | What is Atlas?, the People sections of the home page, Business-Process-Owners, Project-Atlas | The program story as a timeline of confirmed milestones, the people (sponsors, leadership and business process owners, filterable by area, each with what they own and a Teams chat link), Achievements, and Kudos as a section |
-| Start here | `Atlas-Start-Here.aspx` (new) | The New to D365 roadmap on the Training Hub POC, Training/Home, Training/Hypercare-support | The new-starter page, kept small: a stepper in three stages (get access, learn the basics, do your job), the top three guides for each business area, short video cards, glossary flip cards, practice exercises in UAT using the D365 Simulations folder, a five-question self-check scored on the page, and who to ask. Its own URL lets managers paste it into onboarding emails. The checklist follows the storage rule in section 7 |
+| Getting started | `Atlas-Getting-Started.aspx` (new) | The New to D365 roadmap on the Training Hub POC, Training/Home, Training/Hypercare-support | The new-starter page, kept small: a stepper in three stages (get access, learn the basics, do your job), the top three guides for each business area, short video cards, glossary flip cards, practice exercises in UAT using the D365 Simulations folder, a five-question self-check scored on the page, and who to ask. Its own URL lets managers paste it into onboarding emails. The checklist follows the storage rule in section 7 |
 
-The Training Hub POC isn't wasted: its sections spread across the new pages. Project status moves to Home, AVA and the FAQs to the Support Hub, the roadmap to Start here, and Achievements to About Atlas.
+The Training Hub POC isn't wasted: its sections spread across the new pages. Project status moves to Home, AVA and the FAQs to the Support Hub, the roadmap to Getting started, and Achievements to About Atlas.
 
 ### Old URLs that become pointers
 
@@ -352,7 +352,7 @@ Program Documents (11,729 items), the vendor libraries (Avantiico, DoCentric, EF
 | Where the program team area goes | Its own private site |
 | Who keeps What's new current, and how often | To decide |
 | Cost Centre Approvers and Super Users | Publish as tables if the data is ready; otherwise leave them out |
-| Videos on Start here | Host in Stream and open in a new tab; test embedding inside the frame before relying on it |
+| Videos on Getting started | Host in Stream and open in a new tab; test embedding inside the frame before relying on it |
 
 ### Build order
 
@@ -360,7 +360,7 @@ Program Documents (11,729 items), the vendor libraries (Avantiico, DoCentric, EF
 2. About Atlas on `What-is-Atlas.aspx`, to prove the publishing sequence
 3. Atlas Program Home
 4. Atlas Support Hub
-5. Start here
+5. Getting started
 6. Atlas News
 7. Atlas Training Hub, trimmed to the library
 
