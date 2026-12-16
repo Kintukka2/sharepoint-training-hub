@@ -212,19 +212,13 @@ window.Atlas = (function () {
     place();
   }
 
-  /* ---------- Header: current page, menu sheet, sheet index ---------- */
+  /* ---------- Header: current page and the phone menu ---------- */
   function shell() {
     $$("[data-nav]").forEach((a) => { if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); });
     const btn = $("[data-menu]"), sheet = $("#atlasSheet");
     if (btn && sheet) {
       btn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; btn.setAttribute("aria-expanded", open); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { sheet.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
-    }
-    const i = D.pages.findIndex((p) => p.key === page);
-    if (i >= 0) {
-      $$("#sheetIndex li").forEach((li, k) => li.classList.toggle("is-here", k === i));
-      const lab = $("#sheetLabel");
-      if (lab) lab.textContent = `Sheet ${D.pages[i].sheet} of 06 · ${D.pages[i].title}`;
     }
     const rev = document.body.dataset.reviewed, r = $("#pageReviewed");
     if (rev && r) r.textContent = `Page reviewed ${fmtDate(rev, "short")}`;

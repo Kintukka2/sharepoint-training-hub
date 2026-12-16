@@ -91,6 +91,9 @@ window.ATLAS_DATA = (function () {
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];
 
+  // Everyone working in D365, for the Home stats. A placeholder until the real count is confirmed.
+  const d365Users = 200;
+
   /* ---------- Project status: countries live on D365 ----------
      Source: the Training Hub's COUNTRIES (Finland and South Africa from "D365 is Live for Finland and
      South Africa", 23 Oct 2026; Australia from "D365 is Live for Australia", 1 Apr 2026; NZ and UK pilots).
@@ -103,7 +106,7 @@ window.ATLAS_DATA = (function () {
     { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10-01", entities: 1, note: "Wave 1, with South Africa." },
     { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10-01", entities: 1, note: "Wave 1, with Finland." }
   ];
-  const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global, Sydney" };
+  const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-10-26";
   const whatsNext = "The Atlas Program is moving into acceleration mode for the remaining countries. Updates appear here once they're confirmed.";
 
@@ -241,5 +244,5 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, countries, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();

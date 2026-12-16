@@ -421,6 +421,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .hero-contours path { fill: none; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .hero-grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(40px, 6vw, 88px); }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+.hero-grid > * { min-width: 0; }
 .hero-copy > * + * { margin-top: 18px; }
 .hero-copy .lead { color: var(--on-dark-muted); }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px !important; }
@@ -772,12 +773,12 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <div class="sheet" id="atlasSheet" hidden>
     <div class="wrap">
       <ul>
-        <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span><span class="sh-no">01</span></a></li>
-        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Start here</b><small>Your first weeks with D365</small></span><span class="sh-no">02</span></a></li>
-        <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span><span class="sh-no">03</span></a></li>
-        <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span><span class="sh-no">04</span></a></li>
-        <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span><span class="sh-no">05</span></a></li>
-        <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span><span class="sh-no">06</span></a></li>
+        <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
+        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Start here</b><small>Your first weeks with D365</small></span></a></li>
+        <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
+        <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
+        <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
+        <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
       <div class="sheet-actions"><a class="btn sm" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a><a class="btn sm ghost" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a></div>
     </div>
@@ -801,7 +802,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <svg class="hero-contours" data-contours="4" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="sheet-tag"><span class="sheet-no">Sheet 04</span><span>Atlas Support Hub</span></p>
+        <p class="sheet-tag"><span class="sheet-no">Atlas Support Hub</span></p>
         <h1 class="h-display" id="supTitle">Get unstuck in <span class="hero-highlight">D365</span></h1>
         <p class="lead">Tell us what's happening and we'll point you to the quickest way through: AVA, a guide, the support form or the person who owns the process.</p>
         <div class="hero-actions">
@@ -838,7 +839,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         </div>
       </div>
     </div>
-    <p class="hero-coords" aria-hidden="true">Sheet 04 · Help desk · 33.87° S 151.21° E</p>
+    <p class="hero-coords" aria-hidden="true">Help desk · 33.87° S 151.21° E</p>
   </section>
 
   <!-- ===================== Ask AVA ===================== -->
@@ -1087,7 +1088,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <span class="brand-text"><b>Atlas Program</b><small>Dynamics 365 at WiseTech Global</small></span>
       </a>
       <p>Everything you need to work in Dynamics 365: guides, help, news and the people behind the program.</p>
-      <div class="sheet-index"><ol aria-hidden="true" id="sheetIndex"><li></li><li></li><li></li><li></li><li></li><li></li></ol><span id="sheetLabel"></span></div>
     </div>
     <nav class="foot-col" aria-labelledby="footPages">
       <h2 id="footPages">Atlas</h2>
@@ -1220,6 +1220,9 @@ window.ATLAS_DATA = (function () {
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];
 
+  // Everyone working in D365, for the Home stats. A placeholder until the real count is confirmed.
+  const d365Users = 200;
+
   /* ---------- Project status: countries live on D365 ----------
      Source: the Training Hub's COUNTRIES (Finland and South Africa from "D365 is Live for Finland and
      South Africa", 23 Oct 2026; Australia from "D365 is Live for Australia", 1 Apr 2026; NZ and UK pilots).
@@ -1232,7 +1235,7 @@ window.ATLAS_DATA = (function () {
     { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10-01", entities: 1, note: "Wave 1, with South Africa." },
     { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10-01", entities: 1, note: "Wave 1, with Finland." }
   ];
-  const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global, Sydney" };
+  const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-10-26";
   const whatsNext = "The Atlas Program is moving into acceleration mode for the remaining countries. Updates appear here once they're confirmed.";
 
@@ -1370,7 +1373,7 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, countries, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();
 </script>
 <script>/* =====================================================================
@@ -1587,19 +1590,13 @@ window.Atlas = (function () {
     place();
   }
 
-  /* ---------- Header: current page, menu sheet, sheet index ---------- */
+  /* ---------- Header: current page and the phone menu ---------- */
   function shell() {
     $$("[data-nav]").forEach((a) => { if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); });
     const btn = $("[data-menu]"), sheet = $("#atlasSheet");
     if (btn && sheet) {
       btn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; btn.setAttribute("aria-expanded", open); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { sheet.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
-    }
-    const i = D.pages.findIndex((p) => p.key === page);
-    if (i >= 0) {
-      $$("#sheetIndex li").forEach((li, k) => li.classList.toggle("is-here", k === i));
-      const lab = $("#sheetLabel");
-      if (lab) lab.textContent = `Sheet ${D.pages[i].sheet} of 06 · ${D.pages[i].title}`;
     }
     const rev = document.body.dataset.reviewed, r = $("#pageReviewed");
     if (rev && r) r.textContent = `Page reviewed ${fmtDate(rev, "short")}`;

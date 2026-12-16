@@ -181,22 +181,45 @@
 
     replay() {
       const now = performance.now();
+      const first = !this.schedule;
+      // The view holds on Australia for the whole rollout: every beam leaves Sydney while the globe stays still.
+      // A replay glides back to Australia first, then fires again.
+      const view = { lon: this.opts.hub.lon - 10, lat: this.opts.hub.lat + 6 };
+      let lead = 600;
+      if (!this.reduced) {
+        if (first) {
+          this.lambda = -view.lon;
+          this.phi = clamp(-view.lat + 6, -70, 70);
+          this.tween = null;
+        } else {
+          this.lookAt(view.lon, view.lat, 900);
+          lead = 1100;
+        }
+      }
       this.seqStart = now;
       this.live.forEach((c) => {
         c.lit = 0;
         c.litAt = null;
       });
-      // Rollout schedule: the hub country, then one beam after another.
+      // Rollout schedule: the hub country lights, then all the beams go out together, a beat apart.
       this.schedule = [];
-      let t = 600;
+      let i = 0;
+      let done = lead;
       this.live.forEach((c) => {
         const arc = this.liveArcs.find((a) => a.country === c);
-        const travel = arc ? 900 + arc.dist * 520 : 0;
-        this.schedule.push({ country: c, arc, launch: t, land: t + travel, travel });
-        t += arc ? (this.reduced ? 0 : Math.max(650, travel * 0.8)) : 500;
+        if (!arc) {
+          this.schedule.push({ country: c, arc, launch: lead, land: lead, travel: 0 });
+          return;
+        }
+        const travel = 1100 + arc.dist * 520;
+        const launch = lead + 450 + i++ * 220;
+        this.schedule.push({ country: c, arc, launch, land: launch + travel, travel });
+        done = Math.max(done, launch + travel);
       });
-      this.loopStart = t + 1400; // after the rollout, beams pulse on a loop
-      this.follow = !this.reduced; // the camera rides along with each beam until the user takes over
+      this.loopStart = done + 900; // then light pulses run along every route on a loop
+      this.follow = false;
+      // Hold the view until every country is lit, then ease into the slow auto-spin
+      this.idleUntil = now + done + 1200;
       // Reduced motion: everything is live on the first frame, with no travel.
       if (this.reduced) this.schedule.forEach((s) => (s.launch = s.land = 0));
     }
@@ -454,12 +477,6 @@
       const t = now - this.seqStart;
       for (const s of this.schedule) {
         const c = s.country;
-        if (this.follow && s.arc && !s.followed && t >= s.launch) {
-          // swing the view toward where this beam is heading, while it travels
-          s.followed = true;
-          const mid = d3.geoInterpolate([this.opts.hub.lon, this.opts.hub.lat], [c.lon, c.lat])(0.62);
-          this.lookAt(mid[0], mid[1], s.travel + 300);
-        }
         if (c.litAt == null && t >= s.land) {
           c.litAt = now;
           c.ripple = now;
@@ -741,7 +758,7 @@
         }
       }
 
-      // the hub: WiseTech Global, Sydney
+      // the hub: WiseTech Global (Sydney)
       this.project(hubV, p);
       if (p[2] > 0) {
         const depthA = clamp(p[2] * 2.2, 0, 1);

@@ -34,7 +34,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | --- | --- | --- |
 | Hero and search | Site copy; search covers the shared data | Ready |
 | Rollout globe | `countries`, `hub`; proposed countries off (`SHOW_PROPOSED = false`) | Ready once `countries` is verified |
-| Stats (5 countries, 18 entities, 33 guides, 7 areas) | Worked out from the data | Ready once `countries` is verified |
+| Stats (5 countries, 18 entities, 61 support documents, 200 D365 users) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 200 is a placeholder until the real user count arrives; the collection counts are from the audit |
 | Three doors, six sheets | `pages` | Ready |
 | What's new | Latest three `posts` | Verify the summaries |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |
