@@ -26,12 +26,15 @@ window.Atlas = (function () {
   const site = REG.siteUrl.replace(/\/+$/, "");
   const local = REG.review === true || location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const PAGE_KEYS = new Set(["home", "start", "training", "support", "news", "about"]);
+  // Encode only what isn't already safe in a URL, and keep any %XX escapes the registry already has (encodeURI on a
+  // path holding %2F would turn it into %252F and break the link)
+  const encodePath = (p) => p.replace(/%(?![0-9A-Fa-f]{2})|[^A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]/g, (c) => encodeURIComponent(c));
   function url(key, hash) {
     const e = REG.links[key];
     if (!e) { console.warn("Atlas: unknown link", key); return ""; }
     let u = "";
     if (local && PAGE_KEYS.has(key)) u = e.path.split("/").pop().replace(/\.aspx$/, ".html");
-    else if (e.path) u = site + encodeURI(decodeURI(e.path));
+    else if (e.path) u = site + encodePath(e.path);
     else u = e.url || "";
     return u && hash ? `${u}#${hash}` : u;
   }

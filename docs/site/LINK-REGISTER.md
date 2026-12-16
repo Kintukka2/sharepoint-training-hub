@@ -8,8 +8,8 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Status | Links |
 | --- | --- |
-| live | 21 |
-| verify | 5 |
+| live | 22 |
+| verify | 4 |
 | todo | 9 |
 
 ## Atlas pages
@@ -30,8 +30,8 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 | `procedureGuides` | D365 Procedure Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
 | `procedureGuideFiles` | Procedure guide files (folder prefix for each PG's PDF) | `/Training/D365 Procedure Guides/` | live | *not used yet* | Used with each guide's file name to build its link |
 | `quickReference` | D365 Quick Reference Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides` | verify | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404 |
-| `templates` | D365 Templates | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
-| `recordings` | D365 Training Recordings | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings` | verify | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Merge the empty D365 Recordings folder into this one |
+| `templates` | D365 Templates | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c&CID=a31dd8c9%2Db205%2D46ed%2D91b8%2Dfc6af83dc6cd` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Checked on the site (Dec 2026) |
+| `recordings` | D365 Training Recordings | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Checked on the site (Dec 2026). Merge the empty D365 Recordings folder into this one |
 | `simulations` | D365 Simulations | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations` | verify | Atlas-Getting-Started, Atlas-Training-Hub |  |
 | `avaDocs` | AVA Documentation | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation` | verify | *not used yet* |  |
 | `trainingLibrary` | Training library (all folders) | `/Training/Forms/AllItems.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
