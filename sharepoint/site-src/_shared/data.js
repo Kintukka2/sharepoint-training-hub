@@ -202,7 +202,7 @@ window.ATLAS_DATA = (function () {
   const groups = {
     sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
-    bpo: { name: "Business process owners", blurb: "Own how each process works in D365. Ask them how, and why." }
+    bpo: { name: "Business process owners", blurb: "Know each process in D365 best. Ask them how, and why." }
   };
 
   /* ---------- News posts ----------
@@ -283,7 +283,7 @@ window.ATLAS_DATA = (function () {
     { term: "PO", full: "Purchase order", def: "The approved order sent to a vendor. Invoices are matched against it." },
     { term: "PG", full: "Procedure guide", def: "Step-by-step instructions for one D365 process, numbered by area: 100s A2R, 200s O2C, 300s P2P and Procurement, 400s R2R, 500 Tax." },
     { term: "QRG", full: "Quick reference guide", def: "A short summary of a task to keep beside you while you work." },
-    { term: "BPO", full: "Business process owner", def: "The person who decides how a process works in D365. Ask them how, and why." },
+    { term: "BPO", full: "Business process owner", def: "The person who knows how a process works in D365 best. Ask them how, and why." },
     { term: "UAT", full: "User acceptance testing", def: "The practice copy of D365. Nothing you enter there is real." },
     { term: "Production", full: "Live D365", def: "The real system. Every transaction you enter here counts." },
     { term: "AVA", full: "Atlas Virtual Assistant", def: "A chat assistant in Microsoft Teams that answers from approved procedure guides." },
