@@ -616,7 +616,22 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-live h3 b { font-family: var(--font-mono); font-weight: 500; }
 .home-live > p { margin-top: 8px; color: var(--muted); }
 .home-countries { margin-top: 18px; border-top: 1px solid var(--line); }
-.home-country { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.home-country { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 12px 8px; margin-inline: -8px; width: calc(100% + 16px); border-bottom: 1px solid var(--line); border-radius: 8px; text-align: left; transition: background var(--fast) var(--ease); }
+.home-country:hover, .home-country:focus-visible { background: var(--subtle); }
+.home-country .when { display: inline-flex; align-items: center; gap: 8px; }
+.home-country-go { color: var(--ink-400); transition: transform var(--fast) var(--ease), color var(--fast) var(--ease); }
+.home-country:hover .home-country-go { color: var(--cobalt); transform: translateX(2px); }
+/* Country pop-up */
+.home-le[open] { position: absolute; inset: auto 0; margin: 0 auto; }
+.home-le .modal-head h2 { font: 700 1.25rem/1.25 var(--font-sans); }
+.home-le .modal-head p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.home-le-cw { margin-bottom: 8px; font-size: 14px; color: var(--ink-600); }
+.home-le-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.home-le-list li:last-child { border-bottom: 0; }
+.home-le-code { display: grid; place-items: center; min-height: 32px; border-radius: 6px; background: var(--sky-100); color: var(--wtg-blue); font: 500 13px/1 var(--font-mono); }
+.home-le-list b { display: block; font-size: 15px; line-height: 1.35; color: var(--text-strong); }
+.home-le-list small { display: block; margin-top: 2px; font: 400 13px/1.45 var(--font-mono); color: var(--muted); }
+.home-le-more { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--subtle); font-size: 14px; color: var(--muted); }
 .home-country .code { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--mint); font: 500 14px/1 var(--font-mono); color: var(--ink-900); }
 .home-country b { display: block; color: var(--text-strong); }
 .home-country small { display: block; color: var(--muted); font-size: 14px; }
@@ -870,6 +885,19 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     </div>
     <p class="hero-coords" aria-hidden="true">33.87° S · 151.21° E · Sydney</p>
   </section>
+
+  <!-- Country pop-up: D365 legal entities and their CargoWise One codes (ATLAS_DATA.countries[].entityList) -->
+  <dialog class="modal home-le" id="homeLe" aria-labelledby="homeLeTitle">
+    <div class="modal-head">
+      <div><h2 id="homeLeTitle"></h2><p id="homeLeSub"></p></div>
+      <button class="icon-btn" type="button" id="homeLeClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="home-le-cw" id="homeLeCw"></p>
+      <ul class="home-le-list" id="homeLeList"></ul>
+      <p class="home-le-more" id="homeLeMore" hidden></p>
+    </div>
+  </dialog>
 
   <!-- ============ The program in numbers ============ -->
   <section class="home-stats" aria-label="The Atlas Program in numbers">
@@ -1168,15 +1196,39 @@ window.ATLAS_DATA = (function () {
      "D365 is Live for Finland and South Africa" (23 Oct 2026). live: the go-live month (YYYY-MM), shown as month and
      year only. Listed in go-live order. entities: legal entities implemented, from Mark Dunham's Atlas update to the
      CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27.
+     entityList: each D365 legal entity's code and name, with its CargoWise One codes (cw on the country says whether
+     those codes are CargoWise One branches or ledgers). From the Training Hub POC (Wilson Yan's Teams message,
+     11 Feb 2026, and the go-live posts). They cover fewer entities than Mark's counts (NZ 1 of 2, UK 1 of 6,
+     AU 14 of 17): the pop-up says so until the full lists are added.
      ledgers: from Mark's Deployment journey slide: NZ 3, UK 9, AU 24 and 2 for Wave 1 (taken as one each for Finland
      and South Africa) = 38. Shown with a Placeholder badge until confirmed. Confirmed information only: Mark Dunham endorses status content before it
      changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
-    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot." },
-    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand." },
-    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
-    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa." },
-    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland." }
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot.",
+      entityList: [{ code: "111A", name: "WiseTech Global (NZ) Ltd" }] },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand.",
+      entityList: [{ code: "115A", name: "WiseTech Global (UK) Ltd" }] },
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES.", cw: "branch",
+      entityList: [
+      { code: "100A", name: "WiseTech Global Limited", cw: "A70" },
+      { code: "101A", name: "WiseTech Global (Australia) Pty Ltd", cw: "A71, A72, A73, A74, A79, A93, A94" },
+      { code: "102A", name: "WiseTech Global (Licensing) Pty Ltd", cw: "A76" },
+      { code: "104A", name: "WiseTech Global Trading Pty Ltd", cw: "A75" },
+      { code: "105A", name: "Employee share trust", cw: "EST" },
+      { code: "171A", name: "WiseTech Global (Financing) Pty Ltd", cw: "A77" },
+      { code: "172A", name: "WiseTech Global (Europe) Holdings Pty Ltd", cw: "AUJ" },
+      { code: "173A", name: "WiseTech Academy Pty Ltd", cw: "A78" },
+      { code: "174A", name: "WiseTech Global Holdings Pty Ltd", cw: "AUR" },
+      { code: "175A", name: "WiseTech Global (Holdings 2) Pty Ltd", cw: "AUT" },
+      { code: "229A", name: "MatchBox Exchange Pty Ltd", cw: "AUY" },
+      { code: "236A", name: "WiseTech Global (Holdings 3) Pty Ltd", cw: "A80" },
+      { code: "237A", name: "B S M Logistics Pty Ltd", cw: "A91" },
+      { code: "238A", name: "B S M Global Pty Ltd", cw: "A92" }
+    ] },
+    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa.", cw: "ledger",
+      entityList: [{ code: "234A", name: "Aktiv Data Oy Ab", cw: "FI1" }] },
+    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland.", cw: "ledger",
+      entityList: [{ code: "112A", name: "Wisetechglobal (Pty) Ltd", cw: "SDT, ZA8" }] }
   ];
   // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
   // (December 2026). They're a target, not live: shown as dashed outlines on the globe and marked "Next". wave: Wave 2
@@ -2564,7 +2616,7 @@ window.Atlas = (function () {
   const SHOW_NEXT = true;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
-  Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
+  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
 
   /* ---------- Hero search: hands the typed text to the site search ---------- */
   const q = $("#homeQ");
@@ -2693,7 +2745,33 @@ window.Atlas = (function () {
   const latest = live.filter((c) => c.live).sort((a, b) => b.live.localeCompare(a.live));
   const newest = latest.filter((c) => c.live === latest[0].live);
   $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live in ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
-  $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time></span></li>`).join("");
+  $("#homeCountries").innerHTML = live.map((c, i) => `<li><button class="home-country" type="button" data-country="${i}" aria-haspopup="dialog"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time>${icon("i-chev-r", "ic sm home-country-go")}</span></button></li>`).join("");
+  // The pop-up: a country's D365 legal entities, with their CargoWise One codes
+  const le = $("#homeLe");
+  const cwNote = { branch: "In CargoWise One these entities are set up as branches. Each entity shows the CargoWise One branch codes it covers.", ledger: "In CargoWise One this entity is set up as a ledger. Each entity shows its CargoWise One ledger code." };
+  $$("#homeCountries [data-country]").forEach((b) => b.addEventListener("click", () => {
+    const c = live[+b.dataset.country], list = c.entityList || [];
+    $("#homeLeTitle").textContent = `Legal entities in ${c.name === "United Kingdom" ? "the " : ""}${c.name}`;
+    $("#homeLeSub").textContent = `${c.entities} D365 legal ${c.entities === 1 ? "entity" : "entities"} · live since ${fmtDate(c.live)}`;
+    $("#homeLeCw").textContent = cwNote[c.cw] || "";
+    $("#homeLeCw").hidden = !cwNote[c.cw];
+    const kind = c.cw === "branch" ? "branch" : "ledger";
+    $("#homeLeList").innerHTML = list.map((e) => `<li><span class="home-le-code" title="D365 legal entity">${esc(e.code)}</span><span><b>${esc(e.name)}</b>${e.cw ? `<small>CargoWise One ${kind}${e.cw.includes(",") ? (kind === "branch" ? "es" : "s") : ""} ${esc(e.cw)}</small>` : ""}</span></li>`).join("");
+    const more = c.entities - list.length;
+    $("#homeLeMore").textContent = more > 0 ? `This list shows the ${list.length === 1 ? "one entity" : `${list.length} entities`} recorded so far. ${more === 1 ? "The other one" : `The other ${more}`} will be added.` : "";
+    $("#homeLeMore").hidden = more <= 0;
+    Atlas.keepLastWordsTogether(le);
+    // SharePoint shows the page in a frame as tall as the page, so a centred pop-up could open far from the row:
+    // open it beside the row that was clicked instead (as the Training Hub POC did)
+    // Placed before it opens, so moving focus into it doesn't scroll the page away; then fitted to its height
+    const r = b.getBoundingClientRect(), y = window.scrollY;
+    le.style.top = `${y + Math.max(16, r.top - 40)}px`;
+    le.showModal();
+    le.style.top = `${y + Math.max(16, Math.min(r.top - 40, window.innerHeight - le.offsetHeight - 16))}px`;
+    window.scrollTo({ top: y });
+  }));
+  $("#homeLeClose").addEventListener("click", () => le.close());
+  le.addEventListener("click", (e) => { if (e.target === le) le.close(); });
   $("#homeNext").textContent = D.whatsNext;
 
   /* ---------- AVA: an example chat, after Magic UI's animated list ---------- */

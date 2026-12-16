@@ -1177,15 +1177,39 @@ window.ATLAS_DATA = (function () {
      "D365 is Live for Finland and South Africa" (23 Oct 2026). live: the go-live month (YYYY-MM), shown as month and
      year only. Listed in go-live order. entities: legal entities implemented, from Mark Dunham's Atlas update to the
      CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27.
+     entityList: each D365 legal entity's code and name, with its CargoWise One codes (cw on the country says whether
+     those codes are CargoWise One branches or ledgers). From the Training Hub POC (Wilson Yan's Teams message,
+     11 Feb 2026, and the go-live posts). They cover fewer entities than Mark's counts (NZ 1 of 2, UK 1 of 6,
+     AU 14 of 17): the pop-up says so until the full lists are added.
      ledgers: from Mark's Deployment journey slide: NZ 3, UK 9, AU 24 and 2 for Wave 1 (taken as one each for Finland
      and South Africa) = 38. Shown with a Placeholder badge until confirmed. Confirmed information only: Mark Dunham endorses status content before it
      changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
-    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot." },
-    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand." },
-    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
-    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa." },
-    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland." }
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot.",
+      entityList: [{ code: "111A", name: "WiseTech Global (NZ) Ltd" }] },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand.",
+      entityList: [{ code: "115A", name: "WiseTech Global (UK) Ltd" }] },
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES.", cw: "branch",
+      entityList: [
+      { code: "100A", name: "WiseTech Global Limited", cw: "A70" },
+      { code: "101A", name: "WiseTech Global (Australia) Pty Ltd", cw: "A71, A72, A73, A74, A79, A93, A94" },
+      { code: "102A", name: "WiseTech Global (Licensing) Pty Ltd", cw: "A76" },
+      { code: "104A", name: "WiseTech Global Trading Pty Ltd", cw: "A75" },
+      { code: "105A", name: "Employee share trust", cw: "EST" },
+      { code: "171A", name: "WiseTech Global (Financing) Pty Ltd", cw: "A77" },
+      { code: "172A", name: "WiseTech Global (Europe) Holdings Pty Ltd", cw: "AUJ" },
+      { code: "173A", name: "WiseTech Academy Pty Ltd", cw: "A78" },
+      { code: "174A", name: "WiseTech Global Holdings Pty Ltd", cw: "AUR" },
+      { code: "175A", name: "WiseTech Global (Holdings 2) Pty Ltd", cw: "AUT" },
+      { code: "229A", name: "MatchBox Exchange Pty Ltd", cw: "AUY" },
+      { code: "236A", name: "WiseTech Global (Holdings 3) Pty Ltd", cw: "A80" },
+      { code: "237A", name: "B S M Logistics Pty Ltd", cw: "A91" },
+      { code: "238A", name: "B S M Global Pty Ltd", cw: "A92" }
+    ] },
+    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa.", cw: "ledger",
+      entityList: [{ code: "234A", name: "Aktiv Data Oy Ab", cw: "FI1" }] },
+    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland.", cw: "ledger",
+      entityList: [{ code: "112A", name: "Wisetechglobal (Pty) Ltd", cw: "SDT, ZA8" }] }
   ];
   // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
   // (December 2026). They're a target, not live: shown as dashed outlines on the globe and marked "Next". wave: Wave 2

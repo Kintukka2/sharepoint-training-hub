@@ -20,6 +20,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
 | `countries` (5 live countries, go-live months, entity counts) | Home, About, search | The program's Delivered summary (go-live months) and Mark Dunham's Atlas update to the CFO, Dec 2026 (2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27 legal entities) | Mark Dunham | Ready |
+| `countries[].entityList`, `cw` (each country's D365 legal entities and their CargoWise One branch or ledger codes) | Home (country pop-up) | The Training Hub POC: Wilson Yan's Teams message (11 Feb 2026) and the go-live posts | Mark Dunham | Verify: the lists cover fewer entities than Mark's counts (NZ 1 of 2, UK 1 of 6, AU 14 of 17), and the pop-up says so; NZ and UK have no CargoWise One codes yet |
 | `next` (7 next countries: Wave 2 Sweden, the Netherlands, Belgium; Wave 3 Switzerland, France, Italy, Spain) | Home (globe, What's next), About (journey) | Mark Dunham's Atlas update to the CFO and Deployment journey slide, Dec 2026 | Mark Dunham | Ready: marked Next with no dates, never as live |
 | `whatsNext`, `statusUpdated` | Home | The current Training Hub | Mark Dunham | Ready, re-endorse on change |
 | `milestones` | About | Go-live posts and the comms history | Mark Dunham | Verify the June 2025 pilot wording |
