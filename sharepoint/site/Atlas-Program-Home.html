@@ -2744,8 +2744,7 @@ window.Atlas = (function () {
   const bpos = D.people.filter((p) => p.group === "bpo" && !seen.has(p.name) && seen.add(p.name));
   const ownerCard = (p, copy) => {
     const photo = p.photo && PHOTOS[p.photo];
-    const pills = (p.areas || []).map((a) => { const ar = D.areas[a]; return `<span class="pg-pill" style="background:${ar.pill[0]};color:${ar.pill[1]}">${esc(ar.code)}</span>`; }).join("");
-    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(p.owns)}</small>${pills ? `<span class="pills">${pills}</span>` : ""}</span></a></li>`;
+    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(p.owns)}</small></span></a></li>`;
   };
   // Each set is repeated until it's wider than a large screen, so the loop never shows a gap
   const ownerRow = (list) => {
