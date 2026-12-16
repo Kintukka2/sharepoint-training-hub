@@ -96,5 +96,5 @@ The `#business-process-owners` jump on the home page URL is kept: Atlas Program 
 | --- | --- |
 | Sponsors, leadership and business process owners move from hand-typed web parts on the home page to `ATLAS_DATA.people`, shown on About Atlas and Home | ☐ |
 | Confirm "Mark Durham" vs Mark Dunham, and "Gareth Kirby" vs Gareth Kirkby: both confirmed by their work emails | ☑ |
-| Confirm what Tiffany Han's area "P2A" stands for | ☐ |
+| Confirm what Tiffany Han's area "P2A" stands for: Plan to Analyse | ☑ |
 | Add titles once confirmed (the old page didn't list them reliably: Ken Lee's and Nikhil Sehgal's showed as headings) | ☐ |
