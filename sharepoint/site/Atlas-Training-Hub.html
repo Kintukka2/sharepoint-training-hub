@@ -539,8 +539,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-pg { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px 18px 14px; overflow: hidden; }
 .trn-pg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pill); }
 .trn-pg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.trn-pg-n { display: flex; align-items: baseline; gap: 4px; font: 500 2rem/1 var(--font-mono); letter-spacing: -0.03em; color: var(--text-strong); }
-.trn-pg-n small { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--muted); }
+/* The guide number is a badge in its area's colours, like its spine on the shelf */
+.trn-pg-n { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 10px 5px; border-radius: 8px; background: var(--pill); color: var(--pill-fg); font: 500 1.75rem/1 var(--font-mono); letter-spacing: -0.03em; }
+.trn-pg-n small { font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; opacity: 0.85; }
+.trn-pg-n mark { background: rgba(255, 255, 255, 0.35); color: inherit; border-radius: 3px; padding: 0 2px; }
 .trn-pg h3 { font-size: 1.0625rem; line-height: 1.3; }
 .trn-pg h3 mark, .trn-pg .trn-own mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
 .trn-pg-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -1724,7 +1726,7 @@ window.Atlas = (function () {
   }
   function card(g, i) {
     const a = D.areas[g.area];
-    return `<a class="card trn-pg" data-pg="${g.num}" style="--pill:${a.pill[0]}">
+    return `<a class="card trn-pg" data-pg="${g.num}" style="--pill:${a.pill[0]};--pill-fg:${a.pill[1]}">
       <div class="trn-pg-top"><span class="trn-pg-n"><small>PG</small>${markText(g.num)}</span><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></div>
       <h3>${markText(g.title)}</h3>
       <div class="trn-pg-foot"><span class="trn-own">${a.bpo.map((p) => avatar(p, "avatar sm")).join("")}<span>${markText(a.bpo.join(" and "))}</span></span><span class="trn-open">${icon("i-file-text")}PDF</span></div>
