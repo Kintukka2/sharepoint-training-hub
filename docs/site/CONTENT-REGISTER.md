@@ -35,7 +35,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | --- | --- | --- |
 | Hero and search | Site copy; search covers the shared data | Ready |
 | Rollout globe | `countries`, `hub`, `next` (dashed outlines and Next chips; `SHOW_NEXT` turns them off) | Ready |
-| Stats (5 countries, 27 entities, 200 D365 users, 61 support documents) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 200 is a placeholder (marked on the page) until the real user count arrives; the collection counts are from the audit |
+| Stats (5 countries, 27 entities, 38 ledgers, 200 D365 users, 61 support documents) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 38 ledgers (from Mark's Deployment journey slide, Wave 1 split one each for Finland and South Africa) and 200 D365 users are marked Placeholder on the page until confirmed; the collection counts are from the audit |
 | Three doors, six sheets | `pages` | Ready |
 | What's new | Latest three `posts` | Verify the summaries |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |

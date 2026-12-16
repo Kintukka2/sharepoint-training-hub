@@ -1039,14 +1039,16 @@ window.ATLAS_DATA = (function () {
      Australia Apr 2026, Finland and South Africa Oct 2026; plus "D365 is Live for Australia" (1 Apr 2026) and
      "D365 is Live for Finland and South Africa" (23 Oct 2026). live: the go-live month (YYYY-MM), shown as month and
      year only. Listed in go-live order. entities: legal entities implemented, from Mark Dunham's Atlas update to the
-     CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27. Confirmed information only: Mark Dunham endorses status content before it
+     CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27.
+     ledgers: from Mark's Deployment journey slide: NZ 3, UK 9, AU 24 and 2 for Wave 1 (taken as one each for Finland
+     and South Africa) = 38. Shown with a Placeholder badge until confirmed. Confirmed information only: Mark Dunham endorses status content before it
      changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
-    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, note: "The first country live, as a pilot." },
-    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, note: "The second pilot, after New Zealand." },
-    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
-    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, note: "Wave 1, with South Africa." },
-    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, note: "Wave 1, with Finland." }
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot." },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand." },
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
+    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa." },
+    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland." }
   ];
   // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
   // (December 2026). They're a target, not live: shown as dashed outlines on the globe and as "targeted by".

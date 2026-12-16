@@ -512,8 +512,9 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-nx:hover, .home-nx:focus-visible { border-color: var(--white); color: var(--white); background: rgba(255, 255, 255, 0.06); }
 /* A placeholder figure in the stats row: a badge in the box's top-right corner */
 .home-stats li { position: relative; }
-.home-ph { position: absolute; top: 50%; right: 4px; translate: 0 -50%; }
-@media (min-width: 480px) { .home-ph { top: clamp(16px, 2.4vw, 28px); right: clamp(12px, 2vw, 24px); translate: none; } }
+.home-ph { margin-left: auto; padding: 2px 5px; font-size: 10px; }
+@media (max-width: 479px) { .home-stats .stat-l .ic { display: none; } }
+@media (min-width: 480px) { .home-ph { position: absolute; top: clamp(16px, 2.4vw, 28px); right: clamp(12px, 2vw, 24px); margin: 0; padding: 3px 8px; font-size: 12px; } }
 .home-cc { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); color: var(--on-dark-muted); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--norm) var(--ease); }
 .home-cc:hover, .home-cc.is-focus { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.05); }
 .home-cc .code { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px dashed var(--on-dark-line-2); font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); transition: background var(--norm) var(--ease), color var(--norm) var(--ease), border-color var(--norm) var(--ease); }
@@ -538,15 +539,21 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   .home-stats li { padding: clamp(20px, 3vw, 32px) clamp(12px, 2vw, 24px); border-left: 1px solid var(--line); }
   .home-stats li:nth-child(odd) { border-left: 0; }
   .home-stats li:nth-child(2) { border-top: 0; }
+  /* an odd box out spans the row, so the grid never ends with a gap */
+  .home-stats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-stats .stat { display: grid; gap: 4px; }
   .home-stats .stat-n { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
 }
 @media (min-width: 1100px) {
-  .home-stats ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-stats ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-stats li { border-top: 0; }
   .home-stats li:nth-child(odd) { border-left: 1px solid var(--line); }
   .home-stats li:first-child { border-left: 0; }
+  .home-stats li:last-child:nth-child(odd) { grid-column: auto; }
+  .home-stats .stat-n { font-size: clamp(2.25rem, 0.5rem + 2.6vw, 3rem); }
+  .home-ph { font-size: 11px; padding: 2px 6px; }
 }
+@media (min-width: 1100px) and (max-width: 1279px) { .home-stats .stat-l { font-size: 14px; } .home-stats .stat-l .ic { display: none; } }
 
 /* ---------- Three doors ---------- */
 .home-doors { display: grid; gap: 16px; }
@@ -1128,14 +1135,16 @@ window.ATLAS_DATA = (function () {
      Australia Apr 2026, Finland and South Africa Oct 2026; plus "D365 is Live for Australia" (1 Apr 2026) and
      "D365 is Live for Finland and South Africa" (23 Oct 2026). live: the go-live month (YYYY-MM), shown as month and
      year only. Listed in go-live order. entities: legal entities implemented, from Mark Dunham's Atlas update to the
-     CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27. Confirmed information only: Mark Dunham endorses status content before it
+     CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27.
+     ledgers: from Mark's Deployment journey slide: NZ 3, UK 9, AU 24 and 2 for Wave 1 (taken as one each for Finland
+     and South Africa) = 38. Shown with a Placeholder badge until confirmed. Confirmed information only: Mark Dunham endorses status content before it
      changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
-    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, note: "The first country live, as a pilot." },
-    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, note: "The second pilot, after New Zealand." },
-    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
-    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, note: "Wave 1, with South Africa." },
-    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, note: "Wave 1, with Finland." }
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot." },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand." },
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
+    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa." },
+    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland." }
   ];
   // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
   // (December 2026). They're a target, not live: shown as dashed outlines on the globe and as "targeted by".
@@ -2613,6 +2622,7 @@ window.Atlas = (function () {
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
+    [live.reduce((n, c) => n + (c.ledgers || 0), 0), "Ledgers in D365", "i-layers", "Placeholder"],
     [D.d365Users, "D365 users", "i-people", "Placeholder"],
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
