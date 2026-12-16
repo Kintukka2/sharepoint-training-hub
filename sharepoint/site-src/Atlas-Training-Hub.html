@@ -49,7 +49,8 @@
 .trn-card-cat { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 12px; border: 1px dashed var(--on-dark-line-2); border-radius: 8px; font: 500 13px/1.3 var(--font-mono); color: var(--on-dark-muted); white-space: nowrap; overflow: hidden; }
 .trn-card-cat b { color: var(--white); font-weight: 500; }
 .trn-card-cat .trn-cat-t { overflow: hidden; text-overflow: ellipsis; }
-.trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--sky); color: var(--ink-900); }
+/* The badge takes the area colours of the guide being read (set inline), like its spine */
+.trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--sky); color: var(--ink-900); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
 .js .trn-spine { animation: trn-rise 620ms var(--ease-out) both; animation-delay: calc(var(--i) * 18ms + 120ms); }
 @keyframes trn-rise { from { opacity: 0; transform: translateY(18px); } }
 @media (max-width: 759px) { .trn-rows { flex-wrap: nowrap; padding-bottom: 10px; } .trn-set { flex: none; } }
@@ -466,7 +467,7 @@
   const showCat = (el) => {
     if (!el) { cat.innerHTML = defaultCat; return; }
     const g = D.pgs.find((x) => x.num === el.dataset.num), a = D.areas[g.area];
-    cat.innerHTML = `<span class="trn-cat-no">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(a.name)}</span>`;
+    cat.innerHTML = `<span class="trn-cat-no" style="background:${a.pill[0]};color:${a.pill[1]}">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(a.name)}</span>`;
   };
   shelf.addEventListener("pointerover", (e) => showCat(e.target.closest(".trn-spine")));
   shelf.addEventListener("focusin", (e) => showCat(e.target.closest(".trn-spine")));
