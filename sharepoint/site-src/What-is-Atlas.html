@@ -131,6 +131,9 @@
 .abt-person .avatar.t-program { background: var(--peach); }
 .abt-person .avatar.t-bau { background: var(--ink-100); }
 .abt-people.solo { grid-template-columns: minmax(0, 560px); }
+.abt-steerco { margin-top: 14px; max-width: 72ch; color: var(--muted); font-size: 15px; }
+.abt-steerco .nw { white-space: nowrap; }
+.abt-steerco b { display: block; margin-bottom: 2px; color: var(--text-strong); }
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
 .abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
@@ -291,7 +294,7 @@
   "use strict";
   const PHOTOS = {} /* @photos */;
   const D = window.ATLAS_DATA, A = window.Atlas, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
+  A.prose.add(".abt-steerco, .abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
   const review = (txt) => (A.local ? ` <span class="abt-review">${esc(txt)}</span>` : "");
 
   /* ---------- People: one card per person; someone in two groups (a leader on the program team) holds both ---------- */
@@ -396,7 +399,7 @@
 
   /* ---------- How the program is run ---------- */
   const LAYERS = [
-    { gs: ["sponsor"], n: "01", tone: "tone-violet", ic: "i-flag" },
+    { gs: ["sponsor"], n: "01", tone: "tone-violet", ic: "i-flag", title: "Sponsorship and steering committee", blurb: "Jeff Howard sponsors the program. The steering committee meets monthly to set its direction." },
     { gs: ["leadership"], n: "02", tone: "tone-sky100", ic: "i-compass" },
     { gs: ["program", "bau"], n: "03", tone: "tone-peach", ic: "i-layers", title: "Program team and BAU Support" },
     { gs: ["bpo"], n: "04", tone: "tone-mint", ic: "i-handshake" }
@@ -408,7 +411,7 @@
   $("#abtLayers").innerHTML = LAYERS.map((l) => {
     const seen = new Set(), list = [];
     l.gs.forEach((g) => inGroup(g).forEach((p) => { if (!seen.has(p.name)) { seen.add(p.name); list.push(Object.assign({ bg: BG_OF[g] }, p)); } }));
-    const blurb = l.gs.length === 1 ? D.groups[l.gs[0]].blurb : "";
+    const blurb = l.blurb || (l.gs.length === 1 ? D.groups[l.gs[0]].blurb : "");
     return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.ic)}</span><span>${l.n} · ${list.length} ${list.length === 1 ? "person" : "people"}</span></div><div><h3>${esc(l.title || D.groups[l.gs[0]].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${stack(list, 5)}</li>`;
   }).join("") + `<li class="abt-layer you" data-reveal style="--i:4"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>05 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
 
@@ -442,6 +445,9 @@
       </div>
     </article>`;
   }
+  // Each name stays on one line, so a name never breaks across two
+  const nm = (n) => `<span class="nw">${esc(n)}</span>`;
+  const steerco = `<p class="abt-steerco"><b>Steering committee (monthly)</b>${D.steerco.slice(0, -1).map(nm).join(", ")} and ${nm(D.steerco[D.steerco.length - 1])}</p>`;
   function render() {
     const q = search.value.trim().toLowerCase();
     const match = (p) => !q || [p.name, p.owns || "", p.title || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
@@ -455,7 +461,7 @@
       if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
       const id = g === "bpo" ? ' id="business-process-owners"' : g === "bau" ? ' id="bau-support"' : "";
       const blurb = D.groups[g].blurb;
-      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div><div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map(card).join("")}</div></section>`;
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div><div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map(card).join("")}</div>${g === "sponsor" && D.steerco ? steerco : ""}</section>`;
     }).join("");
     $("#abtNone").hidden = total > 0;
     $("#abtCount").textContent = `${shown.size} ${shown.size === 1 ? "person" : "people"} shown`;

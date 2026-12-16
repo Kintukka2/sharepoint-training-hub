@@ -1253,13 +1253,13 @@ window.ATLAS_DATA = (function () {
     { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
     { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
-    // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Directory IDs, emails and photos to come.
+    // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Updated chart (Dec 2026); vacancies are left out. Directory IDs, emails and photos to come.
     { name: "Jun Hung Lee", group: "program", title: "Finance Project Lead (R2R)" },
     { name: "Ken Lee", group: "program", title: "Finance Transformation Lead" },
     { name: "Robbie Cochlon", group: "program", title: "Accounting Transformation Manager" },
-    { name: "April Pei", group: "program", title: "ERP Finance Lead" },
-    { name: "Maria Florencia Ruiz", group: "program", title: "Group Accounting Transformation Lead" },
+    { name: "April Pei", group: "program", title: "ERP Test Lead" },
     { name: "Jo Shua Ooi", group: "program", title: "Senior Transformation Analyst, O2C" },
+    { name: "Taran Crowley-Sweet", group: "program", title: "Senior Transformation Analyst, Treasury" },
     { name: "Mark Dunham", group: "program", title: "Program Manager" },
     { name: "Sally Vukoja", group: "program", title: "Program Coordinator" },
     { name: "Daniel Moreira", group: "program", title: "Instructional Designer" },
@@ -1289,6 +1289,10 @@ window.ATLAS_DATA = (function () {
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
     { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
   ];
+  // The monthly steering committee, named under the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
+  // optional members (Matt Fielder, Imraan Khan) are left out.
+  const steerco = ["Jeff Howard", "Gareth Kirkby", "David Gunn", "Zi Chen", "Jun Hung Lee", "Ken Lee", "Adam Buckle", "Mark Dunham"];
+
   const groups = {
     sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
@@ -1384,7 +1388,7 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, steerco, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();
 </script>
 <script>/* =====================================================================
