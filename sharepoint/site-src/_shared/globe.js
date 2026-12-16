@@ -25,11 +25,11 @@
 
   const COLORS = {
     dot: [167, 207, 248], // Sky
-    live: [183, 179, 255], // Violet, Cobalt's light tint (Home's accent; green belongs to the Support Hub)
-    liveHot: [226, 224, 255],
+    live: [198, 255, 209], // Mint
+    liveHot: [236, 255, 240],
     wave: [176, 190, 214],
-    beam: [214, 211, 255],
-    hub: [255, 255, 255], // the WiseTech Global marker, white so it stands out from the lit countries
+    beam: [198, 255, 209],
+    hub: [183, 179, 255], // Violet
     ocean: "#0e1726", // Ink 900, a step darker than the Midnight hero
     rim: [167, 207, 248],
   };
