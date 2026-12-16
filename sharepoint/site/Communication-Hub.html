@@ -1035,16 +1035,17 @@ window.ATLAS_DATA = (function () {
   const d365Users = 200;
 
   /* ---------- Project status: countries live on D365 ----------
-     Source: the Training Hub's COUNTRIES (Finland and South Africa from "D365 is Live for Finland and
-     South Africa", 23 Oct 2026; Australia from "D365 is Live for Australia", 1 Apr 2026; NZ and UK pilots).
-     Confirmed information only: Mark Dunham endorses status content before it changes.
-     iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
+     Source: the program's "Delivered" summary (December 2026): New Zealand Feb 2025, United Kingdom Jul 2025,
+     Australia Apr 2026, Finland and South Africa Oct 2026; plus "D365 is Live for Australia" (1 Apr 2026) and
+     "D365 is Live for Finland and South Africa" (23 Oct 2026). live: the go-live month (YYYY-MM), shown as month and
+     year only. Listed in go-live order. Confirmed information only: Mark Dunham endorses status content before it
+     changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
-    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04-01", entities: 14, note: "All Australian ledgers, apart from Containerchain AU and CCES.", verify: true },
-    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "", when: "Pilot, live before Australia", entities: 1, note: "One of the two pilot entities, with the United Kingdom." },
-    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "", when: "Pilot, live before Australia", entities: 1, note: "One of the two pilot entities, with New Zealand." },
-    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10-01", entities: 1, note: "Wave 1, with South Africa." },
-    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10-01", entities: 1, note: "Wave 1, with Finland." }
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 1, note: "The first country live, as a pilot." },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 1, note: "The second pilot, after New Zealand." },
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 14, note: "All Australian ledgers, apart from Containerchain AU and CCES.", verify: true },
+    { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, note: "Wave 1, with South Africa." },
+    { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, note: "Wave 1, with Finland." }
   ];
   const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-10-26";
@@ -1052,11 +1053,12 @@ window.ATLAS_DATA = (function () {
 
   /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
   const milestones = [
-    { when: "2025-06", label: "Jun 2025", title: "The UK pilot", text: "Atlas starts with pilot teams in the United Kingdom and New Zealand.", kind: "pilot" },
+    { when: "2025-02", label: "Feb 2025", title: "New Zealand goes live", text: "The first country on D365, as the pilot.", kind: "pilot" },
+    { when: "2025-07", label: "Jul 2025", title: "The United Kingdom goes live", text: "The second pilot, building on New Zealand.", kind: "pilot" },
     { when: "2025-08", label: "Aug 2025", title: "Communications go live", text: "Regular Atlas updates start, from outages to process changes.", kind: "comms" },
     { when: "2025-12", label: "Dec 2025", title: "A new home for Atlas", text: "The Atlas SharePoint site becomes the one place for D365 help.", kind: "site" },
-    { when: "2026-04", label: "1 Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
-    { when: "2026-10", label: "1 Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
+    { when: "2026-04", label: "Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
+    { when: "2026-10", label: "Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
     { when: "next", label: "Next", title: "Acceleration mode", text: "The remaining countries follow. Dates appear here once confirmed.", kind: "next" }
   ];
 
@@ -1364,6 +1366,8 @@ window.Atlas = (function () {
   function fmtDate(iso, style = "long") {
     if (!iso) return "";
     const [y, m, d] = iso.split("-").map(Number);
+    // A month with no day (YYYY-MM), such as a go-live month, shows as month and year only
+    if (!d) return style === "short" ? `${MONTHS[m - 1].slice(0, 3)} ${y}` : `${MONTHS[m - 1]} ${y}`;
     if (style === "month") return `${MONTHS[m - 1]} ${y}`;
     if (style === "short") return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`;
     return `${d} ${MONTHS[m - 1]} ${y}`;

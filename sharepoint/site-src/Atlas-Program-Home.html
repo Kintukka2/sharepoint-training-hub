@@ -439,8 +439,8 @@
   /* ---------- Data derived once ---------- */
   const live = D.countries;
   const entities = live.reduce((n, c) => n + (c.entities || 0), 0);
-  const when = (c) => (c.live ? fmtDate(c.live) : c.when);
-  const shortWhen = (c) => (c.live ? fmtDate(c.live, "short") : "Pilot");
+  const when = (c) => fmtDate(c.live);
+  const shortWhen = (c) => fmtDate(c.live, "short");
 
   /* ---------- The globe ---------- */
   const chips = new Map();
@@ -528,8 +528,8 @@
   $("#homeLiveCount").textContent = live.length;
   const latest = live.filter((c) => c.live).sort((a, b) => b.live.localeCompare(a.live));
   const newest = latest.filter((c) => c.live === latest[0].live);
-  $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live on ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
-  $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when">${c.live ? `<time datetime="${c.live}">${fmtDate(c.live, "short")}</time>` : `<span class="tag">Pilot</span>`}</span></li>`).join("");
+  $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live in ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+  $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time></span></li>`).join("");
   $("#homeNext").textContent = D.whatsNext;
 
   /* ---------- AVA: an example chat, after Magic UI's animated list ---------- */
