@@ -144,6 +144,7 @@ window.ATLAS_DATA = (function () {
      confirm: Mark Dunham and Gareth Kirkby are confirmed by their work emails ("Mark Durham" and "Gareth Kirby"
      on the old page were typos). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
      so they're left out until confirmed.
+     ownsCode: the short code shown after the area they own, such as Order to Cash (O2C).
      oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
      people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
@@ -164,11 +165,11 @@ window.ATLAS_DATA = (function () {
     { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
     { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
-    { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
-    { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
-    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
-    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
+    { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
+    { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
+    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
+    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", ownsCode: "O2C", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },

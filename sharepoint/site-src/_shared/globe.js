@@ -201,19 +201,25 @@
         c.lit = 0;
         c.litAt = null;
       });
-      // Rollout schedule: the hub country lights, then all the beams go out together, a beat apart.
+      // Rollout schedule, in go-live order (the order of the live list): each country lights in turn, so the chips
+      // tick left to right. A beam leaves just before the previous country lights; the hub's own country (Australia)
+      // lights in its turn with no beam.
       this.schedule = [];
-      let i = 0;
+      let t = lead;
       let done = lead;
       this.live.forEach((c) => {
         const arc = this.liveArcs.find((a) => a.country === c);
         if (!arc) {
-          this.schedule.push({ country: c, arc, launch: lead, land: lead, travel: 0 });
+          const at = t + 650;
+          this.schedule.push({ country: c, arc, launch: at, land: at, travel: 0 });
+          t = at + 350;
+          done = Math.max(done, at);
           return;
         }
-        const travel = 1100 + arc.dist * 520;
-        const launch = lead + 450 + i++ * 220;
+        const travel = 900 + arc.dist * 420;
+        const launch = t;
         this.schedule.push({ country: c, arc, launch, land: launch + travel, travel });
+        t = launch + travel - 200;
         done = Math.max(done, launch + travel);
       });
       this.loopStart = done + 900; // then light pulses run along every route on a loop
@@ -389,7 +395,8 @@
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.dpr = dpr;
       // leave room for the beams that arc above the surface
-      this.R = Math.min(rect.width, rect.height) * 0.36;
+      // Sized from the width, with room above and below for the beams' arcs and labels
+      this.R = Math.min(rect.width * 0.36, rect.height * 0.41);
       this.cx = rect.width / 2;
       this.cy = rect.height / 2;
       this.projection.scale(this.R).translate([this.cx, this.cy]);

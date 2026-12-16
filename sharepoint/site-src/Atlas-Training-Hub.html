@@ -476,7 +476,7 @@
   const showCat = (el) => {
     if (!el) { cat.innerHTML = defaultCat; return; }
     const g = D.pgs.find((x) => x.num === el.dataset.num), a = D.areas[g.area];
-    cat.innerHTML = `<span class="trn-cat-no" style="background:${a.pill[0]};color:${a.pill[1]}">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(a.name)}</span>`;
+    cat.innerHTML = `<span class="trn-cat-no" style="background:${a.pill[0]};color:${a.pill[1]}">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(Atlas.areaLabel(a))}</span>`;
   };
   shelf.addEventListener("pointerover", (e) => showCat(e.target.closest(".trn-spine")));
   shelf.addEventListener("focusin", (e) => showCat(e.target.closest(".trn-spine")));
@@ -495,7 +495,7 @@
   const state = { area: "all", q: "", all: false };
   const LIMIT = 12;
   const tabsEl = $("#trnTabs");
-  tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, D.areas[k].name, guidesIn(k).length]))
+  tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, Atlas.areaLabel(D.areas[k]), guidesIn(k).length]))
     .map(([k, label, c], i) => `<button class="tab" role="tab" type="button" data-area="${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(label)}<span class="count">${c}</span></button>`).join("");
   const tabCtl = Atlas.tabs(tabsEl, (t) => { state.area = t.dataset.area; render(); });
 
@@ -532,7 +532,7 @@
     $("#trnMoreRow").hidden = true;
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
-    const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;
+    const where = state.area === "all" ? "" : ` in ${Atlas.areaLabel(D.areas[state.area])}`;
     if (state.q.trim()) {
       count.innerHTML = list.length ? `<b>${list.length}</b> ${list.length === 1 ? "guide matches" : "guides match"} “${esc(state.q.trim())}”${esc(where)}` : `No guides match “${esc(state.q.trim())}”${esc(where)}`;
       $("#trnEmptyT").textContent = `No guide matches “${state.q.trim()}”${where}`;
@@ -577,7 +577,7 @@
   $("#trnAreas").innerHTML = AREA_KEYS.map((k, i) => {
     const a = D.areas[k], c = guidesIn(k).length;
     return `<article class="card trn-area" id="area-${k}" data-reveal style="--i:${i % 3}">
-      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(a.name)}</h3><small>${esc(a.code)} · ${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
+      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(Atlas.areaLabel(a))}</h3><small>${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
       <p>${esc(a.blurb)}</p>
       <div class="trn-area-foot">
         <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map((p) => `<span>${esc(p)}</span>`).join("")}</small></div>
@@ -599,7 +599,7 @@
   $("#trnPrompts").innerHTML = PROMPTS.map((p, i) => `
     <li class="trn-prompt" data-reveal style="--i:${i}">
       <span class="tile sm">${icon(p.icon)}</span>
-      <div><q>${esc(p.t)}</q><small>Example · ${esc(D.areas[p.area].name)}</small></div>
+      <div><q>${esc(p.t)}</q><small>Example · ${esc(Atlas.areaLabel(D.areas[p.area]))}</small></div>
       <button class="trn-copy" type="button" data-copy="${i}" aria-label="Copy prompt: ${esc(p.t)}">${icon("i-file-text")}<span>Copy</span></button>
     </li>`).join("").replace(/>\s+</g, "><");
   function copyText(text) {

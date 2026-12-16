@@ -255,6 +255,16 @@
     </div>
   </section>
 
+  <!-- ============ ASK STRIP ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="ask-strip">
+        <span class="tile lg tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <div><h2>Questions about the rollout?</h2><p>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a>. For help with D365 itself, the Support Hub has you covered.</p></div>
+        <div class="row"><a class="btn" data-link="support"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Atlas Support Hub</a><a class="btn ghost" data-link="news">Atlas News</a></div>
+      </div>
+    </div>
+  </section>
   <!-- ============ KUDOS: decorative thank-yous, no names ============ -->
   <section class="section band-dark on-dark abt-kudos" aria-labelledby="kudosTitle">
     <div class="wrap">
@@ -266,16 +276,6 @@
     <div class="marquee reverse" aria-hidden="true" style="--dur:52s"><div class="marquee-track" id="kudos2"></div></div>
   </section>
 
-  <!-- ============ ASK STRIP ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="ask-strip">
-        <span class="tile lg tone-sky100"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
-        <div><h2>Questions about the rollout?</h2><p>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a>. For help with D365 itself, the Support Hub has you covered.</p></div>
-        <div class="row"><a class="btn" data-link="support"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Atlas Support Hub</a><a class="btn ghost" data-link="news">Atlas News</a></div>
-      </div>
-    </div>
-  </section>
 </main>
 <!-- @include _shared/footer.html -->
 <script>/* @include _shared/data.js */</script>
@@ -415,7 +415,7 @@
   const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
-    const meta = [p.owns, p.role].filter(Boolean).join(". ");
+    const meta = [A.ownsLabel(p), p.role].filter(Boolean).join(". ");
     // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
     return `<article class="abt-person" data-name="${esc(p.name)}">
       ${avatar(p)}

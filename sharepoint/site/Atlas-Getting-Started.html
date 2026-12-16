@@ -300,7 +300,7 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee.reverse .marquee-track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } .marquee-track > .is-copy { display: none; } }
 
 /* ---------- Dialog and drawer ---------- */
 dialog.modal { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--white); color: var(--text); }
@@ -428,6 +428,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sheet-tag { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-muted); }
 .sheet-tag .sheet-no { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px; background: var(--accent); color: var(--ink-900); }
 .hero-coords { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 12px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; pointer-events: none; }
+@media (max-width: 599px) { .hero-coords { display: none; } }
 .hero-art { position: relative; min-width: 0; }
 .hero-highlight { color: var(--accent); }
 
@@ -497,8 +498,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .st-lbl.is-here { border-color: var(--accent); background: var(--accent); }
 .st-lbl.is-here span, .st-lbl.is-here b { color: var(--ink-900); }
 .st-lbl.is-here span::after { content: " · You're here"; }
-.st-lbl-0 { transform: translate(-18%, calc(-100% - 16px)); }
+.st-lbl-0 { transform: translate(-88%, calc(-100% - 14px)); }
+.st-lbl-1 { transform: translate(-30%, 16px); }
 .st-lbl-2 { transform: translate(-82%, 16px); }
+@media (max-width: 640px) { .st-lbl-0 { transform: translate(-50%, calc(-100% - 14px)); } .st-lbl-1 { transform: translate(-10%, 18px); } }
+/* The route's starting point: a small dot, so Day 1 reads as the first stop, not the start */
+.st-start circle { fill: var(--midnight); stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; }
+.st-start-lbl { position: absolute; transform: translate(-50%, 12px); font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); white-space: nowrap; }
 .st-compass { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.6); font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
 .st-legend { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 16px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); }
 .st-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -1215,6 +1221,7 @@ window.ATLAS_DATA = (function () {
      confirm: Mark Dunham and Gareth Kirkby are confirmed by their work emails ("Mark Durham" and "Gareth Kirby"
      on the old page were typos). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
      so they're left out until confirmed.
+     ownsCode: the short code shown after the area they own, such as Order to Cash (O2C).
      oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
      people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
@@ -1235,11 +1242,11 @@ window.ATLAS_DATA = (function () {
     { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
     { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
-    { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
-    { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
-    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
-    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
+    { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
+    { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
+    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
+    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", ownsCode: "O2C", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
@@ -1403,6 +1410,11 @@ window.Atlas = (function () {
   // directory object ID and email (oid, mail in data.js); without them there's no link, since a plain name search
   // finds documents, not the person.
   const personUrl = (p) => (p.oid && p.mail && REG.tenantId ? url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`) : "");
+  // A stream's name with its acronym, such as "Order to Cash (O2C)". Short labels that aren't acronyms (Proc.) and
+  // names that are their own code (RCTI, Tax) stay as the name.
+  const areaLabel = (a) => (/^[A-Z][A-Z0-9]{1,3}$/.test(a.code) && a.code !== a.name ? `${a.name} (${a.code})` : a.name);
+  // What a business process owner owns, the same way: "Plan to Analyse (P2A)"
+  const ownsLabel = (p) => (p.owns ? (p.ownsCode ? `${p.owns} (${p.ownsCode})` : p.owns) : "");
   const postUrl = (p) => (p.file ? site + encodeURI(REG.links[p.folder || "commsCurrent"].path + p.file) : "");
   function applyLinks(root = document) {
     $$("a[data-link]", root).forEach((a) => setLink(a, url(a.dataset.link, a.dataset.hash), a.dataset.link));
@@ -1599,11 +1611,11 @@ window.Atlas = (function () {
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
-    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${a.name} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
+    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
-    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: a.name, sub: `${a.code} · ${a.blurb}`, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
+    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
-    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${p.owns}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
+    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
@@ -1696,7 +1708,7 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();
 </script>
 <script>
@@ -1832,29 +1844,60 @@ window.Atlas = (function () {
   draw.setAttribute("d", route.getAttribute("d"));
   draw.style.strokeDasharray = `${T} ${T}`;
   draw.style.setProperty("--len", T);
+  // Where each stage sits along the route. The route starts at its own Start point, so Day 1 isn't the beginning
+  const STOPS = [0.3, 0.64, 1];
   const WPS = STAGES.map((s, i) => {
-    const at = [0.02, 0.5, 1][i] * T, p = route.getPointAtLength(at);
+    const at = STOPS[i] * T, p = route.getPointAtLength(at);
     return { s, x: p.x, y: p.y, at };
   });
+  const START = route.getPointAtLength(0);
+  // How far along the route you are: each stage fills its own stretch by the share of its steps ticked, in order,
+  // so finishing Day 1 puts you exactly on Day 1, and half of Week 1 puts you halfway to Week 1
+  function routeAt() {
+    let at = 0, prev = 0;
+    for (let i = 0; i < STAGES.length; i++) {
+      const st = STAGES[i], n = st.items.length, d = stageDone(st);
+      at = prev + (WPS[i].at - prev) * (n ? d / n : 1);
+      if (d < n) break;
+      prev = WPS[i].at;
+    }
+    return at;
+  }
   $("#stGrat").innerHTML = Array.from({ length: 13 }, (_, i) => `<path class="st-grat" d="M${(i + 1) * 40} 0V420"/>`).join("") + Array.from({ length: 10 }, (_, i) => `<path class="st-grat" d="M0 ${(i + 1) * 40}H560"/>`).join("");
-  $("#stWps").innerHTML = WPS.map((w) => `<g class="st-wp" data-wp="${w.s.key}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})"><rect x="-9" y="-9" width="18" height="18" rx="5"/><path d="M-4 0.5l3 3 5-6"/></g>`).join("");
-  $("#stLbls").innerHTML = WPS.map((w, i) => `<span class="st-lbl st-lbl-${i}" data-lbl="${w.s.key}" style="left:${((w.x / 560) * 100).toFixed(2)}%;top:${((w.y / 420) * 100).toFixed(2)}%"><span>${w.s.label}</span><b>${esc(w.s.title)}</b></span>`).join("");
+  $("#stWps").innerHTML = `<g class="st-start" transform="translate(${START.x.toFixed(1)} ${START.y.toFixed(1)})"><circle r="5"/></g>` + WPS.map((w) => `<g class="st-wp" data-wp="${w.s.key}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})"><rect x="-9" y="-9" width="18" height="18" rx="5"/><path d="M-4 0.5l3 3 5-6"/></g>`).join("");
+  $("#stLbls").innerHTML = `<span class="st-start-lbl" style="left:${((START.x / 560) * 100).toFixed(2)}%;top:${((START.y / 420) * 100).toFixed(2)}%">Start</span>` + WPS.map((w, i) => `<span class="st-lbl st-lbl-${i}" data-lbl="${w.s.key}" style="left:${((w.x / 560) * 100).toFixed(2)}%;top:${((w.y / 420) * 100).toFixed(2)}%"><span>${w.s.label}</span><b>${esc(w.s.title)}</b></span>`).join("");
+  // Keep every label inside the map: a label that would spill over an edge (a wider "You're here" one, or on a phone)
+  // is shifted back in, 8px from the edge
+  function fitLabels() {
+    const box = $("#stTrail").getBoundingClientRect();
+    $$("#stLbls .st-lbl").forEach((l) => {
+      l.style.marginLeft = "0px";
+      const r = l.getBoundingClientRect();
+      let nudge = 0;
+      if (r.right > box.right - 8) nudge = box.right - 8 - r.right;
+      if (r.left + nudge < box.left + 8) nudge = box.left + 8 - r.left;
+      l.style.marginLeft = `${Math.round(nudge)}px`;
+    });
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(() => fitLabels()).observe($("#stTrail"));
   function trail(frac) {
-    const dist = Math.max(0.001, frac) * T;
+    const at = routeAt();
+    const dist = Math.max(0.001, at);
     prog.style.strokeDasharray = `${dist.toFixed(1)} ${(T + 10).toFixed(1)}`;
     const cur = currentStage();
-    const y = route.getPointAtLength(frac * T);
+    const y = route.getPointAtLength(at);
     $("#stYou").setAttribute("transform", `translate(${y.x.toFixed(1)} ${y.y.toFixed(1)})`);
     STAGES.forEach((s) => {
       $(`[data-wp="${s.key}"]`).classList.toggle("is-done", stageDone(s) === s.items.length);
       $(`[data-lbl="${s.key}"]`).classList.toggle("is-here", s === cur);
     });
+    fitLabels();
     $("#stTrail").setAttribute("aria-label", `A route map from Day 1 to Month 1. ${cur ? `You're on ${cur.label}: ${cur.title}.` : "You've finished the route."} ${Math.round(frac * 100)}% of the steps are done.`);
   }
 
   /* ---------- Your area in three guides ---------- */
   const AREAS = Object.entries(D.areas);
-  $("#stAreaPick").innerHTML = AREAS.map(([k, a]) => `<button class="chip" type="button" data-area="${k}" aria-pressed="false">${a.code === a.name || a.name.startsWith(a.code.replace(".", "")) ? "" : `<span class="mono">${esc(a.code)}</span>`}${esc(a.name)}</button>`).join("");
+  $("#stAreaPick").innerHTML = AREAS.map(([k, a]) => `<button class="chip" type="button" data-area="${k}" aria-pressed="false">${esc(A.areaLabel(a))}</button>`).join("");
   $$("[data-area]").forEach((b) => b.addEventListener("click", () => {
     state.area = b.dataset.area;
     save();
@@ -1864,7 +1907,7 @@ window.Atlas = (function () {
   function person(name) {
     const p = D.people.find((x) => x.name === name && x.group === "bpo") || D.people.find((x) => x.name === name) || { name };
     const photo = p.photo && PHOTOS[p.photo];
-    return `<div class="st-owner"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(name))}</span><div><b>${esc(name)}</b><small>${esc(p.owns ? `Business process owner, ${p.owns}` : "Business process owner")}</small></div></div>`;
+    return `<div class="st-owner"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(name))}</span><div><b>${esc(name)}</b><small>${esc(p.owns ? `Business process owner, ${A.ownsLabel(p)}` : "Business process owner")}</small></div></div>`;
   }
   function renderArea() {
     $$("[data-area]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.area === state.area));
@@ -1886,8 +1929,8 @@ window.Atlas = (function () {
           <small>Procedure guide · PDF</small>
         </a>`;
       }).join("")}</div>
-      <aside class="st-owners" aria-label="Business process owners for ${esc(a.name)}">
-        <h3>Who owns ${esc(a.name)}</h3>
+      <aside class="st-owners" aria-label="Business process owners for ${esc(A.areaLabel(a))}">
+        <h3>Who owns ${esc(A.areaLabel(a))}</h3>
         <p>${esc(a.blurb)} Ask them how a process works, and why.</p>
         <div class="st-owner-list">${a.bpo.map(person).join("")}</div>
         <a class="more" data-link="about" data-hash="people">See all the owners${icon("i-arrow")}</a>
