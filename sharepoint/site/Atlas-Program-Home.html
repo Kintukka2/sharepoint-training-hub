@@ -1141,15 +1141,15 @@ window.ATLAS_DATA = (function () {
 
   /* ---------- People ----------
      Source: the current Atlas Program Home (audit, 15 Dec 2026), names as typed there, with two corrections to
-     confirm in the staff directory: "Mark Durham" (Mark Dunham in the project rules) and "Gareth Kirby"
-     (Gareth Kirkby on the Training Hub). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
+     confirm in the staff directory: "Mark Durham" (Mark Dunham in the project rules). Gareth Kirkby is confirmed
+     by his work email ("Gareth Kirby" on the old page was a typo). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
      so they're left out until confirmed.
      oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
      people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
-    { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", verify: true },
+    { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
     { name: "Zi Chen", group: "sponsor" },
     { name: "Imraan Khan", group: "sponsor" },
     { name: "Caroline Pham", group: "sponsor" },
@@ -1165,14 +1165,14 @@ window.ATLAS_DATA = (function () {
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications" },
     { name: "Mark Dunham", group: "leadership", mail: "Mark.Dunham@wisetechglobal.com", role: "Rollout contact, endorses project status", verify: true },
     { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true },
-    { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner" },
+    { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
     { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
-    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke" },
+    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"] },
     { name: "Jason Canning", group: "bpo", owns: "Treasury" },
-    { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen" },
-    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby" }
+    { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
+    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
   ];
   const groups = {
     sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
