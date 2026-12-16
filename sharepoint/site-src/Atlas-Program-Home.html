@@ -337,7 +337,7 @@
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Seven more countries by June 2027</h3>
+          <h3 id="nextTitle">Seven more countries</h3>
           <p id="homeNext"></p>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
@@ -428,7 +428,7 @@
   // The next countries (ATLAS_DATA.next, from Mark Dunham's update to the CFO) show as dashed outlines, marked as a
   // target. Set SHOW_NEXT to false to take them off the globe.
   const SHOW_NEXT = true;
-  const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat }));
+  const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
   Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
 
@@ -468,7 +468,7 @@
   $$("#homeChips .home-cc").forEach((b) => chips.set(b.dataset.iso, b));
   const nextList = $("#homeNextChips");
   if (nextList && SHOW_NEXT) {
-    nextList.innerHTML = `<li class="home-nx-l">Next · by ${esc(fmtDate(D.next.by, "short"))}</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)}" aria-label="${esc(c.name)}, targeted by ${esc(fmtDate(D.next.by))}">${c.code}</button></li>`).join("");
+    nextList.innerHTML = `<li class="home-nx-l">Next:</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)} · ${esc(c.wave)}" aria-label="${esc(c.name)}, next for D365, ${esc(c.wave)}">${c.code}</button></li>`).join("");
   } else if (nextList) nextList.hidden = true;
   tick();
 
@@ -492,7 +492,7 @@
         if (!id || !pos) { tip.hidden = true; return; }
         const c = live.find((x) => x.iso === id), n = D.next.countries.find((x) => x.iso === id);
         if (!c && !n) { tip.hidden = true; return; }
-        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next · targeted by ${esc(fmtDate(D.next.by))}</span>`;
+        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next for D365 · ${esc(n.wave)}</span>`;
         tip.hidden = false;
         const stage = tip.parentElement.getBoundingClientRect();
         const x = Math.min(pos.x + 14, stage.width - tip.offsetWidth - 4);

@@ -20,7 +20,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
 | `countries` (5 live countries, go-live months, entity counts) | Home, About, search | The program's Delivered summary (go-live months) and Mark Dunham's Atlas update to the CFO, Dec 2026 (2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27 legal entities) | Mark Dunham | Ready |
-| `next` (7 countries targeted by June 2027) | Home (globe, What's next), About (journey) | Mark Dunham's Atlas update to the CFO, Dec 2026 | Mark Dunham | Ready: shown as a target, never as live |
+| `next` (7 next countries: Wave 2 Sweden, the Netherlands, Belgium; Wave 3 Switzerland, France, Italy, Spain) | Home (globe, What's next), About (journey) | Mark Dunham's Atlas update to the CFO and Deployment journey slide, Dec 2026 | Mark Dunham | Ready: marked Next with no dates, never as live |
 | `whatsNext`, `statusUpdated` | Home | The current Training Hub | Mark Dunham | Ready, re-endorse on change |
 | `milestones` | About | Go-live posts and the comms history | Mark Dunham | Verify the June 2025 pilot wording |
 | `people` (sponsors, leadership, BPOs) | Home, About, Support, search | The current home page | Program office | Ready: names confirmed by work emails, and Tiffany Han's P2A is Plan to Analyse. No titles until confirmed. Everyone has a directory object ID and email (`oid`, `mail`), so "Find in the directory" opens their profile card; add both for anyone new |

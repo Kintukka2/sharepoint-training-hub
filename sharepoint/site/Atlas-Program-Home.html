@@ -911,7 +911,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Seven more countries by June 2027</h3>
+          <h3 id="nextTitle">Seven more countries</h3>
           <p id="homeNext"></p>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
@@ -1147,22 +1147,22 @@ window.ATLAS_DATA = (function () {
     { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland." }
   ];
   // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
-  // (December 2026). They're a target, not live: shown as dashed outlines on the globe and as "targeted by".
+  // (December 2026). They're a target, not live: shown as dashed outlines on the globe and marked "Next". wave: Wave 2
+  // or Wave 3, from the Deployment journey slide. No dates are shown, so the site doesn't commit to one that may move.
   const next = {
-    by: "2027-06",
     countries: [
-      { name: "Sweden", code: "SE", iso: "752", lon: 18.07, lat: 59.33 },
-      { name: "Netherlands", the: true, code: "NL", iso: "528", lon: 4.9, lat: 52.37 },
-      { name: "Belgium", code: "BE", iso: "056", lon: 4.35, lat: 50.85 },
-      { name: "Switzerland", code: "CH", iso: "756", lon: 7.45, lat: 46.95 },
-      { name: "Italy", code: "IT", iso: "380", lon: 12.5, lat: 41.9 },
-      { name: "France", code: "FR", iso: "250", lon: 2.35, lat: 48.86 },
-      { name: "Spain", code: "ES", iso: "724", lon: -3.7, lat: 40.42 }
+      { name: "Sweden", code: "SE", wave: "Wave 2", iso: "752", lon: 18.07, lat: 59.33 },
+      { name: "Netherlands", the: true, code: "NL", wave: "Wave 2", iso: "528", lon: 4.9, lat: 52.37 },
+      { name: "Belgium", code: "BE", wave: "Wave 2", iso: "056", lon: 4.35, lat: 50.85 },
+      { name: "Switzerland", code: "CH", wave: "Wave 3", iso: "756", lon: 7.45, lat: 46.95 },
+      { name: "Italy", code: "IT", wave: "Wave 3", iso: "380", lon: 12.5, lat: 41.9 },
+      { name: "France", code: "FR", wave: "Wave 3", iso: "250", lon: 2.35, lat: 48.86 },
+      { name: "Spain", code: "ES", wave: "Wave 3", iso: "724", lon: -3.7, lat: 40.42 }
     ]
   };
   const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-12-16";
-  const whatsNext = "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next, targeted by June 2027.";
+  const whatsNext = "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next.";
 
   /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
   const milestones = [
@@ -1172,7 +1172,7 @@ window.ATLAS_DATA = (function () {
     { when: "2025-12", label: "Dec 2025", title: "A new home for Atlas", text: "The Atlas SharePoint site becomes the one place for D365 help.", kind: "site" },
     { when: "2026-04", label: "Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
     { when: "2026-10", label: "Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
-    { when: "next", label: "By Jun 2027", title: "Seven more countries", text: "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are targeted next.", kind: "next" }
+    { when: "next", label: "Next", title: "Seven more countries", text: "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next.", kind: "next" }
   ];
 
   /* ---------- People ----------
@@ -2482,7 +2482,7 @@ window.Atlas = (function () {
         if (p[2] < 0.25) continue;
         const a = clamp((p[2] - 0.25) * 3, 0, 1) * (c.status === "live" ? c.lit : 1);
         if (c.status === "live") label(c.name, p[0], p[1], a * (hot ? 1 : 0.9), hot ? COLORS.liveHot : COLORS.live, "rgba(14,23,38,0.86)");
-        else label(`${c.name} · Wave 2`, p[0], p[1], a, [225, 232, 245], "rgba(10,16,30,0.8)");
+        else label(c.tag ? `${c.name} · ${c.tag}` : c.name, p[0], p[1], a, [225, 232, 245], "rgba(10,16,30,0.8)");
       }
 
       const hubV = vec(this.opts.hub.lon, this.opts.hub.lat, 1);
@@ -2517,7 +2517,7 @@ window.Atlas = (function () {
   // The next countries (ATLAS_DATA.next, from Mark Dunham's update to the CFO) show as dashed outlines, marked as a
   // target. Set SHOW_NEXT to false to take them off the globe.
   const SHOW_NEXT = true;
-  const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat }));
+  const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
   Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
 
@@ -2557,7 +2557,7 @@ window.Atlas = (function () {
   $$("#homeChips .home-cc").forEach((b) => chips.set(b.dataset.iso, b));
   const nextList = $("#homeNextChips");
   if (nextList && SHOW_NEXT) {
-    nextList.innerHTML = `<li class="home-nx-l">Next · by ${esc(fmtDate(D.next.by, "short"))}</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)}" aria-label="${esc(c.name)}, targeted by ${esc(fmtDate(D.next.by))}">${c.code}</button></li>`).join("");
+    nextList.innerHTML = `<li class="home-nx-l">Next:</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)} · ${esc(c.wave)}" aria-label="${esc(c.name)}, next for D365, ${esc(c.wave)}">${c.code}</button></li>`).join("");
   } else if (nextList) nextList.hidden = true;
   tick();
 
@@ -2581,7 +2581,7 @@ window.Atlas = (function () {
         if (!id || !pos) { tip.hidden = true; return; }
         const c = live.find((x) => x.iso === id), n = D.next.countries.find((x) => x.iso === id);
         if (!c && !n) { tip.hidden = true; return; }
-        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next · targeted by ${esc(fmtDate(D.next.by))}</span>`;
+        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next for D365 · ${esc(n.wave)}</span>`;
         tip.hidden = false;
         const stage = tip.parentElement.getBoundingClientRect();
         const x = Math.min(pos.x + 14, stage.width - tip.offsetWidth - 4);
