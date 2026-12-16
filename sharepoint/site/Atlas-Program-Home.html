@@ -642,6 +642,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-next .eyebrow { color: var(--accent); }
 .home-next h3 { color: var(--white); font-size: 1.375rem; }
 .home-next p { color: var(--on-dark-muted); }
+.home-next .home-next-note { font-size: 14px; }
 .home-next-ask { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--on-dark-line); }
 .home-next-ask b { display: block; color: var(--white); }
 .home-next-ask small { display: block; color: var(--on-dark-muted); font-size: 14px; margin-top: 2px; }
@@ -965,8 +966,9 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Seven more countries</h3>
+          <h3 id="nextTitle">Acceleration mode</h3>
           <p id="homeNext"></p>
+          <p class="home-next-note">Updates will appear here once they’re confirmed.</p>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
             <p><b>Questions about the rollout?</b><small>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a></small></p>
@@ -1246,7 +1248,7 @@ window.ATLAS_DATA = (function () {
   };
   const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-12-16";
-  const whatsNext = "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next.";
+  const whatsNext = "The Atlas Program is moving into acceleration mode for the remaining countries. Plans for the next rollouts are still being finalised.";
 
   /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
   const milestones = [
@@ -2619,7 +2621,7 @@ window.Atlas = (function () {
   const SHOW_NEXT = true;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
-  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
+  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
 
   /* ---------- Hero search: hands the typed text to the site search ---------- */
   const q = $("#homeQ");
