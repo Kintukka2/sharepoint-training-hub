@@ -488,7 +488,8 @@
   const PHOTOS = {} /* @photos */;
   // The next countries (ATLAS_DATA.next, from Mark Dunham's update to the CFO) show as dashed outlines, marked as a
   // target. Set SHOW_NEXT to false to take them off the globe.
-  const SHOW_NEXT = true;
+  // Off until the next countries are confirmed (Dec 2026)
+  const SHOW_NEXT = false;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
   Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
