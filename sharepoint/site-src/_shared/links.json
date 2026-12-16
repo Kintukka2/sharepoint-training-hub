@@ -3,6 +3,7 @@
   "siteUrl": "https://wisetechglobal.sharepoint.com/sites/Atlas",
   "tenantUrl": "https://wisetechglobal.sharepoint.com",
   "linkTarget": "_top",
+  "tenantId": "8b493985-e1b4-4b95-ade6-98acafdbdb01",
   "mailSubject": "Atlas Program Inquiry:",
   "links": {
     "home": { "group": "Atlas pages", "label": "Atlas Program Home", "path": "/SitePages/Atlas-Program-Home.aspx", "status": "live", "note": "Also the site homepage (/sites/Atlas)" },
@@ -43,6 +44,7 @@
 
     "siteContents": { "group": "Site", "label": "Site contents", "path": "/_layouts/15/viewlsts.aspx", "status": "live" },
     "siteSearch": { "group": "Site", "label": "SharePoint search (append the query)", "path": "/_layouts/15/search.aspx/siteall?q=", "status": "live" },
-    "peopleSearch": { "group": "Site", "label": "People search (append a name)", "url": "https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=", "status": "verify" }
+    "peopleCard": { "group": "Site", "label": "People search filtered to one person (append their pp value)", "url": "https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=", "status": "live", "note": "Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js" },
+    "peopleSearch": { "group": "Site", "label": "People search (append a name)", "url": "https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=", "status": "live", "note": "Fallback for people without a directory ID yet: a text search for their name" }
   }
 }

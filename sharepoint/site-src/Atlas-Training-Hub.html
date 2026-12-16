@@ -82,22 +82,29 @@
 .trn-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .trn-status p { color: var(--muted); font-size: 15px; }
 .trn-status b { color: var(--text-strong); }
-.trn-results { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
-.trn-pg { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px 18px 14px; overflow: hidden; }
-.trn-pg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pill); }
-.trn-pg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-/* The guide number is a badge in its area's colours, like its spine on the shelf */
-.trn-pg-n { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 10px 5px; border-radius: 8px; background: var(--pill); color: var(--pill-fg); font: 500 1.75rem/1 var(--font-mono); letter-spacing: -0.03em; }
-.trn-pg-n small { font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; opacity: 0.85; }
-.trn-pg-n mark { background: rgba(255, 255, 255, 0.35); color: inherit; border-radius: 3px; padding: 0 2px; }
-.trn-pg h3 { font-size: 1.0625rem; line-height: 1.3; }
-.trn-pg h3 mark, .trn-pg .trn-own mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
-.trn-pg-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-.trn-own { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.trn-own > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.trn-open { display: inline-flex; align-items: center; gap: 6px; flex: none; font-weight: 700; color: var(--cobalt); }
-.trn-pg:hover .trn-open .ic { transform: translateY(1px); }
-.trn-open .ic { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
+/* The library: compact rows grouped by business area, like the D365 Procedure Guides library */
+.trn-results { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+.trn-group + .trn-group .trn-group-h { border-top: 1px solid var(--line); }
+.trn-group-h { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--subtle); font-size: 14px; font-weight: 700; color: var(--text-strong); }
+.trn-group-h .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.trn-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n o pdf" "t t t"; align-items: center; gap: 6px 12px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; transition: background var(--fast) var(--ease); }
+.trn-row:hover { background: var(--accent-soft); text-decoration: none; }
+.trn-row:hover .trn-row-t { color: var(--cobalt); }
+.trn-row-n { grid-area: n; justify-self: start; display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 8px; border-radius: 6px; background: var(--pill); color: var(--pill-fg); font: 500 15px/1 var(--font-mono); white-space: nowrap; }
+.trn-row-n small { font-size: 11px; letter-spacing: 0.06em; opacity: 0.85; }
+.trn-row-t { grid-area: t; min-width: 0; text-wrap: balance; font-weight: 500; font-size: 15px; line-height: 1.35; color: var(--text-strong); transition: color var(--fast) var(--ease); }
+.trn-row-o { grid-area: o; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--muted); }
+.trn-row-o .avatar { width: 22px; height: 22px; border-radius: 6px; font-size: 10px; }
+.trn-row-o .avatar + .avatar { margin-left: -4px; }
+.trn-row-o > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trn-row-pdf { grid-area: pdf; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--cobalt); white-space: nowrap; }
+.trn-row-pdf .ic { width: 16px; height: 16px; }
+.trn-row mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
+.trn-row-n mark { background: rgba(255, 255, 255, 0.35); }
+@media (min-width: 900px) {
+  .trn-row { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 240px) 56px; grid-template-areas: "n t o pdf"; gap: 2px 14px; padding: 9px 16px; min-height: 48px; }
+  .trn-row-o { font-size: 14px; }
+}
 .trn-more-row { display: flex; justify-content: center; margin-top: 20px; }
 
 /* ---------- Business areas ---------- */
@@ -445,7 +452,7 @@
     return `<span class="${cls}" title="${esc(n)}">${p ? `<img src="${p}" alt="" loading="lazy">` : esc(initials(n))}</span>`;
   };
   const guidesIn = (k) => D.pgs.filter((g) => g.area === k);
-  Atlas.prose.add(".trn-when span, .trn-tip p, .trn-pg h3, .trn-prompt q, .trn-people small");
+  Atlas.prose.add(".trn-when span, .trn-tip p, .trn-row-t, .trn-prompt q, .trn-people small");
 
   /* ---------- Facts and counts ---------- */
   $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span><span><b>${D.collections.length}</b> collections</span>`;
@@ -504,21 +511,25 @@
     const ts = terms();
     return D.pgs.filter((g) => (state.area === "all" || g.area === state.area) && ts.every((t) => hay(g).includes(t)));
   }
-  function card(g, i) {
+  function row(g) {
     const a = D.areas[g.area];
-    return `<a class="card trn-pg" data-pg="${g.num}" style="--pill:${a.pill[0]};--pill-fg:${a.pill[1]}">
-      <div class="trn-pg-top"><span class="trn-pg-n"><small>PG</small>${markText(g.num)}</span><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></div>
-      <h3>${markText(g.title)}</h3>
-      <div class="trn-pg-foot"><span class="trn-own">${a.bpo.map((p) => avatar(p, "avatar sm")).join("")}<span>${markText(a.bpo.join(" and "))}</span></span><span class="trn-open">${icon("i-file-text")}PDF</span></div>
+    return `<a class="trn-row" data-pg="${g.num}" style="--pill:${a.pill[0]};--pill-fg:${a.pill[1]}">
+      <span class="trn-row-n"><small>PG</small>${markText(g.num)}</span>
+      <span class="trn-row-t">${markText(g.title)}</span>
+      <span class="trn-row-o">${a.bpo.map((p) => avatar(p, "avatar sm")).join("")}<span>${markText(a.bpo.join(", "))}</span></span>
+      <span class="trn-row-pdf">${icon("i-file-text")}PDF</span>
     </a>`;
   }
   const results = $("#trnResults"), empty = $("#trnEmpty"), count = $("#trnCount"), clear = $("#trnClear");
   function render() {
     const list = matches();
-    const capped = !state.all && !state.q.trim() && state.area === "all" && list.length > LIMIT;
-    results.innerHTML = (capped ? list.slice(0, LIMIT) : list).map(card).join("");
-    $("#trnMoreRow").hidden = !capped;
-    if (capped) $("#trnMore").innerHTML = `Show all ${list.length} guides${icon("i-chev-d")}`;
+    // Every match shows, grouped under its business area, like the library folder
+    results.innerHTML = AREA_KEYS.map((k) => [k, list.filter((g) => g.area === k)]).filter(([, l]) => l.length).map(([k, l]) => {
+      const a = D.areas[k];
+      return `<div class="trn-group" role="group" aria-label="${esc(a.name)}"><p class="trn-group-h"><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>${esc(a.name)}<span class="count">${l.length}</span></p>${l.map(row).join("")}</div>`;
+    }).join("");
+    results.hidden = !list.length;
+    $("#trnMoreRow").hidden = true;
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
     const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;

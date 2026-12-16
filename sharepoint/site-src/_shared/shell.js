@@ -56,6 +56,13 @@ window.Atlas = (function () {
     const g = D.pgs.find((p) => p.num === num);
     return g ? site + encodeURI(REG.links.procedureGuideFiles.path + g.file) : "";
   };
+  // A person's directory link: people search filtered to them (their profile card first) when their directory
+  // object ID and email are known, otherwise a text search for their name.
+  const personUrl = (p) => {
+    if (p.oid && p.mail && REG.tenantId) return url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`);
+    const base = url("peopleSearch");
+    return base ? base + encodeURIComponent(p.name) : "";
+  };
   const postUrl = (p) => (p.file ? site + encodeURI(REG.links[p.folder || "commsCurrent"].path + p.file) : "");
   function applyLinks(root = document) {
     $$("a[data-link]", root).forEach((a) => setLink(a, url(a.dataset.link, a.dataset.hash), a.dataset.link));
@@ -347,5 +354,5 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();

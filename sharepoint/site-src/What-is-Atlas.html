@@ -413,7 +413,6 @@
   search.addEventListener("input", render);
 
   const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
-  const dirUrl = A.url("peopleSearch");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
     const meta = [p.owns && `Owns ${p.owns}`, p.role].filter(Boolean).join(". ");
@@ -425,7 +424,7 @@
         <div class="pgroups">${groups}</div>
         ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
         ${p.areas ? `<div class="ptags">${areaPills(p)}</div>` : ""}
-        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${dirUrl ? `<a href="${esc(dirUrl + encodeURIComponent(p.name))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : ""}</div>
+        <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : ""}</div>
       </div>
     </article>`;
   }

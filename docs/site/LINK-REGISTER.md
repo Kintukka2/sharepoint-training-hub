@@ -8,8 +8,8 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Status | Links |
 | --- | --- |
-| live | 19 |
-| verify | 6 |
+| live | 21 |
+| verify | 5 |
 | todo | 9 |
 
 ## Atlas pages
@@ -84,4 +84,5 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 | --- | --- | --- | --- | --- | --- |
 | `siteContents` | Site contents | `/_layouts/15/viewlsts.aspx` | live | *not used yet* |  |
 | `siteSearch` | SharePoint search (append the query) | `/_layouts/15/search.aspx/siteall?q=` | live | *not used yet* |  |
-| `peopleSearch` | People search (append a name) | <https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=> | verify | What-is-Atlas |  |
+| `peopleCard` | People search filtered to one person (append their pp value) | <https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Opens with the person's profile card first. pp is <directory object ID>@<tenantId>\|<email>, built by Atlas.personUrl() for people with oid and mail in data.js |
+| `peopleSearch` | People search (append a name) | <https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Fallback for people without a directory ID yet: a text search for their name |

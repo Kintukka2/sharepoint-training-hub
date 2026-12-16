@@ -124,7 +124,11 @@ window.ATLAS_DATA = (function () {
      Source: the current Atlas Program Home (audit, 15 Dec 2026), names as typed there, with two corrections to
      confirm in the staff directory: "Mark Durham" (Mark Dunham in the project rules) and "Gareth Kirby"
      (Gareth Kirkby on the Training Hub). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
-     so they're left out until confirmed. */
+     so they're left out until confirmed.
+     oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
+     people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
+     search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
+     is <oid>@<tenant>|<email>. Without them, the link searches for the name. */
   const people = [
     { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", verify: true },
     { name: "Zi Chen", group: "sponsor" },
@@ -144,7 +148,7 @@ window.ATLAS_DATA = (function () {
     { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true },
     { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
     { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"] },
     { name: "Jason Canning", group: "bpo", owns: "Treasury" },

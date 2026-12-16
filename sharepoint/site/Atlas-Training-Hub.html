@@ -535,22 +535,29 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .trn-status p { color: var(--muted); font-size: 15px; }
 .trn-status b { color: var(--text-strong); }
-.trn-results { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
-.trn-pg { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 10px; padding: 18px 18px 14px; overflow: hidden; }
-.trn-pg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pill); }
-.trn-pg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-/* The guide number is a badge in its area's colours, like its spine on the shelf */
-.trn-pg-n { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 10px 5px; border-radius: 8px; background: var(--pill); color: var(--pill-fg); font: 500 1.75rem/1 var(--font-mono); letter-spacing: -0.03em; }
-.trn-pg-n small { font-size: 0.75rem; letter-spacing: 0.08em; color: inherit; opacity: 0.85; }
-.trn-pg-n mark { background: rgba(255, 255, 255, 0.35); color: inherit; border-radius: 3px; padding: 0 2px; }
-.trn-pg h3 { font-size: 1.0625rem; line-height: 1.3; }
-.trn-pg h3 mark, .trn-pg .trn-own mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
-.trn-pg-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-.trn-own { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.trn-own > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.trn-open { display: inline-flex; align-items: center; gap: 6px; flex: none; font-weight: 700; color: var(--cobalt); }
-.trn-pg:hover .trn-open .ic { transform: translateY(1px); }
-.trn-open .ic { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
+/* The library: compact rows grouped by business area, like the D365 Procedure Guides library */
+.trn-results { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+.trn-group + .trn-group .trn-group-h { border-top: 1px solid var(--line); }
+.trn-group-h { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--subtle); font-size: 14px; font-weight: 700; color: var(--text-strong); }
+.trn-group-h .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.trn-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n o pdf" "t t t"; align-items: center; gap: 6px 12px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; transition: background var(--fast) var(--ease); }
+.trn-row:hover { background: var(--accent-soft); text-decoration: none; }
+.trn-row:hover .trn-row-t { color: var(--cobalt); }
+.trn-row-n { grid-area: n; justify-self: start; display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 8px; border-radius: 6px; background: var(--pill); color: var(--pill-fg); font: 500 15px/1 var(--font-mono); white-space: nowrap; }
+.trn-row-n small { font-size: 11px; letter-spacing: 0.06em; opacity: 0.85; }
+.trn-row-t { grid-area: t; min-width: 0; text-wrap: balance; font-weight: 500; font-size: 15px; line-height: 1.35; color: var(--text-strong); transition: color var(--fast) var(--ease); }
+.trn-row-o { grid-area: o; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--muted); }
+.trn-row-o .avatar { width: 22px; height: 22px; border-radius: 6px; font-size: 10px; }
+.trn-row-o .avatar + .avatar { margin-left: -4px; }
+.trn-row-o > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trn-row-pdf { grid-area: pdf; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--cobalt); white-space: nowrap; }
+.trn-row-pdf .ic { width: 16px; height: 16px; }
+.trn-row mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
+.trn-row-n mark { background: rgba(255, 255, 255, 0.35); }
+@media (min-width: 900px) {
+  .trn-row { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 240px) 56px; grid-template-areas: "n t o pdf"; gap: 2px 14px; padding: 9px 16px; min-height: 48px; }
+  .trn-row-o { font-size: 14px; }
+}
 .trn-more-row { display: flex; justify-content: center; margin-top: 20px; }
 
 /* ---------- Business areas ---------- */
@@ -1178,7 +1185,11 @@ window.ATLAS_DATA = (function () {
      Source: the current Atlas Program Home (audit, 15 Dec 2026), names as typed there, with two corrections to
      confirm in the staff directory: "Mark Durham" (Mark Dunham in the project rules) and "Gareth Kirby"
      (Gareth Kirkby on the Training Hub). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
-     so they're left out until confirmed. */
+     so they're left out until confirmed.
+     oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
+     people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
+     search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
+     is <oid>@<tenant>|<email>. Without them, the link searches for the name. */
   const people = [
     { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", verify: true },
     { name: "Zi Chen", group: "sponsor" },
@@ -1198,7 +1209,7 @@ window.ATLAS_DATA = (function () {
     { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true },
     { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
     { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"] },
     { name: "Jason Canning", group: "bpo", owns: "Treasury" },
@@ -1312,7 +1323,7 @@ window.ATLAS_DATA = (function () {
 window.Atlas = (function () {
   "use strict";
 
-  const REG = {"siteUrl":"https://wisetechglobal.sharepoint.com/sites/Atlas","tenantUrl":"https://wisetechglobal.sharepoint.com","linkTarget":"_top","mailSubject":"Atlas Program Inquiry:","links":{"home":{"group":"Atlas pages","label":"Atlas Program Home","path":"/SitePages/Atlas-Program-Home.aspx","status":"live","note":"Also the site homepage (/sites/Atlas)"},"training":{"group":"Atlas pages","label":"Atlas Training Hub","path":"/SitePages/Atlas-Training-Hub.aspx","status":"live"},"support":{"group":"Atlas pages","label":"Atlas Support Hub","path":"/SitePages/Atlas-D365-Support-Hub.aspx","status":"live","note":"Title changes to Atlas Support Hub; the URL keeps D365"},"news":{"group":"Atlas pages","label":"Atlas News","path":"/SitePages/Communication-Hub.aspx","status":"live","note":"Reuses the Communication Hub URL"},"about":{"group":"Atlas pages","label":"About Atlas","path":"/SitePages/What-is-Atlas.aspx","status":"live","note":"Reuses the What is Atlas? URL"},"start":{"group":"Atlas pages","label":"Getting started","path":"/SitePages/Atlas-Getting-Started.aspx","status":"todo","note":"New page: create it with this file name"},"procedureGuides":{"group":"Training library","label":"D365 Procedure Guides","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides","status":"live"},"procedureGuideFiles":{"group":"Training library","label":"Procedure guide files (folder prefix for each PG's PDF)","path":"/Training/D365 Procedure Guides/","status":"live","note":"Used with each guide's file name to build its link"},"quickReference":{"group":"Training library","label":"D365 Quick Reference Guides","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides","status":"verify","note":"The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404"},"templates":{"group":"Training library","label":"D365 Templates","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c","status":"live"},"recordings":{"group":"Training library","label":"D365 Training Recordings","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings","status":"verify","note":"Merge the empty D365 Recordings folder into this one"},"simulations":{"group":"Training library","label":"D365 Simulations","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations","status":"verify"},"avaDocs":{"group":"Training library","label":"AVA Documentation","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation","status":"verify"},"trainingLibrary":{"group":"Training library","label":"Training library (all folders)","path":"/Training/Forms/AllItems.aspx","status":"live"},"decisionTool":{"group":"Training library","label":"Financial Dimension Decision Support Tool (PDF)","path":"/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf","status":"verify","note":"Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used"},"commsCurrent":{"group":"News","label":"Comms posts (folder prefix)","path":"/SitePages/Comms-Current/","status":"live","note":"Each post is Comms Update - YYYY-MM-DD.aspx in this folder"},"commsArchive":{"group":"News","label":"Archived comms posts (folder prefix)","path":"/SitePages/Comms-Archive/","status":"live"},"newsPosts":{"group":"News","label":"Legacy News Posts (folder prefix)","path":"/SitePages/News Posts/","status":"live","note":"Only for the one post with no Comms-Current page (19 Jan 2026 outage)"},"teamsChannel":{"group":"News","label":"Atlas Teams channel","url":"","status":"todo","note":"The channel behind the site's Teams button"},"supportForm":{"group":"Forms","label":"D365 support request (Microsoft Forms)","url":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu","status":"live"},"userMaintenanceForm":{"group":"Forms","label":"D365 user maintenance (restricted, Microsoft Forms)","url":"https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu","status":"live","note":"Restricted: managers and approvers request access changes here"},"suggestionForm":{"group":"Forms","label":"Suggest a guide or improvement","url":"","status":"todo","note":"A Microsoft Form for content requests and site feedback"},"d365Production":{"group":"Systems","label":"D365 Production","url":"https://wtg.operations.dynamics.com/","status":"live","note":"Live system: every transaction is real"},"d365Uat":{"group":"Systems","label":"D365 UAT (practice environment)","url":"","status":"todo","note":"The UAT URL for practice exercises"},"ava":{"group":"Systems","label":"AVA in Microsoft Teams","url":"https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8","status":"live"},"d365Basics":{"group":"Learning","label":"D365 Basics course","url":"","status":"todo","note":"Its launch link in the learning platform"},"learningPlatform":{"group":"Learning","label":"Learning platform (course completion and tracking)","url":"","status":"todo"},"introVideo":{"group":"Learning","label":"Welcome to Atlas video","url":"","status":"todo","note":"Stream link, about 2 minutes"},"avaVideo":{"group":"Learning","label":"Meet AVA video","url":"","status":"todo","note":"About 30 seconds, from the 26 Oct 2026 meeting actions"},"navigateVideo":{"group":"Learning","label":"Finding your way around D365 video","url":"","status":"todo"},"theSourceProcurement":{"group":"Company","label":"The Source: Procurement","url":"https://wisetechglobal.sharepoint.com/EmployeeResourceCentre/Pages/Procurement.aspx","status":"live"},"siteContents":{"group":"Site","label":"Site contents","path":"/_layouts/15/viewlsts.aspx","status":"live"},"siteSearch":{"group":"Site","label":"SharePoint search (append the query)","path":"/_layouts/15/search.aspx/siteall?q=","status":"live"},"peopleSearch":{"group":"Site","label":"People search (append a name)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=","status":"verify"}}};
+  const REG = {"siteUrl":"https://wisetechglobal.sharepoint.com/sites/Atlas","tenantUrl":"https://wisetechglobal.sharepoint.com","linkTarget":"_top","tenantId":"8b493985-e1b4-4b95-ade6-98acafdbdb01","mailSubject":"Atlas Program Inquiry:","links":{"home":{"group":"Atlas pages","label":"Atlas Program Home","path":"/SitePages/Atlas-Program-Home.aspx","status":"live","note":"Also the site homepage (/sites/Atlas)"},"training":{"group":"Atlas pages","label":"Atlas Training Hub","path":"/SitePages/Atlas-Training-Hub.aspx","status":"live"},"support":{"group":"Atlas pages","label":"Atlas Support Hub","path":"/SitePages/Atlas-D365-Support-Hub.aspx","status":"live","note":"Title changes to Atlas Support Hub; the URL keeps D365"},"news":{"group":"Atlas pages","label":"Atlas News","path":"/SitePages/Communication-Hub.aspx","status":"live","note":"Reuses the Communication Hub URL"},"about":{"group":"Atlas pages","label":"About Atlas","path":"/SitePages/What-is-Atlas.aspx","status":"live","note":"Reuses the What is Atlas? URL"},"start":{"group":"Atlas pages","label":"Getting started","path":"/SitePages/Atlas-Getting-Started.aspx","status":"todo","note":"New page: create it with this file name"},"procedureGuides":{"group":"Training library","label":"D365 Procedure Guides","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides","status":"live"},"procedureGuideFiles":{"group":"Training library","label":"Procedure guide files (folder prefix for each PG's PDF)","path":"/Training/D365 Procedure Guides/","status":"live","note":"Used with each guide's file name to build its link"},"quickReference":{"group":"Training library","label":"D365 Quick Reference Guides","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides","status":"verify","note":"The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404"},"templates":{"group":"Training library","label":"D365 Templates","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c","status":"live"},"recordings":{"group":"Training library","label":"D365 Training Recordings","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings","status":"verify","note":"Merge the empty D365 Recordings folder into this one"},"simulations":{"group":"Training library","label":"D365 Simulations","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations","status":"verify"},"avaDocs":{"group":"Training library","label":"AVA Documentation","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation","status":"verify"},"trainingLibrary":{"group":"Training library","label":"Training library (all folders)","path":"/Training/Forms/AllItems.aspx","status":"live"},"decisionTool":{"group":"Training library","label":"Financial Dimension Decision Support Tool (PDF)","path":"/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf","status":"verify","note":"Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used"},"commsCurrent":{"group":"News","label":"Comms posts (folder prefix)","path":"/SitePages/Comms-Current/","status":"live","note":"Each post is Comms Update - YYYY-MM-DD.aspx in this folder"},"commsArchive":{"group":"News","label":"Archived comms posts (folder prefix)","path":"/SitePages/Comms-Archive/","status":"live"},"newsPosts":{"group":"News","label":"Legacy News Posts (folder prefix)","path":"/SitePages/News Posts/","status":"live","note":"Only for the one post with no Comms-Current page (19 Jan 2026 outage)"},"teamsChannel":{"group":"News","label":"Atlas Teams channel","url":"","status":"todo","note":"The channel behind the site's Teams button"},"supportForm":{"group":"Forms","label":"D365 support request (Microsoft Forms)","url":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu","status":"live"},"userMaintenanceForm":{"group":"Forms","label":"D365 user maintenance (restricted, Microsoft Forms)","url":"https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu","status":"live","note":"Restricted: managers and approvers request access changes here"},"suggestionForm":{"group":"Forms","label":"Suggest a guide or improvement","url":"","status":"todo","note":"A Microsoft Form for content requests and site feedback"},"d365Production":{"group":"Systems","label":"D365 Production","url":"https://wtg.operations.dynamics.com/","status":"live","note":"Live system: every transaction is real"},"d365Uat":{"group":"Systems","label":"D365 UAT (practice environment)","url":"","status":"todo","note":"The UAT URL for practice exercises"},"ava":{"group":"Systems","label":"AVA in Microsoft Teams","url":"https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8","status":"live"},"d365Basics":{"group":"Learning","label":"D365 Basics course","url":"","status":"todo","note":"Its launch link in the learning platform"},"learningPlatform":{"group":"Learning","label":"Learning platform (course completion and tracking)","url":"","status":"todo"},"introVideo":{"group":"Learning","label":"Welcome to Atlas video","url":"","status":"todo","note":"Stream link, about 2 minutes"},"avaVideo":{"group":"Learning","label":"Meet AVA video","url":"","status":"todo","note":"About 30 seconds, from the 26 Oct 2026 meeting actions"},"navigateVideo":{"group":"Learning","label":"Finding your way around D365 video","url":"","status":"todo"},"theSourceProcurement":{"group":"Company","label":"The Source: Procurement","url":"https://wisetechglobal.sharepoint.com/EmployeeResourceCentre/Pages/Procurement.aspx","status":"live"},"siteContents":{"group":"Site","label":"Site contents","path":"/_layouts/15/viewlsts.aspx","status":"live"},"siteSearch":{"group":"Site","label":"SharePoint search (append the query)","path":"/_layouts/15/search.aspx/siteall?q=","status":"live"},"peopleCard":{"group":"Site","label":"People search filtered to one person (append their pp value)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=","status":"live","note":"Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js"},"peopleSearch":{"group":"Site","label":"People search (append a name)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=","status":"live","note":"Fallback for people without a directory ID yet: a text search for their name"}}};
   const D = window.ATLAS_DATA;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1358,6 +1369,13 @@ window.Atlas = (function () {
   const pgUrl = (num) => {
     const g = D.pgs.find((p) => p.num === num);
     return g ? site + encodeURI(REG.links.procedureGuideFiles.path + g.file) : "";
+  };
+  // A person's directory link: people search filtered to them (their profile card first) when their directory
+  // object ID and email are known, otherwise a text search for their name.
+  const personUrl = (p) => {
+    if (p.oid && p.mail && REG.tenantId) return url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`);
+    const base = url("peopleSearch");
+    return base ? base + encodeURIComponent(p.name) : "";
   };
   const postUrl = (p) => (p.file ? site + encodeURI(REG.links[p.folder || "commsCurrent"].path + p.file) : "");
   function applyLinks(root = document) {
@@ -1650,7 +1668,7 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();
 </script>
 <script>
@@ -1665,7 +1683,7 @@ window.Atlas = (function () {
     return `<span class="${cls}" title="${esc(n)}">${p ? `<img src="${p}" alt="" loading="lazy">` : esc(initials(n))}</span>`;
   };
   const guidesIn = (k) => D.pgs.filter((g) => g.area === k);
-  Atlas.prose.add(".trn-when span, .trn-tip p, .trn-pg h3, .trn-prompt q, .trn-people small");
+  Atlas.prose.add(".trn-when span, .trn-tip p, .trn-row-t, .trn-prompt q, .trn-people small");
 
   /* ---------- Facts and counts ---------- */
   $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span><span><b>${D.collections.length}</b> collections</span>`;
@@ -1724,21 +1742,25 @@ window.Atlas = (function () {
     const ts = terms();
     return D.pgs.filter((g) => (state.area === "all" || g.area === state.area) && ts.every((t) => hay(g).includes(t)));
   }
-  function card(g, i) {
+  function row(g) {
     const a = D.areas[g.area];
-    return `<a class="card trn-pg" data-pg="${g.num}" style="--pill:${a.pill[0]};--pill-fg:${a.pill[1]}">
-      <div class="trn-pg-top"><span class="trn-pg-n"><small>PG</small>${markText(g.num)}</span><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></div>
-      <h3>${markText(g.title)}</h3>
-      <div class="trn-pg-foot"><span class="trn-own">${a.bpo.map((p) => avatar(p, "avatar sm")).join("")}<span>${markText(a.bpo.join(" and "))}</span></span><span class="trn-open">${icon("i-file-text")}PDF</span></div>
+    return `<a class="trn-row" data-pg="${g.num}" style="--pill:${a.pill[0]};--pill-fg:${a.pill[1]}">
+      <span class="trn-row-n"><small>PG</small>${markText(g.num)}</span>
+      <span class="trn-row-t">${markText(g.title)}</span>
+      <span class="trn-row-o">${a.bpo.map((p) => avatar(p, "avatar sm")).join("")}<span>${markText(a.bpo.join(", "))}</span></span>
+      <span class="trn-row-pdf">${icon("i-file-text")}PDF</span>
     </a>`;
   }
   const results = $("#trnResults"), empty = $("#trnEmpty"), count = $("#trnCount"), clear = $("#trnClear");
   function render() {
     const list = matches();
-    const capped = !state.all && !state.q.trim() && state.area === "all" && list.length > LIMIT;
-    results.innerHTML = (capped ? list.slice(0, LIMIT) : list).map(card).join("");
-    $("#trnMoreRow").hidden = !capped;
-    if (capped) $("#trnMore").innerHTML = `Show all ${list.length} guides${icon("i-chev-d")}`;
+    // Every match shows, grouped under its business area, like the library folder
+    results.innerHTML = AREA_KEYS.map((k) => [k, list.filter((g) => g.area === k)]).filter(([, l]) => l.length).map(([k, l]) => {
+      const a = D.areas[k];
+      return `<div class="trn-group" role="group" aria-label="${esc(a.name)}"><p class="trn-group-h"><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>${esc(a.name)}<span class="count">${l.length}</span></p>${l.map(row).join("")}</div>`;
+    }).join("");
+    results.hidden = !list.length;
+    $("#trnMoreRow").hidden = true;
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
     const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;
