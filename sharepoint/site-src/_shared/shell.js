@@ -171,6 +171,8 @@ window.Atlas = (function () {
   function fmtDate(iso, style = "long") {
     if (!iso) return "";
     const [y, m, d] = iso.split("-").map(Number);
+    // A month with no day (YYYY-MM), such as a go-live month, shows as month and year only
+    if (!d) return style === "short" ? `${MONTHS[m - 1].slice(0, 3)} ${y}` : `${MONTHS[m - 1]} ${y}`;
     if (style === "month") return `${MONTHS[m - 1]} ${y}`;
     if (style === "short") return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`;
     return `${d} ${MONTHS[m - 1]} ${y}`;

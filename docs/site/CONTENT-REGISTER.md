@@ -19,10 +19,11 @@ Every section of every page: where its content comes from, who owns it, and what
 | `areas`, `pgs` (33 procedure guides, file names, area colours) | Home, Getting started, Training, search | The current Training Hub, matching the D365 Procedure Guides library | Training team | Ready |
 | `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
-| `countries` (5 live countries, dates, entity counts) | Home, About, search | The Finland and South Africa go-live post (23 Oct 2026), the Australia go-live post (1 Apr 2026), the NZ and UK pilots | Mark Dunham | Verify Australia's 14 entities: they come from a Teams message, not a go-live notice |
+| `countries` (5 live countries, go-live months, entity counts) | Home, About, search | The program's Delivered summary (go-live months) and Mark Dunham's Atlas update to the CFO, Dec 2026 (2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27 legal entities) | Mark Dunham | Ready |
+| `next` (7 next countries: Wave 2 Sweden, the Netherlands, Belgium; Wave 3 Switzerland, France, Italy, Spain) | Home (globe, What's next), About (journey) | Mark Dunham's Atlas update to the CFO and Deployment journey slide, Dec 2026 | Mark Dunham | Ready: marked Next with no dates, never as live |
 | `whatsNext`, `statusUpdated` | Home | The current Training Hub | Mark Dunham | Ready, re-endorse on change |
 | `milestones` | About | Go-live posts and the comms history | Mark Dunham | Verify the June 2025 pilot wording |
-| `people` (sponsors, leadership, BPOs) | Home, About, Support, search | The current home page | Program office | Verify: what "P2A" means for Tiffany Han (Mark Dunham and Gareth Kirkby are confirmed by their work emails). No titles until confirmed. Everyone has a directory object ID and email (`oid`, `mail`), so "Find in the directory" opens their profile card; add both for anyone new |
+| `people` (sponsors, leadership, BPOs) | Home, About, Support, search | The current home page | Program office | Ready: names confirmed by work emails, and Tiffany Han's P2A is Plan to Analyse. No titles until confirmed. Everyone has a directory object ID and email (`oid`, `mail`), so "Find in the directory" opens their profile card; add both for anyone new |
 | `posts` (21 posts) | News, Home, search | The audit's News Blog and Archive lists | Comms | Verify: summaries are written from titles only; check the posts marked `verify`; add the Finland and South Africa post's page |
 | `notices` | Every page (banner), News | — | Comms | Add one for each planned outage |
 | `faqs` (12 general answers) | Support, search | The current Training Hub's support section and the site's own features | Support team | Verify; the area FAQs (P2P 7, O2C 5, R2R 3, Tax 2, P2A 5) are to add, rewritten in the present tense |
@@ -33,8 +34,8 @@ Every section of every page: where its content comes from, who owns it, and what
 | Section | Content source | Status |
 | --- | --- | --- |
 | Hero and search | Site copy; search covers the shared data | Ready |
-| Rollout globe | `countries`, `hub`; proposed countries off (`SHOW_PROPOSED = false`) | Ready once `countries` is verified |
-| Stats (5 countries, 18 entities, 61 support documents, 200 D365 users) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 200 is a placeholder until the real user count arrives; the collection counts are from the audit |
+| Rollout globe | `countries`, `hub`, `next` (dashed outlines and Next chips; `SHOW_NEXT` turns them off) | Ready |
+| Stats (5 countries, 27 entities, 38 ledgers, 200 D365 users, 61 support documents) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 38 ledgers (from Mark's Deployment journey slide, Wave 1 split one each for Finland and South Africa) and 200 D365 users are marked Placeholder on the page until confirmed; the collection counts are from the audit |
 | Three doors, six sheets | `pages` | Ready |
 | What's new | Latest three `posts` | Verify the summaries |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |

@@ -804,7 +804,7 @@
         if (p[2] < 0.25) continue;
         const a = clamp((p[2] - 0.25) * 3, 0, 1) * (c.status === "live" ? c.lit : 1);
         if (c.status === "live") label(c.name, p[0], p[1], a * (hot ? 1 : 0.9), hot ? COLORS.liveHot : COLORS.live, "rgba(14,23,38,0.86)");
-        else label(`${c.name} · Wave 2`, p[0], p[1], a, [225, 232, 245], "rgba(10,16,30,0.8)");
+        else label(c.tag ? `${c.name} · ${c.tag}` : c.name, p[0], p[1], a, [225, 232, 245], "rgba(10,16,30,0.8)");
       }
 
       const hubV = vec(this.opts.hub.lon, this.opts.hub.lat, 1);

@@ -52,6 +52,16 @@
 .home-replay:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
 .home-replay .ic { width: 16px; height: 16px; }
 .home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+/* Next countries: small dashed code chips, a target rather than live */
+.home-next-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.home-nx-l { margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
+.home-nx { display: grid; place-items: center; min-width: 36px; height: 30px; padding: 0 8px; border: 1px dashed var(--on-dark-line-2); border-radius: 7px; font: 500 12px/1 var(--font-mono); color: var(--on-dark-muted); transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.home-nx:hover, .home-nx:focus-visible { border-color: var(--white); color: var(--white); background: rgba(255, 255, 255, 0.06); }
+/* A placeholder figure in the stats row: a badge in the box's top-right corner */
+.home-stats li { position: relative; }
+.home-ph { margin-left: auto; padding: 2px 5px; font-size: 10px; }
+@media (max-width: 479px) { .home-stats .stat-l .ic { display: none; } }
+@media (min-width: 480px) { .home-ph { position: absolute; top: clamp(16px, 2.4vw, 28px); right: clamp(12px, 2vw, 24px); margin: 0; padding: 3px 8px; font-size: 12px; } }
 .home-cc { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); color: var(--on-dark-muted); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--norm) var(--ease); }
 .home-cc:hover, .home-cc.is-focus { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.05); }
 .home-cc .code { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px dashed var(--on-dark-line-2); font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); transition: background var(--norm) var(--ease), color var(--norm) var(--ease), border-color var(--norm) var(--ease); }
@@ -76,15 +86,21 @@
   .home-stats li { padding: clamp(20px, 3vw, 32px) clamp(12px, 2vw, 24px); border-left: 1px solid var(--line); }
   .home-stats li:nth-child(odd) { border-left: 0; }
   .home-stats li:nth-child(2) { border-top: 0; }
+  /* an odd box out spans the row, so the grid never ends with a gap */
+  .home-stats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-stats .stat { display: grid; gap: 4px; }
   .home-stats .stat-n { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
 }
 @media (min-width: 1100px) {
-  .home-stats ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-stats ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-stats li { border-top: 0; }
   .home-stats li:nth-child(odd) { border-left: 1px solid var(--line); }
   .home-stats li:first-child { border-left: 0; }
+  .home-stats li:last-child:nth-child(odd) { grid-column: auto; }
+  .home-stats .stat-n { font-size: clamp(2.25rem, 0.5rem + 2.6vw, 3rem); }
+  .home-ph { font-size: 11px; padding: 2px 6px; }
 }
+@media (min-width: 1100px) and (max-width: 1279px) { .home-stats .stat-l { font-size: 14px; } .home-stats .stat-l .ic { display: none; } }
 
 /* ---------- Three doors ---------- */
 .home-doors { display: grid; gap: 16px; }
@@ -238,7 +254,7 @@
 
       <!-- The rollout globe (after ui-ux-design/live-globe): a beam leaves WiseTech Global in Sydney for each
            live country, which lights up as it lands. Confirmed live countries only (ATLAS_DATA.countries).
-           Proposed countries stay off: SHOW_PROPOSED in the script. -->
+           The next countries (ATLAS_DATA.next, Mark Dunham's update to the CFO) show as dashed outlines: SHOW_NEXT. -->
       <div class="hero-art home-globe">
         <div class="home-globe-stage">
           <canvas id="homeGlobe" tabindex="0" role="img" aria-label="Globe showing the countries live on Dynamics 365. Drag to turn it, or use the arrow keys."></canvas>
@@ -249,6 +265,7 @@
           <button class="home-replay" type="button" id="homeReplay"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Replay the rollout</button>
         </div>
         <ul class="home-chips" id="homeChips" aria-label="Countries live on D365"></ul>
+        <ul class="home-next-chips" id="homeNextChips" aria-label="Countries targeted next"></ul>
       </div>
     </div>
     <p class="hero-coords" aria-hidden="true">33.87° S · 151.21° E · Sydney</p>
@@ -320,7 +337,7 @@
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Acceleration mode</h3>
+          <h3 id="nextTitle">Seven more countries</h3>
           <p id="homeNext"></p>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
@@ -408,10 +425,10 @@
   "use strict";
   const { D, $, $$, esc, icon, fmtDate, initials } = Atlas;
   const PHOTOS = {} /* @photos */;
-  // Proposed (not yet confirmed) countries stay off the globe: CLAUDE.md content rules. Switch on only once
-  // they're confirmed, endorsed by Mark Dunham and signed off by Sehgal, and add them to WAVE2 below.
-  const SHOW_PROPOSED = false;
-  const WAVE2 = [];
+  // The next countries (ATLAS_DATA.next, from Mark Dunham's update to the CFO) show as dashed outlines, marked as a
+  // target. Set SHOW_NEXT to false to take them off the globe.
+  const SHOW_NEXT = true;
+  const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
   Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
 
@@ -439,8 +456,8 @@
   /* ---------- Data derived once ---------- */
   const live = D.countries;
   const entities = live.reduce((n, c) => n + (c.entities || 0), 0);
-  const when = (c) => (c.live ? fmtDate(c.live) : c.when);
-  const shortWhen = (c) => (c.live ? fmtDate(c.live, "short") : "Pilot");
+  const when = (c) => fmtDate(c.live);
+  const shortWhen = (c) => fmtDate(c.live, "short");
 
   /* ---------- The globe ---------- */
   const chips = new Map();
@@ -449,6 +466,10 @@
   const tick = () => (tally.textContent = `${lit} / ${live.length}`);
   $("#homeChips").innerHTML = live.map((c) => `<li><button class="home-cc" type="button" data-iso="${c.iso}" aria-label="${esc(c.name)}, live ${esc(when(c))}"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${esc(shortWhen(c))}</small></span></button></li>`).join("");
   $$("#homeChips .home-cc").forEach((b) => chips.set(b.dataset.iso, b));
+  const nextList = $("#homeNextChips");
+  if (nextList && SHOW_NEXT) {
+    nextList.innerHTML = `<li class="home-nx-l">Next:</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)} · ${esc(c.wave)}" aria-label="${esc(c.name)}, next for D365, ${esc(c.wave)}">${c.code}</button></li>`).join("");
+  } else if (nextList) nextList.hidden = true;
   tick();
 
   const tip = $("#homeTip");
@@ -457,7 +478,7 @@
     globe = new LiveGlobe($("#homeGlobe"), {
       hub: D.hub,
       live: live.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat })),
-      wave2: SHOW_PROPOSED ? WAVE2 : [],
+      wave2: SHOW_NEXT ? NEXT : [],
       onLit(id) {
         const b = chips.get(id);
         if (!b || b.classList.contains("is-live")) return;
@@ -469,9 +490,9 @@
       onHover(id, pos) {
         chips.forEach((b, k) => b.classList.toggle("is-focus", k === id));
         if (!id || !pos) { tip.hidden = true; return; }
-        const c = live.find((x) => x.iso === id);
-        if (!c) { tip.hidden = true; return; }
-        tip.innerHTML = `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>`;
+        const c = live.find((x) => x.iso === id), n = D.next.countries.find((x) => x.iso === id);
+        if (!c && !n) { tip.hidden = true; return; }
+        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next for D365 · ${esc(n.wave)}</span>`;
         tip.hidden = false;
         const stage = tip.parentElement.getBoundingClientRect();
         const x = Math.min(pos.x + 14, stage.width - tip.offsetWidth - 4);
@@ -492,6 +513,14 @@
     b.addEventListener("focus", () => globe && globe.highlight(id));
     b.addEventListener("blur", () => globe && globe.highlight(null));
   });
+  $$("#homeNextChips .home-nx").forEach((b) => {
+    const id = b.dataset.iso;
+    b.addEventListener("click", () => globe && globe.focus(id));
+    b.addEventListener("pointerenter", () => globe && globe.highlight(id));
+    b.addEventListener("pointerleave", () => globe && globe.highlight(null));
+    b.addEventListener("focus", () => globe && globe.highlight(id));
+    b.addEventListener("blur", () => globe && globe.highlight(null));
+  });
   $("#homeReplay").addEventListener("click", () => {
     if (!globe) return;
     lit = 0;
@@ -504,10 +533,11 @@
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
-    [D.d365Users, "D365 users", "i-people"],
+    [live.reduce((n, c) => n + (c.ledgers || 0), 0), "Ledgers in D365", "i-layers", "Placeholder"],
+    [D.d365Users, "D365 users", "i-people", "Placeholder"],
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
-  $("#homeStats").innerHTML = stats.map(([n, l, ic], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span></li>`).join("");
+  $("#homeStats").innerHTML = stats.map(([n, l, ic, badge], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span>${badge ? `<span class="tag warn home-ph">${esc(badge)}</span>` : ""}</li>`).join("");
 
   /* ---------- What's new ---------- */
   const posts = D.posts.filter((p) => !p.archive).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
@@ -528,8 +558,8 @@
   $("#homeLiveCount").textContent = live.length;
   const latest = live.filter((c) => c.live).sort((a, b) => b.live.localeCompare(a.live));
   const newest = latest.filter((c) => c.live === latest[0].live);
-  $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live on ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
-  $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when">${c.live ? `<time datetime="${c.live}">${fmtDate(c.live, "short")}</time>` : `<span class="tag">Pilot</span>`}</span></li>`).join("");
+  $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live in ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+  $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time></span></li>`).join("");
   $("#homeNext").textContent = D.whatsNext;
 
   /* ---------- AVA: an example chat, after Magic UI's animated list ---------- */
