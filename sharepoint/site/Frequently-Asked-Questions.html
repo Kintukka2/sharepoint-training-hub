@@ -753,18 +753,33 @@ window.ATLAS_DATA = (function () {
      Source: the program's "Delivered" summary (December 2026): New Zealand Feb 2025, United Kingdom Jul 2025,
      Australia Apr 2026, Finland and South Africa Oct 2026; plus "D365 is Live for Australia" (1 Apr 2026) and
      "D365 is Live for Finland and South Africa" (23 Oct 2026). live: the go-live month (YYYY-MM), shown as month and
-     year only. Listed in go-live order. Confirmed information only: Mark Dunham endorses status content before it
+     year only. Listed in go-live order. entities: legal entities implemented, from Mark Dunham's Atlas update to the
+     CFO (December 2026): 2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27. Confirmed information only: Mark Dunham endorses status content before it
      changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
-    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 1, note: "The first country live, as a pilot." },
-    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 1, note: "The second pilot, after New Zealand." },
-    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 14, note: "All Australian ledgers, apart from Containerchain AU and CCES.", verify: true },
+    { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, note: "The first country live, as a pilot." },
+    { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, note: "The second pilot, after New Zealand." },
+    { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, note: "All Australian ledgers, apart from Containerchain AU and CCES." },
     { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, note: "Wave 1, with South Africa." },
     { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, note: "Wave 1, with Finland." }
   ];
+  // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
+  // (December 2026). They're a target, not live: shown as dashed outlines on the globe and as "targeted by".
+  const next = {
+    by: "2027-06",
+    countries: [
+      { name: "Sweden", code: "SE", iso: "752", lon: 18.07, lat: 59.33 },
+      { name: "Netherlands", the: true, code: "NL", iso: "528", lon: 4.9, lat: 52.37 },
+      { name: "Belgium", code: "BE", iso: "056", lon: 4.35, lat: 50.85 },
+      { name: "Switzerland", code: "CH", iso: "756", lon: 7.45, lat: 46.95 },
+      { name: "Italy", code: "IT", iso: "380", lon: 12.5, lat: 41.9 },
+      { name: "France", code: "FR", iso: "250", lon: 2.35, lat: 48.86 },
+      { name: "Spain", code: "ES", iso: "724", lon: -3.7, lat: 40.42 }
+    ]
+  };
   const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
-  const statusUpdated = "2026-10-26";
-  const whatsNext = "The Atlas Program is moving into acceleration mode for the remaining countries. Updates appear here once they're confirmed.";
+  const statusUpdated = "2026-12-16";
+  const whatsNext = "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next, targeted by June 2027.";
 
   /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
   const milestones = [
@@ -774,7 +789,7 @@ window.ATLAS_DATA = (function () {
     { when: "2025-12", label: "Dec 2025", title: "A new home for Atlas", text: "The Atlas SharePoint site becomes the one place for D365 help.", kind: "site" },
     { when: "2026-04", label: "Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
     { when: "2026-10", label: "Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
-    { when: "next", label: "Next", title: "Acceleration mode", text: "The remaining countries follow. Dates appear here once confirmed.", kind: "next" }
+    { when: "next", label: "By Jun 2027", title: "Seven more countries", text: "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are targeted next.", kind: "next" }
   ];
 
   /* ---------- People ----------
@@ -905,7 +920,7 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();
 </script>
 <script>/* =====================================================================

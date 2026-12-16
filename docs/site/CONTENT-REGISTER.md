@@ -19,7 +19,8 @@ Every section of every page: where its content comes from, who owns it, and what
 | `areas`, `pgs` (33 procedure guides, file names, area colours) | Home, Getting started, Training, search | The current Training Hub, matching the D365 Procedure Guides library | Training team | Ready |
 | `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
-| `countries` (5 live countries, dates, entity counts) | Home, About, search | The Finland and South Africa go-live post (23 Oct 2026), the Australia go-live post (1 Apr 2026), the NZ and UK pilots | Mark Dunham | Verify Australia's 14 entities: they come from a Teams message, not a go-live notice |
+| `countries` (5 live countries, go-live months, entity counts) | Home, About, search | The program's Delivered summary (go-live months) and Mark Dunham's Atlas update to the CFO, Dec 2026 (2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27 legal entities) | Mark Dunham | Ready |
+| `next` (7 countries targeted by June 2027) | Home (globe, What's next), About (journey) | Mark Dunham's Atlas update to the CFO, Dec 2026 | Mark Dunham | Ready: shown as a target, never as live |
 | `whatsNext`, `statusUpdated` | Home | The current Training Hub | Mark Dunham | Ready, re-endorse on change |
 | `milestones` | About | Go-live posts and the comms history | Mark Dunham | Verify the June 2025 pilot wording |
 | `people` (sponsors, leadership, BPOs) | Home, About, Support, search | The current home page | Program office | Ready: names confirmed by work emails, and Tiffany Han's P2A is Plan to Analyse. No titles until confirmed. Everyone has a directory object ID and email (`oid`, `mail`), so "Find in the directory" opens their profile card; add both for anyone new |
@@ -34,7 +35,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | --- | --- | --- |
 | Hero and search | Site copy; search covers the shared data | Ready |
 | Rollout globe | `countries`, `hub`; proposed countries off (`SHOW_PROPOSED = false`) | Ready once `countries` is verified |
-| Stats (5 countries, 18 entities, 61 support documents, 200 D365 users) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 200 is a placeholder until the real user count arrives; the collection counts are from the audit |
+| Stats (5 countries, 27 entities, 200 D365 users, 61 support documents) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 200 is a placeholder (marked on the page) until the real user count arrives; the collection counts are from the audit |
 | Three doors, six sheets | `pages` | Ready |
 | What's new | Latest three `posts` | Verify the summaries |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |

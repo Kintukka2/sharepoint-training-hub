@@ -52,6 +52,15 @@
 .home-replay:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
 .home-replay .ic { width: 16px; height: 16px; }
 .home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+/* Next countries: small dashed code chips, a target rather than live */
+.home-next-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.home-nx-l { margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
+.home-nx { display: grid; place-items: center; min-width: 36px; height: 30px; padding: 0 8px; border: 1px dashed var(--on-dark-line-2); border-radius: 7px; font: 500 12px/1 var(--font-mono); color: var(--on-dark-muted); transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.home-nx:hover, .home-nx:focus-visible { border-color: var(--white); color: var(--white); background: rgba(255, 255, 255, 0.06); }
+/* A placeholder figure in the stats row: a badge in the box's top-right corner */
+.home-stats li { position: relative; }
+.home-ph { position: absolute; top: 50%; right: 4px; translate: 0 -50%; }
+@media (min-width: 480px) { .home-ph { top: clamp(16px, 2.4vw, 28px); right: clamp(12px, 2vw, 24px); translate: none; } }
 .home-cc { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); color: var(--on-dark-muted); text-align: left; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--norm) var(--ease); }
 .home-cc:hover, .home-cc.is-focus { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.05); }
 .home-cc .code { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px dashed var(--on-dark-line-2); font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); transition: background var(--norm) var(--ease), color var(--norm) var(--ease), border-color var(--norm) var(--ease); }
@@ -238,7 +247,7 @@
 
       <!-- The rollout globe (after ui-ux-design/live-globe): a beam leaves WiseTech Global in Sydney for each
            live country, which lights up as it lands. Confirmed live countries only (ATLAS_DATA.countries).
-           Proposed countries stay off: SHOW_PROPOSED in the script. -->
+           The next countries (ATLAS_DATA.next, Mark Dunham's update to the CFO) show as dashed outlines: SHOW_NEXT. -->
       <div class="hero-art home-globe">
         <div class="home-globe-stage">
           <canvas id="homeGlobe" tabindex="0" role="img" aria-label="Globe showing the countries live on Dynamics 365. Drag to turn it, or use the arrow keys."></canvas>
@@ -249,6 +258,7 @@
           <button class="home-replay" type="button" id="homeReplay"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Replay the rollout</button>
         </div>
         <ul class="home-chips" id="homeChips" aria-label="Countries live on D365"></ul>
+        <ul class="home-next-chips" id="homeNextChips" aria-label="Countries targeted next"></ul>
       </div>
     </div>
     <p class="hero-coords" aria-hidden="true">33.87° S · 151.21° E · Sydney</p>
@@ -320,7 +330,7 @@
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Acceleration mode</h3>
+          <h3 id="nextTitle">Seven more countries by June 2027</h3>
           <p id="homeNext"></p>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
@@ -408,10 +418,10 @@
   "use strict";
   const { D, $, $$, esc, icon, fmtDate, initials } = Atlas;
   const PHOTOS = {} /* @photos */;
-  // Proposed (not yet confirmed) countries stay off the globe: CLAUDE.md content rules. Switch on only once
-  // they're confirmed, endorsed by Mark Dunham and signed off by Sehgal, and add them to WAVE2 below.
-  const SHOW_PROPOSED = false;
-  const WAVE2 = [];
+  // The next countries (ATLAS_DATA.next, from Mark Dunham's update to the CFO) show as dashed outlines, marked as a
+  // target. Set SHOW_NEXT to false to take them off the globe.
+  const SHOW_NEXT = true;
+  const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat }));
 
   Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
 
@@ -449,6 +459,10 @@
   const tick = () => (tally.textContent = `${lit} / ${live.length}`);
   $("#homeChips").innerHTML = live.map((c) => `<li><button class="home-cc" type="button" data-iso="${c.iso}" aria-label="${esc(c.name)}, live ${esc(when(c))}"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${esc(shortWhen(c))}</small></span></button></li>`).join("");
   $$("#homeChips .home-cc").forEach((b) => chips.set(b.dataset.iso, b));
+  const nextList = $("#homeNextChips");
+  if (nextList && SHOW_NEXT) {
+    nextList.innerHTML = `<li class="home-nx-l">Next · by ${esc(fmtDate(D.next.by, "short"))}</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)}" aria-label="${esc(c.name)}, targeted by ${esc(fmtDate(D.next.by))}">${c.code}</button></li>`).join("");
+  } else if (nextList) nextList.hidden = true;
   tick();
 
   const tip = $("#homeTip");
@@ -457,7 +471,7 @@
     globe = new LiveGlobe($("#homeGlobe"), {
       hub: D.hub,
       live: live.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat })),
-      wave2: SHOW_PROPOSED ? WAVE2 : [],
+      wave2: SHOW_NEXT ? NEXT : [],
       onLit(id) {
         const b = chips.get(id);
         if (!b || b.classList.contains("is-live")) return;
@@ -469,9 +483,9 @@
       onHover(id, pos) {
         chips.forEach((b, k) => b.classList.toggle("is-focus", k === id));
         if (!id || !pos) { tip.hidden = true; return; }
-        const c = live.find((x) => x.iso === id);
-        if (!c) { tip.hidden = true; return; }
-        tip.innerHTML = `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>`;
+        const c = live.find((x) => x.iso === id), n = D.next.countries.find((x) => x.iso === id);
+        if (!c && !n) { tip.hidden = true; return; }
+        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next · targeted by ${esc(fmtDate(D.next.by))}</span>`;
         tip.hidden = false;
         const stage = tip.parentElement.getBoundingClientRect();
         const x = Math.min(pos.x + 14, stage.width - tip.offsetWidth - 4);
@@ -492,6 +506,14 @@
     b.addEventListener("focus", () => globe && globe.highlight(id));
     b.addEventListener("blur", () => globe && globe.highlight(null));
   });
+  $$("#homeNextChips .home-nx").forEach((b) => {
+    const id = b.dataset.iso;
+    b.addEventListener("click", () => globe && globe.focus(id));
+    b.addEventListener("pointerenter", () => globe && globe.highlight(id));
+    b.addEventListener("pointerleave", () => globe && globe.highlight(null));
+    b.addEventListener("focus", () => globe && globe.highlight(id));
+    b.addEventListener("blur", () => globe && globe.highlight(null));
+  });
   $("#homeReplay").addEventListener("click", () => {
     if (!globe) return;
     lit = 0;
@@ -504,10 +526,10 @@
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
-    [D.d365Users, "D365 users", "i-people"],
+    [D.d365Users, "D365 users", "i-people", "Placeholder"],
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
-  $("#homeStats").innerHTML = stats.map(([n, l, ic], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span></li>`).join("");
+  $("#homeStats").innerHTML = stats.map(([n, l, ic, badge], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span>${badge ? `<span class="tag warn home-ph">${esc(badge)}</span>` : ""}</li>`).join("");
 
   /* ---------- What's new ---------- */
   const posts = D.posts.filter((p) => !p.archive).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
