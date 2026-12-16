@@ -53,7 +53,8 @@
 .home-replay .ic { width: 16px; height: 16px; }
 .home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
 /* Next countries: small dashed code chips, a target rather than live */
-.home-next-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.home-next-chips { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px; }
+.home-nx-wave { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .home-nx-l { margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
 .home-nx { display: grid; place-items: center; min-width: 36px; height: 30px; padding: 0 8px; border: 1px dashed var(--on-dark-line-2); border-radius: 7px; font: 500 12px/1 var(--font-mono); color: var(--on-dark-muted); transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .home-nx:hover, .home-nx:focus-visible { border-color: var(--white); color: var(--white); background: rgba(255, 255, 255, 0.06); }
@@ -159,6 +160,13 @@
 .home-next { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius); background: var(--midnight); color: var(--on-dark); position: relative; overflow: hidden; isolation: isolate; }
 .home-next .eyebrow { color: var(--accent); }
 .home-next h3 { color: var(--white); font-size: 1.375rem; }
+.home-waves { display: grid; gap: 10px; }
+.home-waves li { padding: 12px 14px; border: 1px solid var(--on-dark-line); border-radius: 8px; }
+.home-wave-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.home-wave-top b { color: var(--white); }
+.home-wave-when { font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); }
+.home-wave-top .tag { margin-left: auto; }
+.home-waves p { margin-top: 6px; font-size: 15px; }
 .home-next p { color: var(--on-dark-muted); }
 .home-next-ask { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--on-dark-line); }
 .home-next-ask b { display: block; color: var(--white); }
@@ -337,8 +345,8 @@
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Seven more countries by June 2027</h3>
-          <p id="homeNext"></p>
+          <h3 id="nextTitle">Two more waves by mid 2027</h3>
+          <ul class="home-waves" id="homeWaves"></ul>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
             <p><b>Questions about the rollout?</b><small>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a></small></p>
@@ -430,7 +438,7 @@
   const SHOW_NEXT = true;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat }));
 
-  Atlas.prose.add(".home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
+  Atlas.prose.add(".home-waves p, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
 
   /* ---------- Hero search: hands the typed text to the site search ---------- */
   const q = $("#homeQ");
@@ -468,7 +476,7 @@
   $$("#homeChips .home-cc").forEach((b) => chips.set(b.dataset.iso, b));
   const nextList = $("#homeNextChips");
   if (nextList && SHOW_NEXT) {
-    nextList.innerHTML = `<li class="home-nx-l">Next · by ${esc(fmtDate(D.next.by, "short"))}</li>` + D.next.countries.map((c) => `<li><button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)}" aria-label="${esc(c.name)}, targeted by ${esc(fmtDate(D.next.by))}">${c.code}</button></li>`).join("");
+    nextList.innerHTML = D.next.waves.map((w) => `<li class="home-nx-wave"><span class="home-nx-l">${esc(w.name)} · ${esc(w.when)}</span>${w.countries.map((c) => `<button class="home-nx" type="button" data-iso="${c.iso}" data-tip="${esc(c.name)}" aria-label="${esc(c.name)}, ${esc(w.name)}, targeted for ${esc(w.when)}">${c.code}</button>`).join("")}</li>`).join("");
   } else if (nextList) nextList.hidden = true;
   tick();
 
@@ -492,7 +500,7 @@
         if (!id || !pos) { tip.hidden = true; return; }
         const c = live.find((x) => x.iso === id), n = D.next.countries.find((x) => x.iso === id);
         if (!c && !n) { tip.hidden = true; return; }
-        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>Next · targeted by ${esc(fmtDate(D.next.by))}</span>`;
+        tip.innerHTML = c ? `<b>${esc(c.name)}</b><span>Live on D365 · ${esc(when(c))}</span>` : `<b>${esc(n.name)}</b><span>${esc(n.wave)} · targeted for ${esc(n.when)}</span>`;
         tip.hidden = false;
         const stage = tip.parentElement.getBoundingClientRect();
         const x = Math.min(pos.x + 14, stage.width - tip.offsetWidth - 4);
@@ -560,7 +568,7 @@
   const newest = latest.filter((c) => c.live === latest[0].live);
   $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live in ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
   $("#homeCountries").innerHTML = live.map((c) => `<li class="home-country"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time></span></li>`).join("");
-  $("#homeNext").textContent = D.whatsNext;
+  $("#homeWaves").innerHTML = D.next.waves.map((w) => `<li><div class="home-wave-top"><b>${esc(w.name)}</b><span class="home-wave-when">${esc(w.when)}</span><span class="tag ${w.status === "Next" ? "accent" : "dark"}">${esc(w.status)}</span></div><p>${esc(w.countries.map((c) => (c.the ? "the " : "") + c.name).join(", "))}</p></li>`).join("");
 
   /* ---------- AVA: an example chat, after Magic UI's animated list ---------- */
   const SCRIPT = [
