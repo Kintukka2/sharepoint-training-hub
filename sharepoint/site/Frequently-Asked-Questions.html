@@ -421,6 +421,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .hero-contours path { fill: none; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .hero-grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(40px, 6vw, 88px); }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+.hero-grid > * { min-width: 0; }
 .hero-copy > * + * { margin-top: 18px; }
 .hero-copy .lead { color: var(--on-dark-muted); }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px !important; }

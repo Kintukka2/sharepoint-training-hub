@@ -28,7 +28,9 @@
 .home-search .btn { flex: none; }
 @media (max-width: 479px) { .home-search .btn { display: none; } .home-search { padding-right: 12px; } }
 .hero .eyebrow .live-dot, .home-live .eyebrow .live-dot { margin-right: 4px; }
-.home-popular { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px !important; }
+/* One row, always: chips that don't fit are hidden by the script (fitPopular) */
+.home-popular { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; overflow: hidden; margin-top: 14px !important; }
+.home-popular > * { flex: none; }
 .home-popular > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
 .home-popular .chip { background: transparent; border-color: var(--on-dark-line-2); color: var(--white); }
 .home-popular .chip:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
@@ -420,6 +422,19 @@
   q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
   $("#homeGo").addEventListener("click", go);
   $$(".home-popular [data-q]").forEach((b) => b.addEventListener("click", () => Atlas.openSearch(b.dataset.q)));
+  // Keep the popular searches on one row: hide the chips that would overflow it (always keep the first)
+  const pop = $(".home-popular");
+  function fitPopular() {
+    const chips = $$("[data-q]", pop);
+    chips.forEach((c) => (c.hidden = false));
+    const right = pop.getBoundingClientRect().right;
+    chips.forEach((c, i) => { if (i > 0 && c.getBoundingClientRect().right > right + 0.5) c.hidden = true; });
+  }
+  if (pop) {
+    fitPopular();
+    if ("ResizeObserver" in window) new ResizeObserver(fitPopular).observe(pop);
+    if (document.fonts) document.fonts.ready.then(fitPopular);
+  }
 
   /* ---------- Data derived once ---------- */
   const live = D.countries;
