@@ -498,7 +498,9 @@
     </a>`).join("");
 
   /* ---------- The library: tabs, search and results ---------- */
-  const state = { area: "all", q: "", all: false, closed: new Set() };
+  // closed: the streams you collapsed, remembered between visits where the browser allows it (Atlas.store, an optional
+  // extra). searchClosed: the ones collapsed during a search, which aren't saved; a new search clears them.
+  const state = { area: "all", q: "", all: false, closed: new Set(Atlas.store.get("library-closed", [])), searchClosed: new Set() };
   const LIMIT = 12;
   const tabsEl = $("#trnTabs");
   tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, Atlas.areaLabel(D.areas[k]), guidesIn(k).length]))
@@ -539,7 +541,9 @@
   function setOpen(head, open) {
     head.setAttribute("aria-expanded", open);
     $("#" + head.getAttribute("aria-controls")).hidden = !open;
-    if (open) state.closed.delete(head.dataset.fold); else state.closed.add(head.dataset.fold);
+    const set = state.q.trim() ? state.searchClosed : state.closed;
+    if (open) set.delete(head.dataset.fold); else set.add(head.dataset.fold);
+    if (set === state.closed) Atlas.store.set("library-closed", Array.from(state.closed));
   }
   results.addEventListener("click", (e) => {
     const head = e.target.closest("[data-fold]");
@@ -557,7 +561,7 @@
     // Every match shows, grouped under its business area, like the library folder
     results.innerHTML = AREA_KEYS.map((k) => [k, list.filter((g) => g.area === k)]).filter(([, l]) => l.length).map(([k, l]) => {
       const a = D.areas[k];
-      const open = !state.closed.has(k);
+      const open = !(state.q.trim() ? state.searchClosed : state.closed).has(k);
       return `<div class="trn-group"><h3 class="trn-group-hd"><button class="trn-group-h" type="button" data-fold="${k}" aria-expanded="${open}" aria-controls="trn-grp-${k}"><span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>${esc(a.name)}<span class="count">${l.length}</span>${icon("i-chev-d", "ic trn-chev")}</button></h3><div class="trn-group-rows" id="trn-grp-${k}" role="group" aria-label="${esc(a.name)}"${open ? "" : " hidden"}>${l.map(row).join("")}</div></div>`;
     }).join("");
     results.hidden = !list.length;
@@ -584,7 +588,7 @@
   }
   const heroQ = $("#trnHeroQ"), libQ = $("#trnLibQ");
   function setQuery(q, from) {
-    if (q.trim() !== state.q.trim()) state.closed.clear(); // a new search shows every match
+    if (q.trim() !== state.q.trim()) state.searchClosed.clear(); // a new search shows every match; your saved layout returns when you clear it
     state.q = q;
     if (from !== heroQ) heroQ.value = q;
     if (from !== libQ) libQ.value = q;
