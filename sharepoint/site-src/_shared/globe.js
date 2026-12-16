@@ -389,7 +389,8 @@
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.dpr = dpr;
       // leave room for the beams that arc above the surface
-      this.R = Math.min(rect.width, rect.height) * 0.36;
+      // Sized from the width, with room above and below for the beams' arcs and labels
+      this.R = Math.min(rect.width * 0.36, rect.height * 0.41);
       this.cx = rect.width / 2;
       this.cy = rect.height / 2;
       this.projection.scale(this.R).translate([this.cx, this.cy]);

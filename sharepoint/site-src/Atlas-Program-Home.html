@@ -15,10 +15,14 @@
    ===================================================================== */
 
 /* ---------- Hero: copy, search and the rollout globe ---------- */
-.home-hero .hero-grid { padding-block: clamp(36px, 5vw, 72px) clamp(40px, 5vw, 64px); }
+/* Hero spacing: an 8px scale. Copy rhythm 24 / 32 / 16; the grid's columns centre against each other */
+.home-hero .hero-grid { align-items: center; padding-block: clamp(40px, 6vw, 72px) clamp(24px, 3vw, 40px); }
+.home-hero .hero-copy > * + * { margin-top: 0; }
+.home-hero .hero-copy .lead { margin-top: 24px; }
+@media (max-width: 959px) { .home-hero .hero-grid { gap: 8px; } }
 @media (min-width: 960px) { .home-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .home-hero h1 { max-width: 15ch; }
-.home-search { position: relative; display: flex; align-items: center; gap: 8px; max-width: 560px; margin-top: 28px !important; padding: 6px 6px 6px 16px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
+.home-search { position: relative; display: flex; align-items: center; gap: 8px; max-width: 560px; margin-top: 32px !important; padding: 6px 6px 6px 16px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
 .home-search:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
 .home-search > .ic { color: var(--ink-500); }
 .home-search input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: none; color: var(--ink-900); font-size: 17px; }
@@ -29,15 +33,16 @@
 @media (max-width: 479px) { .home-search .btn { display: none; } .home-search { padding-right: 12px; } }
 .hero .eyebrow .live-dot, .home-live .eyebrow .live-dot { margin-right: 4px; }
 /* One row, always: chips that don't fit are hidden by the script (fitPopular) */
-.home-popular { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; overflow: hidden; margin-top: 14px !important; }
+.home-popular { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; overflow: hidden; margin-top: 16px !important; }
 .home-popular > * { flex: none; }
 .home-popular > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
 .home-popular .chip { background: transparent; border-color: var(--on-dark-line-2); color: var(--white); }
 .home-popular .chip:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
 
-.home-globe { position: relative; width: 100%; max-width: 600px; margin-inline: auto; }
-@media (max-width: 959px) { .home-globe { max-width: 520px; } .home-globe-stage { aspect-ratio: 1 / 0.86; } }
-.home-globe-stage { position: relative; aspect-ratio: 1 / 0.92; }
+.home-globe { position: relative; width: 100%; max-width: 560px; margin-inline: auto; }
+@media (max-width: 959px) { .home-globe { max-width: 480px; } }
+.home-globe-stage { position: relative; aspect-ratio: 1 / 0.88; }
+@media (min-width: 960px) { .home-globe { margin-right: 0; } }
 .home-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; border-radius: var(--radius); }
 .home-globe canvas:focus { outline: none; }
 .home-globe canvas.kb:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -45,15 +50,21 @@
 .home-tip { position: absolute; left: 0; top: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; background: var(--ink-900); color: var(--white); font-size: 13px; pointer-events: none; white-space: nowrap; }
 .home-tip b { font-weight: 700; }
 .home-tip span { color: var(--mint); font: 500 12px/1.3 var(--font-mono); }
-.home-globe-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.home-rollout { padding-bottom: clamp(32px, 4vw, 48px); }
+.home-rollout-in { padding-top: 24px; border-top: 1px solid var(--on-dark-line); }
+.home-globe-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .home-globe-bar .eyebrow { color: var(--on-dark-muted); }
 .home-tally { font: 500 13px/1 var(--font-mono); color: var(--mint); }
 .home-replay { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); font-size: 14px; font-weight: 500; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .home-replay:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
 .home-replay .ic { width: 16px; height: 16px; }
-.home-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+@media (max-width: 479px) { .home-replay-more { display: none; } }
+.home-chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+@media (min-width: 420px) { .home-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .home-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .home-chips { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 /* Next countries: small dashed code chips, a target rather than live */
-.home-next-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.home-next-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
 .home-nx-l { margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
 .home-nx { display: grid; place-items: center; min-width: 36px; height: 30px; padding: 0 8px; border: 1px dashed var(--on-dark-line-2); border-radius: 7px; font: 500 12px/1 var(--font-mono); color: var(--on-dark-muted); transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .home-nx:hover, .home-nx:focus-visible { border-color: var(--white); color: var(--white); background: rgba(255, 255, 255, 0.06); }
@@ -264,9 +275,14 @@
           <canvas id="homeGlobe" tabindex="0" role="img" aria-label="Globe showing the countries live on Dynamics 365. Drag to turn it, or use the arrow keys."></canvas>
           <div class="home-tip" id="homeTip" hidden></div>
         </div>
+      </div>
+    </div>
+    <!-- The rollout strip: the live countries in one row under the hero, and the next ones after them -->
+    <div class="wrap home-rollout">
+      <div class="home-rollout-in">
         <div class="home-globe-bar">
           <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live on D365 <span class="home-tally" id="homeTally" aria-hidden="true"></span></p>
-          <button class="home-replay" type="button" id="homeReplay"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Replay the rollout</button>
+          <button class="home-replay" type="button" id="homeReplay"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Replay<span class="home-replay-more"> the rollout</span></span></button>
         </div>
         <ul class="home-chips" id="homeChips" aria-label="Countries live on D365"></ul>
         <ul class="home-next-chips" id="homeNextChips" aria-label="Countries targeted next"></ul>
