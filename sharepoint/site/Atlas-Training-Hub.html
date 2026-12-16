@@ -1171,26 +1171,23 @@ window.ATLAS_DATA = (function () {
     { name: "Finland", code: "FI", iso: "246", lon: 24.94, lat: 60.17, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with South Africa." },
     { name: "South Africa", code: "ZA", iso: "710", lon: 28.05, lat: -26.2, live: "2026-10", entities: 1, ledgers: 1, note: "Wave 1, with Finland." }
   ];
-  // What's next: the next two waves, from Mark Dunham's Deployment journey slide (December 2026). They're a target,
-  // not live: shown as dashed outlines on the globe and as "targeted". status: Next (planning under way) or Planning.
-  const waves = [
-    { name: "Wave 2", when: "Q1 2027", status: "Next", countries: [
+  // What's next: the countries targeted for the next rollouts, from Mark Dunham's Atlas update to the CFO
+  // (December 2026). They're a target, not live: shown as dashed outlines on the globe and as "targeted by".
+  const next = {
+    by: "2027-06",
+    countries: [
       { name: "Sweden", code: "SE", iso: "752", lon: 18.07, lat: 59.33 },
       { name: "Netherlands", the: true, code: "NL", iso: "528", lon: 4.9, lat: 52.37 },
-      { name: "Belgium", code: "BE", iso: "056", lon: 4.35, lat: 50.85 }
-    ] },
-    { name: "Wave 3", when: "Q2 2027", status: "Planning", countries: [
+      { name: "Belgium", code: "BE", iso: "056", lon: 4.35, lat: 50.85 },
       { name: "Switzerland", code: "CH", iso: "756", lon: 7.45, lat: 46.95 },
-      { name: "France", code: "FR", iso: "250", lon: 2.35, lat: 48.86 },
       { name: "Italy", code: "IT", iso: "380", lon: 12.5, lat: 41.9 },
+      { name: "France", code: "FR", iso: "250", lon: 2.35, lat: 48.86 },
       { name: "Spain", code: "ES", iso: "724", lon: -3.7, lat: 40.42 }
-    ] }
-  ];
-  // Every next country, with its wave, for the globe and search
-  const next = { by: "2027-06", waves, countries: waves.flatMap((w) => w.countries.map((c) => Object.assign({ wave: w.name, when: w.when }, c))) };
+    ]
+  };
   const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-12-16";
-  const whatsNext = "Wave 2 (Sweden, the Netherlands and Belgium) is next, in Q1 2027, followed by Wave 3 (Switzerland, France, Italy and Spain) in Q2 2027.";
+  const whatsNext = "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next, targeted by June 2027.";
 
   /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
   const milestones = [
@@ -1200,8 +1197,7 @@ window.ATLAS_DATA = (function () {
     { when: "2025-12", label: "Dec 2025", title: "A new home for Atlas", text: "The Atlas SharePoint site becomes the one place for D365 help.", kind: "site" },
     { when: "2026-04", label: "Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
     { when: "2026-10", label: "Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
-    { when: "next", label: "Q1 2027", title: "Wave 2: Sweden, the Netherlands and Belgium", text: "Planning starts during Finland and South Africa's hypercare.", kind: "next" },
-    { when: "next", label: "Q2 2027", title: "Wave 3: Switzerland, France, Italy and Spain", text: "Planning follows once Wave 2's planning is complete.", kind: "next" }
+    { when: "next", label: "By Jun 2027", title: "Seven more countries", text: "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are targeted next.", kind: "next" }
   ];
 
   /* ---------- People ----------
