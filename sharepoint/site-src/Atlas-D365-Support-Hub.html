@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Support Hub</title>
-<meta name="description" content="Get unstuck in Dynamics 365: a quick triage to the right help, AVA, answers to common questions, the support form and who to ask.">
+<meta name="description" content="Get help with Dynamics 365: a quick triage to the right help, AVA, answers to common questions, the support form and who to ask.">
 <!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
 <style>
 /* @include _shared/base.css */
@@ -201,6 +201,8 @@
 .sup-owner-row .tile .ic { width: 18px; height: 18px; }
 .sup-owner-name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; color: var(--text-strong); }
 .sup-owner-who { color: var(--muted); font-size: 15px; }
+.sup-bau .sup-bau-ini { font: 500 13px/1 var(--font-mono); color: var(--ink-900); background: var(--ink-100); }
+.sup-bau + .sup-owners { margin-top: 16px; }
 @media (min-width: 720px) {
   .sup-owner-list { display: grid; grid-template-columns: 1fr 1fr; }
   .sup-owner-row { border-top: 1px solid var(--line); }
@@ -232,8 +234,7 @@
     <svg class="hero-contours" data-contours="4" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="sheet-tag"><span class="sheet-no">Atlas Support Hub</span></p>
-        <h1 class="h-display" id="supTitle">Get unstuck in <span class="hero-highlight">D365</span></h1>
+        <h1 class="h-display" id="supTitle"><span class="nowrap">Get <span class="hero-highlight">help</span></span> <span class="nowrap">with D365</span></h1>
         <p class="lead">Tell us what's happening and we'll point you to the quickest way through: AVA, a guide, the support form or the person who owns the process.</p>
         <div class="hero-actions">
           <a class="btn inverse lg" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a>
@@ -427,8 +428,8 @@
         <li class="sup-rung" data-reveal style="--i:1">
           <div class="sup-rung-top"><span class="step-n">2</span><span class="line" aria-hidden="true"></span></div>
           <h3>Raise a support request</h3>
-          <p>Anything broken in D365, or a guide that's out of date.</p>
-          <div class="sup-rung-links"><a data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <p>Anything broken in D365, or a guide that's out of date. BAU Support picks it up.</p>
+          <div class="sup-rung-links"><a data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#bau-support">Meet BAU Support<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </li>
         <li class="sup-rung" data-reveal style="--i:2">
           <div class="sup-rung-top"><span class="step-n">3</span><span class="line" aria-hidden="true"></span></div>
@@ -443,6 +444,15 @@
           <div class="sup-rung-links" id="rolloutContacts"></div>
         </li>
       </ol>
+
+      <!-- BAU Support: the D365 support team behind support requests (ATLAS_DATA.people, group "bau") -->
+      <div class="sup-owners sup-bau" id="bau-support" data-reveal>
+        <div class="sup-owners-head">
+          <div><h3>BAU Support</h3><p>The D365 support team behind your support requests.</p></div>
+          <a class="more" data-link="about" data-hash="bau-support">See them on the people page<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="sup-owner-list" id="bauList"></div>
+      </div>
 
       <div class="sup-owners" id="owners" data-reveal>
         <div class="sup-owners-head">
@@ -487,7 +497,7 @@
           <div class="card" data-reveal style="--i:2">
             <span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span>
             <h3>New to D365?</h3>
-            <p>Getting started walks you through your first weeks, one small step at a time.</p>
+            <p>Getting started walks you through D365 one small step at a time.</p>
             <a class="more" data-link="start">Getting started<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -673,6 +683,12 @@
   /* ---------- Who to ask ---------- */
   const leads = D.people.filter((p) => p.group === "leadership" && p.mail);
   $("#rolloutContacts").innerHTML = leads.map((p) => `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">Email ${esc(p.name)}${icon("i-mail")}</a>`).join("");
+  $("#bauList").innerHTML = D.people.filter((p) => p.group === "bau").map((p) => {
+    const mail = p.mail || (D.people.find((x) => x.name === p.name && x.mail) || {}).mail;
+    return `<div class="sup-owner-row"><span class="tile sup-bau-ini">${esc(A.initials(p.name))}</span>
+    <span class="sup-owner-name">${esc(p.name)}</span>
+    <span class="sup-owner-who">${esc(p.title || "")}${mail ? ` · <a data-mail="${esc(mail)}" aria-label="Email ${esc(p.name)}">Email</a>` : ""}</span></div>`;
+  }).join("");
   $("#ownerList").innerHTML = Object.values(D.areas).map((a) => `<div class="sup-owner-row"><span class="tile">${icon(a.icon)}</span>
     <span class="sup-owner-name">${esc(a.name)}<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></span>
     <span class="sup-owner-who">${a.bpo.map(esc).join(" and ")}</span></div>`).join("");

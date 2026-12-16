@@ -188,6 +188,7 @@
 .home-next .eyebrow { color: var(--accent); }
 .home-next h3 { color: var(--white); font-size: 1.375rem; }
 .home-next p { color: var(--on-dark-muted); }
+.home-next .home-next-note { font-size: 14px; }
 .home-next-ask { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--on-dark-line); }
 .home-next-ask b { display: block; color: var(--white); }
 .home-next-ask small { display: block; color: var(--on-dark-muted); font-size: 14px; margin-top: 2px; }
@@ -350,7 +351,7 @@
         </a>
         <a class="home-door peach" data-link="start" data-reveal style="--i:2">
           <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Getting started</span></div>
-          <div><h3>I’m new here</h3><p>Your first weeks with D365, one small step at a time, with nothing you don’t need yet.</p></div>
+          <div><h3>I’m new here</h3><p>Get started with D365 one small step at a time, with nothing you don’t need yet.</p></div>
           <span class="home-door-go"><span>Take the first step</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
@@ -390,8 +391,9 @@
         <article class="home-next" aria-labelledby="nextTitle">
           <svg class="hero-contours" data-contours="11" data-peaks="2" aria-hidden="true"></svg>
           <p class="eyebrow">What’s next</p>
-          <h3 id="nextTitle">Seven more countries</h3>
+          <h3 id="nextTitle">Acceleration mode</h3>
           <p id="homeNext"></p>
+          <p class="home-next-note">Updates will appear here once they’re confirmed.</p>
           <div class="home-next-ask">
             <span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
             <p><b>Questions about the rollout?</b><small>Contact <a data-mail="Mark.Dunham@wisetechglobal.com" aria-label="Email Mark Dunham">Mark Dunham</a> or <a data-mail="Jun.Lee@wisetechglobal.com" aria-label="Email Jun Hung Lee">Jun Hung Lee</a></small></p>
@@ -486,10 +488,11 @@
   const PHOTOS = {} /* @photos */;
   // The next countries (ATLAS_DATA.next, from Mark Dunham's update to the CFO) show as dashed outlines, marked as a
   // target. Set SHOW_NEXT to false to take them off the globe.
-  const SHOW_NEXT = true;
+  // Off until the next countries are confirmed (Dec 2026)
+  const SHOW_NEXT = false;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
-  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-bubble");
+  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
 
   /* ---------- Hero search: hands the typed text to the site search ---------- */
   const q = $("#homeQ");

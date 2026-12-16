@@ -469,7 +469,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 
 /* ---------- Hero: the program orbit ---------- */
 .abt-hero .hero-grid { padding-block: clamp(40px, 6vw, 96px); }
-.abt-tagline { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); font: 500 13px/1.35 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+.abt-tagline { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1.35 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
 .abt-tagline .ic { color: var(--accent); width: 18px; height: 18px; }
 .abt-orbit-wrap { display: grid; justify-items: center; gap: 20px; }
 .abt-orbit { position: relative; width: min(100%, 520px); aspect-ratio: 1; }
@@ -493,7 +493,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .abt-legend i.you { border: 0; background: var(--peach); }
 .abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
 .abt-orbit [data-tip]::after { z-index: 40; }
-@media (max-width: 479px) { .abt-av { --av: 30px; font-size: 11px; border-radius: 7px; } .abt-you .tile { width: 52px; height: 52px; } }
+@media (max-width: 479px) { .abt-av { --av: 28px; font-size: 10px; border-radius: 7px; outline-width: 2px; outline-offset: 1px; } .abt-you .tile { width: 52px; height: 52px; } }
 
 /* ---------- Banner strip ---------- */
 .abt-banner { padding-top: clamp(24px, 3vw, 40px); }
@@ -562,7 +562,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .abt-layer .more-n { font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); margin-left: 10px; align-self: center; white-space: nowrap; }
 .abt-layer.you { background: var(--peach); border-color: var(--peach); }
 .abt-layer.you h3, .abt-layer.you p, .abt-layer.you .lv span { color: var(--ink-900); }
-@media (min-width: 820px) { .abt-layer:nth-child(2) { --inset: 24px; } .abt-layer:nth-child(3) { --inset: 48px; } .abt-layer:nth-child(4) { --inset: 72px; } }
+@media (min-width: 820px) { .abt-layer:nth-child(2) { --inset: 20px; } .abt-layer:nth-child(3) { --inset: 40px; } .abt-layer:nth-child(4) { --inset: 60px; } .abt-layer:nth-child(5) { --inset: 80px; } }
 .abt-run-head { color: var(--white); }
 
 /* ---------- People ---------- */
@@ -572,14 +572,22 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .abt-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 .abt-group-head h3 { font-size: 1.25rem; }
 .abt-group-head p { color: var(--muted); font-size: 15px; }
-.abt-people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+/* 320px columns leave room for the longest job title (Accounting Transformation Manager) on one line */
+.abt-people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .abt-person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
 .abt-person:hover { border-color: var(--ink-700); }
 .abt-person.flash { border-color: var(--wtg-blue); outline: 2px solid var(--wtg-blue); outline-offset: 1px; }
 .abt-person .avatar { width: 56px; height: 56px; }
+@media (max-width: 479px) { .abt-person { padding: 14px; } .abt-person .avatar { width: 48px; height: 48px; } }
 .abt-person .avatar.t-sponsor { background: var(--violet); }
 .abt-person .avatar.t-leadership { background: var(--sky-100); }
 .abt-person .avatar.t-bpo { background: var(--mint); }
+.abt-person .avatar.t-program { background: var(--peach); }
+.abt-person .avatar.t-bau { background: var(--ink-100); }
+.abt-people.solo { grid-template-columns: minmax(0, 560px); }
+.abt-steerco { margin-top: 14px; max-width: 72ch; color: var(--muted); font-size: 15px; }
+.abt-steerco .nw { white-space: nowrap; }
+.abt-steerco b { display: block; margin-bottom: 2px; color: var(--text-strong); }
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
 .abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
@@ -702,7 +710,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <div class="wrap">
       <ul>
         <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
-        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Getting started</b><small>Your first weeks with D365</small></span></a></li>
+        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Getting started</b><small>Start with D365, step by step</small></span></a></li>
         <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
         <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
         <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
@@ -730,7 +738,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <svg class="hero-contours" data-contours="6" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="sheet-tag"><span class="sheet-no">About Atlas</span></p>
         <h1 class="h-display" id="abtTitle">The Atlas Program</h1>
         <p class="lead">Atlas moves WiseTech Global's finance onto Dynamics 365, one country at a time. Here's where it started, where it's up to and the people who make it happen.</p>
         <p class="abt-tagline"><svg class="ic" aria-hidden="true"><use href="#i-atlas"/></svg>Bringing the WiseTech Finance Vision to Life</p>
@@ -741,7 +748,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       </div>
       <div class="hero-art abt-orbit-wrap">
         <!-- Everyone in the program, by how close they sit to your day-to-day work: business process owners
-             nearest, then the leadership team, then sponsorship. Select a face to find them below. -->
+             nearest, then the program team and BAU Support (one ring, two colours), then the leadership team with
+             the sponsor (one ring, two colours). Select a face to find them below. -->
         <div class="abt-orbit" id="abtOrbit" role="group" aria-label="The Atlas Program team. Select a person to find them in the directory below"></div>
         <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
       </div>
@@ -808,13 +816,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <section class="section band-dark on-dark" aria-labelledby="runTitle">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Four layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
+        <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Five layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
       </div>
       <ol class="abt-layers" id="abtLayers"></ol>
     </div>
   </section>
 
-  <!-- ============ PEOPLE (titles aren't on the old site, so they're left out until confirmed) ============ -->
+  <!-- ============ PEOPLE: job titles for the sponsor, program team and BAU Support come from the Atlas org chart ============ -->
   <section class="section" id="people" aria-labelledby="peopleTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -822,11 +830,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       </div>
       <div class="abt-ptools">
         <div class="chips" role="group" aria-label="Show people by group" id="abtChips"></div>
-        <label class="field"><span class="sr">Search people by name or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name or area, like R2R" autocomplete="off"></label>
+        <label class="field"><span class="sr">Search people by name, role or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name, role or area, like R2R" autocomplete="off"></label>
       </div>
       <p class="sr" id="abtCount" aria-live="polite"></p>
       <div id="abtGroups"></div>
-      <div class="empty abt-none" id="abtNone" hidden><svg class="ic lg" aria-hidden="true"><use href="#i-people"/></svg><b>No one matches that search</b><span>Try a first name, or an area such as O2C or Tax.</span></div>
+      <div class="empty abt-none" id="abtNone" hidden><svg class="ic lg" aria-hidden="true"><use href="#i-people"/></svg><b>No one matches that search</b><span>Try a first name, a role such as Functional Tester, or an area such as O2C.</span></div>
     </div>
   </section>
 
@@ -913,9 +921,9 @@ window.ATLAS_DATA = (function () {
      sheet: the page's plate number in the atlas. accent: its colour (see DESIGN.md). */
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
-    { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first weeks with D365, one small step at a time." },
+    { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Getting started with D365, one small step at a time." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
-    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get unstuck: AVA, FAQs, the support form and who to ask." },
+    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
   ];
@@ -1052,7 +1060,7 @@ window.ATLAS_DATA = (function () {
   };
   const hub = { lon: 151.21, lat: -33.87, label: "WiseTech Global" };
   const statusUpdated = "2026-12-16";
-  const whatsNext = "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next.";
+  const whatsNext = "The Atlas Program is moving into acceleration mode for the remaining countries. Plans for the next rollouts are still being finalised.";
 
   /* ---------- Milestones (About Atlas): confirmed dates only ---------- */
   const milestones = [
@@ -1062,7 +1070,7 @@ window.ATLAS_DATA = (function () {
     { when: "2025-12", label: "Dec 2025", title: "A new home for Atlas", text: "The Atlas SharePoint site becomes the one place for D365 help.", kind: "site" },
     { when: "2026-04", label: "Apr 2026", title: "Australia goes live", text: "All Australian ledgers move to D365, apart from Containerchain AU and CCES.", kind: "live" },
     { when: "2026-10", label: "Oct 2026", title: "Wave 1: Finland and South Africa", text: "Finance and procure-to-pay for both entities move to D365.", kind: "live" },
-    { when: "next", label: "Next", title: "Seven more countries", text: "Sweden, the Netherlands, Belgium, Switzerland, Italy, France and Spain are next.", kind: "next" }
+    { when: "next", label: "Next", title: "Acceleration mode", text: "The Atlas Program is moving into acceleration mode for the remaining countries. Plans for the next rollouts are still being finalised.", kind: "next" }
   ];
 
   /* ---------- People ----------
@@ -1076,11 +1084,7 @@ window.ATLAS_DATA = (function () {
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
-    { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
-    { name: "Zi Chen", group: "sponsor", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
-    { name: "Imraan Khan", group: "sponsor", mail: "imraan.khan@wisetechglobal.com", oid: "0e690600-e6bc-42d6-88c8-2c302b707b51" },
-    { name: "Caroline Pham", group: "sponsor", mail: "Caroline.Pham@wisetechglobal.com", oid: "af9b974e-ea5b-4de0-a47a-ea52a7ba2a24" },
-    { name: "Matt Fielder", group: "sponsor", mail: "Matt.Fielder@wisetechglobal.com", oid: "95fcdbad-cf49-414b-9bbc-cfd123d85c8f" },
+    { name: "Jeff Howard", group: "sponsor", title: "Chief Financial Officer", mail: "Jeff.Howard@wisetechglobal.com" },
     { name: "Neil Werry", group: "leadership", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
     { name: "Sally Vukoja", group: "leadership", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
     { name: "Jun Hung Lee", group: "leadership", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
@@ -1091,6 +1095,32 @@ window.ATLAS_DATA = (function () {
     { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
     { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
+    // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Updated chart (Dec 2026); vacancies are left out. Directory IDs, emails and photos to come.
+    { name: "Jun Hung Lee", group: "program", title: "Finance Project Lead (R2R)" },
+    { name: "Ken Lee", group: "program", title: "Finance Transformation Lead" },
+    { name: "Robbie Cochlon", group: "program", title: "Accounting Transformation Manager" },
+    { name: "April Pei", group: "program", title: "ERP Test Lead" },
+    { name: "Jo Shua Ooi", group: "program", title: "Senior Transformation Analyst, O2C" },
+    { name: "Taran Crowley-Sweet", group: "program", title: "Senior Transformation Analyst, Treasury" },
+    { name: "Mark Dunham", group: "program", title: "Program Manager" },
+    { name: "Sally Vukoja", group: "program", title: "Program Coordinator" },
+    { name: "Daniel Moreira", group: "program", title: "Instructional Designer" },
+    { name: "Neil Werry", group: "program", title: "Data Lead" },
+    { name: "Caroline Kirk", group: "program", title: "Business Analyst" },
+    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant" },
+    { name: "Ibrar Muhammad", group: "program", title: "Functional Consultant" },
+    { name: "Kuldeep Shrotriya", group: "program", title: "Functional Consultant, Europe" },
+    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer" },
+    { name: "Anwer Ali", group: "program", title: "Functional Engineer" },
+    { name: "Nikhil Sehgal", group: "program", title: "Release Manager" },
+    { name: "Kritica Bahuguna", group: "program", title: "Functional Tester" },
+    { name: "Navneet Kaur", group: "program", title: "Functional Tester" },
+    { name: "Praneeth Gandra", group: "program", title: "Functional Tester" },
+    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead" },
+    { name: "Tony Chen", group: "bau", title: "D365 DevOps SysAdmin" },
+    { name: "Shabnam Motani", group: "bau", title: "D365 DevOps Functional" },
+    { name: "Chetan Sangale", group: "bau", title: "D365 DevOps Engineer" },
+    { name: "Wilson Yan", group: "bau", title: "Functional Consultant" },
     { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
     { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
@@ -1101,9 +1131,15 @@ window.ATLAS_DATA = (function () {
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
     { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
   ];
+  // The monthly steering committee, named under the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
+  // optional members (Matt Fielder, Imraan Khan) are left out.
+  const steerco = ["Jeff Howard", "Gareth Kirkby", "David Gunn", "Zi Chen", "Jun Hung Lee", "Ken Lee", "Adam Buckle", "Mark Dunham"];
+
   const groups = {
     sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
+    program: { name: "Program team", blurb: "" },
+    bau: { name: "BAU Support", blurb: "" },
     bpo: { name: "Business process owners", blurb: "Know each process in D365 best. Ask them how, and why." }
   };
 
@@ -1194,7 +1230,7 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, steerco, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();
 </script>
 <script>/* =====================================================================
@@ -1208,7 +1244,7 @@ window.ATLAS_DATA = (function () {
 window.Atlas = (function () {
   "use strict";
 
-  const REG = {"siteUrl":"https://wisetechglobal.sharepoint.com/sites/Atlas","tenantUrl":"https://wisetechglobal.sharepoint.com","linkTarget":"_top","tenantId":"8b493985-e1b4-4b95-ade6-98acafdbdb01","mailSubject":"Atlas Program Inquiry:","links":{"home":{"group":"Atlas pages","label":"Atlas Program Home","path":"/SitePages/Atlas-Program-Home.aspx","status":"live","note":"Also the site homepage (/sites/Atlas)"},"training":{"group":"Atlas pages","label":"Atlas Training Hub","path":"/SitePages/Atlas-Training-Hub.aspx","status":"live"},"support":{"group":"Atlas pages","label":"Atlas Support Hub","path":"/SitePages/Atlas-D365-Support-Hub.aspx","status":"live","note":"Title changes to Atlas Support Hub; the URL keeps D365"},"news":{"group":"Atlas pages","label":"Atlas News","path":"/SitePages/Communication-Hub.aspx","status":"live","note":"Reuses the Communication Hub URL"},"about":{"group":"Atlas pages","label":"About Atlas","path":"/SitePages/What-is-Atlas.aspx","status":"live","note":"Reuses the What is Atlas? URL"},"start":{"group":"Atlas pages","label":"Getting started","path":"/SitePages/Atlas-Getting-Started.aspx","status":"todo","note":"New page: create it with this file name"},"procedureGuides":{"group":"Training library","label":"D365 Procedure Guides","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides","status":"live"},"procedureGuideFiles":{"group":"Training library","label":"Procedure guide files (folder prefix for each PG's PDF)","path":"/Training/D365 Procedure Guides/","status":"live","note":"Used with each guide's file name to build its link"},"quickReference":{"group":"Training library","label":"D365 Quick Reference Guides","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides","status":"verify","note":"The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404"},"templates":{"group":"Training library","label":"D365 Templates","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c","status":"live"},"recordings":{"group":"Training library","label":"D365 Training Recordings","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings","status":"verify","note":"Merge the empty D365 Recordings folder into this one"},"simulations":{"group":"Training library","label":"D365 Simulations","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations","status":"verify"},"avaDocs":{"group":"Training library","label":"AVA Documentation","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation","status":"verify"},"trainingLibrary":{"group":"Training library","label":"Training library (all folders)","path":"/Training/Forms/AllItems.aspx","status":"live"},"decisionTool":{"group":"Training library","label":"Financial Dimension Decision Support Tool (PDF)","path":"/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf","status":"verify","note":"Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used"},"commsCurrent":{"group":"News","label":"Comms posts (folder prefix)","path":"/SitePages/Comms-Current/","status":"live","note":"Each post is Comms Update - YYYY-MM-DD.aspx in this folder"},"commsArchive":{"group":"News","label":"Archived comms posts (folder prefix)","path":"/SitePages/Comms-Archive/","status":"live"},"newsPosts":{"group":"News","label":"Legacy News Posts (folder prefix)","path":"/SitePages/News Posts/","status":"live","note":"Only for the one post with no Comms-Current page (19 Jan 2026 outage)"},"teamsChannel":{"group":"News","label":"Atlas Teams channel","url":"","status":"todo","note":"The channel behind the site's Teams button"},"supportForm":{"group":"Forms","label":"D365 support request (Microsoft Forms)","url":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu","status":"live"},"userMaintenanceForm":{"group":"Forms","label":"D365 user maintenance (restricted, Microsoft Forms)","url":"https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu","status":"live","note":"Restricted: managers and approvers request access changes here"},"suggestionForm":{"group":"Forms","label":"Suggest a guide or improvement","url":"","status":"todo","note":"A Microsoft Form for content requests and site feedback"},"d365Production":{"group":"Systems","label":"D365 Production","url":"https://wtg.operations.dynamics.com/","status":"live","note":"Live system: every transaction is real"},"d365Uat":{"group":"Systems","label":"D365 UAT (practice environment)","url":"","status":"todo","note":"The UAT URL for practice exercises"},"ava":{"group":"Systems","label":"AVA in Microsoft Teams","url":"https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8","status":"live"},"d365Basics":{"group":"Learning","label":"D365 Basics course","url":"","status":"todo","note":"Its launch link in the learning platform"},"learningPlatform":{"group":"Learning","label":"Learning platform (course completion and tracking)","url":"","status":"todo"},"introVideo":{"group":"Learning","label":"Welcome to Atlas video","url":"","status":"todo","note":"Stream link, about 2 minutes"},"avaVideo":{"group":"Learning","label":"Meet AVA video","url":"","status":"todo","note":"About 30 seconds, from the 26 Oct 2026 meeting actions"},"navigateVideo":{"group":"Learning","label":"Finding your way around D365 video","url":"","status":"todo"},"theSourceProcurement":{"group":"Company","label":"The Source: Procurement","url":"https://wisetechglobal.sharepoint.com/EmployeeResourceCentre/Pages/Procurement.aspx","status":"live"},"siteContents":{"group":"Site","label":"Site contents","path":"/_layouts/15/viewlsts.aspx","status":"live"},"siteSearch":{"group":"Site","label":"SharePoint search (append the query)","path":"/_layouts/15/search.aspx/siteall?q=","status":"live"},"peopleCard":{"group":"Site","label":"People search filtered to one person (append their pp value)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=","status":"live","note":"Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js"},"peopleSearch":{"group":"Site","label":"People search (append a name)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=","status":"live","note":"Not used: a plain name search finds documents, not the person. Directory links use peopleCard"}}};
+  const REG = {"siteUrl":"https://wisetechglobal.sharepoint.com/sites/Atlas","tenantUrl":"https://wisetechglobal.sharepoint.com","linkTarget":"_top","tenantId":"8b493985-e1b4-4b95-ade6-98acafdbdb01","mailSubject":"Atlas Program Inquiry:","links":{"home":{"group":"Atlas pages","label":"Atlas Program Home","path":"/SitePages/Atlas-Program-Home.aspx","status":"live","note":"Also the site homepage (/sites/Atlas)"},"training":{"group":"Atlas pages","label":"Atlas Training Hub","path":"/SitePages/Atlas-Training-Hub.aspx","status":"live"},"support":{"group":"Atlas pages","label":"Atlas Support Hub","path":"/SitePages/Atlas-D365-Support-Hub.aspx","status":"live","note":"Title changes to Atlas Support Hub; the URL keeps D365"},"news":{"group":"Atlas pages","label":"Atlas News","path":"/SitePages/Communication-Hub.aspx","status":"live","note":"Reuses the Communication Hub URL"},"about":{"group":"Atlas pages","label":"About Atlas","path":"/SitePages/What-is-Atlas.aspx","status":"live","note":"Reuses the What is Atlas? URL"},"start":{"group":"Atlas pages","label":"Getting started","path":"/SitePages/Atlas-Getting-Started.aspx","status":"todo","note":"New page: create it with this file name"},"procedureGuides":{"group":"Training library","label":"D365 Procedure Guides","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Procedure%20Guides?d=w5dd7c75280c7408baa1135ec24b2a527&csf=1&web=1&e=c4gSnH","status":"live","note":"Folder link from the library (Dec 2026)"},"procedureGuideFiles":{"group":"Training library","label":"Procedure guide files (folder prefix for each PG's PDF)","path":"/Training/D365 Procedure Guides/","status":"live","note":"Used with each guide's file name to build its link"},"quickReference":{"group":"Training library","label":"D365 Quick Reference Guides","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Quick%20Reference%20Guides?d=w8045efd0bb774f4cb2b206d115da0bf8&csf=1&web=1&e=uegTav","status":"live","note":"Folder link from the library (Dec 2026)"},"templates":{"group":"Training library","label":"D365 Templates","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Templates?d=wadadb22e72e442f5b71080d2557dfce2&csf=1&web=1&e=3xTtvi","status":"live","note":"Folder link from the library (Dec 2026)"},"recordings":{"group":"Training library","label":"D365 Training Recordings","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Training%20Recordings?d=w66006aba16e245f3abd21968cc821e3a&csf=1&web=1&e=Sp2vAm","status":"live","note":"Folder link from the library (Dec 2026). Merge the empty D365 Recordings folder into this one"},"simulations":{"group":"Training library","label":"D365 Simulations","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Simulations?d=w5170f44e3c7245bf856002a2f53b1660&csf=1&web=1&e=Ba7rKI","status":"live","note":"Folder link from the library (Dec 2026)"},"avaDocs":{"group":"Training library","label":"AVA Documentation","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation","status":"verify"},"trainingLibrary":{"group":"Training library","label":"Training library (all folders)","path":"/Training/Forms/AllItems.aspx","status":"live"},"decisionTool":{"group":"Training library","label":"Financial Dimension Decision Support Tool (PDF)","path":"/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf","status":"verify","note":"Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used"},"commsCurrent":{"group":"News","label":"Comms posts (folder prefix)","path":"/SitePages/Comms-Current/","status":"live","note":"Each post is Comms Update - YYYY-MM-DD.aspx in this folder"},"commsArchive":{"group":"News","label":"Archived comms posts (folder prefix)","path":"/SitePages/Comms-Archive/","status":"live"},"newsPosts":{"group":"News","label":"Legacy News Posts (folder prefix)","path":"/SitePages/News Posts/","status":"live","note":"Only for the one post with no Comms-Current page (19 Jan 2026 outage)"},"teamsChannel":{"group":"News","label":"Atlas Teams channel","url":"","status":"todo","note":"The channel behind the site's Teams button"},"supportForm":{"group":"Forms","label":"D365 support request (Microsoft Forms)","url":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu","status":"live"},"userMaintenanceForm":{"group":"Forms","label":"D365 user maintenance (restricted, Microsoft Forms)","url":"https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu","status":"live","note":"Restricted: managers and approvers request access changes here"},"suggestionForm":{"group":"Forms","label":"Suggest a guide or improvement","url":"","status":"todo","note":"A Microsoft Form for content requests and site feedback"},"d365Production":{"group":"Systems","label":"D365 Production","url":"https://wtg.operations.dynamics.com/","status":"live","note":"Live system: every transaction is real"},"d365Uat":{"group":"Systems","label":"D365 UAT (practice environment)","url":"","status":"todo","note":"The UAT URL for practice exercises"},"ava":{"group":"Systems","label":"AVA in Microsoft Teams","url":"https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8","status":"live"},"d365Basics":{"group":"Learning","label":"D365 Basics course","url":"","status":"todo","note":"Its launch link in the learning platform"},"learningPlatform":{"group":"Learning","label":"Learning platform (course completion and tracking)","url":"","status":"todo"},"introVideo":{"group":"Learning","label":"Welcome to Atlas video","url":"","status":"todo","note":"Stream link, about 2 minutes"},"avaVideo":{"group":"Learning","label":"Meet AVA video","url":"","status":"todo","note":"About 30 seconds, from the 26 Oct 2026 meeting actions"},"navigateVideo":{"group":"Learning","label":"Finding your way around D365 video","url":"","status":"todo"},"theSourceProcurement":{"group":"Company","label":"The Source: Procurement","url":"https://wisetechglobal.sharepoint.com/EmployeeResourceCentre/Pages/Procurement.aspx","status":"live"},"siteContents":{"group":"Site","label":"Site contents","path":"/_layouts/15/viewlsts.aspx","status":"live"},"siteSearch":{"group":"Site","label":"SharePoint search (append the query)","path":"/_layouts/15/search.aspx/siteall?q=","status":"live"},"peopleCard":{"group":"Site","label":"People search filtered to one person (append their pp value)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=","status":"live","note":"Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js"},"peopleSearch":{"group":"Site","label":"People search (append a name)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=","status":"live","note":"Not used: a plain name search finds documents, not the person. Directory links use peopleCard"}}};
   const D = window.ATLAS_DATA;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1225,12 +1261,15 @@ window.Atlas = (function () {
   const site = REG.siteUrl.replace(/\/+$/, "");
   const local = REG.review === true || location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const PAGE_KEYS = new Set(["home", "start", "training", "support", "news", "about"]);
+  // Encode only what isn't already safe in a URL, and keep any %XX escapes the registry already has (encodeURI on a
+  // path holding %2F would turn it into %252F and break the link)
+  const encodePath = (p) => p.replace(/%(?![0-9A-Fa-f]{2})|[^A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]/g, (c) => encodeURIComponent(c));
   function url(key, hash) {
     const e = REG.links[key];
     if (!e) { console.warn("Atlas: unknown link", key); return ""; }
     let u = "";
     if (local && PAGE_KEYS.has(key)) u = e.path.split("/").pop().replace(/\.aspx$/, ".html");
-    else if (e.path) u = site + encodeURI(decodeURI(e.path));
+    else if (e.path) u = site + encodePath(e.path);
     else u = e.url || "";
     return u && hash ? `${u}#${hash}` : u;
   }
@@ -1464,7 +1503,10 @@ window.Atlas = (function () {
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
     Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
-    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
+    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
+      const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
+      add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
+    });
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
@@ -1565,17 +1607,18 @@ window.Atlas = (function () {
   "use strict";
   const PHOTOS = {"christopher-clarke": "data:image/jpeg;base64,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", "eric-yuen": "data:image/jpeg;base64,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", "gareth-kirkby": "data:image/jpeg;base64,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", "ghada-boulos": "data:image/jpeg;base64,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", "joe-turner": "data:image/jpeg;base64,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", "sarah-ge": "data:image/jpeg;base64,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"};
   const D = window.ATLAS_DATA, A = window.Atlas, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
+  A.prose.add(".abt-steerco, .abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
   const review = (txt) => (A.local ? ` <span class="abt-review">${esc(txt)}</span>` : "");
 
-  /* ---------- People: one card per person, Gareth Kirkby holds two groups ---------- */
-  const GROUP_KEYS = ["sponsor", "leadership", "bpo"];
+  /* ---------- People: one card per person; someone in two groups (a leader on the program team) holds both ---------- */
+  const GROUP_KEYS = ["sponsor", "leadership", "program", "bau", "bpo"];
   const people = [];
   D.people.forEach((p) => {
     const have = people.find((x) => x.name === p.name);
     if (have) {
       have.groups.push(p.group);
       have.owns = have.owns || p.owns;
+      have.title = have.title || p.title;
       have.areas = have.areas || p.areas;
       have.photo = have.photo || p.photo;
       have.verify = have.verify || p.verify;
@@ -1584,7 +1627,9 @@ window.Atlas = (function () {
     people.push(Object.assign({}, p, { groups: [p.group] }));
   });
   const inGroup = (g) => people.filter((p) => p.groups.includes(g));
-  const SHORT = { sponsor: "Sponsorship", leadership: "Leadership", bpo: "Business process owner" };
+  const SHORT = { sponsor: "Sponsorship", leadership: "Leadership", program: "Program team", bau: "BAU Support", bpo: "Business process owner" };
+  const RING_OF = { sponsor: "var(--violet)", leadership: "var(--sky)", program: "var(--peach)", bau: "var(--white)", bpo: "var(--mint)" };
+  const BG_OF = { sponsor: "violet", leadership: "sky-100", program: "peach", bau: "ink-100", bpo: "mint" };
   const avatar = (p, cls = "") => {
     const img = p.photo && PHOTOS[p.photo];
     return `<span class="avatar ${cls} t-${p.groups[0]}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
@@ -1592,23 +1637,25 @@ window.Atlas = (function () {
 
   /* ---------- Hero orbit ---------- */
   const RINGS = [
-    { g: "sponsor", d: 96, dur: 150, dir: "normal", ring: "var(--violet)", dash: true },
-    { g: "leadership", d: 71, dur: 120, dir: "reverse", ring: "var(--sky)" },
-    { g: "bpo", d: 45, dur: 90, dir: "normal", ring: "var(--mint)" }
+    { gs: ["sponsor", "leadership"], d: 90, dur: 140, dir: "reverse" },
+    { gs: ["program", "bau"], d: 66, dur: 110, dir: "normal" },
+    { gs: ["bpo"], d: 42, dur: 90, dir: "reverse" }
   ];
+  // The legend keeps the program team and BAU Support apart, though they share a ring
+  const LEGEND = ["sponsor", "leadership", "program", "bau", "bpo"];
   const orbit = $("#abtOrbit");
   const placed = new Set();
   orbit.innerHTML = RINGS.map((r) => {
-    const list = inGroup(r.g).filter((p) => !placed.has(p.name));
-    list.forEach((p) => placed.add(p.name));
-    const step = 360 / list.length, start = r.g === "leadership" ? step / 2 : 0;
+    const list = [];
+    r.gs.forEach((g) => inGroup(g).forEach((p) => { if (!placed.has(p.name)) { placed.add(p.name); list.push(Object.assign({ ring: RING_OF[g] }, p)); } }));
+    const step = 360 / list.length, start = step / 2;
     return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
       const a = start + i * step;
       const img = p.photo && PHOTOS[p.photo];
-      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${r.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
+      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
   }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
-  $("#abtLegend").innerHTML = RINGS.map((r) => `<li><i style="--ring:${r.ring}"></i>${esc(D.groups[r.g].name)} <b>${inGroup(r.g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
+  $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].name)} <b>${inGroup(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
   orbit.addEventListener("click", (e) => {
     const b = e.target.closest("[data-person]");
     if (b) findPerson(b.dataset.person);
@@ -1665,18 +1712,21 @@ window.Atlas = (function () {
 
   /* ---------- How the program is run ---------- */
   const LAYERS = [
-    { g: "sponsor", n: "01", tone: "tone-violet", bg: "violet" },
-    { g: "leadership", n: "02", tone: "tone-sky100", bg: "sky-100" },
-    { g: "bpo", n: "03", tone: "tone-mint", bg: "mint" }
+    { gs: ["sponsor"], n: "01", tone: "tone-violet", ic: "i-flag", title: "Sponsorship and steering committee", blurb: "Jeff Howard sponsors the program. The steering committee meets monthly to set its direction." },
+    { gs: ["leadership"], n: "02", tone: "tone-sky100", ic: "i-compass" },
+    { gs: ["program", "bau"], n: "03", tone: "tone-peach", ic: "i-layers", title: "Program team and BAU Support" },
+    { gs: ["bpo"], n: "04", tone: "tone-mint", ic: "i-handshake" }
   ];
-  const stack = (list, max, bg) => `<div class="row" style="gap:0"><div class="avatar-stack">${list.slice(0, max).map((p) => {
+  const stack = (list, max) => `<div class="row" style="gap:0"><div class="avatar-stack">${list.slice(0, max).map((p) => {
     const img = p.photo && PHOTOS[p.photo];
-    return `<span class="avatar sm" title="${esc(p.name)}" style="background:var(--${bg})">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
+    return `<span class="avatar sm" title="${esc(p.name)}" style="background:var(--${p.bg})">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
   }).join("")}</div>${list.length > max ? `<span class="more-n">+${list.length - max}</span>` : ""}</div>`;
   $("#abtLayers").innerHTML = LAYERS.map((l) => {
-    const list = inGroup(l.g);
-    return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.g === "bpo" ? "i-handshake" : l.g === "leadership" ? "i-compass" : "i-flag")}</span><span>${l.n} · ${list.length} people</span></div><div><h3>${esc(D.groups[l.g].name)}</h3><p>${esc(D.groups[l.g].blurb)}</p></div>${stack(list, 5, l.bg)}</li>`;
-  }).join("") + `<li class="abt-layer you" data-reveal style="--i:3"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>04 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
+    const seen = new Set(), list = [];
+    l.gs.forEach((g) => inGroup(g).forEach((p) => { if (!seen.has(p.name)) { seen.add(p.name); list.push(Object.assign({ bg: BG_OF[g] }, p)); } }));
+    const blurb = l.blurb || (l.gs.length === 1 ? D.groups[l.gs[0]].blurb : "");
+    return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.ic)}</span><span>${l.n} · ${list.length} ${list.length === 1 ? "person" : "people"}</span></div><div><h3>${esc(l.title || D.groups[l.gs[0]].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${stack(list, 5)}</li>`;
+  }).join("") + `<li class="abt-layer you" data-reveal style="--i:4"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>05 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
 
   /* ---------- People directory ---------- */
   let filter = "all";
@@ -1695,7 +1745,7 @@ window.Atlas = (function () {
   const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
-    const meta = [A.ownsLabel(p), p.role].filter(Boolean).join(". ");
+    const meta = [A.ownsLabel(p), p.title, p.role].filter(Boolean).join(". ");
     // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
     return `<article class="abt-person" data-name="${esc(p.name)}">
       ${avatar(p)}
@@ -1708,9 +1758,12 @@ window.Atlas = (function () {
       </div>
     </article>`;
   }
+  // Each name stays on one line, so a name never breaks across two
+  const nm = (n) => `<span class="nw">${esc(n)}</span>`;
+  const steerco = `<p class="abt-steerco"><b>Steering committee (monthly)</b>${D.steerco.slice(0, -1).map(nm).join(", ")} and ${nm(D.steerco[D.steerco.length - 1])}</p>`;
   function render() {
     const q = search.value.trim().toLowerCase();
-    const match = (p) => !q || [p.name, p.owns || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
+    const match = (p) => !q || [p.name, p.owns || "", p.title || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
     const shown = new Set();
     let total = 0;
     groupsEl.innerHTML = GROUP_KEYS.map((g) => {
@@ -1719,8 +1772,9 @@ window.Atlas = (function () {
       list.forEach((p) => shown.add(p.name));
       total += list.length;
       if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
-      const id = g === "bpo" ? ' id="business-process-owners"' : "";
-      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3><p>${esc(D.groups[g].blurb)}</p></div><div class="abt-people">${list.map(card).join("")}</div></section>`;
+      const id = g === "bpo" ? ' id="business-process-owners"' : g === "bau" ? ' id="bau-support"' : "";
+      const blurb = D.groups[g].blurb;
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div><div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map(card).join("")}</div>${g === "sponsor" && D.steerco ? steerco : ""}</section>`;
     }).join("");
     $("#abtNone").hidden = total > 0;
     $("#abtCount").textContent = `${shown.size} ${shown.size === 1 ? "person" : "people"} shown`;

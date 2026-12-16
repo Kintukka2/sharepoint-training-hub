@@ -15,7 +15,7 @@
 
 /* ---------- Hero: the program orbit ---------- */
 .abt-hero .hero-grid { padding-block: clamp(40px, 6vw, 96px); }
-.abt-tagline { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); font: 500 13px/1.35 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+.abt-tagline { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1.35 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
 .abt-tagline .ic { color: var(--accent); width: 18px; height: 18px; }
 .abt-orbit-wrap { display: grid; justify-items: center; gap: 20px; }
 .abt-orbit { position: relative; width: min(100%, 520px); aspect-ratio: 1; }
@@ -39,7 +39,7 @@
 .abt-legend i.you { border: 0; background: var(--peach); }
 .abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
 .abt-orbit [data-tip]::after { z-index: 40; }
-@media (max-width: 479px) { .abt-av { --av: 30px; font-size: 11px; border-radius: 7px; } .abt-you .tile { width: 52px; height: 52px; } }
+@media (max-width: 479px) { .abt-av { --av: 28px; font-size: 10px; border-radius: 7px; outline-width: 2px; outline-offset: 1px; } .abt-you .tile { width: 52px; height: 52px; } }
 
 /* ---------- Banner strip ---------- */
 .abt-banner { padding-top: clamp(24px, 3vw, 40px); }
@@ -108,7 +108,7 @@
 .abt-layer .more-n { font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); margin-left: 10px; align-self: center; white-space: nowrap; }
 .abt-layer.you { background: var(--peach); border-color: var(--peach); }
 .abt-layer.you h3, .abt-layer.you p, .abt-layer.you .lv span { color: var(--ink-900); }
-@media (min-width: 820px) { .abt-layer:nth-child(2) { --inset: 24px; } .abt-layer:nth-child(3) { --inset: 48px; } .abt-layer:nth-child(4) { --inset: 72px; } }
+@media (min-width: 820px) { .abt-layer:nth-child(2) { --inset: 20px; } .abt-layer:nth-child(3) { --inset: 40px; } .abt-layer:nth-child(4) { --inset: 60px; } .abt-layer:nth-child(5) { --inset: 80px; } }
 .abt-run-head { color: var(--white); }
 
 /* ---------- People ---------- */
@@ -118,14 +118,22 @@
 .abt-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 .abt-group-head h3 { font-size: 1.25rem; }
 .abt-group-head p { color: var(--muted); font-size: 15px; }
-.abt-people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+/* 320px columns leave room for the longest job title (Accounting Transformation Manager) on one line */
+.abt-people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .abt-person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
 .abt-person:hover { border-color: var(--ink-700); }
 .abt-person.flash { border-color: var(--wtg-blue); outline: 2px solid var(--wtg-blue); outline-offset: 1px; }
 .abt-person .avatar { width: 56px; height: 56px; }
+@media (max-width: 479px) { .abt-person { padding: 14px; } .abt-person .avatar { width: 48px; height: 48px; } }
 .abt-person .avatar.t-sponsor { background: var(--violet); }
 .abt-person .avatar.t-leadership { background: var(--sky-100); }
 .abt-person .avatar.t-bpo { background: var(--mint); }
+.abt-person .avatar.t-program { background: var(--peach); }
+.abt-person .avatar.t-bau { background: var(--ink-100); }
+.abt-people.solo { grid-template-columns: minmax(0, 560px); }
+.abt-steerco { margin-top: 14px; max-width: 72ch; color: var(--muted); font-size: 15px; }
+.abt-steerco .nw { white-space: nowrap; }
+.abt-steerco b { display: block; margin-bottom: 2px; color: var(--text-strong); }
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
 .abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
@@ -155,7 +163,6 @@
     <svg class="hero-contours" data-contours="6" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="sheet-tag"><span class="sheet-no">About Atlas</span></p>
         <h1 class="h-display" id="abtTitle">The Atlas Program</h1>
         <p class="lead">Atlas moves WiseTech Global's finance onto Dynamics 365, one country at a time. Here's where it started, where it's up to and the people who make it happen.</p>
         <p class="abt-tagline"><svg class="ic" aria-hidden="true"><use href="#i-atlas"/></svg>Bringing the WiseTech Finance Vision to Life</p>
@@ -166,7 +173,8 @@
       </div>
       <div class="hero-art abt-orbit-wrap">
         <!-- Everyone in the program, by how close they sit to your day-to-day work: business process owners
-             nearest, then the leadership team, then sponsorship. Select a face to find them below. -->
+             nearest, then the program team and BAU Support (one ring, two colours), then the leadership team with
+             the sponsor (one ring, two colours). Select a face to find them below. -->
         <div class="abt-orbit" id="abtOrbit" role="group" aria-label="The Atlas Program team. Select a person to find them in the directory below"></div>
         <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
       </div>
@@ -233,13 +241,13 @@
   <section class="section band-dark on-dark" aria-labelledby="runTitle">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Four layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
+        <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Five layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
       </div>
       <ol class="abt-layers" id="abtLayers"></ol>
     </div>
   </section>
 
-  <!-- ============ PEOPLE (titles aren't on the old site, so they're left out until confirmed) ============ -->
+  <!-- ============ PEOPLE: job titles for the sponsor, program team and BAU Support come from the Atlas org chart ============ -->
   <section class="section" id="people" aria-labelledby="peopleTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -247,11 +255,11 @@
       </div>
       <div class="abt-ptools">
         <div class="chips" role="group" aria-label="Show people by group" id="abtChips"></div>
-        <label class="field"><span class="sr">Search people by name or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name or area, like R2R" autocomplete="off"></label>
+        <label class="field"><span class="sr">Search people by name, role or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name, role or area, like R2R" autocomplete="off"></label>
       </div>
       <p class="sr" id="abtCount" aria-live="polite"></p>
       <div id="abtGroups"></div>
-      <div class="empty abt-none" id="abtNone" hidden><svg class="ic lg" aria-hidden="true"><use href="#i-people"/></svg><b>No one matches that search</b><span>Try a first name, or an area such as O2C or Tax.</span></div>
+      <div class="empty abt-none" id="abtNone" hidden><svg class="ic lg" aria-hidden="true"><use href="#i-people"/></svg><b>No one matches that search</b><span>Try a first name, a role such as Functional Tester, or an area such as O2C.</span></div>
     </div>
   </section>
 
@@ -285,17 +293,18 @@
   "use strict";
   const PHOTOS = {} /* @photos */;
   const D = window.ATLAS_DATA, A = window.Atlas, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
+  A.prose.add(".abt-steerco, .abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
   const review = (txt) => (A.local ? ` <span class="abt-review">${esc(txt)}</span>` : "");
 
-  /* ---------- People: one card per person, Gareth Kirkby holds two groups ---------- */
-  const GROUP_KEYS = ["sponsor", "leadership", "bpo"];
+  /* ---------- People: one card per person; someone in two groups (a leader on the program team) holds both ---------- */
+  const GROUP_KEYS = ["sponsor", "leadership", "program", "bau", "bpo"];
   const people = [];
   D.people.forEach((p) => {
     const have = people.find((x) => x.name === p.name);
     if (have) {
       have.groups.push(p.group);
       have.owns = have.owns || p.owns;
+      have.title = have.title || p.title;
       have.areas = have.areas || p.areas;
       have.photo = have.photo || p.photo;
       have.verify = have.verify || p.verify;
@@ -304,7 +313,9 @@
     people.push(Object.assign({}, p, { groups: [p.group] }));
   });
   const inGroup = (g) => people.filter((p) => p.groups.includes(g));
-  const SHORT = { sponsor: "Sponsorship", leadership: "Leadership", bpo: "Business process owner" };
+  const SHORT = { sponsor: "Sponsorship", leadership: "Leadership", program: "Program team", bau: "BAU Support", bpo: "Business process owner" };
+  const RING_OF = { sponsor: "var(--violet)", leadership: "var(--sky)", program: "var(--peach)", bau: "var(--white)", bpo: "var(--mint)" };
+  const BG_OF = { sponsor: "violet", leadership: "sky-100", program: "peach", bau: "ink-100", bpo: "mint" };
   const avatar = (p, cls = "") => {
     const img = p.photo && PHOTOS[p.photo];
     return `<span class="avatar ${cls} t-${p.groups[0]}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
@@ -312,23 +323,25 @@
 
   /* ---------- Hero orbit ---------- */
   const RINGS = [
-    { g: "sponsor", d: 96, dur: 150, dir: "normal", ring: "var(--violet)", dash: true },
-    { g: "leadership", d: 71, dur: 120, dir: "reverse", ring: "var(--sky)" },
-    { g: "bpo", d: 45, dur: 90, dir: "normal", ring: "var(--mint)" }
+    { gs: ["sponsor", "leadership"], d: 90, dur: 140, dir: "reverse" },
+    { gs: ["program", "bau"], d: 66, dur: 110, dir: "normal" },
+    { gs: ["bpo"], d: 42, dur: 90, dir: "reverse" }
   ];
+  // The legend keeps the program team and BAU Support apart, though they share a ring
+  const LEGEND = ["sponsor", "leadership", "program", "bau", "bpo"];
   const orbit = $("#abtOrbit");
   const placed = new Set();
   orbit.innerHTML = RINGS.map((r) => {
-    const list = inGroup(r.g).filter((p) => !placed.has(p.name));
-    list.forEach((p) => placed.add(p.name));
-    const step = 360 / list.length, start = r.g === "leadership" ? step / 2 : 0;
+    const list = [];
+    r.gs.forEach((g) => inGroup(g).forEach((p) => { if (!placed.has(p.name)) { placed.add(p.name); list.push(Object.assign({ ring: RING_OF[g] }, p)); } }));
+    const step = 360 / list.length, start = step / 2;
     return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
       const a = start + i * step;
       const img = p.photo && PHOTOS[p.photo];
-      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${r.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
+      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
   }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
-  $("#abtLegend").innerHTML = RINGS.map((r) => `<li><i style="--ring:${r.ring}"></i>${esc(D.groups[r.g].name)} <b>${inGroup(r.g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
+  $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].name)} <b>${inGroup(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
   orbit.addEventListener("click", (e) => {
     const b = e.target.closest("[data-person]");
     if (b) findPerson(b.dataset.person);
@@ -385,18 +398,21 @@
 
   /* ---------- How the program is run ---------- */
   const LAYERS = [
-    { g: "sponsor", n: "01", tone: "tone-violet", bg: "violet" },
-    { g: "leadership", n: "02", tone: "tone-sky100", bg: "sky-100" },
-    { g: "bpo", n: "03", tone: "tone-mint", bg: "mint" }
+    { gs: ["sponsor"], n: "01", tone: "tone-violet", ic: "i-flag", title: "Sponsorship and steering committee", blurb: "Jeff Howard sponsors the program. The steering committee meets monthly to set its direction." },
+    { gs: ["leadership"], n: "02", tone: "tone-sky100", ic: "i-compass" },
+    { gs: ["program", "bau"], n: "03", tone: "tone-peach", ic: "i-layers", title: "Program team and BAU Support" },
+    { gs: ["bpo"], n: "04", tone: "tone-mint", ic: "i-handshake" }
   ];
-  const stack = (list, max, bg) => `<div class="row" style="gap:0"><div class="avatar-stack">${list.slice(0, max).map((p) => {
+  const stack = (list, max) => `<div class="row" style="gap:0"><div class="avatar-stack">${list.slice(0, max).map((p) => {
     const img = p.photo && PHOTOS[p.photo];
-    return `<span class="avatar sm" title="${esc(p.name)}" style="background:var(--${bg})">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
+    return `<span class="avatar sm" title="${esc(p.name)}" style="background:var(--${p.bg})">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
   }).join("")}</div>${list.length > max ? `<span class="more-n">+${list.length - max}</span>` : ""}</div>`;
   $("#abtLayers").innerHTML = LAYERS.map((l) => {
-    const list = inGroup(l.g);
-    return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.g === "bpo" ? "i-handshake" : l.g === "leadership" ? "i-compass" : "i-flag")}</span><span>${l.n} · ${list.length} people</span></div><div><h3>${esc(D.groups[l.g].name)}</h3><p>${esc(D.groups[l.g].blurb)}</p></div>${stack(list, 5, l.bg)}</li>`;
-  }).join("") + `<li class="abt-layer you" data-reveal style="--i:3"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>04 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
+    const seen = new Set(), list = [];
+    l.gs.forEach((g) => inGroup(g).forEach((p) => { if (!seen.has(p.name)) { seen.add(p.name); list.push(Object.assign({ bg: BG_OF[g] }, p)); } }));
+    const blurb = l.blurb || (l.gs.length === 1 ? D.groups[l.gs[0]].blurb : "");
+    return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.ic)}</span><span>${l.n} · ${list.length} ${list.length === 1 ? "person" : "people"}</span></div><div><h3>${esc(l.title || D.groups[l.gs[0]].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${stack(list, 5)}</li>`;
+  }).join("") + `<li class="abt-layer you" data-reveal style="--i:4"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>05 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
 
   /* ---------- People directory ---------- */
   let filter = "all";
@@ -415,7 +431,7 @@
   const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
-    const meta = [A.ownsLabel(p), p.role].filter(Boolean).join(". ");
+    const meta = [A.ownsLabel(p), p.title, p.role].filter(Boolean).join(". ");
     // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
     return `<article class="abt-person" data-name="${esc(p.name)}">
       ${avatar(p)}
@@ -428,9 +444,12 @@
       </div>
     </article>`;
   }
+  // Each name stays on one line, so a name never breaks across two
+  const nm = (n) => `<span class="nw">${esc(n)}</span>`;
+  const steerco = `<p class="abt-steerco"><b>Steering committee (monthly)</b>${D.steerco.slice(0, -1).map(nm).join(", ")} and ${nm(D.steerco[D.steerco.length - 1])}</p>`;
   function render() {
     const q = search.value.trim().toLowerCase();
-    const match = (p) => !q || [p.name, p.owns || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
+    const match = (p) => !q || [p.name, p.owns || "", p.title || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
     const shown = new Set();
     let total = 0;
     groupsEl.innerHTML = GROUP_KEYS.map((g) => {
@@ -439,8 +458,9 @@
       list.forEach((p) => shown.add(p.name));
       total += list.length;
       if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
-      const id = g === "bpo" ? ' id="business-process-owners"' : "";
-      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3><p>${esc(D.groups[g].blurb)}</p></div><div class="abt-people">${list.map(card).join("")}</div></section>`;
+      const id = g === "bpo" ? ' id="business-process-owners"' : g === "bau" ? ' id="bau-support"' : "";
+      const blurb = D.groups[g].blurb;
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div><div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map(card).join("")}</div>${g === "sponsor" && D.steerco ? steerco : ""}</section>`;
     }).join("");
     $("#abtNone").hidden = total > 0;
     $("#abtCount").textContent = `${shown.size} ${shown.size === 1 ? "person" : "people"} shown`;

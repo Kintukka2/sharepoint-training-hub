@@ -8,8 +8,8 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Status | Links |
 | --- | --- |
-| live | 21 |
-| verify | 5 |
+| live | 24 |
+| verify | 2 |
 | todo | 9 |
 
 ## Atlas pages
@@ -27,12 +27,12 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `procedureGuides` | D365 Procedure Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Procedure%20Guides` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
+| `procedureGuides` | D365 Procedure Guides | <https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Procedure%20Guides?d=w5dd7c75280c7408baa1135ec24b2a527&csf=1&web=1&e=c4gSnH> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Folder link from the library (Dec 2026) |
 | `procedureGuideFiles` | Procedure guide files (folder prefix for each PG's PDF) | `/Training/D365 Procedure Guides/` | live | *not used yet* | Used with each guide's file name to build its link |
-| `quickReference` | D365 Quick Reference Guides | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Quick%20Reference%20Guides` | verify | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | The real folder name, from the audit. The old links used the wrong name (Quick Reference Cards) and 404 |
-| `templates` | D365 Templates | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Templates&viewid=666d0e64%2D6326%2D4a2b%2D937d%2Dd8343dd2bf6c` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
-| `recordings` | D365 Training Recordings | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Training%20Recordings` | verify | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Merge the empty D365 Recordings folder into this one |
-| `simulations` | D365 Simulations | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FD365%20Simulations` | verify | Atlas-Getting-Started, Atlas-Training-Hub |  |
+| `quickReference` | D365 Quick Reference Guides | <https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Quick%20Reference%20Guides?d=w8045efd0bb774f4cb2b206d115da0bf8&csf=1&web=1&e=uegTav> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Folder link from the library (Dec 2026) |
+| `templates` | D365 Templates | <https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Templates?d=wadadb22e72e442f5b71080d2557dfce2&csf=1&web=1&e=3xTtvi> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Folder link from the library (Dec 2026) |
+| `recordings` | D365 Training Recordings | <https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Training%20Recordings?d=w66006aba16e245f3abd21968cc821e3a&csf=1&web=1&e=Sp2vAm> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Folder link from the library (Dec 2026). Merge the empty D365 Recordings folder into this one |
+| `simulations` | D365 Simulations | <https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Simulations?d=w5170f44e3c7245bf856002a2f53b1660&csf=1&web=1&e=Ba7rKI> | live | Atlas-Getting-Started, Atlas-Training-Hub | Folder link from the library (Dec 2026) |
 | `avaDocs` | AVA Documentation | `/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation` | verify | *not used yet* |  |
 | `trainingLibrary` | Training library (all folders) | `/Training/Forms/AllItems.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
 | `decisionTool` | Financial Dimension Decision Support Tool (PDF) | `/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf` | verify | *not used yet* | Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used |
