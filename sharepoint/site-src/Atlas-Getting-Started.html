@@ -421,7 +421,7 @@ a.st-video:hover .st-play { transform: scale(1.08); }
         </a>
         <a class="card st-ask" data-link="about" data-hash="people" data-reveal style="--i:1">
           <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
-          <div><h3>Your business process owner</h3><p>The person who decides how your process works in D365.</p></div>
+          <div><h3>Your business process owner</h3><p>The person who knows your process in D365 best.</p></div>
           <ul class="st-asks"><li>Why does it work this way?</li><li>Which process applies here?</li></ul>
           <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
@@ -481,7 +481,7 @@ a.st-video:hover .st-play { transform: scale(1.08); }
       { id: "practise", t: "Practise somewhere safe", d: "Try a task in a simulation or in UAT, where nothing you enter is real.", done: "Done when you've finished one practice task.", links: [["Open the simulations", "simulations"], ["Open D365 UAT", "d365Uat"]] }
     ] },
     { key: "month1", label: "Month 1", title: "Find your feet", blurb: "Know the people, the news and where to look things up.", items: [
-      { id: "bpo", t: "Meet your business process owner", d: "They decide how your process works in D365. Ask them how, and why.", done: "Done when you know who owns your area.", links: [["See the owners", "about", "people"]] },
+      { id: "bpo", t: "Meet your business process owner", d: "They know how your process works in D365 better than anyone. Ask them how, and why.", done: "Done when you know who owns your area.", links: [["See the owners", "about", "people"]] },
       { id: "news", t: "Know where changes are announced", d: "Outages, process changes and go-lives are on Atlas News, and in a banner at the top of every Atlas page while they apply.", done: "Done when you've read the latest update.", links: [["Read Atlas News", "news"]] },
       { id: "quiz", t: "Take the self-check", d: "Five quick questions on the essentials. Nothing is recorded.", done: "Done when you've answered all five. This one ticks itself.", anchor: ["Take the self-check", "#check"], auto: true },
       { id: "library", t: "Bookmark the Training Hub", d: "Every procedure guide, quick reference guide, recording and template is there.", done: "Done when it's in your browser's bookmarks.", links: [["Open the Training Hub", "training"]] }
@@ -733,7 +733,7 @@ a.st-video:hover .st-play { transform: scale(1.08); }
   /* ---------- Self-check ---------- */
   const QUIZ = [
     { q: "Something in D365 isn't working. What do you do?", opts: ["Submit a D365 support request", "Message a colleague and wait", "Try again in Production until it works"], a: 0, why: "Raise a request with the D365 support form, whether it's a technical problem or a bug. Include what you were doing, the legal entity and a screenshot.", link: ["Open the support form", "supportForm"] },
-    { q: "Who decides how a process works in D365?", opts: ["AVA", "The business process owner for that area", "Whoever entered the last transaction"], a: 1, why: "Business process owners own how each process works. AVA answers from the procedure guides they approve.", link: ["See the owners", "about", "people"] },
+    { q: "Who knows best how a process works in D365?", opts: ["AVA", "The business process owner for that area", "Whoever entered the last transaction"], a: 1, why: "Business process owners know each process best. AVA answers from the procedure guides they approve.", link: ["See the owners", "about", "people"] },
     { q: "Where can you practise a task without affecting the books?", opts: ["Production", "Either one", "UAT"], a: 2, why: "UAT is the practice copy. In Production, every transaction you enter is real.", link: null },
     { q: "What is a PG?", opts: ["A procedure guide", "A payment group", "A purchase gateway"], a: 0, why: "Procedure guides give step-by-step instructions for one D365 process, numbered by area: the 300s cover Procure to Pay and Procurement, for example.", link: ["Browse the guides", "training"] },
     { q: "Where should you get an upload template from?", opts: ["An old email", "The D365 Templates folder", "A copy a colleague shared in Teams"], a: 1, why: "Always download templates from the D365 Templates folder, so you're working from the current version.", link: ["Open the templates", "templates"] }
