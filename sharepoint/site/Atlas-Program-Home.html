@@ -300,7 +300,7 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee.reverse .marquee-track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } .marquee-track > .is-copy { display: none; } }
 
 /* ---------- Dialog and drawer ---------- */
 dialog.modal { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--white); color: var(--text); }
@@ -509,10 +509,12 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-globe-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .home-globe-bar .eyebrow { color: var(--on-dark-muted); }
 .home-tally { font: 500 13px/1 var(--font-mono); color: var(--mint); }
-.home-replay { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); font-size: 14px; font-weight: 500; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
-.home-replay:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
-.home-replay .ic { width: 16px; height: 16px; }
-@media (max-width: 479px) { .home-replay-more { display: none; } }
+.home-replay { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px -6px 0; border-radius: 8px; color: var(--on-dark-muted); transition: color var(--fast) var(--ease), background var(--fast) var(--ease), rotate var(--norm) var(--ease-out); }
+.home-replay:hover, .home-replay:focus-visible { color: var(--white); background: rgba(255, 255, 255, 0.06); }
+.home-replay:active .ic { rotate: 180deg; }
+.home-replay .ic { width: 20px; height: 20px; transition: rotate var(--slow) var(--ease-out); }
+.home-replay[data-tip]::after { left: auto; right: 0; translate: 0 4px; }
+.home-replay[data-tip]:hover::after, .home-replay[data-tip]:focus-visible::after { translate: 0 0; }
 .home-chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
 @media (min-width: 420px) { .home-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 640px) { .home-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -665,10 +667,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-chat-foot { padding: 12px 16px; border-top: 1px solid var(--on-dark-line); font-size: 13px; color: var(--on-dark-muted); }
 
 /* ---------- Business process owners ---------- */
-.home-owners { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-.home-owners > li { display: grid; }
-.home-owner { display: flex; align-items: center; gap: 14px; padding: 14px; }
-.home-owner .avatar { width: 56px; height: 56px; }
+/* Business process owners marquee: fixed-width cards, a 12px gap, rows 12px apart */
+.home-owners-marquee { display: grid; gap: 12px; }
+.home-owners-marquee .marquee-track { padding-block: 2px; }
+.home-owners-marquee li { display: flex; flex: none; width: 288px; }
+.home-owner { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; }
+.home-owner .avatar { width: 52px; height: 52px; }
+@media (prefers-reduced-motion: reduce) { .home-owners-marquee .marquee-track { padding-inline: 16px; } }
 .home-owner b { display: block; color: var(--text-strong); }
 .home-owner small { display: block; color: var(--muted); font-size: 14px; }
 .home-owner .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
@@ -857,7 +862,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <div class="home-rollout-in">
         <div class="home-globe-bar">
           <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live on D365 <span class="home-tally" id="homeTally" aria-hidden="true"></span></p>
-          <button class="home-replay" type="button" id="homeReplay"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Replay<span class="home-replay-more"> the rollout</span></span></button>
+          <button class="home-replay" type="button" id="homeReplay" aria-label="Replay the rollout" data-tip="Replay the rollout"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
         </div>
         <ul class="home-chips" id="homeChips" aria-label="Countries live on D365"></ul>
         <ul class="home-next-chips" id="homeNextChips" aria-label="Countries targeted next"></ul>
@@ -979,7 +984,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div><p class="eyebrow"><span class="dot"></span>Who owns what</p><h2 id="bpoTitle">Business process owners</h2><p>They decide how each process works in D365. Ask them how, and why.</p></div>
         <a class="more" data-link="about" data-hash="people">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <ul class="home-owners" id="homeOwners"></ul>
+    </div>
+    <!-- Two rows of owner cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
+         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
+         stop and show each owner once. -->
+    <div class="home-owners-marquee">
+      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="Business process owners"></ul></div>
+      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More business process owners"></ul></div>
     </div>
   </section>
 
@@ -1900,19 +1911,25 @@ window.Atlas = (function () {
         c.lit = 0;
         c.litAt = null;
       });
-      // Rollout schedule: the hub country lights, then all the beams go out together, a beat apart.
+      // Rollout schedule, in go-live order (the order of the live list): each country lights in turn, so the chips
+      // tick left to right. A beam leaves just before the previous country lights; the hub's own country (Australia)
+      // lights in its turn with no beam.
       this.schedule = [];
-      let i = 0;
+      let t = lead;
       let done = lead;
       this.live.forEach((c) => {
         const arc = this.liveArcs.find((a) => a.country === c);
         if (!arc) {
-          this.schedule.push({ country: c, arc, launch: lead, land: lead, travel: 0 });
+          const at = t + 650;
+          this.schedule.push({ country: c, arc, launch: at, land: at, travel: 0 });
+          t = at + 350;
+          done = Math.max(done, at);
           return;
         }
-        const travel = 1100 + arc.dist * 520;
-        const launch = lead + 450 + i++ * 220;
+        const travel = 900 + arc.dist * 420;
+        const launch = t;
         this.schedule.push({ country: c, arc, launch, land: launch + travel, travel });
+        t = launch + travel - 200;
         done = Math.max(done, launch + travel);
       });
       this.loopStart = done + 900; // then light pulses run along every route on a loop
@@ -2725,11 +2742,20 @@ window.Atlas = (function () {
   /* ---------- Business process owners ---------- */
   const seen = new Set();
   const bpos = D.people.filter((p) => p.group === "bpo" && !seen.has(p.name) && seen.add(p.name));
-  $("#homeOwners").innerHTML = bpos.map((p, i) => {
+  const ownerCard = (p, copy) => {
     const photo = p.photo && PHOTOS[p.photo];
     const pills = (p.areas || []).map((a) => { const ar = D.areas[a]; return `<span class="pg-pill" style="background:${ar.pill[0]};color:${ar.pill[1]}">${esc(ar.code)}</span>`; }).join("");
-    return `<li data-reveal style="--i:${i % 3}"><a class="card home-owner" data-link="about" data-hash="people"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(p.owns)}</small>${pills ? `<span class="pills">${pills}</span>` : ""}</span></a></li>`;
-  }).join("");
+    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(p.owns)}</small>${pills ? `<span class="pills">${pills}</span>` : ""}</span></a></li>`;
+  };
+  // Each set is repeated until it's wider than a large screen, so the loop never shows a gap
+  const ownerRow = (list) => {
+    const reps = Math.max(1, Math.ceil(1800 / (list.length * 300)));
+    const set = Array.from({ length: reps }, (_, r) => list.map((p) => ownerCard(p, r > 0)).join("")).join("");
+    return set + list.map((p) => ownerCard(p, true)).join("").repeat(reps);
+  };
+  const half = Math.ceil(bpos.length / 2);
+  $("#homeOwners1").innerHTML = ownerRow(bpos.slice(0, half));
+  $("#homeOwners2").innerHTML = ownerRow(bpos.slice(half));
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", violet: "var(--violet)", ink: "var(--sky-100)" };

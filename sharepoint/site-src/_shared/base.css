@@ -284,7 +284,7 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee.reverse .marquee-track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } .marquee-track > .is-copy { display: none; } }
 
 /* ---------- Dialog and drawer ---------- */
 dialog.modal { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--white); color: var(--text); }
