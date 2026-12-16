@@ -1023,8 +1023,8 @@ window.ATLAS_DATA = (function () {
 
   /* ---------- People ----------
      Source: the current Atlas Program Home (audit, 15 Dec 2026), names as typed there, with two corrections to
-     confirm in the staff directory: "Mark Durham" (Mark Dunham in the project rules). Gareth Kirkby is confirmed
-     by his work email ("Gareth Kirby" on the old page was a typo). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
+     confirm: Mark Dunham and Gareth Kirkby are confirmed by their work emails ("Mark Durham" and "Gareth Kirby"
+     on the old page were typos). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
      so they're left out until confirmed.
      oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
      people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
@@ -1032,27 +1032,27 @@ window.ATLAS_DATA = (function () {
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
     { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
-    { name: "Zi Chen", group: "sponsor" },
-    { name: "Imraan Khan", group: "sponsor" },
-    { name: "Caroline Pham", group: "sponsor" },
-    { name: "Matt Fielder", group: "sponsor" },
-    { name: "Neil Werry", group: "leadership" },
-    { name: "Sally Vukoja", group: "leadership" },
-    { name: "Jun Hung Lee", group: "leadership", mail: "Jun.Lee@wisetechglobal.com", role: "Rollout contact" },
-    { name: "Jerry Lui", group: "leadership" },
-    { name: "Trent Walsh", group: "leadership" },
-    { name: "Chris Spiropoulos", group: "leadership" },
-    { name: "Ken Lee", group: "leadership" },
-    { name: "Adam Buckle", group: "leadership" },
-    { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications" },
-    { name: "Mark Dunham", group: "leadership", mail: "Mark.Dunham@wisetechglobal.com", role: "Rollout contact, endorses project status", verify: true },
-    { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true },
+    { name: "Zi Chen", group: "sponsor", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
+    { name: "Imraan Khan", group: "sponsor", mail: "imraan.khan@wisetechglobal.com", oid: "0e690600-e6bc-42d6-88c8-2c302b707b51" },
+    { name: "Caroline Pham", group: "sponsor", mail: "Caroline.Pham@wisetechglobal.com", oid: "af9b974e-ea5b-4de0-a47a-ea52a7ba2a24" },
+    { name: "Matt Fielder", group: "sponsor", mail: "Matt.Fielder@wisetechglobal.com", oid: "95fcdbad-cf49-414b-9bbc-cfd123d85c8f" },
+    { name: "Neil Werry", group: "leadership", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
+    { name: "Sally Vukoja", group: "leadership", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
+    { name: "Jun Hung Lee", group: "leadership", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
+    { name: "Jerry Lui", group: "leadership", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
+    { name: "Trent Walsh", group: "leadership", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
+    { name: "Chris Spiropoulos", group: "leadership", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
+    { name: "Ken Lee", group: "leadership", mail: "Ken.Lee@wisetechglobal.com", oid: "91a6242e-38d6-46f0-872b-dbeb638d9977" },
+    { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
+    { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
+    { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
+    { name: "Tiffany Han", group: "bpo", owns: "P2A", verify: true, mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
     { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
     { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
     { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
-    { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"] },
-    { name: "Jason Canning", group: "bpo", owns: "Treasury" },
+    { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
+    { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
     { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
   ];
