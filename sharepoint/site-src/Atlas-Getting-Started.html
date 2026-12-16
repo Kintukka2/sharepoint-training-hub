@@ -44,8 +44,13 @@
 .st-lbl.is-here { border-color: var(--accent); background: var(--accent); }
 .st-lbl.is-here span, .st-lbl.is-here b { color: var(--ink-900); }
 .st-lbl.is-here span::after { content: " · You're here"; }
-.st-lbl-0 { transform: translate(-18%, calc(-100% - 16px)); }
+.st-lbl-0 { transform: translate(-88%, calc(-100% - 14px)); }
+.st-lbl-1 { transform: translate(-30%, 16px); }
 .st-lbl-2 { transform: translate(-82%, 16px); }
+@media (max-width: 640px) { .st-lbl-0 { transform: translate(-50%, calc(-100% - 14px)); } .st-lbl-1 { transform: translate(-10%, 18px); } }
+/* The route's starting point: a small dot, so Day 1 reads as the first stop, not the start */
+.st-start circle { fill: var(--midnight); stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; }
+.st-start-lbl { position: absolute; transform: translate(-50%, 12px); font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); white-space: nowrap; }
 .st-compass { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.6); font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
 .st-legend { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 16px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); }
 .st-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -583,23 +588,54 @@ a.st-video:hover .st-play { transform: scale(1.08); }
   draw.setAttribute("d", route.getAttribute("d"));
   draw.style.strokeDasharray = `${T} ${T}`;
   draw.style.setProperty("--len", T);
+  // Where each stage sits along the route. The route starts at its own Start point, so Day 1 isn't the beginning
+  const STOPS = [0.3, 0.64, 1];
   const WPS = STAGES.map((s, i) => {
-    const at = [0.02, 0.5, 1][i] * T, p = route.getPointAtLength(at);
+    const at = STOPS[i] * T, p = route.getPointAtLength(at);
     return { s, x: p.x, y: p.y, at };
   });
+  const START = route.getPointAtLength(0);
+  // How far along the route you are: each stage fills its own stretch by the share of its steps ticked, in order,
+  // so finishing Day 1 puts you exactly on Day 1, and half of Week 1 puts you halfway to Week 1
+  function routeAt() {
+    let at = 0, prev = 0;
+    for (let i = 0; i < STAGES.length; i++) {
+      const st = STAGES[i], n = st.items.length, d = stageDone(st);
+      at = prev + (WPS[i].at - prev) * (n ? d / n : 1);
+      if (d < n) break;
+      prev = WPS[i].at;
+    }
+    return at;
+  }
   $("#stGrat").innerHTML = Array.from({ length: 13 }, (_, i) => `<path class="st-grat" d="M${(i + 1) * 40} 0V420"/>`).join("") + Array.from({ length: 10 }, (_, i) => `<path class="st-grat" d="M0 ${(i + 1) * 40}H560"/>`).join("");
-  $("#stWps").innerHTML = WPS.map((w) => `<g class="st-wp" data-wp="${w.s.key}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})"><rect x="-9" y="-9" width="18" height="18" rx="5"/><path d="M-4 0.5l3 3 5-6"/></g>`).join("");
-  $("#stLbls").innerHTML = WPS.map((w, i) => `<span class="st-lbl st-lbl-${i}" data-lbl="${w.s.key}" style="left:${((w.x / 560) * 100).toFixed(2)}%;top:${((w.y / 420) * 100).toFixed(2)}%"><span>${w.s.label}</span><b>${esc(w.s.title)}</b></span>`).join("");
+  $("#stWps").innerHTML = `<g class="st-start" transform="translate(${START.x.toFixed(1)} ${START.y.toFixed(1)})"><circle r="5"/></g>` + WPS.map((w) => `<g class="st-wp" data-wp="${w.s.key}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})"><rect x="-9" y="-9" width="18" height="18" rx="5"/><path d="M-4 0.5l3 3 5-6"/></g>`).join("");
+  $("#stLbls").innerHTML = `<span class="st-start-lbl" style="left:${((START.x / 560) * 100).toFixed(2)}%;top:${((START.y / 420) * 100).toFixed(2)}%">Start</span>` + WPS.map((w, i) => `<span class="st-lbl st-lbl-${i}" data-lbl="${w.s.key}" style="left:${((w.x / 560) * 100).toFixed(2)}%;top:${((w.y / 420) * 100).toFixed(2)}%"><span>${w.s.label}</span><b>${esc(w.s.title)}</b></span>`).join("");
+  // Keep every label inside the map: a label that would spill over an edge (a wider "You're here" one, or on a phone)
+  // is shifted back in, 8px from the edge
+  function fitLabels() {
+    const box = $("#stTrail").getBoundingClientRect();
+    $$("#stLbls .st-lbl").forEach((l) => {
+      l.style.marginLeft = "0px";
+      const r = l.getBoundingClientRect();
+      let nudge = 0;
+      if (r.right > box.right - 8) nudge = box.right - 8 - r.right;
+      if (r.left + nudge < box.left + 8) nudge = box.left + 8 - r.left;
+      l.style.marginLeft = `${Math.round(nudge)}px`;
+    });
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(() => fitLabels()).observe($("#stTrail"));
   function trail(frac) {
-    const dist = Math.max(0.001, frac) * T;
+    const at = routeAt();
+    const dist = Math.max(0.001, at);
     prog.style.strokeDasharray = `${dist.toFixed(1)} ${(T + 10).toFixed(1)}`;
     const cur = currentStage();
-    const y = route.getPointAtLength(frac * T);
+    const y = route.getPointAtLength(at);
     $("#stYou").setAttribute("transform", `translate(${y.x.toFixed(1)} ${y.y.toFixed(1)})`);
     STAGES.forEach((s) => {
       $(`[data-wp="${s.key}"]`).classList.toggle("is-done", stageDone(s) === s.items.length);
       $(`[data-lbl="${s.key}"]`).classList.toggle("is-here", s === cur);
     });
+    fitLabels();
     $("#stTrail").setAttribute("aria-label", `A route map from Day 1 to Month 1. ${cur ? `You're on ${cur.label}: ${cur.title}.` : "You've finished the route."} ${Math.round(frac * 100)}% of the steps are done.`);
   }
 
