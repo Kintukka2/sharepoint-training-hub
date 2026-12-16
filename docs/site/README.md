@@ -16,9 +16,9 @@ The end-user side of the Atlas SharePoint site, rebuilt as six SharePoint HTML p
 ```
 /sites/Atlas  (site homepage)
 ├── 01 Atlas Program Home      SitePages/Atlas-Program-Home.aspx       the globe: the way in to everything
-├── 02 Getting started              SitePages/Atlas-Getting-Started.aspx         new: the first weeks with D365
+├── 02 Getting started              SitePages/Atlas-Getting-Started.aspx         new: getting started with D365
 ├── 03 Atlas Training Hub      SitePages/Atlas-Training-Hub.aspx       the library: every guide and resource
-├── 04 Atlas Support Hub       SitePages/Atlas-D365-Support-Hub.aspx   the help desk: get unstuck
+├── 04 Atlas Support Hub       SitePages/Atlas-D365-Support-Hub.aspx   the help desk: get help with D365
 ├── 05 Atlas News              SitePages/Communication-Hub.aspx        the logbook: what changed, when
 └── 06 About Atlas             SitePages/What-is-Atlas.aspx            the story and the people
 
