@@ -655,6 +655,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-owner-row .tile .ic { width: 18px; height: 18px; }
 .sup-owner-name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; color: var(--text-strong); }
 .sup-owner-who { color: var(--muted); font-size: 15px; }
+.sup-bau .sup-bau-ini { font: 500 13px/1 var(--font-mono); color: var(--ink-900); background: var(--ink-100); }
+.sup-bau + .sup-owners { margin-top: 16px; }
 @media (min-width: 720px) {
   .sup-owner-list { display: grid; grid-template-columns: 1fr 1fr; }
   .sup-owner-row { border-top: 1px solid var(--line); }
@@ -1002,8 +1004,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <li class="sup-rung" data-reveal style="--i:1">
           <div class="sup-rung-top"><span class="step-n">2</span><span class="line" aria-hidden="true"></span></div>
           <h3>Raise a support request</h3>
-          <p>Anything broken in D365, or a guide that's out of date.</p>
-          <div class="sup-rung-links"><a data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <p>Anything broken in D365, or a guide that's out of date. BAU Support picks it up.</p>
+          <div class="sup-rung-links"><a data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#bau-support">Meet BAU Support<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </li>
         <li class="sup-rung" data-reveal style="--i:2">
           <div class="sup-rung-top"><span class="step-n">3</span><span class="line" aria-hidden="true"></span></div>
@@ -1018,6 +1020,15 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <div class="sup-rung-links" id="rolloutContacts"></div>
         </li>
       </ol>
+
+      <!-- BAU Support: the D365 support team behind support requests (ATLAS_DATA.people, group "bau") -->
+      <div class="sup-owners sup-bau" id="bau-support" data-reveal>
+        <div class="sup-owners-head">
+          <div><h3>BAU Support</h3><p>The D365 support team behind your support requests.</p></div>
+          <a class="more" data-link="about" data-hash="bau-support">See them on the people page<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="sup-owner-list" id="bauList"></div>
+      </div>
 
       <div class="sup-owners" id="owners" data-reveal>
         <div class="sup-owners-head">
@@ -1308,11 +1319,7 @@ window.ATLAS_DATA = (function () {
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
-    { name: "Gareth Kirkby", group: "sponsor", photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
-    { name: "Zi Chen", group: "sponsor", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
-    { name: "Imraan Khan", group: "sponsor", mail: "imraan.khan@wisetechglobal.com", oid: "0e690600-e6bc-42d6-88c8-2c302b707b51" },
-    { name: "Caroline Pham", group: "sponsor", mail: "Caroline.Pham@wisetechglobal.com", oid: "af9b974e-ea5b-4de0-a47a-ea52a7ba2a24" },
-    { name: "Matt Fielder", group: "sponsor", mail: "Matt.Fielder@wisetechglobal.com", oid: "95fcdbad-cf49-414b-9bbc-cfd123d85c8f" },
+    { name: "Jeff Howard", group: "sponsor", title: "Chief Financial Officer", mail: "Jeff.Howard@wisetechglobal.com" },
     { name: "Neil Werry", group: "leadership", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
     { name: "Sally Vukoja", group: "leadership", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
     { name: "Jun Hung Lee", group: "leadership", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
@@ -1323,6 +1330,32 @@ window.ATLAS_DATA = (function () {
     { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
     { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
+    // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Directory IDs, emails and photos to come.
+    { name: "Jun Hung Lee", group: "program", title: "Finance Project Lead (R2R)" },
+    { name: "Ken Lee", group: "program", title: "Finance Transformation Lead" },
+    { name: "Robbie Cochlon", group: "program", title: "Accounting Transformation Manager" },
+    { name: "April Pei", group: "program", title: "ERP Finance Lead" },
+    { name: "Maria Florencia Ruiz", group: "program", title: "Group Accounting Transformation Lead" },
+    { name: "Jo Shua Ooi", group: "program", title: "Senior Transformation Analyst, O2C" },
+    { name: "Mark Dunham", group: "program", title: "Program Manager" },
+    { name: "Sally Vukoja", group: "program", title: "Program Coordinator" },
+    { name: "Daniel Moreira", group: "program", title: "Instructional Designer" },
+    { name: "Neil Werry", group: "program", title: "Data Lead" },
+    { name: "Caroline Kirk", group: "program", title: "Business Analyst" },
+    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant" },
+    { name: "Ibrar Muhammad", group: "program", title: "Functional Consultant" },
+    { name: "Kuldeep Shrotriya", group: "program", title: "Functional Consultant, Europe" },
+    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer" },
+    { name: "Anwer Ali", group: "program", title: "Functional Engineer" },
+    { name: "Nikhil Sehgal", group: "program", title: "Release Manager" },
+    { name: "Kritica Bahuguna", group: "program", title: "Functional Tester" },
+    { name: "Navneet Kaur", group: "program", title: "Functional Tester" },
+    { name: "Praneeth Gandra", group: "program", title: "Functional Tester" },
+    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead" },
+    { name: "Tony Chen", group: "bau", title: "D365 DevOps SysAdmin" },
+    { name: "Shabnam Motani", group: "bau", title: "D365 DevOps Functional" },
+    { name: "Chetan Sangale", group: "bau", title: "D365 DevOps Engineer" },
+    { name: "Wilson Yan", group: "bau", title: "Functional Consultant" },
     { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
     { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
@@ -1336,6 +1369,8 @@ window.ATLAS_DATA = (function () {
   const groups = {
     sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
+    program: { name: "Program team", blurb: "" },
+    bau: { name: "BAU Support", blurb: "" },
     bpo: { name: "Business process owners", blurb: "Know each process in D365 best. Ask them how, and why." }
   };
 
@@ -1699,7 +1734,10 @@ window.Atlas = (function () {
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
     Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
-    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
+    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
+      const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
+      add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
+    });
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
@@ -1956,6 +1994,12 @@ window.Atlas = (function () {
   /* ---------- Who to ask ---------- */
   const leads = D.people.filter((p) => p.group === "leadership" && p.mail);
   $("#rolloutContacts").innerHTML = leads.map((p) => `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">Email ${esc(p.name)}${icon("i-mail")}</a>`).join("");
+  $("#bauList").innerHTML = D.people.filter((p) => p.group === "bau").map((p) => {
+    const mail = p.mail || (D.people.find((x) => x.name === p.name && x.mail) || {}).mail;
+    return `<div class="sup-owner-row"><span class="tile sup-bau-ini">${esc(A.initials(p.name))}</span>
+    <span class="sup-owner-name">${esc(p.name)}</span>
+    <span class="sup-owner-who">${esc(p.title || "")}${mail ? ` · <a data-mail="${esc(mail)}" aria-label="Email ${esc(p.name)}">Email</a>` : ""}</span></div>`;
+  }).join("");
   $("#ownerList").innerHTML = Object.values(D.areas).map((a) => `<div class="sup-owner-row"><span class="tile">${icon(a.icon)}</span>
     <span class="sup-owner-name">${esc(a.name)}<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></span>
     <span class="sup-owner-who">${a.bpo.map(esc).join(" and ")}</span></div>`).join("");

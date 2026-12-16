@@ -268,7 +268,10 @@ window.Atlas = (function () {
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
     Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
-    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
+    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
+      const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
+      add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
+    });
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
