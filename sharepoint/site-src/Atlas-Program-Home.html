@@ -196,7 +196,7 @@
 .home-sheet:hover { text-decoration: none; border-color: var(--tint); }
 .home-sheet svg.hero-contours path { stroke: var(--tint); }
 .home-sheet.ink { background: var(--wtg-blue); border-color: var(--wtg-blue); }
-.home-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-sheet-top { display: flex; align-items: center; gap: 12px; }
 .home-sheet .no { font: 500 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--font-mono); letter-spacing: -0.04em; color: var(--tint); }
 .home-sheet .tile { background: var(--tint); color: var(--ink-900); }
 .home-sheet h3 { color: var(--white); font-size: 1.375rem; }
@@ -217,7 +217,7 @@
     <svg class="hero-contours" data-contours="1" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="sheet-tag"><span class="sheet-no">Sheet 01</span><span>Atlas Program Home</span></p>
+        <p class="sheet-tag"><span class="sheet-no">Atlas Program Home</span></p>
         <h1 class="h-display" id="homeTitle">Everything you need for D365, <span class="hero-highlight">in one place</span></h1>
         <p class="lead">Guides, help, news and the people behind the Atlas Program, for everyone who works in Dynamics 365 at WiseTech Global.</p>
         <div class="home-search" role="search">
@@ -269,17 +269,17 @@
       </div>
       <div class="home-doors">
         <a class="home-door mint" data-link="support" data-reveal style="--i:0">
-          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="home-door-no">Sheet 04 · Support</span></div>
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="home-door-no">Support</span></div>
           <div><h3>D365 not working?</h3><p>Ask AVA, check the FAQs or submit a support request, and find out who to ask.</p></div>
           <span class="home-door-go"><span>Get unstuck</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
         <a class="home-door sky" data-link="training" data-reveal style="--i:1">
-          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="home-door-no">Sheet 03 · Training</span></div>
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="home-door-no">Training</span></div>
           <div><h3>Find a guide</h3><p>Every procedure guide by business area, plus quick reference guides, recordings and templates.</p></div>
           <span class="home-door-go"><span>Open the library</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
         <a class="home-door peach" data-link="start" data-reveal style="--i:2">
-          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Sheet 02 · Start here</span></div>
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Start here</span></div>
           <div><h3>I’m new here</h3><p>Your first weeks with D365, one small step at a time, with nothing you don’t need yet.</p></div>
           <span class="home-door-go"><span>Take the first step</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -375,7 +375,7 @@
   <section class="section band" aria-labelledby="exploreTitle">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>The atlas</p><h2 id="exploreTitle">Six sheets, one atlas</h2><p>Each Atlas page is a sheet with its own number and colour, so you always know where you are.</p></div>
+        <div><p class="eyebrow"><span class="dot"></span>The atlas</p><h2 id="exploreTitle">Explore the rest of Atlas</h2><p>Each part of Atlas has its own colour, so you always know where you are.</p></div>
       </div>
       <div class="home-bento" id="homeBento"></div>
     </div>
@@ -596,8 +596,8 @@
     const p = D.pages.find((x) => x.key === key);
     return `<a class="home-sheet ${layout[key]} ${p.accent === "ink" ? "ink" : ""}" data-link="${key}" style="--tint:${TINT[p.accent]};--i:${i % 3}" data-reveal>
       <svg class="hero-contours" data-contours="${20 + i}" data-peaks="2" aria-hidden="true"></svg>
-      <div class="home-sheet-top"><span class="no" aria-hidden="true">${p.sheet}</span><span class="tile">${icon(p.icon)}</span></div>
-      <div><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><span class="more">Open sheet ${p.sheet}${icon("i-arrow")}</span></div>
+      <div class="home-sheet-top"><span class="tile">${icon(p.icon)}</span></div>
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><span class="more">Go to ${esc(p.nav)}${icon("i-arrow")}</span></div>
     </a>`;
   }).join("");
 })();

@@ -6,10 +6,12 @@ How the six Atlas pages look, behave and fit together. Read this with [`CLAUDE.m
 
 The site is named after the program, so it's designed as an **atlas**: a bound set of map sheets. Every page is one sheet, with:
 
-- a **sheet number** (01 to 06) in its hero and in the footer's sheet index, so people always know where they are
+- a **number** (01 to 06) in the source only, which orders the pages; the hero tag shows the page's name in its accent colour, so people always know where they are
 - its own **accent colour**, used in its hero, its navigation mark and its highlights
 - **contour lines** behind its hero, drawn from a seed that differs per page, like a different patch of the same terrain
 - a **signature component** that matches what people go to that page for
+
+**"Sheet" is a design idea only, never a word on the page.** People see each page's name and colour, not sheet numbers: the numbers order the pages in the source and seed their contour lines.
 
 The shared parts (header, search, notice banner, footer, cards, buttons, type) never change between pages, so the family resemblance is strong. The sheet number, accent and signature give each page its own personality.
 

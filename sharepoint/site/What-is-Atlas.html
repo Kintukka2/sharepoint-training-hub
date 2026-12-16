@@ -698,12 +698,12 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <div class="sheet" id="atlasSheet" hidden>
     <div class="wrap">
       <ul>
-        <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span><span class="sh-no">01</span></a></li>
-        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Start here</b><small>Your first weeks with D365</small></span><span class="sh-no">02</span></a></li>
-        <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span><span class="sh-no">03</span></a></li>
-        <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span><span class="sh-no">04</span></a></li>
-        <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span><span class="sh-no">05</span></a></li>
-        <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span><span class="sh-no">06</span></a></li>
+        <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
+        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Start here</b><small>Your first weeks with D365</small></span></a></li>
+        <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
+        <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
+        <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
+        <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
       <div class="sheet-actions"><a class="btn sm" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a><a class="btn sm ghost" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a></div>
     </div>
@@ -727,7 +727,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <svg class="hero-contours" data-contours="6" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="sheet-tag"><span class="sheet-no">Sheet 06</span><span>About Atlas</span></p>
+        <p class="sheet-tag"><span class="sheet-no">About Atlas</span></p>
         <h1 class="h-display" id="abtTitle">The Atlas Program</h1>
         <p class="lead">Atlas moves WiseTech Global's finance onto Dynamics 365, one country at a time. Here's where it started, where it's up to and the people who make it happen.</p>
         <p class="abt-tagline"><svg class="ic" aria-hidden="true"><use href="#i-atlas"/></svg>Bringing the WiseTech Finance Vision to Life</p>
@@ -743,7 +743,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
       </div>
     </div>
-    <p class="hero-coords" aria-hidden="true">Sheet 06 · 33.87° S 151.21° E</p>
+    <p class="hero-coords" aria-hidden="true">33.87° S 151.21° E</p>
   </section>
 
   <!-- Atlas Program banner (approved artwork) -->
@@ -858,7 +858,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <span class="brand-text"><b>Atlas Program</b><small>Dynamics 365 at WiseTech Global</small></span>
       </a>
       <p>Everything you need to work in Dynamics 365: guides, help, news and the people behind the program.</p>
-      <div class="sheet-index"><ol aria-hidden="true" id="sheetIndex"><li></li><li></li><li></li><li></li><li></li><li></li></ol><span id="sheetLabel"></span></div>
     </div>
     <nav class="foot-col" aria-labelledby="footPages">
       <h2 id="footPages">Atlas</h2>
@@ -1361,19 +1360,13 @@ window.Atlas = (function () {
     place();
   }
 
-  /* ---------- Header: current page, menu sheet, sheet index ---------- */
+  /* ---------- Header: current page and the phone menu ---------- */
   function shell() {
     $$("[data-nav]").forEach((a) => { if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); });
     const btn = $("[data-menu]"), sheet = $("#atlasSheet");
     if (btn && sheet) {
       btn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; btn.setAttribute("aria-expanded", open); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { sheet.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
-    }
-    const i = D.pages.findIndex((p) => p.key === page);
-    if (i >= 0) {
-      $$("#sheetIndex li").forEach((li, k) => li.classList.toggle("is-here", k === i));
-      const lab = $("#sheetLabel");
-      if (lab) lab.textContent = `Sheet ${D.pages[i].sheet} of 06 · ${D.pages[i].title}`;
     }
     const rev = document.body.dataset.reviewed, r = $("#pageReviewed");
     if (rev && r) r.textContent = `Page reviewed ${fmtDate(rev, "short")}`;
