@@ -60,6 +60,11 @@ window.Atlas = (function () {
   // directory object ID and email (oid, mail in data.js); without them there's no link, since a plain name search
   // finds documents, not the person.
   const personUrl = (p) => (p.oid && p.mail && REG.tenantId ? url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`) : "");
+  // A stream's name with its acronym, such as "Order to Cash (O2C)". Short labels that aren't acronyms (Proc.) and
+  // names that are their own code (RCTI, Tax) stay as the name.
+  const areaLabel = (a) => (/^[A-Z][A-Z0-9]{1,3}$/.test(a.code) && a.code !== a.name ? `${a.name} (${a.code})` : a.name);
+  // What a business process owner owns, the same way: "Plan to Analyse (P2A)"
+  const ownsLabel = (p) => (p.owns ? (p.ownsCode ? `${p.owns} (${p.ownsCode})` : p.owns) : "");
   const postUrl = (p) => (p.file ? site + encodeURI(REG.links[p.folder || "commsCurrent"].path + p.file) : "");
   function applyLinks(root = document) {
     $$("a[data-link]", root).forEach((a) => setLink(a, url(a.dataset.link, a.dataset.hash), a.dataset.link));
@@ -256,11 +261,11 @@ window.Atlas = (function () {
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
-    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${a.name} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
+    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
-    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: a.name, sub: `${a.code} · ${a.blurb}`, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
+    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
-    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${p.owns}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
+    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
@@ -353,5 +358,5 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();

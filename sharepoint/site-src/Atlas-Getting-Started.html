@@ -641,7 +641,7 @@ a.st-video:hover .st-play { transform: scale(1.08); }
 
   /* ---------- Your area in three guides ---------- */
   const AREAS = Object.entries(D.areas);
-  $("#stAreaPick").innerHTML = AREAS.map(([k, a]) => `<button class="chip" type="button" data-area="${k}" aria-pressed="false">${a.code === a.name || a.name.startsWith(a.code.replace(".", "")) ? "" : `<span class="mono">${esc(a.code)}</span>`}${esc(a.name)}</button>`).join("");
+  $("#stAreaPick").innerHTML = AREAS.map(([k, a]) => `<button class="chip" type="button" data-area="${k}" aria-pressed="false">${esc(A.areaLabel(a))}</button>`).join("");
   $$("[data-area]").forEach((b) => b.addEventListener("click", () => {
     state.area = b.dataset.area;
     save();
@@ -651,7 +651,7 @@ a.st-video:hover .st-play { transform: scale(1.08); }
   function person(name) {
     const p = D.people.find((x) => x.name === name && x.group === "bpo") || D.people.find((x) => x.name === name) || { name };
     const photo = p.photo && PHOTOS[p.photo];
-    return `<div class="st-owner"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(name))}</span><div><b>${esc(name)}</b><small>${esc(p.owns ? `Business process owner, ${p.owns}` : "Business process owner")}</small></div></div>`;
+    return `<div class="st-owner"><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(name))}</span><div><b>${esc(name)}</b><small>${esc(p.owns ? `Business process owner, ${A.ownsLabel(p)}` : "Business process owner")}</small></div></div>`;
   }
   function renderArea() {
     $$("[data-area]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.area === state.area));
@@ -673,8 +673,8 @@ a.st-video:hover .st-play { transform: scale(1.08); }
           <small>Procedure guide · PDF</small>
         </a>`;
       }).join("")}</div>
-      <aside class="st-owners" aria-label="Business process owners for ${esc(a.name)}">
-        <h3>Who owns ${esc(a.name)}</h3>
+      <aside class="st-owners" aria-label="Business process owners for ${esc(A.areaLabel(a))}">
+        <h3>Who owns ${esc(A.areaLabel(a))}</h3>
         <p>${esc(a.blurb)} Ask them how a process works, and why.</p>
         <div class="st-owner-list">${a.bpo.map(person).join("")}</div>
         <a class="more" data-link="about" data-hash="people">See all the owners${icon("i-arrow")}</a>

@@ -1206,6 +1206,7 @@ window.ATLAS_DATA = (function () {
      confirm: Mark Dunham and Gareth Kirkby are confirmed by their work emails ("Mark Durham" and "Gareth Kirby"
      on the old page were typos). photo: a file in sharepoint/images/bpo. Titles aren't on the old page,
      so they're left out until confirmed.
+     ownsCode: the short code shown after the area they own, such as Order to Cash (O2C).
      oid + mail: the person's Microsoft Entra object ID and work email. With both, "Find in the directory" opens
      people search filtered to that person, profile card first (Atlas.personUrl). To find them: in SharePoint people
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
@@ -1226,11 +1227,11 @@ window.ATLAS_DATA = (function () {
     { name: "Adam Buckle", group: "leadership", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
     { name: "Mark Dunham", group: "leadership", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
-    { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
-    { name: "Joe Turner", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
-    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
-    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
+    { name: "Tiffany Han", group: "bpo", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
+    { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
+    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
+    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", ownsCode: "O2C", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
@@ -1394,6 +1395,11 @@ window.Atlas = (function () {
   // directory object ID and email (oid, mail in data.js); without them there's no link, since a plain name search
   // finds documents, not the person.
   const personUrl = (p) => (p.oid && p.mail && REG.tenantId ? url("peopleCard") + encodeURIComponent(`${p.oid}@${REG.tenantId}|${p.mail}`) : "");
+  // A stream's name with its acronym, such as "Order to Cash (O2C)". Short labels that aren't acronyms (Proc.) and
+  // names that are their own code (RCTI, Tax) stay as the name.
+  const areaLabel = (a) => (/^[A-Z][A-Z0-9]{1,3}$/.test(a.code) && a.code !== a.name ? `${a.name} (${a.code})` : a.name);
+  // What a business process owner owns, the same way: "Plan to Analyse (P2A)"
+  const ownsLabel = (p) => (p.owns ? (p.ownsCode ? `${p.owns} (${p.ownsCode})` : p.owns) : "");
   const postUrl = (p) => (p.file ? site + encodeURI(REG.links[p.folder || "commsCurrent"].path + p.file) : "");
   function applyLinks(root = document) {
     $$("a[data-link]", root).forEach((a) => setLink(a, url(a.dataset.link, a.dataset.hash), a.dataset.link));
@@ -1590,11 +1596,11 @@ window.Atlas = (function () {
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
-    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${a.name} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
+    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
-    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: a.name, sub: `${a.code} · ${a.blurb}`, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
+    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
-    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${p.owns}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
+    D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: p.owns || "" }));
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
@@ -1687,7 +1693,7 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();
 </script>
 <script>
@@ -1726,7 +1732,7 @@ window.Atlas = (function () {
   const showCat = (el) => {
     if (!el) { cat.innerHTML = defaultCat; return; }
     const g = D.pgs.find((x) => x.num === el.dataset.num), a = D.areas[g.area];
-    cat.innerHTML = `<span class="trn-cat-no" style="background:${a.pill[0]};color:${a.pill[1]}">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(a.name)}</span>`;
+    cat.innerHTML = `<span class="trn-cat-no" style="background:${a.pill[0]};color:${a.pill[1]}">PG ${g.num}</span><span class="trn-cat-t"><b>${esc(g.title)}</b> · ${esc(Atlas.areaLabel(a))}</span>`;
   };
   shelf.addEventListener("pointerover", (e) => showCat(e.target.closest(".trn-spine")));
   shelf.addEventListener("focusin", (e) => showCat(e.target.closest(".trn-spine")));
@@ -1745,7 +1751,7 @@ window.Atlas = (function () {
   const state = { area: "all", q: "", all: false };
   const LIMIT = 12;
   const tabsEl = $("#trnTabs");
-  tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, D.areas[k].name, guidesIn(k).length]))
+  tabsEl.innerHTML = [["all", "All guides", D.pgs.length]].concat(AREA_KEYS.map((k) => [k, Atlas.areaLabel(D.areas[k]), guidesIn(k).length]))
     .map(([k, label, c], i) => `<button class="tab" role="tab" type="button" data-area="${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(label)}<span class="count">${c}</span></button>`).join("");
   const tabCtl = Atlas.tabs(tabsEl, (t) => { state.area = t.dataset.area; render(); });
 
@@ -1782,7 +1788,7 @@ window.Atlas = (function () {
     $("#trnMoreRow").hidden = true;
     empty.hidden = list.length > 0;
     clear.hidden = !state.q.trim();
-    const where = state.area === "all" ? "" : ` in ${D.areas[state.area].name}`;
+    const where = state.area === "all" ? "" : ` in ${Atlas.areaLabel(D.areas[state.area])}`;
     if (state.q.trim()) {
       count.innerHTML = list.length ? `<b>${list.length}</b> ${list.length === 1 ? "guide matches" : "guides match"} “${esc(state.q.trim())}”${esc(where)}` : `No guides match “${esc(state.q.trim())}”${esc(where)}`;
       $("#trnEmptyT").textContent = `No guide matches “${state.q.trim()}”${where}`;
@@ -1827,7 +1833,7 @@ window.Atlas = (function () {
   $("#trnAreas").innerHTML = AREA_KEYS.map((k, i) => {
     const a = D.areas[k], c = guidesIn(k).length;
     return `<article class="card trn-area" id="area-${k}" data-reveal style="--i:${i % 3}">
-      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(a.name)}</h3><small>${esc(a.code)} · ${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
+      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(Atlas.areaLabel(a))}</h3><small>${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
       <p>${esc(a.blurb)}</p>
       <div class="trn-area-foot">
         <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map((p) => `<span>${esc(p)}</span>`).join("")}</small></div>
@@ -1849,7 +1855,7 @@ window.Atlas = (function () {
   $("#trnPrompts").innerHTML = PROMPTS.map((p, i) => `
     <li class="trn-prompt" data-reveal style="--i:${i}">
       <span class="tile sm">${icon(p.icon)}</span>
-      <div><q>${esc(p.t)}</q><small>Example · ${esc(D.areas[p.area].name)}</small></div>
+      <div><q>${esc(p.t)}</q><small>Example · ${esc(Atlas.areaLabel(D.areas[p.area]))}</small></div>
       <button class="trn-copy" type="button" data-copy="${i}" aria-label="Copy prompt: ${esc(p.t)}">${icon("i-file-text")}<span>Copy</span></button>
     </li>`).join("").replace(/>\s+</g, "><");
   function copyText(text) {

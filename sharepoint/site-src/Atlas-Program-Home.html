@@ -647,7 +647,7 @@
   const bpos = D.people.filter((p) => p.group === "bpo" && !seen.has(p.name) && seen.add(p.name));
   const ownerCard = (p, copy) => {
     const photo = p.photo && PHOTOS[p.photo];
-    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(p.owns)}</small></span></a></li>`;
+    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(Atlas.ownsLabel(p))}</small></span></a></li>`;
   };
   // Each set is repeated until it's wider than a large screen, so the loop never shows a gap
   const ownerRow = (list) => {

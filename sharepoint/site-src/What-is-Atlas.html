@@ -415,7 +415,7 @@
   const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
-    const meta = [p.owns, p.role].filter(Boolean).join(". ");
+    const meta = [A.ownsLabel(p), p.role].filter(Boolean).join(". ");
     // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
     return `<article class="abt-person" data-name="${esc(p.name)}">
       ${avatar(p)}
