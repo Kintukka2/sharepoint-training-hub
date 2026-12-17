@@ -202,6 +202,7 @@
 .sup-owner-name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; color: var(--text-strong); }
 .sup-owner-who { color: var(--muted); font-size: 15px; }
 .sup-bau .sup-bau-ini { font: 500 13px/1 var(--font-mono); color: var(--ink-900); background: var(--ink-100); }
+.sup-bau .sup-bau-ini img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .sup-bau + .sup-owners { margin-top: 16px; }
 @media (min-width: 720px) {
   .sup-owner-list { display: grid; grid-template-columns: 1fr 1fr; }
@@ -683,9 +684,12 @@
   /* ---------- Who to ask ---------- */
   const leads = D.people.filter((p) => p.group === "leadership" && p.mail);
   $("#rolloutContacts").innerHTML = leads.map((p) => `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">Email ${esc(p.name)}${icon("i-mail")}</a>`).join("");
+  const PHOTOS = {} /* @photos */;
   $("#bauList").innerHTML = D.people.filter((p) => p.group === "bau").map((p) => {
-    const mail = p.mail || (D.people.find((x) => x.name === p.name && x.mail) || {}).mail;
-    return `<div class="sup-owner-row"><span class="tile sup-bau-ini">${esc(A.initials(p.name))}</span>
+    const same = D.people.filter((x) => x.name === p.name);
+    const mail = (same.find((x) => x.mail) || {}).mail;
+    const photo = PHOTOS[(same.find((x) => x.photo) || {}).photo];
+    return `<div class="sup-owner-row"><span class="tile sup-bau-ini">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(p.name))}</span>
     <span class="sup-owner-name">${esc(p.name)}</span>
     <span class="sup-owner-who">${esc(p.title || "")}${mail ? ` · <a data-mail="${esc(mail)}" aria-label="Email ${esc(p.name)}">Email</a>` : ""}</span></div>`;
   }).join("");
