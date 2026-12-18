@@ -259,15 +259,15 @@ window.Atlas = (function () {
   function buildIndex() {
     const items = [];
     const add = (o) => items.push(Object.assign({ words: (o.title + " " + (o.sub || "") + " " + (o.keys || "")).toLowerCase() }, o));
-    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
-    add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "mint", href: url("supportForm"), keys: "help ticket bug issue broken form" });
+    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
+    add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "lime", href: url("supportForm"), keys: "help ticket bug issue broken form" });
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
     D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
     Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
-    D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
+    D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "lime", href: url("support", "faq-" + (i + 1)) }));
     D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
       add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });

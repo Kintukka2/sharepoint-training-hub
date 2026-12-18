@@ -134,7 +134,7 @@
 .home-door:hover .home-door-go { border-color: rgba(14, 23, 38, 0.2); }
 .home-door-go .ic { transition: transform var(--norm) var(--ease-out); }
 .home-door:hover .home-door-go .ic { transform: translateX(4px); }
-.home-door.mint { --door: var(--mint); }
+.home-door.lime { --door: var(--lime); }
 .home-door.sky { --door: var(--sky); }
 .home-door.peach { --door: var(--peach); }
 @media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
@@ -359,7 +359,7 @@
         <div><p class="eyebrow"><span class="dot"></span>Start from what you need</p><h2 id="doorsTitle">Where would you like to go?</h2></div>
       </div>
       <div class="home-doors">
-        <a class="home-door mint" data-link="support" data-reveal style="--i:0">
+        <a class="home-door lime" data-link="support" data-reveal style="--i:0">
           <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="home-door-no">Support</span></div>
           <div><h3>D365 not working?</h3><p>Ask AVA, check the FAQs or submit a support request, and find out who to ask.</p></div>
           <span class="home-door-go"><span>Get help</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -737,7 +737,7 @@
   $("#homeOwners2").innerHTML = ownerRow(bpos.slice(half));
 
   /* ---------- Explore the atlas ---------- */
-  const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", violet: "var(--violet)", ink: "var(--sky-100)" };
+  const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };
   const layout = { training: "wide", support: "", start: "", news: "", about: "" };
   const order = ["training", "support", "start", "news", "about"];
   $("#homeBento").innerHTML = order.map((key, i) => {

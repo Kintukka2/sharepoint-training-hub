@@ -20,7 +20,7 @@ The shared parts (header, search, notice banner, footer, cards, buttons, type) n
 | 01 | Atlas Program Home | `Atlas-Program-Home.html` | Cobalt, on Midnight | The globe: the program at a glance | The live rollout globe (from `ui-ux-design/live-globe`), three big doors, a search that opens the whole site |
 | 02 | Getting started | `Atlas-Getting-Started.html` | Peach | A route: calm, one step at a time | A trail map of the first weeks, with a checklist that saves where it can |
 | 03 | Atlas Training Hub | `Atlas-Training-Hub.html` | Sky | The library: find and open a guide | A shelf of guide spines by area, and an instant, filtered library |
-| 04 | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | Mint | The help desk: get help fast | A "what's happening?" triage that routes you to the right help |
+| 04 | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | Lime | The help desk: get help fast | A "what's happening?" triage that routes you to the right help |
 | 05 | Atlas News | `Communication-Hub.html` | Violet | The logbook: what changed, when | A filterable timeline of dispatches, with outages called out |
 | 06 | About Atlas | `What-is-Atlas.html` | WiseTech Blue | The story and the people | A milestone journey and a people directory, with rolling numbers |
 
@@ -39,6 +39,15 @@ Motion is part of the personality, with limits:
 All tokens are CSS custom properties in `_shared/base.css`:
 
 - **Brand:** `--wtg-blue` `#1d1765`, `--cobalt` `#371ee1`, `--midnight` `#141e30`, `--sky` `#a7cff8`, `--sky-100`, `--violet` `#b7b3ff`, `--peach` `#ffbf98`, `--mint` `#c6ffd1`
+- **More approved WiseTech colours** (registered Dec 2026, sampled from WiseTech's "Our Big Rocks" artwork on The Source, where they sit beside the brand colours above). Use these for anything new before inventing a colour:
+
+  | Token | Hex | Text on it | Use |
+  |---|---|---|---|
+  | `--lime` | `#eafc88` | Ink `--ink-900` | The Support Hub's accent (tiles `.tone-lime`, nav mark `.mk-lime`, `data-accent="lime"`) |
+  | `--forest` | `#1d3e46` | White | Dark tiles (`.tone-forest`); the Support Hub's `--accent-strong`, for accent text on white |
+  | `--burgundy` | `#69242f` | White | Dark tiles (`.tone-burgundy`); not used yet |
+
+- **Colour meanings:** mint (`--mint`) means *live* or *all clear* (countries live, the live dot, no outages), so keep it for that. Each page keeps its own accent: cobalt Home, peach Getting started, sky Training, lime Support, violet News, ink About. News kinds use the blue family `--news-outage`, `--news-golive`, `--news-process`, `--news-release`, `--news-site` (navy to palest cobalt).
 - **Ink scale:** `--ink-900` to `--ink-50`, tuned to Midnight
 - **Page accent:** `body[data-accent]` sets `--accent` (the light tint, for tiles and marks on dark), `--accent-strong` (text-safe on white), `--accent-soft` (a pale band) and `--hero-bg`
 - **Shape and motion:** `--radius` 10px, `--radius-sm` 6px, `--ease`, `--ease-out`, `--spring`, `--fast`, `--norm`, `--slow`
@@ -61,7 +70,7 @@ Every page follows this shape. `tools/build.py` fills in the includes.
 /* this page's own styles, prefixed with its short name (sup-, trn-, …) */
 </style>
 </head>
-<body data-page="support" data-accent="mint" data-reviewed="2026-12-15">
+<body data-page="support" data-accent="lime" data-reviewed="2026-12-15">
 <!-- @include _shared/shell.html -->
 <main id="main">
   <section class="hero">
@@ -90,7 +99,7 @@ Every page follows this shape. `tools/build.py` fills in the includes.
 | Layout | `.wrap`, `.wrap.narrow`, `.section`, `.section.tight`, `.band` (subtle), `.band-accent`, `.band-dark`, `.grid.g-2/.g-3/.g-4`, `.row`, `.stack` | Alternate white and `.band` sections down a page |
 | Type | `.eyebrow` (with `.dot`), `.h-display`, `.h1`, `.h2`, `.h3`, `.lead`, `.sec-head`, `.more`, `kbd` | Eyebrows are mono uppercase in the page's accent |
 | Buttons | `.btn`, `.btn.ghost`, `.btn.inverse`, `.btn.outline-dark`, `.btn.sm/.lg`, `.icon-btn` | 44px minimum touch height |
-| Tiles | `.tile` (`.sm/.lg`) with `.tone-sky/.tone-mint/.tone-peach/.tone-violet/.tone-cobalt/.tone-cobalt050/.tone-ink/.tone-line` | Rounded squares, never circles |
+| Tiles | `.tile` (`.sm/.lg`) with `.tone-sky/.tone-mint/.tone-lime/.tone-forest/.tone-burgundy/.tone-peach/.tone-violet/.tone-cobalt/.tone-cobalt050/.tone-ink/.tone-line` | Rounded squares, never circles |
 | Cards | `.card`, `a.card`, `.card.dark`, `.card-go`, `.card-foot` | Border darkens on hover; the arrow nudges |
 | Chips and tags | `.chips`, `.chip[aria-pressed]`, `.chip .count`, `.tag` (`.accent/.ok/.warn/.dark`), `.pg-pill`, `.badge`, `.live-dot` | PG pills take each area's colours from the data |
 | Tabs | `[role=tablist].tabs > [role=tab].tab` + `Atlas.tabs(list)` | Arrow keys, Home and End |

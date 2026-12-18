@@ -17,8 +17,12 @@
   --violet: #b7b3ff;
   --peach: #ffbf98;
   --mint: #c6ffd1;
+  /* More approved WiseTech colours (from WiseTech's "Our Big Rocks" artwork). Mint stays for what's live. */
+  --lime: #eafc88;
+  --forest: #1d3e46;
+  --burgundy: #69242f;
   /* News: one blue family for the five kinds of update, navy to palest cobalt, so they don't clash with the
-     page colours (peach, sky, mint) used for Getting started, Training and Support. Ink on the light three,
+     page colours (peach, sky, lime) used for Getting started, Training and Support. Ink on the light three,
      white on the dark two; every pair is 4.5:1 or better. */
   --news-outage: var(--wtg-blue);
   --news-golive: var(--cobalt);
@@ -75,6 +79,7 @@ body[data-accent="cobalt"] { --accent: #b7b3ff; --accent-strong: var(--cobalt); 
 body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b54708; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
 body[data-accent="sky"] { --accent: var(--sky); --accent-strong: #0060aa; --accent-soft: #f0f7ff; --hero-bg: var(--midnight); }
 body[data-accent="mint"] { --accent: var(--mint); --accent-strong: #1a7f37; --accent-soft: #f0fff3; --hero-bg: var(--midnight); }
+body[data-accent="lime"] { --accent: var(--lime); --accent-strong: var(--forest); --accent-soft: #fbfee8; --hero-bg: var(--midnight); }
 body[data-accent="violet"] { --accent: var(--violet); --accent-strong: #5a44d4; --accent-soft: #f5f4ff; --hero-bg: var(--midnight); }
 body[data-accent="ink"] { --accent: var(--sky-100); --accent-strong: var(--wtg-blue); --accent-soft: #f3f6fc; --hero-bg: var(--wtg-blue); }
 
@@ -169,6 +174,9 @@ kbd, .kbd { display: inline-flex; align-items: center; justify-content: center; 
 .tone-sky { background: var(--sky); color: var(--ink-900); }
 .tone-sky100 { background: var(--sky-100); color: var(--ink-900); }
 .tone-mint { background: var(--mint); color: var(--ink-900); }
+.tone-lime { background: var(--lime); color: var(--ink-900); }
+.tone-forest { background: var(--forest); color: var(--white); }
+.tone-burgundy { background: var(--burgundy); color: var(--white); }
 .tone-peach { background: var(--peach); color: var(--ink-900); }
 .tone-violet { background: var(--violet); color: var(--ink-900); }
 .tone-cobalt { background: var(--cobalt); color: var(--white); }
@@ -356,6 +364,7 @@ dialog.modal[open] { animation: pop var(--norm) var(--ease-out); }
 .mk-peach { background: var(--peach); }
 .mk-sky { background: var(--sky); }
 .mk-mint { background: var(--mint); }
+.mk-lime { background: var(--lime); }
 .mk-violet { background: var(--violet); }
 .mk-ink { background: var(--wtg-blue); border-color: var(--wtg-blue); }
 .mk-home { background: var(--cobalt); border-color: var(--cobalt); }

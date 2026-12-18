@@ -10,10 +10,10 @@
 /* @include _shared/base.css */
 
 /* =====================================================================
-   SHEET 04 · ATLAS SUPPORT HUB: the help desk. Accent mint, "all clear".
+   SHEET 04 · ATLAS SUPPORT HUB: the help desk. Accent lime (mint is kept for what's live).
    Signature: the triage in the hero routes a problem to the right help.
    ===================================================================== */
-.sup-mark { background: var(--mint); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
+.sup-mark { background: var(--lime); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
 
 /* ---------- Hero ---------- */
 .sup-hero .hero-grid { align-items: start; }
@@ -61,7 +61,7 @@
 .sup-tri.is-answer .sup-answer { animation: sup-card 520ms var(--ease-out) 260ms both; }
 @keyframes sup-card { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
 .sup-answer-top { display: flex; align-items: center; gap: 12px; }
-.sup-answer-top .tile { background: var(--mint); }
+.sup-answer-top .tile { background: var(--lime); }
 .sup-answer .eyebrow { color: var(--accent-strong); }
 .sup-answer h3 { margin-top: 14px; font-size: 1.375rem; line-height: 1.2; }
 .sup-answer > p { margin-top: 8px; color: var(--ink-600); }
@@ -163,7 +163,7 @@
 .sup-faq-tools { display: grid; gap: 14px; margin-bottom: 20px; }
 @media (min-width: 900px) { .sup-faq-tools { grid-template-columns: minmax(0, 360px) 1fr; align-items: center; } }
 .sup-faq-count { margin-bottom: 8px; font: 500 13px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.sup-faq-list mark { background: var(--mint); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
+.sup-faq-list mark { background: var(--lime); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
 .sup-faq-list .acc summary { font-size: 17px; }
 .sup-faq-list .acc-topic { margin-left: auto; margin-right: 4px; }
 .sup-faq-list summary > span:first-child { text-wrap: balance; }
@@ -227,7 +227,7 @@
 .sup-access .card:not(.dark) .more { margin-top: 14px; }
 </style>
 </head>
-<body data-page="support" data-accent="mint" data-reviewed="2026-12-15">
+<body data-page="support" data-accent="lime" data-reviewed="2026-12-15">
 <!-- @include _shared/shell.html -->
 <main id="main">
 
@@ -301,11 +301,11 @@
         <div class="card sup-incl-card" data-reveal style="--i:1">
           <h3>What to include</h3>
           <ul class="sup-incl">
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg></span><span><b>What you were doing</b><small>The task, and the screen or form you were on.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><span><b>The legal entity</b><small>Its code in D365, for example 101A.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><span><b>The steps you took</b><small>So someone else can repeat them.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>The error, word for word</b><small>A screenshot is even better.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>The guide number</b><small>If you were following one, for example PG 301.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg></span><span><b>What you were doing</b><small>The task, and the screen or form you were on.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><span><b>The legal entity</b><small>Its code in D365, for example 101A.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><span><b>The steps you took</b><small>So someone else can repeat them.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>The error, word for word</b><small>A screenshot is even better.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>The guide number</b><small>If you were following one, for example PG 301.</small></span></li>
           </ul>
           <div class="row">
             <a class="btn" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a>
@@ -399,7 +399,7 @@
           <div class="sup-faq-list" id="faqList"></div>
         </div>
         <aside class="sup-faq-aside" aria-labelledby="faqAsideTitle" data-reveal>
-          <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <h3 id="faqAsideTitle">Didn't find your question?</h3>
           <p>AVA can answer most how-to questions from the approved guides. For anything broken, use the support form.</p>
           <a class="btn" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
@@ -493,7 +493,7 @@
         </div>
         <div class="grid">
           <div class="card" data-reveal style="--i:1">
-            <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
             <h3>Production or UAT?</h3>
             <p>Production is the live system: every transaction you enter there is real. UAT is a practice copy, so nothing you do there affects the books.</p>
           </div>
@@ -512,7 +512,7 @@
   <section class="section tight" aria-labelledby="askTitle">
     <div class="wrap">
       <div class="ask-strip">
-        <span class="tile lg tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+        <span class="tile lg tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
         <div><h2 id="askTitle">Still stuck?</h2><p>Raise a request and include what you were doing. Someone will pick it up from there.</p></div>
         <div class="row">
           <a class="btn" data-link="supportForm">Submit a support request</a>

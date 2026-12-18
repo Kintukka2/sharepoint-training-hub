@@ -33,8 +33,12 @@
   --violet: #b7b3ff;
   --peach: #ffbf98;
   --mint: #c6ffd1;
+  /* More approved WiseTech colours (from WiseTech's "Our Big Rocks" artwork). Mint stays for what's live. */
+  --lime: #eafc88;
+  --forest: #1d3e46;
+  --burgundy: #69242f;
   /* News: one blue family for the five kinds of update, navy to palest cobalt, so they don't clash with the
-     page colours (peach, sky, mint) used for Getting started, Training and Support. Ink on the light three,
+     page colours (peach, sky, lime) used for Getting started, Training and Support. Ink on the light three,
      white on the dark two; every pair is 4.5:1 or better. */
   --news-outage: var(--wtg-blue);
   --news-golive: var(--cobalt);
@@ -91,6 +95,7 @@ body[data-accent="cobalt"] { --accent: #b7b3ff; --accent-strong: var(--cobalt); 
 body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b54708; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
 body[data-accent="sky"] { --accent: var(--sky); --accent-strong: #0060aa; --accent-soft: #f0f7ff; --hero-bg: var(--midnight); }
 body[data-accent="mint"] { --accent: var(--mint); --accent-strong: #1a7f37; --accent-soft: #f0fff3; --hero-bg: var(--midnight); }
+body[data-accent="lime"] { --accent: var(--lime); --accent-strong: var(--forest); --accent-soft: #fbfee8; --hero-bg: var(--midnight); }
 body[data-accent="violet"] { --accent: var(--violet); --accent-strong: #5a44d4; --accent-soft: #f5f4ff; --hero-bg: var(--midnight); }
 body[data-accent="ink"] { --accent: var(--sky-100); --accent-strong: var(--wtg-blue); --accent-soft: #f3f6fc; --hero-bg: var(--wtg-blue); }
 
@@ -185,6 +190,9 @@ kbd, .kbd { display: inline-flex; align-items: center; justify-content: center; 
 .tone-sky { background: var(--sky); color: var(--ink-900); }
 .tone-sky100 { background: var(--sky-100); color: var(--ink-900); }
 .tone-mint { background: var(--mint); color: var(--ink-900); }
+.tone-lime { background: var(--lime); color: var(--ink-900); }
+.tone-forest { background: var(--forest); color: var(--white); }
+.tone-burgundy { background: var(--burgundy); color: var(--white); }
 .tone-peach { background: var(--peach); color: var(--ink-900); }
 .tone-violet { background: var(--violet); color: var(--ink-900); }
 .tone-cobalt { background: var(--cobalt); color: var(--white); }
@@ -372,6 +380,7 @@ dialog.modal[open] { animation: pop var(--norm) var(--ease-out); }
 .mk-peach { background: var(--peach); }
 .mk-sky { background: var(--sky); }
 .mk-mint { background: var(--mint); }
+.mk-lime { background: var(--lime); }
 .mk-violet { background: var(--violet); }
 .mk-ink { background: var(--wtg-blue); border-color: var(--wtg-blue); }
 .mk-home { background: var(--cobalt); border-color: var(--cobalt); }
@@ -472,10 +481,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 
 
 /* =====================================================================
-   SHEET 04 · ATLAS SUPPORT HUB: the help desk. Accent mint, "all clear".
+   SHEET 04 · ATLAS SUPPORT HUB: the help desk. Accent lime (mint is kept for what's live).
    Signature: the triage in the hero routes a problem to the right help.
    ===================================================================== */
-.sup-mark { background: var(--mint); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
+.sup-mark { background: var(--lime); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
 
 /* ---------- Hero ---------- */
 .sup-hero .hero-grid { align-items: start; }
@@ -523,7 +532,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-tri.is-answer .sup-answer { animation: sup-card 520ms var(--ease-out) 260ms both; }
 @keyframes sup-card { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
 .sup-answer-top { display: flex; align-items: center; gap: 12px; }
-.sup-answer-top .tile { background: var(--mint); }
+.sup-answer-top .tile { background: var(--lime); }
 .sup-answer .eyebrow { color: var(--accent-strong); }
 .sup-answer h3 { margin-top: 14px; font-size: 1.375rem; line-height: 1.2; }
 .sup-answer > p { margin-top: 8px; color: var(--ink-600); }
@@ -625,7 +634,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-faq-tools { display: grid; gap: 14px; margin-bottom: 20px; }
 @media (min-width: 900px) { .sup-faq-tools { grid-template-columns: minmax(0, 360px) 1fr; align-items: center; } }
 .sup-faq-count { margin-bottom: 8px; font: 500 13px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.sup-faq-list mark { background: var(--mint); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
+.sup-faq-list mark { background: var(--lime); color: var(--ink-900); border-radius: 3px; padding: 0 1px; }
 .sup-faq-list .acc summary { font-size: 17px; }
 .sup-faq-list .acc-topic { margin-left: auto; margin-right: 4px; }
 .sup-faq-list summary > span:first-child { text-wrap: balance; }
@@ -689,7 +698,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-access .card:not(.dark) .more { margin-top: 14px; }
 </style>
 </head>
-<body data-page="support" data-accent="mint" data-reviewed="2026-12-15">
+<body data-page="support" data-accent="lime" data-reviewed="2026-12-15">
 <!-- ===================== ATLAS SHELL: icons, skip link, notice, header, search =====================
      Shared by every page (tools/build.py includes it). Links come from the registry (data-link attributes). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -776,7 +785,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <li><a data-link="home" data-nav="home"><span class="nav-mark mk-home" aria-hidden="true"></span>Home</a></li>
         <li><a data-link="start" data-nav="start"><span class="nav-mark mk-peach" aria-hidden="true"></span>Getting started</a></li>
         <li><a data-link="training" data-nav="training"><span class="nav-mark mk-sky" aria-hidden="true"></span>Training</a></li>
-        <li><a data-link="support" data-nav="support"><span class="nav-mark mk-mint" aria-hidden="true"></span>Support</a></li>
+        <li><a data-link="support" data-nav="support"><span class="nav-mark mk-lime" aria-hidden="true"></span>Support</a></li>
         <li><a data-link="news" data-nav="news"><span class="nav-mark mk-violet" aria-hidden="true"></span>News</a></li>
         <li><a data-link="about" data-nav="about"><span class="nav-mark mk-ink" aria-hidden="true"></span>About</a></li>
       </ul>
@@ -793,7 +802,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
         <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Getting started</b><small>Start with D365, step by step</small></span></a></li>
         <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
-        <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
+        <li><a data-link="support" data-nav="support"><span class="tile sm tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
         <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
         <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
@@ -884,11 +893,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div class="card sup-incl-card" data-reveal style="--i:1">
           <h3>What to include</h3>
           <ul class="sup-incl">
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg></span><span><b>What you were doing</b><small>The task, and the screen or form you were on.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><span><b>The legal entity</b><small>Its code in D365, for example 101A.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><span><b>The steps you took</b><small>So someone else can repeat them.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>The error, word for word</b><small>A screenshot is even better.</small></span></li>
-            <li><span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>The guide number</b><small>If you were following one, for example PG 301.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg></span><span><b>What you were doing</b><small>The task, and the screen or form you were on.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></span><span><b>The legal entity</b><small>Its code in D365, for example 101A.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><span><b>The steps you took</b><small>So someone else can repeat them.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>The error, word for word</b><small>A screenshot is even better.</small></span></li>
+            <li><span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>The guide number</b><small>If you were following one, for example PG 301.</small></span></li>
           </ul>
           <div class="row">
             <a class="btn" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a>
@@ -982,7 +991,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <div class="sup-faq-list" id="faqList"></div>
         </div>
         <aside class="sup-faq-aside" aria-labelledby="faqAsideTitle" data-reveal>
-          <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <h3 id="faqAsideTitle">Didn't find your question?</h3>
           <p>AVA can answer most how-to questions from the approved guides. For anything broken, use the support form.</p>
           <a class="btn" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
@@ -1076,7 +1085,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         </div>
         <div class="grid">
           <div class="card" data-reveal style="--i:1">
-            <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span>
             <h3>Production or UAT?</h3>
             <p>Production is the live system: every transaction you enter there is real. UAT is a practice copy, so nothing you do there affects the books.</p>
           </div>
@@ -1095,7 +1104,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <section class="section tight" aria-labelledby="askTitle">
     <div class="wrap">
       <div class="ask-strip">
-        <span class="tile lg tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+        <span class="tile lg tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
         <div><h2 id="askTitle">Still stuck?</h2><p>Raise a request and include what you were doing. Someone will pick it up from there.</p></div>
         <div class="row">
           <a class="btn" data-link="supportForm">Submit a support request</a>
@@ -1168,7 +1177,7 @@ window.ATLAS_DATA = (function () {
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
     { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Getting started with D365, one small step at a time." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
-    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
+    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
   ];
@@ -1748,15 +1757,15 @@ window.Atlas = (function () {
   function buildIndex() {
     const items = [];
     const add = (o) => items.push(Object.assign({ words: (o.title + " " + (o.sub || "") + " " + (o.keys || "")).toLowerCase() }, o));
-    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
-    add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "mint", href: url("supportForm"), keys: "help ticket bug issue broken form" });
+    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
+    add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "lime", href: url("supportForm"), keys: "help ticket bug issue broken form" });
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
     D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
     Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
-    D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
+    D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "lime", href: url("support", "faq-" + (i + 1)) }));
     D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
       add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
