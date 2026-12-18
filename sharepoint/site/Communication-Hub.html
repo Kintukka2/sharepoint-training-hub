@@ -33,6 +33,14 @@
   --violet: #b7b3ff;
   --peach: #ffbf98;
   --mint: #c6ffd1;
+  /* News: one blue family for the five kinds of update, navy to palest cobalt, so they don't clash with the
+     page colours (peach, sky, mint) used for Getting started, Training and Support. Ink on the light three,
+     white on the dark two; every pair is 4.5:1 or better. */
+  --news-outage: var(--wtg-blue);
+  --news-golive: var(--cobalt);
+  --news-process: #8278f5;
+  --news-release: var(--violet);
+  --news-site: #e3e1ff;
   --white: #ffffff;
   --ink-900: #0e1726;
   --ink-800: #141e30;
@@ -469,11 +477,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
    ===================================================================== */
 
 /* Post kinds: tile and tag colours. Ink text on the light tints, white on cobalt: all above 4.5:1 */
-.nws-k-outage { --k: var(--peach); --k-ink: var(--ink-900); }
-.nws-k-process { --k: var(--sky); --k-ink: var(--ink-900); }
-.nws-k-golive { --k: var(--mint); --k-ink: var(--ink-900); }
-.nws-k-release { --k: var(--violet); --k-ink: var(--ink-900); }
-.nws-k-site { --k: var(--cobalt); --k-ink: var(--white); }
+.nws-k-outage { --k: var(--news-outage); --k-ink: var(--white); }
+.nws-k-golive { --k: var(--news-golive); --k-ink: var(--white); }
+.nws-k-process { --k: var(--news-process); --k-ink: var(--ink-900); }
+.nws-k-release { --k: var(--news-release); --k-ink: var(--ink-900); }
+.nws-k-site { --k: var(--news-site); --k-ink: var(--ink-900); }
 .nws-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--k); color: var(--k-ink); font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
 .nws-tag .ic { width: 14px; height: 14px; }
 .nws-stamp { font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -760,7 +768,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <svg class="hero-contours" data-contours="5" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="h-display" id="nwsTitle"><span class="nowrap">What's <span class="hero-highlight">new</span></span> <span class="nowrap">in D365</span></h1>
+        <h1 class="h-display" id="nwsTitle"><span class="hero-highlight nowrap">What's new</span> <span class="nowrap">in D365</span></h1>
         <p class="lead">Every Atlas update in one logbook: planned outages, process changes, go-lives and new releases, newest first.</p>
         <div class="hero-actions">
           <a class="btn inverse lg" href="#timeline"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Read the logbook</a>
@@ -1208,6 +1216,7 @@ window.ATLAS_DATA = (function () {
     { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
     { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
   ];
+  // Colours for each kind: --news-<kind> in base.css (tone here is only a fallback for tiles)
   const postKinds = {
     outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
     process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },

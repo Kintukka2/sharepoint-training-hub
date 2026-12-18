@@ -268,6 +268,7 @@ window.ATLAS_DATA = (function () {
     { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
     { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
   ];
+  // Colours for each kind: --news-<kind> in base.css (tone here is only a fallback for tiles)
   const postKinds = {
     outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
     process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },

@@ -33,6 +33,14 @@
   --violet: #b7b3ff;
   --peach: #ffbf98;
   --mint: #c6ffd1;
+  /* News: one blue family for the five kinds of update, navy to palest cobalt, so they don't clash with the
+     page colours (peach, sky, mint) used for Getting started, Training and Support. Ink on the light three,
+     white on the dark two; every pair is 4.5:1 or better. */
+  --news-outage: var(--wtg-blue);
+  --news-golive: var(--cobalt);
+  --news-process: #8278f5;
+  --news-release: var(--violet);
+  --news-site: #e3e1ff;
   --white: #ffffff;
   --ink-900: #0e1726;
   --ink-800: #141e30;
@@ -811,7 +819,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <svg class="hero-contours" data-contours="4" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="h-display" id="supTitle"><span class="nowrap">Get <span class="hero-highlight">help</span></span> <span class="nowrap">with D365</span></h1>
+        <h1 class="h-display" id="supTitle"><span class="hero-highlight nowrap">Get help</span> <span class="nowrap">with D365</span></h1>
         <p class="lead">Tell us what's happening and we'll point you to the quickest way through: AVA, a guide, the support form or the person who owns the process.</p>
         <div class="hero-actions">
           <a class="btn inverse lg" data-link="supportForm"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg>Submit a support request</a>
@@ -1415,6 +1423,7 @@ window.ATLAS_DATA = (function () {
     { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
     { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
   ];
+  // Colours for each kind: --news-<kind> in base.css (tone here is only a fallback for tiles)
   const postKinds = {
     outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
     process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },

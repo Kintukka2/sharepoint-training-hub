@@ -33,6 +33,14 @@
   --violet: #b7b3ff;
   --peach: #ffbf98;
   --mint: #c6ffd1;
+  /* News: one blue family for the five kinds of update, navy to palest cobalt, so they don't clash with the
+     page colours (peach, sky, mint) used for Getting started, Training and Support. Ink on the light three,
+     white on the dark two; every pair is 4.5:1 or better. */
+  --news-outage: var(--wtg-blue);
+  --news-golive: var(--cobalt);
+  --news-process: #8278f5;
+  --news-release: var(--violet);
+  --news-site: #e3e1ff;
   --white: #ffffff;
   --ink-900: #0e1726;
   --ink-800: #141e30;
@@ -1344,6 +1352,7 @@ window.ATLAS_DATA = (function () {
     { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
     { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
   ];
+  // Colours for each kind: --news-<kind> in base.css (tone here is only a fallback for tiles)
   const postKinds = {
     outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
     process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },
