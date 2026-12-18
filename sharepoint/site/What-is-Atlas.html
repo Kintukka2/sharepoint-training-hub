@@ -605,7 +605,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
 .abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
-.abt-person .ptags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .abt-person .plinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 14px; font-weight: 500; }
 .abt-person .plinks a { display: inline-flex; align-items: center; gap: 6px; }
 .abt-person .plinks .ic { width: 15px; height: 15px; }
@@ -1764,7 +1763,6 @@ window.Atlas = (function () {
   });
   search.addEventListener("input", render);
 
-  const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
   function card(p) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
     const meta = [A.ownsLabel(p), p.title, p.role].filter(Boolean).join(". ");
@@ -1775,7 +1773,6 @@ window.Atlas = (function () {
         <h4>${esc(p.name)}${p.verify ? review("Verify") : ""}</h4>
         <div class="pgroups">${groups}</div>
         ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
-        ${p.areas ? `<div class="ptags">${areaPills(p)}</div>` : ""}
         <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : review("Link to add")}</div>
       </div>
     </article>`;
