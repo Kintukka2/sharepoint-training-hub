@@ -1366,14 +1366,22 @@ window.ATLAS_DATA = (function () {
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
-    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
+    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
+    // The monthly steering committee, shown with the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
+    // optional members (Matt Fielder, Imraan Khan) are left out. Zi Chen and David Gunn sit in no other group.
+    { name: "Jeff Howard", group: "steerco" },
+    { name: "Zi Chen", group: "steerco", title: "Group Financial Controller", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
+    { name: "David Gunn", group: "steerco", title: "Head of Risk and Internal Audit" },
+    { name: "Jun Hung Lee", group: "steerco" },
+    { name: "Ken Lee", group: "steerco" },
+    { name: "Adam Buckle", group: "steerco", title: "Senior Finance Reporting Systems Manager" },
+    { name: "Mark Dunham", group: "steerco" },
+    { name: "Gareth Kirkby", group: "steerco" }
   ];
-  // The monthly steering committee, named under the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
-  // optional members (Matt Fielder, Imraan Khan) are left out.
-  const steerco = ["Jeff Howard", "Gareth Kirkby", "David Gunn", "Zi Chen", "Jun Hung Lee", "Ken Lee", "Adam Buckle", "Mark Dunham"];
 
   const groups = {
-    sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    sponsor: { name: "Program sponsorship & Steering Committee", legend: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    steerco: { name: "Steering Committee", blurb: "" },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
     program: { name: "Program team", blurb: "" },
     bau: { name: "BAU Support", blurb: "" },
@@ -1467,7 +1475,7 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, steerco, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();
 </script>
 <script>/* =====================================================================
