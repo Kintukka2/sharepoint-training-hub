@@ -81,12 +81,7 @@
 .sup-ava-grid { display: grid; gap: clamp(32px, 4vw, 56px); align-items: start; }
 @media (min-width: 980px) { .sup-ava-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .sup-ava .lead { margin-top: 14px; }
-.sup-trust { display: grid; gap: 10px; margin-top: 24px; }
-.sup-trust li { display: flex; gap: 12px; align-items: flex-start; color: var(--on-dark-muted); font-size: 15px; }
-.sup-trust b { display: block; color: var(--white); font-weight: 700; }
-.sup-trust .tile { width: 32px; height: 32px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); color: var(--accent); border: 1px solid var(--on-dark-line); }
-.sup-trust .tile .ic { width: 16px; height: 16px; }
-.sup-ava-steps { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--on-dark-line); }
+.sup-ava-steps { margin-top: 24px; }
 .sup-ava-steps h3 { color: var(--white); font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
 .sup-ava .hero-actions { margin-top: 24px; }
 
@@ -324,11 +319,6 @@
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Atlas Virtual Assistant</p>
           <h2 class="h2" id="avaTitle" style="margin-top:10px">Ask AVA first</h2>
           <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
-          <ul class="sup-trust">
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Approved answers only</b>Answers come only from approved procedure guides, with the guide, topic and pages cited.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Your own access</b>She can't see anything you can't.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Read only</b>She never changes anything in D365.</span></li>
-          </ul>
           <div class="sup-ava-steps">
             <h3>Get started</h3>
             <ol class="steps">
@@ -529,7 +519,7 @@
 (function () {
   "use strict";
   const A = window.Atlas, D = window.ATLAS_DATA, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-trust li > span, .sup-when-card b, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small, .sup-rung h3, .sup-owner-who, .sup-msg, .sup-ready");
+  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-when-card b, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small, .sup-rung h3, .sup-owner-who, .sup-msg, .sup-ready");
 
   /* ---------- The triage ---------- */
   const tick = icon("i-check");
