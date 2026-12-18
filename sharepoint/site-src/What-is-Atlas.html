@@ -112,8 +112,25 @@
 .abt-run-head { color: var(--white); }
 
 /* ---------- People ---------- */
-.abt-ptools { display: grid; gap: 14px; margin-bottom: 28px; }
-@media (min-width: 900px) { .abt-ptools { grid-template-columns: 1fr minmax(280px, 360px); align-items: center; } }
+.abt-ptools { display: grid; gap: 12px; margin-bottom: 28px; }
+@media (min-width: 640px) { .abt-ptools { grid-template-columns: auto minmax(0, 360px); justify-content: space-between; align-items: center; } }
+/* One Filter button in place of a row of chips: it opens a short list of the groups, with counts */
+.abt-filter { position: relative; }
+.abt-filter-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--white); color: var(--text-strong); font-size: 15px; cursor: pointer; transition: border-color var(--fast) var(--ease); }
+.abt-filter-btn:hover, .abt-filter-btn[aria-expanded="true"] { border-color: var(--ink-900); }
+.abt-filter-btn .ic { width: 16px; height: 16px; color: var(--ink-500); }
+.abt-filter-k { color: var(--muted); }
+.abt-filter-btn b { font-weight: 700; }
+.abt-filter-btn .count, .abt-filter-list .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.abt-filter-chev { transition: transform var(--fast) var(--ease); }
+.abt-filter-btn[aria-expanded="true"] .abt-filter-chev { transform: rotate(180deg); }
+.abt-filter-list { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(92vw, 380px); padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.abt-filter-list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 7px; font-size: 15px; color: var(--text); cursor: pointer; }
+.abt-filter-list li:hover, .abt-filter-list li.is-active { background: var(--ink-50); }
+.abt-filter-list li .count { margin-left: auto; padding-left: 16px; }
+.abt-filter-list li .ic { width: 16px; height: 16px; color: var(--cobalt); visibility: hidden; }
+.abt-filter-list li[aria-selected="true"] { font-weight: 700; color: var(--text-strong); }
+.abt-filter-list li[aria-selected="true"] .ic { visibility: visible; }
 .abt-group + .abt-group { margin-top: 40px; }
 .abt-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 .abt-group-head h3 { font-size: 1.25rem; }
@@ -125,20 +142,33 @@
 .abt-person.flash { border-color: var(--wtg-blue); outline: 2px solid var(--wtg-blue); outline-offset: 1px; }
 .abt-person .avatar { width: 56px; height: 56px; }
 @media (max-width: 479px) { .abt-person { padding: 14px; } .abt-person .avatar { width: 48px; height: 48px; } }
-.abt-person .avatar.t-sponsor { background: var(--violet); }
+.abt-person .avatar.t-sponsor, .abt-person .avatar.t-steerco { background: var(--violet); }
 .abt-person .avatar.t-leadership { background: var(--sky-100); }
 .abt-person .avatar.t-bpo { background: var(--mint); }
 .abt-person .avatar.t-program { background: var(--peach); }
 .abt-person .avatar.t-bau { background: var(--ink-100); }
 .abt-people.solo { grid-template-columns: minmax(0, 560px); }
-.abt-steerco { margin-top: 14px; max-width: 72ch; color: var(--muted); font-size: 15px; }
-.abt-steerco .nw { white-space: nowrap; }
-.abt-steerco b { display: block; margin-bottom: 2px; color: var(--text-strong); }
+/* Marquee rows: every card the same width, and as tall as the tallest (--ch, set by the script) */
+.abt-person { min-height: var(--ch, 0); grid-template-rows: minmax(0, 1fr); }
+/* The text column fills the card, so Email and Find in the directory always sit along its bottom */
+.abt-person .pbody { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+.abt-person .plinks { margin-top: auto; padding-top: 10px; }
+.abt-mq .marquee-track { padding-block: 2px; }
+.abt-mq li { display: flex; flex: none; width: 340px; }
+.abt-mq .abt-person { width: 100%; }
+/* On phones the photo sits above the text, so the text gets the full card width */
+@media (max-width: 479px) { .abt-mq li { width: 290px; } .abt-mq .abt-person { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .abt-mq .marquee-track { justify-content: flex-start; } }
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
-.abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
-.abt-person .ptags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.abt-person .plinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 14px; font-weight: 500; }
+.abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.abt-person .pmeta { margin-top: 2px; color: var(--muted); font-size: 14px; }
+/* A role stays on one line; a long one ends in "..." and shows in full in a tooltip (set by the script) */
+.abt-person .pmeta-t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Below the role, so it never covers the name */
+.abt-person .pmeta[data-tip]::after { left: 0; top: calc(100% + 6px); bottom: auto; translate: 0 -4px; }
+.abt-person .pmeta[data-tip]:hover::after, .abt-person .pmeta[data-tip]:focus-visible::after { translate: 0 0; }
+.abt-person .pmeta[data-tip] { cursor: default; }
+.abt-person .plinks { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; font-weight: 500; }
 .abt-person .plinks a { display: inline-flex; align-items: center; gap: 6px; }
 .abt-person .plinks .ic { width: 15px; height: 15px; }
 .abt-none { margin-top: 8px; }
@@ -229,7 +259,7 @@
           <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
         </a>
         <a class="card" data-link="support" data-reveal style="--i:2">
-          <span class="tile tone-mint"><svg class="ic lg" aria-hidden="true"><use href="#i-support"/></svg></span>
+          <span class="tile tone-lime"><svg class="ic lg" aria-hidden="true"><use href="#i-support"/></svg></span>
           <div><h3>Help in one place</h3><p>The Training Hub, the Support Hub and AVA in Microsoft Teams, all a click away from every Atlas page.</p></div>
           <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
         </a>
@@ -254,7 +284,10 @@
         <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="peopleTitle">Who's behind Atlas</h2><p>Find who owns a process, or who to ask about the rollout.</p></div>
       </div>
       <div class="abt-ptools">
-        <div class="chips" role="group" aria-label="Show people by group" id="abtChips"></div>
+        <div class="abt-filter" id="abtFilter">
+          <button class="abt-filter-btn" type="button" id="abtFilterBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="abtFilterList"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg><span class="abt-filter-k">Show</span><b id="abtFilterLabel">Everyone</b><span class="count" id="abtFilterCount"></span><svg class="ic abt-filter-chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <ul class="abt-filter-list" id="abtFilterList" role="listbox" aria-label="Show people by group" hidden></ul>
+        </div>
         <label class="field"><span class="sr">Search people by name, role or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name, role or area, like R2R" autocomplete="off"></label>
       </div>
       <p class="sr" id="abtCount" aria-live="polite"></p>
@@ -293,7 +326,7 @@
   "use strict";
   const PHOTOS = {} /* @photos */;
   const D = window.ATLAS_DATA, A = window.Atlas, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".abt-steerco, .abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
+  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-group-head p, .stat-l");
   const review = (txt) => (A.local ? ` <span class="abt-review">${esc(txt)}</span>` : "");
 
   /* ---------- People: one card per person; someone in two groups (a leader on the program team) holds both ---------- */
@@ -313,9 +346,11 @@
     people.push(Object.assign({}, p, { groups: [p.group] }));
   });
   const inGroup = (g) => people.filter((p) => p.groups.includes(g));
-  const SHORT = { sponsor: "Sponsorship", leadership: "Leadership", program: "Program team", bau: "BAU Support", bpo: "Business process owner" };
+  // The sponsor's section also holds the steering committee (the sponsor first)
+  const inSection = (g) => (g === "sponsor" ? inGroup("sponsor").concat(inGroup("steerco").filter((p) => !p.groups.includes("sponsor"))) : inGroup(g));
+  const SHORT = { sponsor: "Sponsorship", steerco: "Steering Committee", leadership: "Leadership", program: "Program team", bau: "BAU Support", bpo: "Business process owner" };
   const RING_OF = { sponsor: "var(--violet)", leadership: "var(--sky)", program: "var(--peach)", bau: "var(--white)", bpo: "var(--mint)" };
-  const BG_OF = { sponsor: "violet", leadership: "sky-100", program: "peach", bau: "ink-100", bpo: "mint" };
+  const BG_OF = { sponsor: "violet", steerco: "violet", leadership: "sky-100", program: "peach", bau: "ink-100", bpo: "mint" };
   const avatar = (p, cls = "") => {
     const img = p.photo && PHOTOS[p.photo];
     return `<span class="avatar ${cls} t-${p.groups[0]}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</span>`;
@@ -341,7 +376,7 @@
       return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
   }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
-  $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].name)} <b>${inGroup(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
+  $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].legend || D.groups[g].name)} <b>${inGroup(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
   orbit.addEventListener("click", (e) => {
     const b = e.target.closest("[data-person]");
     if (b) findPerson(b.dataset.person);
@@ -398,7 +433,7 @@
 
   /* ---------- How the program is run ---------- */
   const LAYERS = [
-    { gs: ["sponsor"], n: "01", tone: "tone-violet", ic: "i-flag", title: "Sponsorship and steering committee", blurb: "Jeff Howard sponsors the program. The steering committee meets monthly to set its direction." },
+    { gs: ["sponsor", "steerco"], n: "01", tone: "tone-violet", ic: "i-flag", title: "Sponsorship and steering committee", blurb: "Jeff Howard sponsors the program. The steering committee meets monthly to set its direction." },
     { gs: ["leadership"], n: "02", tone: "tone-sky100", ic: "i-compass" },
     { gs: ["program", "bau"], n: "03", tone: "tone-peach", ic: "i-layers", title: "Program team and BAU Support" },
     { gs: ["bpo"], n: "04", tone: "tone-mint", ic: "i-handshake" }
@@ -416,61 +451,111 @@
 
   /* ---------- People directory ---------- */
   let filter = "all";
-  const chips = $("#abtChips"), search = $("#abtSearch"), groupsEl = $("#abtGroups");
-  const CHIPS = [["all", "Everyone", people.length]].concat(GROUP_KEYS.map((g) => [g, D.groups[g].name, inGroup(g).length]));
-  chips.innerHTML = CHIPS.map(([k, n, c]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${k === "all"}">${esc(n)}<span class="count">${c}</span></button>`).join("");
-  chips.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-g]");
-    if (!b) return;
-    filter = b.dataset.g;
-    $$("[data-g]", chips).forEach((x) => x.setAttribute("aria-pressed", x === b));
+  const search = $("#abtSearch"), groupsEl = $("#abtGroups");
+  const fBtn = $("#abtFilterBtn"), fList = $("#abtFilterList");
+  const OPTS = [["all", "Everyone", people.length]].concat(GROUP_KEYS.map((g) => [g, D.groups[g].name, inSection(g).length]));
+  fList.innerHTML = OPTS.map(([k, n, c], i) => `<li role="option" id="abt-opt-${i}" data-g="${k}" aria-selected="${k === "all"}">${icon("i-check")}<span>${esc(n)}</span><span class="count">${c}</span></li>`).join("");
+  const opts = $$("[data-g]", fList);
+  let active = 0;
+  function setFilter(k) {
+    filter = k;
+    const o = OPTS.find((x) => x[0] === k);
+    $("#abtFilterLabel").textContent = o[1];
+    $("#abtFilterCount").textContent = o[2];
+    opts.forEach((x) => x.setAttribute("aria-selected", x.dataset.g === k));
     render();
+  }
+  const mark = (i) => { active = (i + opts.length) % opts.length; opts.forEach((x, j) => x.classList.toggle("is-active", j === active)); fList.setAttribute("aria-activedescendant", opts[active].id); };
+  function openList(open) {
+    fList.hidden = !open;
+    fBtn.setAttribute("aria-expanded", open);
+    if (open) { mark(opts.findIndex((x) => x.dataset.g === filter)); fList.tabIndex = -1; fList.focus(); }
+  }
+  fBtn.addEventListener("click", () => openList(fList.hidden));
+  fList.addEventListener("click", (e) => { const li = e.target.closest("[data-g]"); if (!li) return; setFilter(li.dataset.g); openList(false); fBtn.focus(); });
+  fList.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+    else if (e.key === "Home") { e.preventDefault(); mark(0); }
+    else if (e.key === "End") { e.preventDefault(); mark(opts.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFilter(opts[active].dataset.g); openList(false); fBtn.focus(); }
+    else if (e.key === "Escape" || e.key === "Tab") { openList(false); if (e.key === "Escape") fBtn.focus(); }
   });
+  document.addEventListener("click", (e) => { if (!fList.hidden && !e.target.closest("#abtFilter")) openList(false); });
+  $("#abtFilterCount").textContent = people.length;
   search.addEventListener("input", render);
 
-  const areaPills = (p) => (p.areas || []).map((k) => { const a = D.areas[k]; return `<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span>`; }).join("");
-  function card(p) {
+  function card(p, copy) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
-    const meta = [A.ownsLabel(p), p.title, p.role].filter(Boolean).join(". ");
+    // Just the role: the area a BPO owns, or a job title
+    const meta = [A.ownsLabel(p), p.title].filter(Boolean).join(". ");
     // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
-    return `<article class="abt-person" data-name="${esc(p.name)}">
+    const html = `<article class="abt-person" data-name="${esc(p.name)}">
       ${avatar(p)}
-      <div>
+      <div class="pbody">
         <h4>${esc(p.name)}${p.verify ? review("Verify") : ""}</h4>
+        ${meta ? `<p class="pmeta"><span class="pmeta-t">${esc(meta)}</span></p>` : ""}
         <div class="pgroups">${groups}</div>
-        ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
-        ${p.areas ? `<div class="ptags">${areaPills(p)}</div>` : ""}
         <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : review("Link to add")}</div>
       </div>
     </article>`;
+    // A marquee's repeated cards are hidden from screen readers and skipped by Tab
+    return copy ? html.replace(/<a /g, '<a tabindex="-1" ') : html;
   }
-  // Each name stays on one line, so a name never breaks across two
-  const nm = (n) => `<span class="nw">${esc(n)}</span>`;
-  const steerco = `<p class="abt-steerco"><b>Steering committee (monthly)</b>${D.steerco.slice(0, -1).map(nm).join(", ")} and ${nm(D.steerco[D.steerco.length - 1])}</p>`;
+  /* With no filter and no search, each group is one moving row of cards, alternating direction, like the
+     business process owners on Home. Filtering or searching (or reduced motion) shows a still grid instead. */
+  const CARD_W = () => (innerWidth < 480 ? 290 : 340);
+  const mqRow = (list, i) => {
+    const w = CARD_W() + 12;
+    const reps = Math.max(1, Math.ceil(1900 / (list.length * w)));
+    const li = (p, copy) => `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}>${card(p, copy)}</li>`;
+    const set = Array.from({ length: reps }, (_, r) => list.map((p) => li(p, r > 0)).join("")).join("");
+    const dur = Math.round((list.length * reps * w) / 36);
+    return `<div class="marquee abt-mq${i % 2 ? " reverse" : ""}" style="--dur:${dur}s"><ul class="marquee-track">${set}${list.map((p) => li(p, true)).join("").repeat(reps)}</ul></div>`;
+  };
+  // Every card is the same size: as tall as the tallest one
+  function evenCards() {
+    $$(".pmeta", groupsEl).forEach((m) => {
+      const t = m.firstElementChild, cut = t.scrollWidth > t.clientWidth + 1;
+      if (cut) { m.dataset.tip = t.textContent; if (!m.closest(".is-copy")) m.tabIndex = 0; }
+      else { delete m.dataset.tip; m.removeAttribute("tabindex"); }
+    });
+    groupsEl.style.removeProperty("--ch");
+    const h = Math.max(0, ...$$(".abt-person", groupsEl).map((c) => c.offsetHeight));
+    if (h) groupsEl.style.setProperty("--ch", h + "px");
+  }
   function render() {
     const q = search.value.trim().toLowerCase();
     const match = (p) => !q || [p.name, p.owns || "", p.title || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
-    const shown = new Set();
-    let total = 0;
+    const shown = new Set(), displayed = new Set();
+    let total = 0, moving = 0;
+    const still = filter !== "all" || q;
     groupsEl.innerHTML = GROUP_KEYS.map((g) => {
       if (filter !== "all" && filter !== g) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
-      const list = inGroup(g).filter((p) => (filter !== "all" || !shown.has(p.name)) && match(p));
-      list.forEach((p) => shown.add(p.name));
+      const list = inSection(g).filter((p) => (filter !== "all" || !shown.has(p.name)) && match(p));
+      // Steering committee members who also lead a team or own a process still show in that section too
+      list.forEach((p) => displayed.add(p.name));
+      list.forEach((p) => { if (g !== "sponsor" || p.groups.every((x) => x === "sponsor" || x === "steerco")) shown.add(p.name); });
       total += list.length;
       if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
       const id = g === "bpo" ? ' id="business-process-owners"' : g === "bau" ? ' id="bau-support"' : "";
-      const blurb = D.groups[g].blurb;
-      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div><div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map(card).join("")}</div>${g === "sponsor" && D.steerco ? steerco : ""}</section>`;
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3></div>${still ? `<div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map((p) => card(p)).join("")}</div>` : mqRow(list, moving++)}</section>`;
     }).join("");
     $("#abtNone").hidden = total > 0;
-    $("#abtCount").textContent = `${shown.size} ${shown.size === 1 ? "person" : "people"} shown`;
+    $("#abtCount").textContent = `${displayed.size} ${displayed.size === 1 ? "person" : "people"} shown`;
     A.refresh(groupsEl);
+    evenCards();
   }
   render();
+  if (document.fonts) document.fonts.ready.then(evenCards);
+  let resizeT, lastW = innerWidth;
+  addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if ((innerWidth < 480) !== (lastW < 480)) render(); else evenCards(); lastW = innerWidth; }, 150); });
 
   function findPerson(name) {
     filter = "all";
-    $$("[data-g]", chips).forEach((x) => x.setAttribute("aria-pressed", x.dataset.g === "all"));
+    opts.forEach((x) => x.setAttribute("aria-selected", x.dataset.g === "all"));
+    $("#abtFilterLabel").textContent = "Everyone";
+    $("#abtFilterCount").textContent = people.length;
     search.value = name;
     render();
     const el = $(`.abt-person[data-name="${CSS.escape(name)}"]`, groupsEl);

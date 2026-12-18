@@ -13,7 +13,7 @@ window.ATLAS_DATA = (function () {
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
     { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Getting started with D365, one small step at a time." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
-    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
+    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
   ];
@@ -91,7 +91,7 @@ window.ATLAS_DATA = (function () {
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];
 
-  // Everyone working in D365, for the Home stats. A placeholder until the real count is confirmed.
+  // Everyone working in D365, for the Home stats: shown as "200+".
   const d365Users = 200;
 
   /* ---------- Project status: countries live on D365 ----------
@@ -175,16 +175,13 @@ window.ATLAS_DATA = (function () {
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
     { name: "Jeff Howard", group: "sponsor", title: "Chief Financial Officer", mail: "Jeff.Howard@wisetechglobal.com" },
-    { name: "Neil Werry", group: "leadership", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
-    { name: "Sally Vukoja", group: "leadership", photo: "sally-vukoja", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
+    // Program leadership team (PLT), from Mark Dunham (Dec 2026): Mark, Jun, Ken, Adam, Nikhil and Kaustubh
+    { name: "Mark Dunham", group: "leadership", photo: "mark-dunham", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
     { name: "Jun Hung Lee", group: "leadership", photo: "jun-hung-lee", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
-    { name: "Jerry Lui", group: "leadership", photo: "jerry-lui", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
-    { name: "Trent Walsh", group: "leadership", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
-    { name: "Chris Spiropoulos", group: "leadership", photo: "chris-spiropoulos", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
     { name: "Ken Lee", group: "leadership", photo: "ken-lee", mail: "Ken.Lee@wisetechglobal.com", oid: "91a6242e-38d6-46f0-872b-dbeb638d9977" },
     { name: "Adam Buckle", group: "leadership", photo: "adam-buckle", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", photo: "nikhil-sehgal", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
-    { name: "Mark Dunham", group: "leadership", photo: "mark-dunham", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
+    { name: "Kaustubh Phatak", group: "leadership", title: "Senior Product Manager", mail: "Kaustubh.Phatak@wisetechglobal.com" },
     // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Updated chart (Dec 2026); vacancies are left out. Directory IDs, emails and photos to come.
     { name: "Jun Hung Lee", group: "program", title: "Finance Project Lead (R2R)" },
     { name: "Ken Lee", group: "program", title: "Finance Transformation Lead" },
@@ -193,20 +190,20 @@ window.ATLAS_DATA = (function () {
     { name: "Jo Shua Ooi", group: "program", title: "Senior Transformation Analyst, O2C" },
     { name: "Taran Crowley-Sweet", group: "program", title: "Senior Transformation Analyst, Treasury" },
     { name: "Mark Dunham", group: "program", title: "Program Manager" },
-    { name: "Sally Vukoja", group: "program", title: "Program Coordinator" },
+    { name: "Sally Vukoja", group: "program", title: "Program Coordinator", photo: "sally-vukoja", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
     { name: "Daniel Moreira", group: "program", title: "Instructional Designer" },
-    { name: "Neil Werry", group: "program", title: "Data Lead" },
+    { name: "Neil Werry", group: "program", title: "Data Lead", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
     { name: "Caroline Kirk", group: "program", title: "Business Analyst" },
-    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant" },
+    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant", photo: "chris-spiropoulos", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
     { name: "Ibrar Muhammad", group: "program", title: "Functional Consultant" },
     { name: "Kuldeep Shrotriya", group: "program", title: "Functional Consultant, Europe" },
-    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer" },
+    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
     { name: "Anwer Ali", group: "program", title: "Functional Engineer" },
     { name: "Nikhil Sehgal", group: "program", title: "Release Manager" },
     { name: "Kritica Bahuguna", group: "program", title: "Functional Tester" },
     { name: "Navneet Kaur", group: "program", title: "Functional Tester" },
     { name: "Praneeth Gandra", group: "program", title: "Functional Tester" },
-    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead" },
+    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead", photo: "jerry-lui", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
     { name: "Tony Chen", group: "bau", title: "D365 DevOps SysAdmin" },
     { name: "Shabnam Motani", group: "bau", title: "D365 DevOps Functional" },
     { name: "Chetan Sangale", group: "bau", title: "D365 DevOps Engineer" },
@@ -219,14 +216,22 @@ window.ATLAS_DATA = (function () {
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
-    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
+    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
+    // The monthly steering committee, shown with the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
+    // optional members (Matt Fielder, Imraan Khan) are left out. Zi Chen and David Gunn sit in no other group.
+    { name: "Jeff Howard", group: "steerco" },
+    { name: "Zi Chen", group: "steerco", title: "Group Financial Controller", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
+    { name: "David Gunn", group: "steerco", title: "Head of Risk and Internal Audit" },
+    { name: "Jun Hung Lee", group: "steerco" },
+    { name: "Ken Lee", group: "steerco" },
+    { name: "Adam Buckle", group: "steerco", title: "Senior Finance Reporting Systems Manager" },
+    { name: "Mark Dunham", group: "steerco" },
+    { name: "Gareth Kirkby", group: "steerco" }
   ];
-  // The monthly steering committee, named under the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
-  // optional members (Matt Fielder, Imraan Khan) are left out.
-  const steerco = ["Jeff Howard", "Gareth Kirkby", "David Gunn", "Zi Chen", "Jun Hung Lee", "Ken Lee", "Adam Buckle", "Mark Dunham"];
 
   const groups = {
-    sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    sponsor: { name: "Program sponsorship & Steering Committee", legend: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    steerco: { name: "Steering Committee", blurb: "" },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
     program: { name: "Program team", blurb: "" },
     bau: { name: "BAU Support", blurb: "" },
@@ -260,6 +265,7 @@ window.ATLAS_DATA = (function () {
     { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
     { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
   ];
+  // Colours for each kind: --news-<kind> in base.css (tone here is only a fallback for tiles)
   const postKinds = {
     outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
     process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },
@@ -320,5 +326,5 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, steerco, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();

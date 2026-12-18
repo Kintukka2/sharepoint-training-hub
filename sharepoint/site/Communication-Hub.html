@@ -33,6 +33,18 @@
   --violet: #b7b3ff;
   --peach: #ffbf98;
   --mint: #c6ffd1;
+  /* More approved WiseTech colours (from WiseTech's "Our Big Rocks" artwork). Mint stays for what's live. */
+  --lime: #eafc88;
+  --forest: #1d3e46;
+  --burgundy: #69242f;
+  /* News: one blue family for the five kinds of update, navy to palest cobalt, so they don't clash with the
+     page colours (peach, sky, lime) used for Getting started, Training and Support. Ink on the light three,
+     white on the dark two; every pair is 4.5:1 or better. */
+  --news-outage: var(--wtg-blue);
+  --news-golive: var(--cobalt);
+  --news-process: #8278f5;
+  --news-release: var(--violet);
+  --news-site: #e3e1ff;
   --white: #ffffff;
   --ink-900: #0e1726;
   --ink-800: #141e30;
@@ -83,6 +95,7 @@ body[data-accent="cobalt"] { --accent: #b7b3ff; --accent-strong: var(--cobalt); 
 body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b54708; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
 body[data-accent="sky"] { --accent: var(--sky); --accent-strong: #0060aa; --accent-soft: #f0f7ff; --hero-bg: var(--midnight); }
 body[data-accent="mint"] { --accent: var(--mint); --accent-strong: #1a7f37; --accent-soft: #f0fff3; --hero-bg: var(--midnight); }
+body[data-accent="lime"] { --accent: var(--lime); --accent-strong: var(--forest); --accent-soft: #fbfee8; --hero-bg: var(--midnight); }
 body[data-accent="violet"] { --accent: var(--violet); --accent-strong: #5a44d4; --accent-soft: #f5f4ff; --hero-bg: var(--midnight); }
 body[data-accent="ink"] { --accent: var(--sky-100); --accent-strong: var(--wtg-blue); --accent-soft: #f3f6fc; --hero-bg: var(--wtg-blue); }
 
@@ -177,6 +190,9 @@ kbd, .kbd { display: inline-flex; align-items: center; justify-content: center; 
 .tone-sky { background: var(--sky); color: var(--ink-900); }
 .tone-sky100 { background: var(--sky-100); color: var(--ink-900); }
 .tone-mint { background: var(--mint); color: var(--ink-900); }
+.tone-lime { background: var(--lime); color: var(--ink-900); }
+.tone-forest { background: var(--forest); color: var(--white); }
+.tone-burgundy { background: var(--burgundy); color: var(--white); }
 .tone-peach { background: var(--peach); color: var(--ink-900); }
 .tone-violet { background: var(--violet); color: var(--ink-900); }
 .tone-cobalt { background: var(--cobalt); color: var(--white); }
@@ -364,6 +380,7 @@ dialog.modal[open] { animation: pop var(--norm) var(--ease-out); }
 .mk-peach { background: var(--peach); }
 .mk-sky { background: var(--sky); }
 .mk-mint { background: var(--mint); }
+.mk-lime { background: var(--lime); }
 .mk-violet { background: var(--violet); }
 .mk-ink { background: var(--wtg-blue); border-color: var(--wtg-blue); }
 .mk-home { background: var(--cobalt); border-color: var(--cobalt); }
@@ -469,11 +486,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
    ===================================================================== */
 
 /* Post kinds: tile and tag colours. Ink text on the light tints, white on cobalt: all above 4.5:1 */
-.nws-k-outage { --k: var(--peach); --k-ink: var(--ink-900); }
-.nws-k-process { --k: var(--sky); --k-ink: var(--ink-900); }
-.nws-k-golive { --k: var(--mint); --k-ink: var(--ink-900); }
-.nws-k-release { --k: var(--violet); --k-ink: var(--ink-900); }
-.nws-k-site { --k: var(--cobalt); --k-ink: var(--white); }
+.nws-k-outage { --k: var(--news-outage); --k-ink: var(--white); }
+.nws-k-golive { --k: var(--news-golive); --k-ink: var(--white); }
+.nws-k-process { --k: var(--news-process); --k-ink: var(--ink-900); }
+.nws-k-release { --k: var(--news-release); --k-ink: var(--ink-900); }
+.nws-k-site { --k: var(--news-site); --k-ink: var(--ink-900); }
 .nws-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--k); color: var(--k-ink); font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
 .nws-tag .ic { width: 14px; height: 14px; }
 .nws-stamp { font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -715,9 +732,9 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <nav class="nav" aria-label="Atlas pages">
       <ul>
         <li><a data-link="home" data-nav="home"><span class="nav-mark mk-home" aria-hidden="true"></span>Home</a></li>
-        <li><a data-link="start" data-nav="start"><span class="nav-mark mk-peach" aria-hidden="true"></span>Getting started</a></li>
+        <li><a data-link="support" data-nav="support"><span class="nav-mark mk-lime" aria-hidden="true"></span>Support</a></li>
         <li><a data-link="training" data-nav="training"><span class="nav-mark mk-sky" aria-hidden="true"></span>Training</a></li>
-        <li><a data-link="support" data-nav="support"><span class="nav-mark mk-mint" aria-hidden="true"></span>Support</a></li>
+        <li><a data-link="start" data-nav="start"><span class="nav-mark mk-peach" aria-hidden="true"></span>Getting started</a></li>
         <li><a data-link="news" data-nav="news"><span class="nav-mark mk-violet" aria-hidden="true"></span>News</a></li>
         <li><a data-link="about" data-nav="about"><span class="nav-mark mk-ink" aria-hidden="true"></span>About</a></li>
       </ul>
@@ -732,9 +749,9 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <div class="wrap">
       <ul>
         <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
-        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Getting started</b><small>Start with D365, step by step</small></span></a></li>
+        <li><a data-link="support" data-nav="support"><span class="tile sm tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
         <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
-        <li><a data-link="support" data-nav="support"><span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
+        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Getting started</b><small>Start with D365, step by step</small></span></a></li>
         <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
         <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
@@ -760,7 +777,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <svg class="hero-contours" data-contours="5" aria-hidden="true"></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="h-display" id="nwsTitle"><span class="nowrap">What's <span class="hero-highlight">new</span></span> <span class="nowrap">in D365</span></h1>
+        <h1 class="h-display" id="nwsTitle"><span class="hero-highlight nowrap">What's new</span> <span class="nowrap">in D365</span></h1>
         <p class="lead">Every Atlas update in one logbook: planned outages, process changes, go-lives and new releases, newest first.</p>
         <div class="hero-actions">
           <a class="btn inverse lg" href="#timeline"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Read the logbook</a>
@@ -870,7 +887,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <a class="more" data-link="training">Go to the Training Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-reveal style="--i:2">
-          <span class="tile tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
           <h3>Not sure what a change means for you?</h3>
           <p>Ask AVA, check the FAQs or raise a request: the Atlas Support Hub has every route to an answer.</p>
           <a class="more" data-link="support">Go to the Support Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -904,9 +921,9 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <h2 id="footPages">Atlas</h2>
       <ul>
         <li><a data-link="home">Home</a></li>
-        <li><a data-link="start">Getting started</a></li>
-        <li><a data-link="training">Atlas Training Hub</a></li>
         <li><a data-link="support">Atlas Support Hub</a></li>
+        <li><a data-link="training">Atlas Training Hub</a></li>
+        <li><a data-link="start">Getting started</a></li>
         <li><a data-link="news">Atlas News</a></li>
         <li><a data-link="about">About Atlas</a></li>
       </ul>
@@ -953,7 +970,7 @@ window.ATLAS_DATA = (function () {
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
     { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Getting started with D365, one small step at a time." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
-    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "mint", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
+    { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
   ];
@@ -1031,7 +1048,7 @@ window.ATLAS_DATA = (function () {
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];
 
-  // Everyone working in D365, for the Home stats. A placeholder until the real count is confirmed.
+  // Everyone working in D365, for the Home stats: shown as "200+".
   const d365Users = 200;
 
   /* ---------- Project status: countries live on D365 ----------
@@ -1115,16 +1132,13 @@ window.ATLAS_DATA = (function () {
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
     { name: "Jeff Howard", group: "sponsor", title: "Chief Financial Officer", mail: "Jeff.Howard@wisetechglobal.com" },
-    { name: "Neil Werry", group: "leadership", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
-    { name: "Sally Vukoja", group: "leadership", photo: "sally-vukoja", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
+    // Program leadership team (PLT), from Mark Dunham (Dec 2026): Mark, Jun, Ken, Adam, Nikhil and Kaustubh
+    { name: "Mark Dunham", group: "leadership", photo: "mark-dunham", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
     { name: "Jun Hung Lee", group: "leadership", photo: "jun-hung-lee", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
-    { name: "Jerry Lui", group: "leadership", photo: "jerry-lui", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
-    { name: "Trent Walsh", group: "leadership", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
-    { name: "Chris Spiropoulos", group: "leadership", photo: "chris-spiropoulos", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
     { name: "Ken Lee", group: "leadership", photo: "ken-lee", mail: "Ken.Lee@wisetechglobal.com", oid: "91a6242e-38d6-46f0-872b-dbeb638d9977" },
     { name: "Adam Buckle", group: "leadership", photo: "adam-buckle", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
     { name: "Nikhil Sehgal", group: "leadership", photo: "nikhil-sehgal", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
-    { name: "Mark Dunham", group: "leadership", photo: "mark-dunham", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
+    { name: "Kaustubh Phatak", group: "leadership", title: "Senior Product Manager", mail: "Kaustubh.Phatak@wisetechglobal.com" },
     // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Updated chart (Dec 2026); vacancies are left out. Directory IDs, emails and photos to come.
     { name: "Jun Hung Lee", group: "program", title: "Finance Project Lead (R2R)" },
     { name: "Ken Lee", group: "program", title: "Finance Transformation Lead" },
@@ -1133,20 +1147,20 @@ window.ATLAS_DATA = (function () {
     { name: "Jo Shua Ooi", group: "program", title: "Senior Transformation Analyst, O2C" },
     { name: "Taran Crowley-Sweet", group: "program", title: "Senior Transformation Analyst, Treasury" },
     { name: "Mark Dunham", group: "program", title: "Program Manager" },
-    { name: "Sally Vukoja", group: "program", title: "Program Coordinator" },
+    { name: "Sally Vukoja", group: "program", title: "Program Coordinator", photo: "sally-vukoja", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
     { name: "Daniel Moreira", group: "program", title: "Instructional Designer" },
-    { name: "Neil Werry", group: "program", title: "Data Lead" },
+    { name: "Neil Werry", group: "program", title: "Data Lead", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
     { name: "Caroline Kirk", group: "program", title: "Business Analyst" },
-    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant" },
+    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant", photo: "chris-spiropoulos", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
     { name: "Ibrar Muhammad", group: "program", title: "Functional Consultant" },
     { name: "Kuldeep Shrotriya", group: "program", title: "Functional Consultant, Europe" },
-    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer" },
+    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
     { name: "Anwer Ali", group: "program", title: "Functional Engineer" },
     { name: "Nikhil Sehgal", group: "program", title: "Release Manager" },
     { name: "Kritica Bahuguna", group: "program", title: "Functional Tester" },
     { name: "Navneet Kaur", group: "program", title: "Functional Tester" },
     { name: "Praneeth Gandra", group: "program", title: "Functional Tester" },
-    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead" },
+    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead", photo: "jerry-lui", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
     { name: "Tony Chen", group: "bau", title: "D365 DevOps SysAdmin" },
     { name: "Shabnam Motani", group: "bau", title: "D365 DevOps Functional" },
     { name: "Chetan Sangale", group: "bau", title: "D365 DevOps Engineer" },
@@ -1159,14 +1173,22 @@ window.ATLAS_DATA = (function () {
     { name: "Wayne Louys", group: "bpo", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
     { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
-    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" }
+    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
+    // The monthly steering committee, shown with the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
+    // optional members (Matt Fielder, Imraan Khan) are left out. Zi Chen and David Gunn sit in no other group.
+    { name: "Jeff Howard", group: "steerco" },
+    { name: "Zi Chen", group: "steerco", title: "Group Financial Controller", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
+    { name: "David Gunn", group: "steerco", title: "Head of Risk and Internal Audit" },
+    { name: "Jun Hung Lee", group: "steerco" },
+    { name: "Ken Lee", group: "steerco" },
+    { name: "Adam Buckle", group: "steerco", title: "Senior Finance Reporting Systems Manager" },
+    { name: "Mark Dunham", group: "steerco" },
+    { name: "Gareth Kirkby", group: "steerco" }
   ];
-  // The monthly steering committee, named under the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
-  // optional members (Matt Fielder, Imraan Khan) are left out.
-  const steerco = ["Jeff Howard", "Gareth Kirkby", "David Gunn", "Zi Chen", "Jun Hung Lee", "Ken Lee", "Adam Buckle", "Mark Dunham"];
 
   const groups = {
-    sponsor: { name: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    sponsor: { name: "Program sponsorship & Steering Committee", legend: "Program sponsorship", blurb: "Sets the direction and backs the program." },
+    steerco: { name: "Steering Committee", blurb: "" },
     leadership: { name: "Leadership team", blurb: "Runs the program day to day." },
     program: { name: "Program team", blurb: "" },
     bau: { name: "BAU Support", blurb: "" },
@@ -1200,6 +1222,7 @@ window.ATLAS_DATA = (function () {
     { date: "2025-07-01", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-07-01.aspx", folder: "commsArchive", archive: true, verify: true },
     { date: "2025-06-26", kind: "process", title: "UK pilot update", summary: "An update for the UK pilot teams.", file: "Comms Update - 2025-06-26.aspx", folder: "commsArchive", archive: true, verify: true }
   ];
+  // Colours for each kind: --news-<kind> in base.css (tone here is only a fallback for tiles)
   const postKinds = {
     outage: { name: "Outages", one: "Outage", icon: "i-alert", tone: "peach" },
     process: { name: "Process changes", one: "Process change", icon: "i-steps", tone: "sky" },
@@ -1260,7 +1283,7 @@ window.ATLAS_DATA = (function () {
     { term: "Hypercare", full: "Support after go-live", def: "The period just after a country goes live, with extra support on hand." }
   ];
 
-  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, steerco, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
+  return { pages, areas, pgs, starterGuides, collections, d365Users, countries, next, hub, statusUpdated, whatsNext, milestones, people, groups, posts, postKinds, notices, faqs, faqTopics, glossary };
 })();
 </script>
 <script>/* =====================================================================
@@ -1524,18 +1547,18 @@ window.Atlas = (function () {
   function buildIndex() {
     const items = [];
     const add = (o) => items.push(Object.assign({ words: (o.title + " " + (o.sub || "") + " " + (o.keys || "")).toLowerCase() }, o));
-    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
-    add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "mint", href: url("supportForm"), keys: "help ticket bug issue broken form" });
+    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
+    add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "lime", href: url("supportForm"), keys: "help ticket bug issue broken form" });
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
     D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
     Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
-    D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "mint", href: url("support", "faq-" + (i + 1)) }));
+    D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "lime", href: url("support", "faq-" + (i + 1)) }));
     D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
-      add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, p.role, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
+      add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
     });
     D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));

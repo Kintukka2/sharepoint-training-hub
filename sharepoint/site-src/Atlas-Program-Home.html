@@ -91,7 +91,7 @@
 .home-stats li { padding: 16px 4px; border-top: 1px solid var(--line); }
 .home-stats li:first-child { border-top: 0; }
 .home-stats .stat { display: flex; align-items: baseline; gap: 16px; }
-.home-stats .stat-n { min-width: 3.2ch; font-size: 2.25rem; }
+.home-stats .stat-n { min-width: 4.2ch; font-size: 2.25rem; }
 .home-stats .stat-l { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .home-stats .stat-l .ic { width: 16px; height: 16px; color: var(--cobalt); }
 @media (min-width: 480px) {
@@ -134,7 +134,7 @@
 .home-door:hover .home-door-go { border-color: rgba(14, 23, 38, 0.2); }
 .home-door-go .ic { transition: transform var(--norm) var(--ease-out); }
 .home-door:hover .home-door-go .ic { transform: translateX(4px); }
-.home-door.mint { --door: var(--mint); }
+.home-door.lime { --door: var(--lime); }
 .home-door.sky { --door: var(--sky); }
 .home-door.peach { --door: var(--peach); }
 @media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
@@ -149,6 +149,26 @@
 .home-post h3 { padding-right: 24px; }
 .home-post p { margin-top: 0 !important; flex: 1; }
 .home-post .more { margin-top: 4px; }
+/* The whole card is the link: the post link stretches over it. A bar in the post's kind colour grows along the
+   top, the kind tag fills with that colour, the card rises a little and the arrow moves. No shadows. */
+.home-post { --kind: var(--ink-300); --kind-ink: var(--ink-900); overflow: hidden; cursor: pointer; }
+/* Once the card has faded in, its own transitions take over from the reveal's (no stagger delay on hover) */
+.js .home-post[data-reveal].in { transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out), filter 640ms var(--ease-out), border-color var(--fast) var(--ease), translate var(--norm) var(--ease-out); transition-delay: 0s; }
+.home-post::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--kind); transform: scaleX(0.16); transform-origin: 0 50%; transition: transform var(--slow) var(--ease-out); }
+.home-post .more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.home-post h3 { transition: color var(--fast) var(--ease); }
+.home-post .home-kind { transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.home-post .home-kind .ic { transition: transform var(--norm) var(--spring); }
+.home-post:hover, .home-post:focus-within { border-color: var(--ink-700); translate: 0 -3px; }
+.home-post:hover::before, .home-post:focus-within::before { transform: scaleX(1); }
+.home-post:hover h3, .home-post:focus-within h3 { color: var(--cobalt); }
+.home-post:hover .home-kind, .home-post:focus-within .home-kind { background: var(--kind); color: var(--kind-ink, var(--ink-900)); }
+.home-post:hover .home-kind .ic { transform: rotate(-12deg) scale(1.1); }
+.home-post:hover .more .ic, .home-post:focus-within .more .ic { transform: translateX(4px); }
+.home-post:active { translate: 0 -1px; }
+.home-post:has(.more:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.home-post .more:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .home-post, .home-post:hover, .home-post:focus-within, .home-post:active { translate: none; } .home-post::before { transition: none; } }
 .home-kind { display: inline-flex; align-items: center; gap: 6px; }
 .home-kind .ic { width: 14px; height: 14px; }
 
@@ -251,6 +271,8 @@
 .home-sheet-top { display: flex; align-items: center; gap: 12px; }
 .home-sheet .no { font: 500 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--font-mono); letter-spacing: -0.04em; color: var(--tint); }
 .home-sheet .tile { background: var(--tint); color: var(--ink-900); }
+/* About is the navy tab, so its tile is white with a navy icon */
+.home-sheet.ink .tile { background: var(--white); color: var(--wtg-blue); }
 .home-sheet h3 { color: var(--white); font-size: 1.375rem; }
 .home-sheet p { margin-top: 6px; color: var(--on-dark-muted); max-width: 44ch; }
 .home-sheet .more { margin-top: 14px; color: var(--tint); }
@@ -339,7 +361,7 @@
         <div><p class="eyebrow"><span class="dot"></span>Start from what you need</p><h2 id="doorsTitle">Where would you like to go?</h2></div>
       </div>
       <div class="home-doors">
-        <a class="home-door mint" data-link="support" data-reveal style="--i:0">
+        <a class="home-door lime" data-link="support" data-reveal style="--i:0">
           <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="home-door-no">Support</span></div>
           <div><h3>D365 not working?</h3><p>Ask AVA, check the FAQs or submit a support request, and find out who to ask.</p></div>
           <span class="home-door-go"><span>Get help</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -409,7 +431,7 @@
       <div>
         <p class="eyebrow"><span class="dot"></span>Atlas Virtual Assistant</p>
         <h2 class="h2" id="avaTitle">Stuck on a task? Ask AVA</h2>
-        <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers only from approved procedure guides, works with your own access and never changes anything in D365.</p>
+        <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
         <ol class="steps">
           <li class="step"><span class="step-n">1</span><div><b>Install AVA in Teams</b><small>It takes a few seconds, from the button below.</small></div></li>
           <li class="step"><span class="step-n">2</span><div><b>Describe what you’re stuck on</b><small>A task, a field you don’t recognise or an error you can’t get past.</small></div></li>
@@ -595,8 +617,8 @@
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
-    [live.reduce((n, c) => n + (c.ledgers || 0), 0), "Ledgers in D365", "i-layers", "Placeholder"],
-    [D.d365Users, "D365 users", "i-people", "Placeholder"],
+    [live.reduce((n, c) => n + (c.ledgers || 0), 0), "Ledgers in D365", "i-layers"],
+    [`${D.d365Users}+`, "D365 users", "i-people"],
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
   $("#homeStats").innerHTML = stats.map(([n, l, ic, badge], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span>${badge ? `<span class="tag warn home-ph">${esc(badge)}</span>` : ""}</li>`).join("");
@@ -606,7 +628,7 @@
   $("#homeNews").innerHTML = posts.map((p, i) => {
     const k = D.postKinds[p.kind];
     const href = Atlas.postUrl(p);
-    return `<article class="card home-post" data-reveal style="--i:${i}">
+    return `<article class="card home-post" data-reveal style="--i:${i};--kind:var(--news-${p.kind});--kind-ink:var(--${p.kind === "outage" || p.kind === "golive" ? "white" : "ink-900"})">
       <div class="home-post-meta"><span class="tag home-kind tone-${k.tone}">${icon(k.icon)}${esc(k.one)}</span><time datetime="${p.date}">${fmtDate(p.date, "short")}</time></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
@@ -621,7 +643,7 @@
   const latest = live.filter((c) => c.live).sort((a, b) => b.live.localeCompare(a.live));
   const newest = latest.filter((c) => c.live === latest[0].live);
   $("#homeLiveLead").textContent = `${newest.map((c) => c.name).join(" and ")} went live in ${fmtDate(newest[0].live)}, joining ${live.filter((c) => !newest.includes(c)).map((c) => (c.name === "United Kingdom" ? "the UK" : c.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
-  $("#homeCountries").innerHTML = live.map((c, i) => `<li><button class="home-country" type="button" data-country="${i}" aria-haspopup="dialog"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"} · ${esc(c.note)}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time>${icon("i-chev-r", "ic sm home-country-go")}</span></button></li>`).join("");
+  $("#homeCountries").innerHTML = live.map((c, i) => `<li><button class="home-country" type="button" data-country="${i}" aria-haspopup="dialog"><span class="code" aria-hidden="true">${c.code}</span><span><b>${esc(c.name)}</b><small>${c.entities} legal ${c.entities === 1 ? "entity" : "entities"}</small></span><span class="when"><time datetime="${c.live}">${fmtDate(c.live, "short")}</time>${icon("i-chev-r", "ic sm home-country-go")}</span></button></li>`).join("");
   // The pop-up: a country's D365 legal entities, with their CargoWise One codes
   const le = $("#homeLe");
   const cwNote = { branch: "In CargoWise One these entities are set up as branches. Each entity shows the CargoWise One branch codes it covers.", ledger: "In CargoWise One this entity is set up as a ledger. Each entity shows its CargoWise One ledger code." };
@@ -717,7 +739,7 @@
   $("#homeOwners2").innerHTML = ownerRow(bpos.slice(half));
 
   /* ---------- Explore the atlas ---------- */
-  const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", violet: "var(--violet)", ink: "var(--sky-100)" };
+  const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };
   const layout = { training: "wide", support: "", start: "", news: "", about: "" };
   const order = ["training", "support", "start", "news", "about"];
   $("#homeBento").innerHTML = order.map((key, i) => {
