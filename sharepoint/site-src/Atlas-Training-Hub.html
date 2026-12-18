@@ -114,14 +114,20 @@
 .trn-more-row { display: flex; justify-content: center; margin-top: 20px; }
 
 /* ---------- Business areas ---------- */
-.trn-areas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+/* Four business areas a row on wide screens, fewer as the screen narrows */
+.trn-areas { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .trn-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .trn-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .trn-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .trn-area { display: flex; flex-direction: column; gap: 14px; }
 .trn-area-top { display: flex; align-items: center; gap: 14px; }
 .trn-area-top .tile { background: var(--bg); color: var(--fg); }
 .trn-area-top h3 { font-size: 1.125rem; }
 .trn-area-top small { display: block; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
 .trn-area > p { margin-top: 0 !important; }
-.trn-area-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+/* Owners on one line, then See guides across the card, so nothing crowds at four a row */
+.trn-area-foot { display: grid; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.trn-area-foot .trn-see { justify-content: center; }
 .trn-people { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .trn-people .avatar-stack .avatar { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
 .trn-people small { color: var(--muted); font-size: 13px; line-height: 1.3; }
@@ -616,7 +622,7 @@
   $("#trnAreas").innerHTML = AREA_KEYS.map((k, i) => {
     const a = D.areas[k], c = guidesIn(k).length;
     return `<article class="card trn-area" id="area-${k}" data-reveal style="--i:${i % 3}">
-      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(Atlas.areaLabel(a))}</h3><small>${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
+      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(a.name)}</h3><small>${a.code.toLowerCase() === a.name.toLowerCase() ? "" : `${esc(a.code)} · `}${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
       <p>${esc(a.blurb)}</p>
       <div class="trn-area-foot">
         <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map((p) => `<span>${esc(p)}</span>`).join("")}</small></div>
