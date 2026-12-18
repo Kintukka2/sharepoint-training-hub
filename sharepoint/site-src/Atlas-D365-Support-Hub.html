@@ -166,39 +166,6 @@
 .sup-faq-aside p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 .sup-faq-aside .btn { margin-top: 16px; }
 
-/* ---------- Who to ask: the escalation ladder ---------- */
-.sup-ladder { display: grid; gap: 14px; counter-reset: rung; }
-@media (min-width: 640px) { .sup-ladder { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .sup-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.sup-rung { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease); }
-.sup-rung:hover { border-color: var(--ink-700); }
-.sup-rung-top { display: flex; align-items: center; gap: 10px; }
-.sup-rung-top .line { flex: 1; height: 0; border-top: 1px dashed var(--line-2); }
-.sup-rung:last-child .sup-rung-top .line { display: none; }
-.sup-rung h3 { margin-top: 16px; font-size: 1.125rem; line-height: 1.3; }
-.sup-rung p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-.sup-rung .sup-rung-links { display: grid; gap: 6px; margin-top: auto; padding-top: 16px; font-weight: 700; font-size: 15px; }
-.sup-rung-links a { display: inline-flex; align-items: center; gap: 6px; }
-.sup-rung-links .ic { width: 16px; height: 16px; }
-.sup-owners { margin-top: clamp(28px, 4vw, 40px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-.sup-owners-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--line); }
-.sup-owners-head h3 { font-size: 1.125rem; }
-.sup-owners-head p { color: var(--muted); font-size: 15px; margin-top: 2px; }
-.sup-owner-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); }
-.sup-owner-row:first-of-type { border-top: 0; }
-.sup-owner-row .tile { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; background: var(--sky-100); }
-.sup-owner-row .tile .ic { width: 18px; height: 18px; }
-.sup-owner-name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; color: var(--text-strong); }
-.sup-owner-who { color: var(--muted); font-size: 15px; }
-.sup-bau .sup-bau-ini { font: 500 13px/1 var(--font-mono); color: var(--ink-900); background: var(--ink-100); }
-.sup-bau .sup-bau-ini img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.sup-bau + .sup-owners { margin-top: 16px; }
-@media (min-width: 720px) {
-  .sup-owner-list { display: grid; grid-template-columns: 1fr 1fr; }
-  .sup-owner-row { border-top: 1px solid var(--line); }
-  .sup-owner-row:nth-child(-n + 2) { border-top: 0; }
-  .sup-owner-row:nth-child(even) { border-left: 1px solid var(--line); }
-}
 
 /* ---------- Access ---------- */
 .sup-access { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
@@ -280,7 +247,7 @@
           <div class="sup-checks" id="checks">
             <label><input type="checkbox"><span><b>Search for the guide</b><small>Look up the task or guide number in the Atlas Training Hub.</small></span></label>
             <label><input type="checkbox"><span><b>Ask AVA</b><small>She answers how-to questions from the approved guides.</small></span></label>
-            <label><input type="checkbox"><span><b>Ask your BPO</b><small>Your business process owner knows how the process should work. <a href="#owners">See owners by area</a></small></span></label>
+            <label><input type="checkbox"><span><b>Ask your BPO</b><small>Your business process owner knows how the process should work. <a data-link="about" data-hash="business-process-owners">See owners by area</a></small></span></label>
             <label><input type="checkbox"><span><b>Check the legal entity</b><small>Make sure you're working in the right company in D365.</small></span></label>
           </div>
           <p class="sup-ready" id="checkReady" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>All done and still stuck? Raise a request.</p>
@@ -347,99 +314,6 @@
     </div>
   </section>
 
-  <!-- ===================== FAQs =====================
-       The General answers come from ATLAS_DATA.faqs. The area answers on the old FAQ page (P2P 7, O2C 5,
-       R2R 3, Tax 2, P2A 5) migrate here after the content refresh, rewritten in the present tense. -->
-  <section class="section" id="faqs" aria-labelledby="faqTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Frequently asked questions</p>
-          <h2 id="faqTitle">Questions people ask most</h2>
-          <p>Search them, or pick a topic. Every answer links to where you can act on it.</p>
-        </div>
-      </div>
-      <div class="sup-faq-wrap">
-        <div>
-          <div class="sup-faq-tools">
-            <div class="field">
-              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-              <input type="search" id="faqSearch" placeholder="Search the FAQs" aria-label="Search the FAQs" autocomplete="off">
-            </div>
-            <div class="chips" id="faqTopics" role="group" aria-label="Filter by topic"></div>
-          </div>
-          <p class="sup-faq-count" id="faqCount" aria-live="polite"></p>
-          <div class="sup-faq-list" id="faqList"></div>
-        </div>
-        <aside class="sup-faq-aside" aria-labelledby="faqAsideTitle" data-reveal>
-          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
-          <h3 id="faqAsideTitle">Didn't find your question?</h3>
-          <p>AVA can answer most how-to questions from the approved guides. For anything broken, use the support form.</p>
-          <a class="btn" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
-          <p><a class="more" data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== Who to ask =====================
-       Cost Centre Approvers and P2P Super Users are left out until their lists are ready (no "Coming soon"
-       placeholders). Add them here as searchable tables once the data is confirmed. -->
-  <section class="section band" id="who" aria-labelledby="whoTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Who to ask</p>
-          <h2 id="whoTitle">Start at the top, step down if you need to</h2>
-          <p>Most questions end at the first step. Each one after it is for a different kind of question.</p>
-        </div>
-      </div>
-      <ol class="sup-ladder">
-        <li class="sup-rung" data-reveal>
-          <div class="sup-rung-top"><span class="step-n">1</span><span class="line" aria-hidden="true"></span></div>
-          <h3>Help yourself</h3>
-          <p>How-to questions: the procedure guide for the task, or AVA.</p>
-          <div class="sup-rung-links"><a data-link="training">Find a guide<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a data-link="ava">Ask AVA<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        </li>
-        <li class="sup-rung" data-reveal style="--i:1">
-          <div class="sup-rung-top"><span class="step-n">2</span><span class="line" aria-hidden="true"></span></div>
-          <h3>Raise a support request</h3>
-          <p>Anything broken in D365, or a guide that's out of date. BAU Support picks it up.</p>
-          <div class="sup-rung-links"><a data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#bau-support">Meet BAU Support<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        </li>
-        <li class="sup-rung" data-reveal style="--i:2">
-          <div class="sup-rung-top"><span class="step-n">3</span><span class="line" aria-hidden="true"></span></div>
-          <h3>Ask the process owner</h3>
-          <p>How a process should work, and why. Owners are listed below.</p>
-          <div class="sup-rung-links"><a href="#owners">See owners by area<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        </li>
-        <li class="sup-rung" data-reveal style="--i:3">
-          <div class="sup-rung-top"><span class="step-n">4</span><span class="line" aria-hidden="true"></span></div>
-          <h3>Rollout questions</h3>
-          <p>When your country or team moves to D365, and what that means.</p>
-          <div class="sup-rung-links" id="rolloutContacts"></div>
-        </li>
-      </ol>
-
-      <!-- BAU Support: the D365 support team behind support requests (ATLAS_DATA.people, group "bau") -->
-      <div class="sup-owners sup-bau" id="bau-support" data-reveal>
-        <div class="sup-owners-head">
-          <div><h3>BAU Support</h3><p>The D365 support team behind your support requests.</p></div>
-          <a class="more" data-link="about" data-hash="bau-support">See them on the people page<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="sup-owner-list" id="bauList"></div>
-      </div>
-
-      <div class="sup-owners" id="owners" data-reveal>
-        <div class="sup-owners-head">
-          <div><h3>Business process owners by area</h3><p>Ask them how a process should work in D365.</p></div>
-          <a class="more" data-link="about" data-hash="people">Everyone on the program<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="sup-owner-list" id="ownerList"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== Access and forms ===================== -->
   <section class="section" id="sup-access" aria-labelledby="accessTitle">
     <div class="wrap">
@@ -481,6 +355,41 @@
     </div>
   </section>
 
+  <!-- ===================== FAQs =====================
+       The General answers come from ATLAS_DATA.faqs. The area answers on the old FAQ page (P2P 7, O2C 5,
+       R2R 3, Tax 2, P2A 5) migrate here after the content refresh, rewritten in the present tense. -->
+  <section class="section band" id="faqs" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Frequently asked questions</p>
+          <h2 id="faqTitle">Questions people ask most</h2>
+          <p>Search them, or pick a topic. Every answer links to where you can act on it.</p>
+        </div>
+      </div>
+      <div class="sup-faq-wrap">
+        <div>
+          <div class="sup-faq-tools">
+            <div class="field">
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="faqSearch" placeholder="Search the FAQs" aria-label="Search the FAQs" autocomplete="off">
+            </div>
+            <div class="chips" id="faqTopics" role="group" aria-label="Filter by topic"></div>
+          </div>
+          <p class="sup-faq-count" id="faqCount" aria-live="polite"></p>
+          <div class="sup-faq-list" id="faqList"></div>
+        </div>
+        <aside class="sup-faq-aside" aria-labelledby="faqAsideTitle" data-reveal>
+          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <h3 id="faqAsideTitle">Didn't find your question?</h3>
+          <p>AVA can answer most how-to questions from the approved guides. For anything broken, use the support form.</p>
+          <a class="btn" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Ask AVA</a>
+          <p><a class="more" data-link="supportForm">Submit a support request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== Ask strip ===================== -->
   <section class="section tight" aria-labelledby="askTitle">
     <div class="wrap">
@@ -502,7 +411,7 @@
 (function () {
   "use strict";
   const A = window.Atlas, D = window.ATLAS_DATA, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small, .sup-rung h3, .sup-owner-who, .sup-msg, .sup-ready");
+  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small,  .sup-msg, .sup-ready");
 
   /* ---------- The triage ---------- */
   const tick = icon("i-check");
@@ -525,7 +434,7 @@
       include: ["The legal entity", "What the cost or revenue is for", "The transaction type, such as a vendor invoice"] },
     { id: "owner", icon: "i-people", label: "Who knows how a process works?",
       title: "Ask the business process owner", text: "Each process has an owner who knows how it works in D365 better than anyone. Ask them how, and why.",
-      primary: ["#owners", "See owners by area", "i-people"], second: ["about", "Everyone on the program", "people"],
+      primary: ["about", "See the process owners", "i-people", "business-process-owners"], second: ["about", "Everyone on the program", "people"],
       include: ["The process and business area", "What you expected to happen", "The guide number, if there is one"] },
     { id: "guide", icon: "i-book", label: "A guide looks out of date",
       title: "Report it with the support form", text: "Raise a request with the D365 support form so the guide gets updated.",
@@ -656,21 +565,6 @@
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
 
-  /* ---------- Who to ask ---------- */
-  const leads = D.people.filter((p) => p.group === "leadership" && p.mail);
-  $("#rolloutContacts").innerHTML = leads.map((p) => `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">Email ${esc(p.name)}${icon("i-mail")}</a>`).join("");
-  const PHOTOS = {} /* @photos */;
-  $("#bauList").innerHTML = D.people.filter((p) => p.group === "bau").map((p) => {
-    const same = D.people.filter((x) => x.name === p.name);
-    const mail = (same.find((x) => x.mail) || {}).mail;
-    const photo = PHOTOS[(same.find((x) => x.photo) || {}).photo];
-    return `<div class="sup-owner-row"><span class="tile sup-bau-ini">${photo ? `<img src="${photo}" alt="">` : esc(A.initials(p.name))}</span>
-    <span class="sup-owner-name">${esc(p.name)}</span>
-    <span class="sup-owner-who">${esc(p.title || "")}${mail ? ` · <a data-mail="${esc(mail)}" aria-label="Email ${esc(p.name)}">Email</a>` : ""}</span></div>`;
-  }).join("");
-  $("#ownerList").innerHTML = Object.values(D.areas).map((a) => `<div class="sup-owner-row"><span class="tile">${icon(a.icon)}</span>
-    <span class="sup-owner-name">${esc(a.name)}<span class="pg-pill" style="background:${a.pill[0]};color:${a.pill[1]}">${esc(a.code)}</span></span>
-    <span class="sup-owner-who">${a.bpo.map(esc).join(" and ")}</span></div>`).join("");
 })();
   (function () {
     const head = document.querySelector(".sup-ava-head img");
