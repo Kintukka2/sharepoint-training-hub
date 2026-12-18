@@ -540,7 +540,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-include h4 { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .sup-include ul { display: grid; gap: 6px; margin-top: 10px; }
 .sup-include li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-700); }
-.sup-include li .ic { width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
+.sup-include li .ic { width: 18px; height: 18px; margin-top: 2px; color: var(--forest); }
 .sup-answer .hero-actions { margin-top: 18px !important; }
 .sup-answer .btn { white-space: normal; text-align: center; text-wrap: balance; }
 @media (max-width: 479px) { .sup-answer .btn { width: 100%; } }
@@ -609,18 +609,19 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-check-head h3, .sup-incl-card h3 { font-size: 1.25rem; }
 .sup-check-meter { font: 500 13px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
 .sup-bar { height: 6px; margin-top: 14px; border-radius: 3px; background: var(--ink-100); overflow: hidden; }
-.sup-bar span { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 3px; transition: width var(--norm) var(--ease-out); }
+.sup-bar span { display: block; height: 100%; width: 0; background: var(--forest); border-radius: 3px; transition: width var(--norm) var(--ease-out); }
 .sup-checks { display: grid; gap: 8px; margin-top: 16px; }
 .sup-checks label { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .sup-checks label:hover { border-color: var(--ink-700); }
-.sup-checks label:has(input:checked) { background: var(--ok-bg); border-color: #9fd8ae; }
+/* Done checks take the page's lime (green is kept for what's live) */
+.sup-checks label:has(input:checked) { background: var(--accent-soft); border-color: var(--forest); }
 .sup-checks input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--field-line); border-radius: 6px; background: var(--white) center / 14px no-repeat; cursor: pointer; transition: background-color var(--fast) var(--ease); }
 .sup-checks input:checked { background-color: var(--ink-900); border-color: var(--ink-900); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4 4 9-9'/%3E%3C/svg%3E"); }
 .sup-checks input:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 .sup-checks b { display: block; color: var(--text-strong); font-weight: 500; }
 .sup-checks small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
 .sup-checks small a { font-weight: 500; white-space: nowrap; }
-.sup-ready { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--ok-bg); color: var(--ok); font-weight: 500; }
+.sup-ready { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--lime); color: var(--ink-900); font-weight: 500; }
 .sup-incl-card { display: flex; flex-direction: column; }
 .sup-incl { display: grid; gap: 12px; margin-top: 16px; }
 .sup-incl li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
