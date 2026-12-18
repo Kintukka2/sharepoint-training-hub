@@ -143,8 +143,14 @@
 @media (max-width: 479px) { .abt-mq li { width: 290px; } .abt-mq .abt-person { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .abt-mq .marquee-track { justify-content: flex-start; } }
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
-.abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.abt-person .pmeta { margin-top: 2px; color: var(--muted); font-size: 14px; }
+/* A role stays on one line; a long one ends in "..." and shows in full in a tooltip (set by the script) */
+.abt-person .pmeta-t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Below the role, so it never covers the name */
+.abt-person .pmeta[data-tip]::after { left: 0; top: calc(100% + 6px); bottom: auto; translate: 0 -4px; }
+.abt-person .pmeta[data-tip]:hover::after, .abt-person .pmeta[data-tip]:focus-visible::after { translate: 0 0; }
+.abt-person .pmeta[data-tip] { cursor: default; }
 .abt-person .plinks { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; font-weight: 500; }
 .abt-person .plinks a { display: inline-flex; align-items: center; gap: 6px; }
 .abt-person .plinks .ic { width: 15px; height: 15px; }
@@ -300,7 +306,7 @@
   "use strict";
   const PHOTOS = {} /* @photos */;
   const D = window.ATLAS_DATA, A = window.Atlas, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-person .pmeta, .abt-group-head p, .stat-l");
+  A.prose.add(".abt-m p, .abt-m h3, .abt-layer p, .abt-group-head p, .stat-l");
   const review = (txt) => (A.local ? ` <span class="abt-review">${esc(txt)}</span>` : "");
 
   /* ---------- People: one card per person; someone in two groups (a leader on the program team) holds both ---------- */
@@ -446,8 +452,8 @@
       ${avatar(p)}
       <div class="pbody">
         <h4>${esc(p.name)}${p.verify ? review("Verify") : ""}</h4>
+        ${meta ? `<p class="pmeta"><span class="pmeta-t">${esc(meta)}</span></p>` : ""}
         <div class="pgroups">${groups}</div>
-        ${meta ? `<p class="pmeta">${esc(meta)}</p>` : ""}
         <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : review("Link to add")}</div>
       </div>
     </article>`;
@@ -467,6 +473,11 @@
   };
   // Every card is the same size: as tall as the tallest one
   function evenCards() {
+    $$(".pmeta", groupsEl).forEach((m) => {
+      const t = m.firstElementChild, cut = t.scrollWidth > t.clientWidth + 1;
+      if (cut) { m.dataset.tip = t.textContent; if (!m.closest(".is-copy")) m.tabIndex = 0; }
+      else { delete m.dataset.tip; m.removeAttribute("tabindex"); }
+    });
     groupsEl.style.removeProperty("--ch");
     const h = Math.max(0, ...$$(".abt-person", groupsEl).map((c) => c.offsetHeight));
     if (h) groupsEl.style.setProperty("--ch", h + "px");
