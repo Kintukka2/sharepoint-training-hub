@@ -462,3 +462,5 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .ask-strip p { color: var(--muted); margin-top: 4px; }
 .ask-strip .row { justify-content: flex-start; }
 .eyebrow .live-dot { margin-right: 4px; }
+/* A stat replays its count when clicked (shell.js) */
+.stat:has([data-count]) { cursor: pointer; }

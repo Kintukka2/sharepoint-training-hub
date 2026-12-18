@@ -122,6 +122,12 @@ window.Atlas = (function () {
   }
   // Odometer roll, after the number-roll component: each digit is a column of 0-9 that slides to its value,
   // with a stagger from the right. Screen readers get the plain number.
+  // Clicking a number that has already counted up plays its count again, for that box only
+  document.addEventListener("click", (e) => {
+    const box = e.target.closest(".stat");
+    const n = box && box.querySelector("[data-count][data-counted]");
+    if (n && !e.target.closest("a, button")) roll(n, n.dataset.count);
+  });
   function roll(el, value) {
     el.setAttribute("data-counted", "");
     const s = String(value);
