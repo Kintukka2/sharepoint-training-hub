@@ -91,7 +91,7 @@
 .home-stats li { padding: 16px 4px; border-top: 1px solid var(--line); }
 .home-stats li:first-child { border-top: 0; }
 .home-stats .stat { display: flex; align-items: baseline; gap: 16px; }
-.home-stats .stat-n { min-width: 3.2ch; font-size: 2.25rem; }
+.home-stats .stat-n { min-width: 4.2ch; font-size: 2.25rem; }
 .home-stats .stat-l { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .home-stats .stat-l .ic { width: 16px; height: 16px; color: var(--cobalt); }
 @media (min-width: 480px) {
@@ -615,8 +615,8 @@
   const stats = [
     [live.length, "Countries live on D365", "i-globe"],
     [entities, "Legal entities in D365", "i-landmark"],
-    [live.reduce((n, c) => n + (c.ledgers || 0), 0), "Ledgers in D365", "i-layers", "Placeholder"],
-    [D.d365Users, "D365 users", "i-people", "Placeholder"],
+    [live.reduce((n, c) => n + (c.ledgers || 0), 0), "Ledgers in D365", "i-layers"],
+    [`${D.d365Users}+`, "D365 users", "i-people"],
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
   $("#homeStats").innerHTML = stats.map(([n, l, ic, badge], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span>${badge ? `<span class="tag warn home-ph">${esc(badge)}</span>` : ""}</li>`).join("");
