@@ -139,8 +139,10 @@
 .trn-b-body { padding: 18px 20px 20px; }
 .trn-b-body .row { justify-content: space-between; }
 .trn-b-body h3 { margin-top: 10px; }
-.trn-when { display: flex; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--ink-700); }
-.trn-when b { flex: none; font: 500 12px/1.6 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); }
+/* "Use when" runs inline with its text, on the same baseline, and a wrapped line returns to the card's left
+   edge, so it lines up with the description above */
+.trn-when { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--ink-700); }
+.trn-when b { margin-right: 8px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); white-space: nowrap; }
 /* QRG art: a fan of one-page cards */
 .trn-qrg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0; }
 .trn-qrg i { display: block; width: 92px; height: 118px; margin: 0 -14px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--white); transform: rotate(var(--r)) translateY(var(--y)); transition: transform var(--norm) var(--spring); }
