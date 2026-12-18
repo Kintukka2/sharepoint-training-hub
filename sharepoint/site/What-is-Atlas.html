@@ -583,8 +583,25 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .abt-run-head { color: var(--white); }
 
 /* ---------- People ---------- */
-.abt-ptools { display: grid; gap: 14px; margin-bottom: 28px; }
-@media (min-width: 900px) { .abt-ptools { grid-template-columns: 1fr minmax(280px, 360px); align-items: center; } }
+.abt-ptools { display: grid; gap: 12px; margin-bottom: 28px; }
+@media (min-width: 640px) { .abt-ptools { grid-template-columns: auto minmax(0, 360px); justify-content: space-between; align-items: center; } }
+/* One Filter button in place of a row of chips: it opens a short list of the groups, with counts */
+.abt-filter { position: relative; }
+.abt-filter-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--white); color: var(--text-strong); font-size: 15px; cursor: pointer; transition: border-color var(--fast) var(--ease); }
+.abt-filter-btn:hover, .abt-filter-btn[aria-expanded="true"] { border-color: var(--ink-900); }
+.abt-filter-btn .ic { width: 16px; height: 16px; color: var(--ink-500); }
+.abt-filter-k { color: var(--muted); }
+.abt-filter-btn b { font-weight: 700; }
+.abt-filter-btn .count, .abt-filter-list .count { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.abt-filter-chev { transition: transform var(--fast) var(--ease); }
+.abt-filter-btn[aria-expanded="true"] .abt-filter-chev { transform: rotate(180deg); }
+.abt-filter-list { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(92vw, 380px); padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.abt-filter-list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 7px; font-size: 15px; color: var(--text); cursor: pointer; }
+.abt-filter-list li:hover, .abt-filter-list li.is-active { background: var(--ink-50); }
+.abt-filter-list li .count { margin-left: auto; padding-left: 16px; }
+.abt-filter-list li .ic { width: 16px; height: 16px; color: var(--cobalt); visibility: hidden; }
+.abt-filter-list li[aria-selected="true"] { font-weight: 700; color: var(--text-strong); }
+.abt-filter-list li[aria-selected="true"] .ic { visibility: visible; }
 .abt-group + .abt-group { margin-top: 40px; }
 .abt-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 .abt-group-head h3 { font-size: 1.25rem; }
@@ -859,7 +876,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="peopleTitle">Who's behind Atlas</h2><p>Find who owns a process, or who to ask about the rollout.</p></div>
       </div>
       <div class="abt-ptools">
-        <div class="chips" role="group" aria-label="Show people by group" id="abtChips"></div>
+        <div class="abt-filter" id="abtFilter">
+          <button class="abt-filter-btn" type="button" id="abtFilterBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="abtFilterList"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg><span class="abt-filter-k">Show</span><b id="abtFilterLabel">Everyone</b><span class="count" id="abtFilterCount"></span><svg class="ic abt-filter-chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <ul class="abt-filter-list" id="abtFilterList" role="listbox" aria-label="Show people by group" hidden></ul>
+        </div>
         <label class="field"><span class="sr">Search people by name, role or area</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="abtSearch" placeholder="Search by name, role or area, like R2R" autocomplete="off"></label>
       </div>
       <p class="sr" id="abtCount" aria-live="polite"></p>
@@ -1768,16 +1788,38 @@ window.Atlas = (function () {
 
   /* ---------- People directory ---------- */
   let filter = "all";
-  const chips = $("#abtChips"), search = $("#abtSearch"), groupsEl = $("#abtGroups");
-  const CHIPS = [["all", "Everyone", people.length]].concat(GROUP_KEYS.map((g) => [g, D.groups[g].name, inSection(g).length]));
-  chips.innerHTML = CHIPS.map(([k, n, c]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${k === "all"}">${esc(n)}<span class="count">${c}</span></button>`).join("");
-  chips.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-g]");
-    if (!b) return;
-    filter = b.dataset.g;
-    $$("[data-g]", chips).forEach((x) => x.setAttribute("aria-pressed", x === b));
+  const search = $("#abtSearch"), groupsEl = $("#abtGroups");
+  const fBtn = $("#abtFilterBtn"), fList = $("#abtFilterList");
+  const OPTS = [["all", "Everyone", people.length]].concat(GROUP_KEYS.map((g) => [g, D.groups[g].name, inSection(g).length]));
+  fList.innerHTML = OPTS.map(([k, n, c], i) => `<li role="option" id="abt-opt-${i}" data-g="${k}" aria-selected="${k === "all"}">${icon("i-check")}<span>${esc(n)}</span><span class="count">${c}</span></li>`).join("");
+  const opts = $$("[data-g]", fList);
+  let active = 0;
+  function setFilter(k) {
+    filter = k;
+    const o = OPTS.find((x) => x[0] === k);
+    $("#abtFilterLabel").textContent = o[1];
+    $("#abtFilterCount").textContent = o[2];
+    opts.forEach((x) => x.setAttribute("aria-selected", x.dataset.g === k));
     render();
+  }
+  const mark = (i) => { active = (i + opts.length) % opts.length; opts.forEach((x, j) => x.classList.toggle("is-active", j === active)); fList.setAttribute("aria-activedescendant", opts[active].id); };
+  function openList(open) {
+    fList.hidden = !open;
+    fBtn.setAttribute("aria-expanded", open);
+    if (open) { mark(opts.findIndex((x) => x.dataset.g === filter)); fList.tabIndex = -1; fList.focus(); }
+  }
+  fBtn.addEventListener("click", () => openList(fList.hidden));
+  fList.addEventListener("click", (e) => { const li = e.target.closest("[data-g]"); if (!li) return; setFilter(li.dataset.g); openList(false); fBtn.focus(); });
+  fList.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+    else if (e.key === "Home") { e.preventDefault(); mark(0); }
+    else if (e.key === "End") { e.preventDefault(); mark(opts.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFilter(opts[active].dataset.g); openList(false); fBtn.focus(); }
+    else if (e.key === "Escape" || e.key === "Tab") { openList(false); if (e.key === "Escape") fBtn.focus(); }
   });
+  document.addEventListener("click", (e) => { if (!fList.hidden && !e.target.closest("#abtFilter")) openList(false); });
+  $("#abtFilterCount").textContent = people.length;
   search.addEventListener("input", render);
 
   function card(p, copy) {
@@ -1834,8 +1876,7 @@ window.Atlas = (function () {
       total += list.length;
       if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
       const id = g === "bpo" ? ' id="business-process-owners"' : g === "bau" ? ' id="bau-support"' : "";
-      const blurb = D.groups[g].blurb;
-      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${still ? `<div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map((p) => card(p)).join("")}</div>` : mqRow(list, moving++)}</section>`;
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3></div>${still ? `<div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map((p) => card(p)).join("")}</div>` : mqRow(list, moving++)}</section>`;
     }).join("");
     $("#abtNone").hidden = total > 0;
     $("#abtCount").textContent = `${displayed.size} ${displayed.size === 1 ? "person" : "people"} shown`;
@@ -1849,7 +1890,9 @@ window.Atlas = (function () {
 
   function findPerson(name) {
     filter = "all";
-    $$("[data-g]", chips).forEach((x) => x.setAttribute("aria-pressed", x.dataset.g === "all"));
+    opts.forEach((x) => x.setAttribute("aria-selected", x.dataset.g === "all"));
+    $("#abtFilterLabel").textContent = "Everyone";
+    $("#abtFilterCount").textContent = people.length;
     search.value = name;
     render();
     const el = $(`.abt-person[data-name="${CSS.escape(name)}"]`, groupsEl);
