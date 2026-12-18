@@ -531,26 +531,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 @media (prefers-reduced-motion: reduce) { .js .trn-spine { animation: none; } .trn-spine { transition: none; } }
 
 /* ---------- Collections ---------- */
-.trn-cols { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 560px) { .trn-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trn-cols > :first-child { grid-column: span 2; } }
-@media (min-width: 960px) { .trn-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.trn-cols > :first-child .stat-n { font-size: 3.25rem; }
-.trn-col { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
-.trn-col-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.trn-col .stat-n { font-size: 2.5rem; }
-.trn-col h3 { font-size: 1.0625rem; }
-.trn-col p { margin-top: 4px !important; }
-.trn-col .trn-col-l { margin-top: auto; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.trn-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
-.trn-tip p { flex: 1 1 240px; color: var(--ink-700); }
-.trn-tip b { color: var(--text-strong); }
 
 /* ---------- The library ---------- */
 .trn-lib-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
 .trn-lib-bar > * { min-width: 0; }
 @media (min-width: 640px) { .trn-lib-bar { grid-template-columns: auto minmax(0, 360px); justify-content: space-between; align-items: center; } }
 /* Business areas: one button that opens a list of areas to tick, any number at once (none ticked shows all) */
-.trn-filter { position: relative; }
+.trn-filter { position: relative; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .trn-filter-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--white); color: var(--text-strong); font-size: 15px; cursor: pointer; transition: border-color var(--fast) var(--ease); }
 .trn-filter-btn:hover, .trn-filter-btn[aria-expanded="true"] { border-color: var(--ink-900); }
 .trn-filter-btn .ic { width: 16px; height: 16px; color: var(--ink-500); }
@@ -878,6 +865,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <div class="trn-lib-bar">
         <div class="trn-filter" id="trnFilter">
           <button class="trn-filter-btn" type="button" id="trnFilterBtn" aria-haspopup="true" aria-expanded="false" aria-controls="trnFilterPanel"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg><span class="trn-filter-k">Business areas</span><b id="trnFilterLabel">All</b><svg class="ic trn-filter-chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <button class="chip trn-filter-x" type="button" id="trnFilterX" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>Clear<span class="sr"> the business area filter</span></button>
           <div class="trn-filter-panel" id="trnFilterPanel" role="group" aria-label="Show guides from these business areas" hidden>
             <div class="trn-filter-list" id="trnFilterList"></div>
             <div class="trn-filter-foot"><button class="trn-filter-clear" type="button" id="trnFilterClear">Show all areas</button><button class="btn sm" type="button" id="trnFilterDone">Done</button></div>
@@ -1019,25 +1007,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           </div>
           <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== COLLECTIONS ===================== -->
-  <section class="band section" aria-labelledby="colTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The collections</p>
-          <h2 id="colTitle">Five ways to learn a D365 task</h2>
-        </div>
-        <a class="more" data-link="trainingLibrary">Browse the whole library<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="trn-cols" id="trnCols"></div>
-      <div class="trn-tip" data-reveal>
-        <span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span>
-        <p><b>Download templates here, not from email or Teams.</b> The folder always holds the current version.</p>
-        <a class="more" data-link="templates">Templates<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -1826,10 +1795,10 @@ window.Atlas = (function () {
     return `<span class="${cls}" title="${esc(n)}">${p ? `<img src="${p}" alt="" loading="lazy">` : esc(initials(n))}</span>`;
   };
   const guidesIn = (k) => D.pgs.filter((g) => g.area === k);
-  Atlas.prose.add(".trn-when span, .trn-tip p, .trn-row-t, .trn-prompt q, .trn-people small");
+  Atlas.prose.add(".trn-when span, .trn-row-t, .trn-prompt q, .trn-people small");
 
   /* ---------- Facts and counts ---------- */
-  $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span><span><b>${D.collections.length}</b> collections</span>`;
+  $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span>`;
   $("#trnShelfCount").textContent = `${D.pgs.length} guides · ${AREA_KEYS.length} areas`;
   const qrg = D.collections.find((c) => c.key === "quickReference");
   if (qrg) $("#trnQrgCount").textContent = `${qrg.count} in the folder`;
@@ -1857,14 +1826,6 @@ window.Atlas = (function () {
   shelf.addEventListener("pointerleave", () => showCat(document.activeElement && document.activeElement.closest && document.activeElement.closest(".trn-spine")));
   shelf.addEventListener("focusout", () => setTimeout(() => { if (!shelf.contains(document.activeElement)) showCat(null); }, 0));
 
-  /* ---------- Collections ---------- */
-  $("#trnCols").innerHTML = D.collections.map((c, i) => `
-    <a class="card trn-col" data-link="${c.key}" data-reveal style="--i:${i}">
-      <div class="trn-col-top"><span class="tile sm tone-${c.tone}">${icon(c.icon)}</span><span class="tag">${esc(c.short)}</span></div>
-      <div><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></div>
-      <div class="stat"><span class="stat-n" data-count="${c.count}">${c.count}</span><span class="trn-col-l">Items in the folder</span></div>
-    </a>`).join("");
-
   /* ---------- The library: tabs, search and results ---------- */
   // closed: the streams you collapsed, remembered between visits where the browser allows it (Atlas.store, an optional
   // extra). searchClosed: the ones collapsed during a search, which aren't saved; a new search clears them.
@@ -1877,12 +1838,14 @@ window.Atlas = (function () {
     fBoxes.forEach((b) => (b.checked = state.areas.has(b.value)));
     const n = state.areas.size;
     $("#trnFilterLabel").textContent = !n ? "All" : n <= 2 ? [...state.areas].map((k) => D.areas[k].code).join(", ") : `${n} areas`;
+    $("#trnFilterX").hidden = !n;
   }
   function setAreas(keys) { state.areas = new Set(keys); syncFilter(); render(); }
   const openFilter = (open) => { fPanel.hidden = !open; fBtn.setAttribute("aria-expanded", open); if (open) fBoxes[0].focus(); };
   fBtn.addEventListener("click", () => openFilter(fPanel.hidden));
   fList.addEventListener("change", () => setAreas(fBoxes.filter((b) => b.checked).map((b) => b.value)));
   $("#trnFilterClear").addEventListener("click", () => setAreas([]));
+  $("#trnFilterX").addEventListener("click", () => { setAreas([]); fBtn.focus(); });
   $("#trnFilterDone").addEventListener("click", () => { openFilter(false); fBtn.focus(); });
   fPanel.addEventListener("keydown", (e) => { if (e.key === "Escape") { openFilter(false); fBtn.focus(); } });
   document.addEventListener("click", (e) => { if (!fPanel.hidden && !e.target.closest("#trnFilter")) openFilter(false); });
