@@ -131,6 +131,14 @@
 .abt-person .avatar.t-program { background: var(--peach); }
 .abt-person .avatar.t-bau { background: var(--ink-100); }
 .abt-people.solo { grid-template-columns: minmax(0, 560px); }
+/* Marquee rows: every card the same width, and as tall as the tallest (--ch, set by the script) */
+.abt-person { min-height: var(--ch, 0); align-content: start; }
+.abt-mq .marquee-track { padding-block: 2px; }
+.abt-mq li { display: flex; flex: none; width: 340px; }
+.abt-mq .abt-person { width: 100%; }
+/* On phones the photo sits above the text, so the text gets the full card width */
+@media (max-width: 479px) { .abt-mq li { width: 290px; } .abt-mq .abt-person { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .abt-mq .marquee-track { justify-content: flex-start; } }
 .abt-person h4 { font-size: 1rem; line-height: 1.3; }
 .abt-person .pgroups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .abt-person .pmeta { margin-top: 8px; color: var(--muted); font-size: 14px; }
@@ -426,11 +434,11 @@
   });
   search.addEventListener("input", render);
 
-  function card(p) {
+  function card(p, copy) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
     const meta = [A.ownsLabel(p), p.title, p.role].filter(Boolean).join(". ");
     // verify: true people (name spelling or area to confirm in the staff directory) carry a review tag on review copies
-    return `<article class="abt-person" data-name="${esc(p.name)}">
+    const html = `<article class="abt-person" data-name="${esc(p.name)}">
       ${avatar(p)}
       <div>
         <h4>${esc(p.name)}${p.verify ? review("Verify") : ""}</h4>
@@ -439,12 +447,32 @@
         <div class="plinks">${p.mail ? `<a data-mail="${esc(p.mail)}" aria-label="Email ${esc(p.name)}">${icon("i-mail")}Email</a>` : ""}${A.personUrl(p) ? `<a href="${esc(A.personUrl(p))}" target="_blank" rel="noopener">${icon("i-search")}Find in the directory<span class="sr"> (opens in a new tab)</span></a>` : review("Link to add")}</div>
       </div>
     </article>`;
+    // A marquee's repeated cards are hidden from screen readers and skipped by Tab
+    return copy ? html.replace(/<a /g, '<a tabindex="-1" ') : html;
+  }
+  /* With no filter and no search, each group is one moving row of cards, alternating direction, like the
+     business process owners on Home. Filtering or searching (or reduced motion) shows a still grid instead. */
+  const CARD_W = () => (innerWidth < 480 ? 290 : 340);
+  const mqRow = (list, i) => {
+    const w = CARD_W() + 12;
+    const reps = Math.max(1, Math.ceil(1900 / (list.length * w)));
+    const li = (p, copy) => `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}>${card(p, copy)}</li>`;
+    const set = Array.from({ length: reps }, (_, r) => list.map((p) => li(p, r > 0)).join("")).join("");
+    const dur = Math.round((list.length * reps * w) / 36);
+    return `<div class="marquee abt-mq${i % 2 ? " reverse" : ""}" style="--dur:${dur}s"><ul class="marquee-track">${set}${list.map((p) => li(p, true)).join("").repeat(reps)}</ul></div>`;
+  };
+  // Every card is the same size: as tall as the tallest one
+  function evenCards() {
+    groupsEl.style.removeProperty("--ch");
+    const h = Math.max(0, ...$$(".abt-person", groupsEl).map((c) => c.offsetHeight));
+    if (h) groupsEl.style.setProperty("--ch", h + "px");
   }
   function render() {
     const q = search.value.trim().toLowerCase();
     const match = (p) => !q || [p.name, p.owns || "", p.title || "", p.role || "", (p.areas || []).map((k) => D.areas[k].code + " " + D.areas[k].name).join(" ")].join(" ").toLowerCase().includes(q);
     const shown = new Set(), displayed = new Set();
-    let total = 0;
+    let total = 0, moving = 0;
+    const still = filter !== "all" || q;
     groupsEl.innerHTML = GROUP_KEYS.map((g) => {
       if (filter !== "all" && filter !== g) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
       const list = inSection(g).filter((p) => (filter !== "all" || !shown.has(p.name)) && match(p));
@@ -455,13 +483,17 @@
       if (!list.length) return g === "bpo" ? '<div id="business-process-owners" hidden></div>' : "";
       const id = g === "bpo" ? ' id="business-process-owners"' : g === "bau" ? ' id="bau-support"' : "";
       const blurb = D.groups[g].blurb;
-      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div><div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map(card).join("")}</div></section>`;
+      return `<section class="abt-group"${id} aria-labelledby="grp-${g}"><div class="abt-group-head"><h3 id="grp-${g}">${esc(D.groups[g].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${still ? `<div class="abt-people${list.length === 1 ? " solo" : ""}">${list.map((p) => card(p)).join("")}</div>` : mqRow(list, moving++)}</section>`;
     }).join("");
     $("#abtNone").hidden = total > 0;
     $("#abtCount").textContent = `${displayed.size} ${displayed.size === 1 ? "person" : "people"} shown`;
     A.refresh(groupsEl);
+    evenCards();
   }
   render();
+  if (document.fonts) document.fonts.ready.then(evenCards);
+  let resizeT, lastW = innerWidth;
+  addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if ((innerWidth < 480) !== (lastW < 480)) render(); else evenCards(); lastW = innerWidth; }, 150); });
 
   function findPerson(name) {
     filter = "all";

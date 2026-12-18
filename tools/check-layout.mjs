@@ -25,6 +25,8 @@ const browser = await chromium.launch();
 let failures = 0;
 for (const file of files) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  // A script error can leave a page half-built while its layout still passes, so it counts as a failure
+  page.on("pageerror", (e) => { failures++; console.log(`${file}  script error: ${e.message}`); });
   await page.goto(pathToFileURL(join(SITE, file)).href);
   await page.evaluate(() => document.fonts.ready);
   for (const w of WIDTHS) {
