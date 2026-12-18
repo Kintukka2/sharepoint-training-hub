@@ -549,11 +549,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 /* ---------- AVA ---------- */
 .sup-ava { background: var(--midnight); color: var(--on-dark); }
 .sup-ava h2 { color: var(--white); }
-.sup-ava-grid { display: grid; gap: clamp(32px, 4vw, 56px); align-items: start; }
+.sup-ava-grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
 @media (min-width: 980px) { .sup-ava-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .sup-ava .lead { margin-top: 14px; }
-.sup-ava-steps { margin-top: 24px; }
-.sup-ava-steps h3 { color: var(--white); font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.sup-ava-steps { margin-top: 20px; }
 .sup-ava .hero-actions { margin-top: 24px; }
 
 .sup-chat { border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--white); color: var(--text); overflow: hidden; }
@@ -589,13 +588,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-chat-foot button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink-700); font-weight: 500; }
 .sup-chat-foot button:hover { border-color: var(--ink-700); }
 
-.sup-when { margin-top: clamp(32px, 4vw, 48px); }
-.sup-when h3.sup-when-h { color: var(--white); font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
-.sup-when-card { padding: 20px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); transition: border-color var(--fast) var(--ease); }
-.sup-when-card:hover { border-color: var(--on-dark-line-2); }
-.sup-when-card .tile { background: var(--accent); }
-.sup-when-card b { display: block; margin-top: 14px; color: var(--white); font-size: 17px; line-height: 1.3; }
-.sup-when-card p { margin-top: 6px; color: var(--on-dark-muted); font-size: 15px; }
 
 /* ---------- Before you raise a request ---------- */
 .sup-prep { display: grid; gap: 20px; }
@@ -912,7 +904,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <h2 class="h2" id="avaTitle" style="margin-top:10px">Ask AVA first</h2>
           <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
           <div class="sup-ava-steps">
-            <h3>Get started</h3>
             <ol class="steps">
               <li class="step"><span class="step-n">1</span><div><b>Install AVA</b><small>Add her to Microsoft Teams. It takes a few seconds.</small></div></li>
               <li class="step"><span class="step-n">2</span><div><b>Ask her anything</b><small>Start with “How do I use AVA?”, or describe the D365 task you're stuck on.</small></div></li>
@@ -945,14 +936,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         </div>
       </div>
 
-      <div class="sup-when">
-        <h3 class="sup-when-h">Use AVA when</h3>
-        <div class="grid g-3">
-          <div class="sup-when-card" data-reveal><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg></span><b>You're not sure how to complete a task</b><p>Numbered steps for the task, taken from the right procedure guide.</p></div>
-          <div class="sup-when-card" data-reveal style="--i:1"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-field"/></svg></span><b>You don't know what a field means</b><p>Clear answers, with coding help from her specialist agents.</p></div>
-          <div class="sup-when-card" data-reveal style="--i:2"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><b>The process isn't working as expected</b><p>She points you to the right fix, or to the support form if you still need one.</p></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1856,7 +1839,7 @@ window.Atlas = (function () {
 (function () {
   "use strict";
   const A = window.Atlas, D = window.ATLAS_DATA, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-when-card b, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small, .sup-rung h3, .sup-owner-who, .sup-msg, .sup-ready");
+  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small, .sup-rung h3, .sup-owner-who, .sup-msg, .sup-ready");
 
   /* ---------- The triage ---------- */
   const tick = icon("i-check");
