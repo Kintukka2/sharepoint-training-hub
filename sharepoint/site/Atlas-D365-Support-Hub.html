@@ -609,6 +609,11 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sup-checks small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
 .sup-checks small a { font-weight: 500; white-space: nowrap; }
 .sup-ready { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--lime); color: var(--ink-900); font-weight: 500; }
+/* A nudging arrow towards the support form: right beside it on wide screens, down to it when the cards stack */
+.sup-ready-go { --nx: 0 6px; flex: none; margin-left: auto; width: 20px; height: 20px; rotate: 90deg; animation: sup-nudge 1.1s var(--ease) infinite; }
+@media (min-width: 900px) { .sup-ready-go { --nx: 6px 0; rotate: none; } }
+@keyframes sup-nudge { 0%, 100% { translate: 0 0; } 50% { translate: var(--nx); } }
+@media (prefers-reduced-motion: reduce) { .sup-ready-go { animation: none; } }
 .sup-incl-card { display: flex; flex-direction: column; }
 .sup-incl { display: grid; gap: 12px; margin-top: 16px; }
 .sup-incl li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
@@ -842,7 +847,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
             <label><input type="checkbox"><span><b>Ask your BPO</b><small>Your business process owner knows how the process should work. <a data-link="about" data-hash="business-process-owners">See owners by area</a></small></span></label>
             <label><input type="checkbox"><span><b>Check the legal entity</b><small>Make sure you're working in the right company in D365.</small></span></label>
           </div>
-          <p class="sup-ready" id="checkReady" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>All done and still stuck? Raise a request.</p>
+          <p class="sup-ready" id="checkReady" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>All done and still stuck? Raise a request.</span><svg class="ic sup-ready-go" aria-hidden="true"><use href="#i-arrow"/></svg></p>
         </div>
         <div class="card sup-incl-card" data-reveal style="--i:1">
           <h3>What to include</h3>
@@ -1748,7 +1753,7 @@ window.Atlas = (function () {
 (function () {
   "use strict";
   const A = window.Atlas, D = window.ATLAS_DATA, $ = A.$, $$ = A.$$, esc = A.esc, icon = A.icon;
-  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small,  .sup-msg, .sup-ready");
+  A.prose.add(".sup-choice-l, .sup-answer h3, .sup-answer > p, .sup-include li span, .sup-ways li > span, .sup-checks b, .sup-checks small, .sup-incl b, .sup-incl small, .sup-msg, .sup-ready span");
 
   /* ---------- The triage ---------- */
   const tick = icon("i-check");
