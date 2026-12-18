@@ -52,7 +52,7 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 | --- | --- | --- | --- | --- | --- |
 | `supportForm` | D365 support request (Microsoft Forms) | <https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
 | `userMaintenanceForm` | D365 user maintenance (restricted, Microsoft Forms) | <https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu> | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Restricted: managers and approvers request access changes here |
-| `suggestionForm` | Suggest a guide or improvement | *not set* | todo | Atlas-Training-Hub | A Microsoft Form for content requests and site feedback |
+| `suggestionForm` | Suggest a guide or improvement | *not set* | todo | *not used yet* | A Microsoft Form for content requests and site feedback |
 
 ## Systems
 

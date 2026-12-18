@@ -828,22 +828,18 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <p class="hero-coords" aria-hidden="true">The library</p>
   </section>
 
-  <!-- ===================== COLLECTIONS ===================== -->
-  <section class="section tight" aria-labelledby="colTitle">
+  <!-- ===================== BUSINESS AREAS ===================== -->
+  <section class="section" id="areas" aria-labelledby="areasTitle">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The collections</p>
-          <h2 id="colTitle">Five ways to learn a D365 task</h2>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Business areas</p>
+          <h2 id="areasTitle">Start from the part of the business you work in</h2>
+          <p>Each area has its own guides and its own business process owners: the people who know how the process works best.</p>
         </div>
-        <a class="more" data-link="trainingLibrary">Browse the whole library<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" data-link="about" data-hash="people">Meet the owners<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="trn-cols" id="trnCols"></div>
-      <div class="trn-tip" data-reveal>
-        <span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span>
-        <p><b>Download templates here, not from email or Teams.</b> The folder always holds the current version.</p>
-        <a class="more" data-link="templates">Templates<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
+      <div class="trn-areas" id="trnAreas"></div>
     </div>
   </section>
 
@@ -889,23 +885,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     </div>
   </section>
 
-  <!-- ===================== BUSINESS AREAS ===================== -->
-  <section class="section" id="areas" aria-labelledby="areasTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Business areas</p>
-          <h2 id="areasTitle">Start from the part of the business you work in</h2>
-          <p>Each area has its own guides and its own business process owners: the people who know how the process works best.</p>
-        </div>
-        <a class="more" data-link="about" data-hash="people">Meet the owners<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="trn-areas" id="trnAreas"></div>
-    </div>
-  </section>
-
   <!-- ===================== LEARN YOUR WAY ===================== -->
-  <section class="band section" aria-labelledby="wayTitle">
+  <section class="section" aria-labelledby="wayTitle">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -998,7 +979,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         </div>
       </div>
       <div class="trn-suggest">
-        <a class="card trn-sug" data-link="suggestionForm" data-optional>
+        <a class="card trn-sug" data-link="supportForm">
           <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
           <div>
             <h3>Suggest a guide</h3>
@@ -1018,8 +999,27 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     </div>
   </section>
 
+  <!-- ===================== COLLECTIONS ===================== -->
+  <section class="band section" aria-labelledby="colTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The collections</p>
+          <h2 id="colTitle">Five ways to learn a D365 task</h2>
+        </div>
+        <a class="more" data-link="trainingLibrary">Browse the whole library<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="trn-cols" id="trnCols"></div>
+      <div class="trn-tip" data-reveal>
+        <span class="tile sm tone-mint"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span>
+        <p><b>Download templates here, not from email or Teams.</b> The folder always holds the current version.</p>
+        <a class="more" data-link="templates">Templates<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== ASK STRIP ===================== -->
-  <section class="section tight" style="padding-top:0" aria-labelledby="askTitle">
+  <section class="section tight" aria-labelledby="askTitle">
     <div class="wrap">
       <div class="ask-strip">
         <span class="tile lg tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
