@@ -57,8 +57,6 @@
 @media (max-width: 599px) { .trn-spine { --w: 18px; } .trn-books { gap: 2px; } .trn-rows { gap: 20px 14px; } .trn-shelf { padding: 14px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .js .trn-spine { animation: none; } .trn-spine { transition: none; } }
 
-/* ---------- Collections ---------- */
-
 /* ---------- The library ---------- */
 .trn-lib-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
 .trn-lib-bar > * { min-width: 0; }
@@ -174,24 +172,6 @@
 .trn-sheet i.h { background: var(--mint); }
 .trn-sheet i.c { background: var(--ink-50); }
 @media (prefers-reduced-motion: reduce) { .trn-sim svg { animation: none; } .trn-qrg i, .trn-player .tile { transition: none; } }
-
-/* ---------- Prompt library ---------- */
-.trn-prompts { display: grid; gap: clamp(24px, 4vw, 48px); }
-@media (min-width: 1000px) { .trn-prompts { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); align-items: start; } }
-.trn-prompt-intro .lead { margin-top: 14px; color: var(--on-dark-muted); }
-.trn-prompt-intro .steps { margin-top: 24px; }
-.trn-prompt-intro .hero-actions { margin-top: 24px !important; }
-.trn-plist { display: grid; gap: 10px; }
-.trn-prompt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 14px 14px 16px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.03); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
-.trn-prompt:hover { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.06); }
-.trn-prompt .tile { background: rgba(167, 207, 248, 0.14); color: var(--sky); }
-.trn-prompt q { display: block; color: var(--white); font-size: 16px; line-height: 1.45; quotes: "“" "”"; }
-.trn-prompt small { display: block; margin-top: 4px; font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); }
-.trn-copy { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); font-weight: 700; font-size: 14px; white-space: nowrap; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
-.trn-copy:hover { border-color: var(--white); }
-.trn-copy.is-done { background: var(--sky); border-color: var(--sky); color: var(--ink-900); }
-.trn-copy .ic { width: 16px; height: 16px; }
-@media (max-width: 539px) { .trn-prompt { grid-template-columns: minmax(0, 1fr); } .trn-prompt .tile { display: none; } .trn-copy { justify-self: start; } }
 
 /* ---------- Suggest ---------- */
 .trn-suggest { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
@@ -368,27 +348,8 @@
     </div>
   </section>
 
-  <!-- ===================== PROMPT LIBRARY ===================== -->
-  <!-- Example prompts for AVA. They're phrasings to copy, not answers: AVA answers from the approved guides. -->
-  <section class="section band-dark on-dark" id="prompts" aria-labelledby="promptTitle">
-    <div class="wrap trn-prompts">
-      <div class="trn-prompt-intro">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Prompt library</p>
-        <h2 class="h2" id="promptTitle">Ask AVA the way you'd ask a colleague</h2>
-        <p class="lead">AVA answers from the approved procedure guides, in a private chat in Microsoft Teams. Copy an example, then change the details to fit your task.</p>
-        <ol class="steps">
-          <li class="step"><span class="step-n">1</span><div><b>Copy a prompt</b><small>Pick the one closest to what you're doing.</small></div></li>
-          <li class="step"><span class="step-n">2</span><div><b>Fill in the brackets</b><small>Add the field, the cost or the task you mean.</small></div></li>
-          <li class="step"><span class="step-n">3</span><div><b>Paste it into AVA</b><small>She replies with the steps and the guide they come from.</small></div></li>
-        </ol>
-        <div class="hero-actions"><a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Open AVA in Teams</a></div>
-      </div>
-      <ul class="trn-plist" id="trnPrompts" aria-label="Example prompts"></ul>
-    </div>
-  </section>
-
   <!-- ===================== SUGGEST ===================== -->
-  <section class="section" aria-labelledby="sugTitle">
+  <section class="band section" aria-labelledby="sugTitle">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -450,7 +411,7 @@
     return `<span class="${cls}" title="${esc(n)}">${p ? `<img src="${p}" alt="" loading="lazy">` : esc(initials(n))}</span>`;
   };
   const guidesIn = (k) => D.pgs.filter((g) => g.area === k);
-  Atlas.prose.add(".trn-when span, .trn-row-t, .trn-prompt q, .trn-people small");
+  Atlas.prose.add(".trn-when span, .trn-row-t, .trn-people small");
 
   /* ---------- Facts and counts ---------- */
   $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span>`;
@@ -620,46 +581,6 @@
     </article>`;
   }).join("");
   $$("[data-see]").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.see, true)));
-
-  /* ---------- Prompt library (examples) ---------- */
-  const PROMPTS = [
-    { t: "Walk me through raising a purchase requisition.", area: "proc", icon: "i-cart" },
-    { t: "Which financial dimensions do I use for [the cost]?", area: "r2r", icon: "i-field" },
-    { t: "What does the field [field name] mean on a vendor invoice?", area: "p2p", icon: "i-receipt" },
-    { t: "What are the steps for a bank reconciliation?", area: "r2r", icon: "i-chart" },
-    { t: "How do I post a daily general journal?", area: "r2r", icon: "i-book" },
-    { t: "Which procedure guide covers month-end accruals?", area: "r2r", icon: "i-search" }
-  ];
-  $("#trnPrompts").innerHTML = PROMPTS.map((p, i) => `
-    <li class="trn-prompt" data-reveal style="--i:${i}">
-      <span class="tile sm">${icon(p.icon)}</span>
-      <div><q>${esc(p.t)}</q><small>Example · ${esc(Atlas.areaLabel(D.areas[p.area]))}</small></div>
-      <button class="trn-copy" type="button" data-copy="${i}" aria-label="Copy prompt: ${esc(p.t)}">${icon("i-file-text")}<span>Copy</span></button>
-    </li>`).join("").replace(/>\s+</g, "><");
-  function copyText(text) {
-    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text)); } catch (e) { /* fall through */ }
-    return Promise.resolve(fallbackCopy(text));
-  }
-  function fallbackCopy(text) {
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand("copy");
-      ta.remove();
-      return ok;
-    } catch (e) { return false; }
-  }
-  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
-    const p = PROMPTS[+b.dataset.copy];
-    copyText(p.t).then((ok) => {
-      if (!ok) { Atlas.toast("Couldn't copy here: select the prompt and copy it"); return; }
-      Atlas.toast("Prompt copied. Paste it into AVA");
-      b.classList.add("is-done");
-      $("span", b).textContent = "Copied";
-      setTimeout(() => { b.classList.remove("is-done"); $("span", b).textContent = "Copy"; }, 2200);
-    });
-  }));
 
   /* ---------- Deep links: #area-<key> preselects that area ---------- */
   function fromHash() {

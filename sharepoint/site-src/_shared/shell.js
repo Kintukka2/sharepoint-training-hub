@@ -240,8 +240,6 @@ window.Atlas = (function () {
       btn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; btn.setAttribute("aria-expanded", open); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { sheet.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
     }
-    const rev = document.body.dataset.reviewed, r = $("#pageReviewed");
-    if (rev && r) r.textContent = `Page reviewed ${fmtDate(rev, "short")}`;
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     $$("[data-kbd]").forEach((k) => (k.textContent = mac ? "⌘ K" : "Ctrl K"));
   }
