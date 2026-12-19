@@ -457,7 +457,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .foot-brand p { margin-top: 14px; color: var(--on-dark-muted); max-width: 40ch; font-size: 15px; }
 .foot-brand .brand { color: var(--white); }
 .foot-brand .brand-text small { color: var(--on-dark-muted); }
-.foot-brand .brand-mark { background: var(--white); color: var(--wtg-blue); }
 .foot-col h2 { font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); margin-bottom: 14px; }
 .foot-col ul { display: grid; gap: 4px; }
 .foot-col a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--white); font-size: 15px; }
@@ -469,7 +468,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sheet-index span { white-space: nowrap; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
 .foot-base { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 20px; border-top: 1px solid var(--on-dark-line); font-size: 14px; color: rgba(255, 255, 255, 0.72); }
 .foot-base .logo { width: 132px; height: 22px; color: var(--white); fill: currentColor; }
-.foot-base .reviewed { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* ---------- Ask strip: the same "still need help" ending on every page ---------- */
 .ask-strip { display: grid; gap: 16px; align-items: center; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--line); }
@@ -478,6 +476,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .ask-strip p { color: var(--muted); margin-top: 4px; }
 .ask-strip .row { justify-content: flex-start; }
 .eyebrow .live-dot { margin-right: 4px; }
+/* A stat replays its count when clicked (shell.js) */
+.stat:has([data-count]) { cursor: pointer; }
 
 .moved { min-height: 62vh; display: grid; place-items: center; padding-block: 64px; }
 .moved-card { position: relative; overflow: hidden; width: min(640px, 100%); padding: clamp(28px, 5vw, 48px); border-radius: var(--radius); background: var(--midnight); color: var(--white); isolation: isolate; }
@@ -628,7 +628,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" data-link="home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M5 7.5h14M5 16.5h14"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5Z"/></svg></span>
         <span class="brand-text"><b>Atlas Program</b><small>Dynamics 365 at WiseTech Global</small></span>
       </a>
       <p>Everything you need to work in Dynamics 365: guides, help, news and the people behind the program.</p>
@@ -666,7 +665,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   </div>
   <div class="wrap foot-base">
     <span>© 2026 WiseTech Global · Atlas Program</span>
-    <span class="reviewed" id="pageReviewed"></span>
     <svg class="logo" viewBox="0 0 668.78 207.1" role="img" aria-label="WiseTech Global"><use href="#logo-wtg"/></svg>
   </div>
 </footer>
@@ -1126,6 +1124,12 @@ window.Atlas = (function () {
   }
   // Odometer roll, after the number-roll component: each digit is a column of 0-9 that slides to its value,
   // with a stagger from the right. Screen readers get the plain number.
+  // Clicking a number that has already counted up plays its count again, for that box only
+  document.addEventListener("click", (e) => {
+    const box = e.target.closest(".stat");
+    const n = box && box.querySelector("[data-count][data-counted]");
+    if (n && !e.target.closest("a, button")) roll(n, n.dataset.count);
+  });
   function roll(el, value) {
     el.setAttribute("data-counted", "");
     const s = String(value);
@@ -1238,8 +1242,6 @@ window.Atlas = (function () {
       btn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; btn.setAttribute("aria-expanded", open); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { sheet.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
     }
-    const rev = document.body.dataset.reviewed, r = $("#pageReviewed");
-    if (rev && r) r.textContent = `Page reviewed ${fmtDate(rev, "short")}`;
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     $$("[data-kbd]").forEach((k) => (k.textContent = mac ? "⌘ K" : "Ctrl K"));
   }

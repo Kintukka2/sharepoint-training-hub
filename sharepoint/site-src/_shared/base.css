@@ -441,7 +441,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .foot-brand p { margin-top: 14px; color: var(--on-dark-muted); max-width: 40ch; font-size: 15px; }
 .foot-brand .brand { color: var(--white); }
 .foot-brand .brand-text small { color: var(--on-dark-muted); }
-.foot-brand .brand-mark { background: var(--white); color: var(--wtg-blue); }
 .foot-col h2 { font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); margin-bottom: 14px; }
 .foot-col ul { display: grid; gap: 4px; }
 .foot-col a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--white); font-size: 15px; }
@@ -453,7 +452,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .sheet-index span { white-space: nowrap; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
 .foot-base { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 20px; border-top: 1px solid var(--on-dark-line); font-size: 14px; color: rgba(255, 255, 255, 0.72); }
 .foot-base .logo { width: 132px; height: 22px; color: var(--white); fill: currentColor; }
-.foot-base .reviewed { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* ---------- Ask strip: the same "still need help" ending on every page ---------- */
 .ask-strip { display: grid; gap: 16px; align-items: center; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--line); }
@@ -462,3 +460,5 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .ask-strip p { color: var(--muted); margin-top: 4px; }
 .ask-strip .row { justify-content: flex-start; }
 .eyebrow .live-dot { margin-right: 4px; }
+/* A stat replays its count when clicked (shell.js) */
+.stat:has([data-count]) { cursor: pointer; }

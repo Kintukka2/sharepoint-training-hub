@@ -126,10 +126,13 @@
 .band .nws-month { background: var(--subtle); }
 .nws-month h3 { font-size: 1.125rem; }
 .nws-month span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.nws-entries { position: relative; padding: 18px 0 8px; }
-.nws-entries::before { content: ""; position: absolute; left: 21px; top: 18px; bottom: 26px; width: 1px; background: var(--line-2); }
-.nws-entry { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-bottom: 22px; scroll-margin-top: calc(var(--head-h) + 64px); }
-.nws-entry .tile { position: relative; z-index: 1; width: 44px; height: 44px; background: var(--k); color: var(--k-ink); }
+/* Timeline: a compact date, a hairline rail with a small square node in the update's colour, then the card.
+   The month is in the sticky heading, so each date shows just the day and weekday. */
+.nws-entries { position: relative; padding: 18px 0 6px; --rail: 7px; }
+.nws-entries::before { content: ""; position: absolute; left: var(--rail); top: 18px; bottom: 30px; width: 1px; background: var(--line-2); }
+.nws-entry { position: relative; display: grid; grid-template-columns: 15px minmax(0, 1fr); gap: 0 14px; padding-bottom: 14px; scroll-margin-top: calc(var(--head-h) + 64px); }
+.nws-node { justify-self: center; width: 11px; height: 11px; margin-top: 21px; border-radius: 3px; background: var(--k); border: 1px solid rgba(14, 23, 38, 0.18); outline: 4px solid var(--nws-bg, var(--page)); }
+.band .nws-entries { --nws-bg: var(--subtle); }
 .nws-body { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color var(--fast) var(--ease), background var(--slow) var(--ease); }
 .nws-body:hover { border-color: var(--ink-700); }
 .nws-entry.is-flash .nws-body { border-color: var(--accent-strong); background: var(--accent-soft); }
@@ -138,26 +141,22 @@
 .nws-body h4 mark { background: var(--violet); color: var(--ink-900); border-radius: 3px; padding: 0 2px; }
 .nws-body p { margin-top: 6px; color: var(--ink-600); font-size: 15px; max-width: 70ch; }
 .nws-body .more { margin-top: 12px; font-size: 14px; }
+.nws-when { display: none; }
 @media (min-width: 720px) {
-  .nws-entries::before { left: 135px; }
-  .nws-entry { grid-template-columns: 112px 44px minmax(0, 1fr); gap: 0 24px; }
-  .nws-when { display: block !important; padding-top: 12px; text-align: right; }
+  .nws-entries { --rail: 79px; }
+  .nws-entry { grid-template-columns: 56px 15px minmax(0, 1fr); gap: 0 16px; }
+  .nws-when { display: block; padding-top: 14px; text-align: right; }
   .nws-body .nws-stamp.nws-inline { display: none; }
 }
-.nws-when { display: none; }
 @media (max-width: 479px) {
-  .nws-entries::before { left: 17px; }
-  .nws-entry { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
-  .nws-entry .tile { width: 36px; height: 36px; border-radius: 8px; }
-  .nws-entry .tile .ic { width: 18px; height: 18px; }
   .nws-body { padding: 14px; }
   .nws-body h4 { font-size: 1rem; }
 }
 /* Footer sheet label: let it drop under the squares rather than strand a word (promote to shared) */
 .sheet-index { flex-wrap: wrap; }
 .sheet-index span { white-space: nowrap; }
-.nws-when b { display: block; font: 500 1.5rem/1 var(--font-mono); color: var(--text-strong); letter-spacing: -0.02em; }
-.nws-when span { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.nws-when b { display: block; font: 500 1.375rem/1 var(--font-mono); color: var(--text-strong); letter-spacing: -0.02em; }
+.nws-when span { display: block; margin-top: 4px; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .nws-none { margin-top: 24px; }
 
 /* ---------- Archive ---------- */
@@ -324,6 +323,7 @@
   const A = window.Atlas, D = A.D, { $, $$, esc, icon } = A;
   const KINDS = D.postKinds;
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   A.prose.add(".nws-card h2, .nws-card p, .nws-body h4, .nws-body p, .nws-status h3, .nws-status p, .ask-strip h2, .ask-strip p, .nws-peek b");
 
   // Posts, newest first, each with a stable id for its timeline entry
@@ -473,8 +473,8 @@
   const entry = (p) => {
     const [y, m, d] = p.date.split("-").map(Number);
     return `<article class="nws-entry nws-k-${p.kind}" id="${p.id}">
-      <p class="nws-when" aria-hidden="true"><b>${String(d).padStart(2, "0")}</b><span>${MON[m - 1]} ${y}</span></p>
-      <span class="tile">${icon(KINDS[p.kind].icon)}</span>
+      <p class="nws-when" aria-hidden="true"><b>${String(d).padStart(2, "0")}</b><span>${DAY[new Date(y, m - 1, d).getDay()]}</span></p>
+      <span class="nws-node" aria-hidden="true"></span>
       <div class="nws-body">
         <div class="nws-meta">${tag(p.kind)}<span class="nws-stamp nws-inline">${esc(stamp(p.date))}</span><span class="sr">${esc(A.fmtDate(p.date))}</span>${review(p)}</div>
         <h4>${hl(p.title)}</h4>

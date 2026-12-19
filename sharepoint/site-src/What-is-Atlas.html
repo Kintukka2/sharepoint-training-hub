@@ -43,6 +43,21 @@
 
 /* ---------- Banner strip ---------- */
 .abt-banner { padding-top: clamp(24px, 3vw, 40px); }
+/* ---------- The program at a glance: stacking cards ----------
+   Each card sticks a little lower than the one before; on tall, wide screens the earlier ones ease back
+   (scale, set by the script) as the next card slides over them. Hairlines only, no shadows. */
+.abt-stack { padding-block: clamp(48px, 6vw, 88px); }
+.abt-sc + .abt-sc { margin-top: 20px; }
+.abt-sc-card { padding: clamp(24px, 3.4vw, 44px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transform-origin: 50% 0; }
+.abt-sc-card .sec-head { margin-top: 0; }
+.abt-sc-soft { background: var(--subtle); }
+/* Phones: a slimmer frame, so the numbers keep two roomy columns */
+@media (max-width: 599px) { .abt-sc-card { padding: 18px 14px; } .abt-sc-card .abt-stats .stat { padding: 16px 12px; } .abt-sc-card .abt-stats .stat-l { max-width: none; } }
+.abt-sc-card.band-dark { background: var(--midnight); border-color: var(--midnight); }
+.abt-stack.is-stacking .abt-sc { position: sticky; top: calc(var(--head-h) + 20px + var(--i) * 26px); }
+.abt-stack.is-stacking .abt-sc:not(:last-child) { height: calc(100vh - var(--head-h) - 40px); margin-bottom: 20px; }
+.abt-stack.is-stacking .abt-sc + .abt-sc { margin-top: 0; }
+.abt-stack.is-stacking .abt-sc-card { will-change: transform; }
 .abt-banner img { width: 100%; height: auto; border-radius: var(--radius); }
 @media (max-width: 719px) { .abt-banner { display: none; } }
 
@@ -217,17 +232,6 @@
     <img src="images/atlas-program-banner.svg" width="1440" height="123" alt="Atlas Program: Bringing the WiseTech Finance Vision to Life. WiseTech Global">
   </div>
 
-  <!-- ============ NUMBERS: every figure comes from ATLAS_DATA ============ -->
-  <section class="section tight" aria-labelledby="numTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>Atlas in numbers</p><h2 id="numTitle">Where the program stands today</h2></div>
-        <p class="muted" id="numAsAt"></p>
-      </div>
-      <div class="abt-stats" id="abtStats"></div>
-    </div>
-  </section>
-
   <!-- ============ JOURNEY: milestones, confirmed only (ATLAS_DATA.milestones) ============ -->
   <section class="section band" id="journey" aria-labelledby="journeyTitle">
     <div class="wrap">
@@ -241,41 +245,49 @@
     </div>
   </section>
 
-  <!-- ============ WHAT CHANGES FOR YOU ============ -->
-  <section class="section abt-change" aria-labelledby="changeTitle">
+  <!-- ============ THE PROGRAM AT A GLANCE: stacking cards ============
+       Three cards that stick under the header as you scroll and stack on top of each other, each earlier one
+       easing back as the next covers it (the scaling is the script's; without it they simply stick). On short
+       screens, phones and with reduced motion they sit one after another. -->
+  <div class="abt-stack" id="abtStack">
     <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>What changes for you</p><h2 id="changeTitle">One system, one way of working, one place for help</h2></div>
-      </div>
-      <div class="grid g-3">
-        <a class="card" data-link="home" data-reveal style="--i:0">
-          <span class="tile tone-sky100"><svg class="ic lg" aria-hidden="true"><use href="#i-globe"/></svg></span>
-          <div><h3>One system for finance</h3><p>Each country moves onto Dynamics 365 in turn, so finance teams work in the same system with the same data.</p></div>
-          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-        </a>
-        <a class="card" data-link="training" data-reveal style="--i:1">
-          <span class="tile tone-sky"><svg class="ic lg" aria-hidden="true"><use href="#i-steps"/></svg></span>
-          <div><h3>Standard steps for every task</h3><p>Procedure guides set out each process step by step, owned by the business process owner for that area.</p></div>
-          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-        </a>
-        <a class="card" data-link="support" data-reveal style="--i:2">
-          <span class="tile tone-lime"><svg class="ic lg" aria-hidden="true"><use href="#i-support"/></svg></span>
-          <div><h3>Help in one place</h3><p>The Training Hub, the Support Hub and AVA in Microsoft Teams, all a click away from every Atlas page.</p></div>
-          <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-        </a>
-      </div>
+      <section class="abt-sc" style="--i:0" aria-labelledby="numTitle"><div class="abt-sc-card">
+          <div class="sec-head">
+            <div><p class="eyebrow"><span class="dot"></span>Atlas in numbers</p><h2 id="numTitle">Where the program stands today</h2></div>
+            <p class="muted" id="numAsAt"></p>
+          </div>
+          <div class="abt-stats" id="abtStats"></div>
+      </div></section>
+      <section class="abt-sc" style="--i:1" aria-labelledby="changeTitle"><div class="abt-sc-card abt-sc-soft abt-change">
+          <div class="sec-head">
+            <div><p class="eyebrow"><span class="dot"></span>What changes for you</p><h2 id="changeTitle">One system, one way of working, one place for help</h2></div>
+          </div>
+          <div class="grid g-3">
+            <a class="card" data-link="home" data-reveal style="--i:0">
+              <span class="tile tone-sky100"><svg class="ic lg" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <div><h3>One system for finance</h3><p>Each country moves onto Dynamics 365 in turn, so finance teams work in the same system with the same data.</p></div>
+              <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="card" data-link="training" data-reveal style="--i:1">
+              <span class="tile tone-sky"><svg class="ic lg" aria-hidden="true"><use href="#i-steps"/></svg></span>
+              <div><h3>Standard steps for every task</h3><p>Procedure guides set out each process step by step, owned by the business process owner for that area.</p></div>
+              <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="card" data-link="support" data-reveal style="--i:2">
+              <span class="tile tone-lime"><svg class="ic lg" aria-hidden="true"><use href="#i-support"/></svg></span>
+              <div><h3>Help in one place</h3><p>The Training Hub, the Support Hub and AVA in Microsoft Teams, all a click away from every Atlas page.</p></div>
+              <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+          </div>
+      </div></section>
+      <section class="abt-sc" style="--i:2" aria-labelledby="runTitle"><div class="abt-sc-card band-dark on-dark">
+          <div class="sec-head">
+            <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Five layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
+          </div>
+          <ol class="abt-layers" id="abtLayers"></ol>
+      </div></section>
     </div>
-  </section>
-
-  <!-- ============ HOW THE PROGRAM IS RUN ============ -->
-  <section class="section band-dark on-dark" aria-labelledby="runTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>How the program is run</p><h2 id="runTitle" class="abt-run-head">From sponsorship to your desk</h2><p>Five layers, each with its own job. When you have a question about how a process works, the business process owners are your first stop.</p></div>
-      </div>
-      <ol class="abt-layers" id="abtLayers"></ol>
-    </div>
-  </section>
+  </div>
 
   <!-- ============ PEOPLE: job titles for the sponsor, program team and BAU Support come from the Atlas org chart ============ -->
   <section class="section" id="people" aria-labelledby="peopleTitle">
@@ -548,6 +560,40 @@
   }
   render();
   if (document.fonts) document.fonts.ready.then(evenCards);
+
+  /* ---------- The program at a glance: stacking cards ----------
+     Only where every card fits under the header (wide, tall screens) and motion is welcome; elsewhere the cards
+     simply follow one another. Each earlier card scales down a little as the ones after it slide over. */
+  const stackEl = $("#abtStack"), scCards = $$(".abt-sc-card", stackEl);
+  let stackOn = false, stackTick = false;
+  function stackFits() {
+    if (A.reduced || innerWidth < 900 || innerHeight < 640) return false;
+    const room = innerHeight - 64 - 20 - scCards.length * 26 - 24;
+    // The last card never pins (the stack ends with it), so only the cards before it need to fit
+    return scCards.slice(0, -1).every((c) => c.offsetHeight <= room);
+  }
+  function stackFrame() {
+    stackTick = false;
+    if (!stackOn) return;
+    const r = stackEl.getBoundingClientRect(), n = scCards.length;
+    const prog = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    scCards.forEach((c, i) => {
+      if (i === n - 1) return;
+      const start = i / n, t = Math.min(1, Math.max(0, (prog - start) / (1 - start)));
+      c.style.transform = `scale(${1 - t * (n - 1 - i) * 0.05})`;
+    });
+  }
+  function stackSetup() {
+    stackEl.classList.remove("is-stacking");
+    scCards.forEach((c) => (c.style.transform = ""));
+    stackOn = stackFits();
+    stackEl.classList.toggle("is-stacking", stackOn);
+    stackFrame();
+  }
+  addEventListener("scroll", () => { if (stackOn && !stackTick) { stackTick = true; requestAnimationFrame(stackFrame); } }, { passive: true });
+  addEventListener("resize", () => { clearTimeout(stackSetup.t); stackSetup.t = setTimeout(stackSetup, 150); });
+  stackSetup();
+  if (document.fonts) document.fonts.ready.then(stackSetup);
   let resizeT, lastW = innerWidth;
   addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if ((innerWidth < 480) !== (lastW < 480)) render(); else evenCards(); lastW = innerWidth; }, 150); });
 
