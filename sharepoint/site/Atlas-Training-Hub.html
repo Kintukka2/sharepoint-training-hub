@@ -544,7 +544,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-filter-list label { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 7px; font-size: 15px; color: var(--text); cursor: pointer; }
 .trn-filter-list label:hover { background: var(--ink-50); }
 .trn-filter-list input { width: 18px; height: 18px; margin: 0; accent-color: var(--cobalt); }
-.trn-filter-list .pg-pill { min-width: 46px; justify-content: center; }
+.trn-filter-list .pg-pill { flex: none; width: 60px; justify-content: center; }
 .trn-filter-list .count { margin-left: auto; padding-left: 16px; font: 500 12px/1 var(--font-mono); color: var(--muted); }
 .trn-filter-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 8px 6px 2px; border-top: 1px solid var(--line); }
 .trn-filter-clear { font-size: 14px; font-weight: 700; color: var(--cobalt); }
@@ -558,6 +558,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-group-hd { font: inherit; }
 .trn-group-h { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 16px; background: var(--subtle); font-size: 14px; font-weight: 700; color: var(--text-strong); text-align: left; transition: background var(--fast) var(--ease); }
 .trn-group-h:hover { background: var(--ink-100); }
+/* Every area code takes the same width, so the area names line up */
+.trn-group-h .pg-pill { flex: none; width: 60px; justify-content: center; }
 .trn-group-h .trn-chev { margin-left: auto; width: 18px; height: 18px; color: var(--ink-500); transition: rotate var(--norm) var(--ease-out); }
 .trn-group-h[aria-expanded="false"] .trn-chev { rotate: -90deg; }
 .trn-status-acts { gap: 8px; }
