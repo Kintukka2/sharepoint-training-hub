@@ -32,9 +32,16 @@
 @media (prefers-reduced-motion: reduce) { .abt-ring, .abt-av { animation: none; } }
 .abt-you { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 6px; text-align: center; }
 .abt-you .tile { width: 64px; height: 64px; background: var(--white); font: 700 17px/1 var(--font-sans); color: var(--ink-900); }
-.abt-you small { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
-.abt-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-size: 14px; color: var(--on-dark-muted); }
-.abt-legend li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.abt-orbit-wrap { position: relative; }
+.abt-key { position: absolute; top: 0; right: 0; z-index: 30; }
+.abt-key-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--on-dark-line-2); border-radius: 8px; color: var(--white); background: rgba(255, 255, 255, 0.06); cursor: pointer; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.abt-key-btn:hover, .abt-key-btn[aria-expanded="true"] { border-color: var(--white); background: rgba(255, 255, 255, 0.12); }
+.abt-key-btn .ic { width: 18px; height: 18px; }
+.abt-key-panel { position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: calc(100vw - 32px); padding: 14px 16px; border: 1px solid var(--on-dark-line-2); border-radius: var(--radius); background: var(--ink-900); }
+.abt-key-h { margin-bottom: 10px; font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); }
+.abt-legend { display: grid; gap: 10px; font-size: 14px; color: var(--on-dark-muted); }
+.abt-legend li { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.abt-legend b { margin-left: auto; padding-left: 12px; }
 .abt-legend i { width: 14px; height: 14px; border-radius: 4px; border: 3px solid var(--ring); background: transparent; }
 .abt-legend i.you { border: 0; background: var(--white); }
 .abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
@@ -240,7 +247,14 @@
              the sponsor (one ring, two colours). Select a face to find them below. -->
         <div class="abt-orbit" id="abtOrbit" role="group" aria-label="The Atlas Program team. Select a person to find them in the directory below"></div>
         <div class="abt-tip" id="abtTip" role="tooltip" hidden><b></b><span></span></div>
-        <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
+        <!-- The key: a small info button at the top right that opens and closes it (a toggletip) -->
+        <div class="abt-key">
+          <button class="abt-key-btn" type="button" id="abtKeyBtn" aria-expanded="false" aria-controls="abtKey" aria-label="What the colours mean"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button>
+          <div class="abt-key-panel" id="abtKey" hidden>
+            <p class="abt-key-h">What the colours mean</p>
+            <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
+          </div>
+        </div>
       </div>
     </div>
     <p class="hero-coords" aria-hidden="true">33.87° S 151.21° E</p>
@@ -409,8 +423,14 @@
       const img = p.photo && PHOTOS[p.photo];
       return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-person="${esc(p.name)}" aria-describedby="abtTip" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
-  }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
+  }).join("") + `<div class="abt-you"><span class="tile">You</span></div>`;
   $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].legend || D.groups[g].name)} <b>${inSection(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
+  // The key opens and closes from the info button; Escape or a click elsewhere closes it
+  const keyBtn = $("#abtKeyBtn"), keyPanel = $("#abtKey");
+  const openKey = (open) => { keyPanel.hidden = !open; keyBtn.setAttribute("aria-expanded", open); };
+  keyBtn.addEventListener("click", () => openKey(keyPanel.hidden));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !keyPanel.hidden) { openKey(false); keyBtn.focus(); } });
+  document.addEventListener("click", (e) => { if (!keyPanel.hidden && !e.target.closest(".abt-key")) openKey(false); });
   // Hover or focus a face for their name and email (or role, until an email is on file)
   const tip = $("#abtTip");
   const showTip = (b) => {
