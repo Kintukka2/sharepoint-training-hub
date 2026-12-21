@@ -21,7 +21,7 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 | `support` | Atlas Support Hub | `/SitePages/Atlas-D365-Support-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, Frequently-Asked-Questions, What-is-Atlas | Title changes to Atlas Support Hub; the URL keeps D365 |
 | `news` | Atlas News | `/SitePages/Communication-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Archive, Communication-Hub, Communication-News, What-is-Atlas | Reuses the Communication Hub URL |
 | `about` | About Atlas | `/SitePages/What-is-Atlas.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Business-Process-Owners, Communication-Hub, Project-Atlas, What-is-Atlas | Reuses the What is Atlas? URL |
-| `start` | Getting started | `/SitePages/Atlas-Getting-Started.aspx` | todo | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | New page: create it with this file name |
+| `start` | Getting started | `/SitePages/Atlas-Getting-Started.aspx` | todo | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Parked (Dec 2026): built but not linked from the site. Create the page when it goes back in |
 
 ## Training library
 
@@ -44,7 +44,7 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 | `commsCurrent` | Comms posts (folder prefix) | `/SitePages/Comms-Current/` | live | *not used yet* | Each post is Comms Update - YYYY-MM-DD.aspx in this folder |
 | `commsArchive` | Archived comms posts (folder prefix) | `/SitePages/Comms-Archive/` | live | *not used yet* |  |
 | `newsPosts` | Legacy News Posts (folder prefix) | `/SitePages/News Posts/` | live | *not used yet* | Only for the one post with no Comms-Current page (19 Jan 2026 outage) |
-| `teamsChannel` | Atlas Teams channel | *not set* | todo | Communication-Hub | The channel behind the site's Teams button |
+| `teamsChannel` | Atlas Teams channel | *not set* | todo | *not used yet* | The channel behind the site's Teams button |
 
 ## Forms
 

@@ -254,6 +254,12 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .field input:focus { outline: 1px solid var(--cobalt); outline-offset: 0; border-color: var(--cobalt); }
 .field .field-kbd { position: absolute; right: 12px; }
 .field input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+.field-clear { display: none; position: absolute; right: 8px; top: 50%; translate: 0 -50%; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink-700); cursor: pointer; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.field-clear .ic { position: static; }
+.field-clear:hover { background: var(--ink-100); border-color: var(--line); color: var(--text-strong); }
+.field-clear:focus-visible { outline: 1px solid var(--cobalt); outline-offset: 0; }
+.field.is-filled .field-clear { display: grid; }
+.field.has-clear input { padding-right: 48px; }
 
 /* ---------- Accordion ---------- */
 .acc { border-top: 1px solid var(--line); }
@@ -608,6 +614,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-door.lime { --door: var(--lime); }
 .home-door.sky { --door: var(--sky); }
 .home-door.peach { --door: var(--peach); }
+.home-door.ink { --door: var(--sky-100); }
+.home-door.ink .tile { color: var(--wtg-blue); }
 @media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-door::before { transition: none; } }
 
@@ -840,7 +848,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <li><a data-link="home" data-nav="home"><span class="nav-mark mk-home" aria-hidden="true"></span>Home</a></li>
         <li><a data-link="support" data-nav="support"><span class="nav-mark mk-lime" aria-hidden="true"></span>Support</a></li>
         <li><a data-link="training" data-nav="training"><span class="nav-mark mk-sky" aria-hidden="true"></span>Training</a></li>
-        <li><a data-link="start" data-nav="start"><span class="nav-mark mk-peach" aria-hidden="true"></span>Getting started</a></li>
         <li><a data-link="news" data-nav="news"><span class="nav-mark mk-violet" aria-hidden="true"></span>News</a></li>
         <li><a data-link="about" data-nav="about"><span class="nav-mark mk-ink" aria-hidden="true"></span>About</a></li>
       </ul>
@@ -857,7 +864,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
         <li><a data-link="support" data-nav="support"><span class="tile sm tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
         <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
-        <li><a data-link="start" data-nav="start"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span><b>Getting started</b><small>Start with D365, step by step</small></span></a></li>
         <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
         <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
@@ -963,10 +969,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <div><h3>Find a guide</h3><p>Every procedure guide by business area, plus quick reference guides, recordings and templates.</p></div>
           <span class="home-door-go"><span>Open the library</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="home-door peach" data-link="start" data-reveal style="--i:2">
-          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Getting started</span></div>
-          <div><h3>I’m new here</h3><p>Get started with D365 one small step at a time, with nothing you don’t need yet.</p></div>
-          <span class="home-door-go"><span>Take the first step</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <a class="home-door ink" data-link="about" data-reveal style="--i:2">
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-door-no">About</span></div>
+          <div><h3>Meet the team</h3><p>The program, its story so far, and the people who own each process in D365.</p></div>
+          <span class="home-door-go"><span>See who’s behind Atlas</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </div>
@@ -1025,12 +1031,12 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <h2 class="h2" id="avaTitle">Stuck on a task? Ask AVA</h2>
         <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
         <ol class="steps">
-          <li class="step"><span class="step-n">1</span><div><b>Install AVA in Teams</b><small>It takes a few seconds, from the button below.</small></div></li>
+          <li class="step"><span class="step-n">1</span><div><b>Open AVA in Teams</b><small>It takes a few seconds, from the button below.</small></div></li>
           <li class="step"><span class="step-n">2</span><div><b>Describe what you’re stuck on</b><small>A task, a field you don’t recognise or an error you can’t get past.</small></div></li>
           <li class="step"><span class="step-n">3</span><div><b>Follow the approved steps</b><small>Answers cite the procedure guide they come from.</small></div></li>
         </ol>
         <div class="hero-actions">
-          <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams</a>
+          <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Open AVA in Teams</a>
           <a class="btn outline-dark" data-link="support">More help in the Support Hub</a>
         </div>
       </div>
@@ -1102,7 +1108,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <li><a data-link="home">Home</a></li>
         <li><a data-link="support">Atlas Support Hub</a></li>
         <li><a data-link="training">Atlas Training Hub</a></li>
-        <li><a data-link="start">Getting started</a></li>
         <li><a data-link="news">Atlas News</a></li>
         <li><a data-link="about">About Atlas</a></li>
       </ul>
@@ -1146,7 +1151,7 @@ window.ATLAS_DATA = (function () {
      sheet: the page's plate number in the atlas. accent: its colour (see DESIGN.md). */
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
-    { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Getting started with D365, one small step at a time." },
+    { key: "start", parked: true, sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first steps in D365, one at a time, with nothing you don’t need yet." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
     { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
@@ -1308,59 +1313,59 @@ window.ATLAS_DATA = (function () {
      search, pick the person from the suggestions so their filter chip shows, then copy the address: its pp value
      is <oid>@<tenant>|<email>. Without them, the link is left out (a name search finds nothing useful). */
   const people = [
-    { name: "Jeff Howard", group: "sponsor", photo: "jeff-howard", title: "Chief Financial Officer", mail: "Jeff.Howard@wisetechglobal.com" },
+    { name: "Jeff Howard", group: "sponsor", photo: "jeff-howard", title: "Chief Financial Officer", mail: "Jeff.Howard@wisetechglobal.com", oid: "794c7890-a290-4260-8c2e-57e6b1afd909" },
     // Program leadership team (PLT), from Mark Dunham (Dec 2026): Mark, Jun, Ken, Adam, Nikhil and Kaustubh
-    { name: "Mark Dunham", group: "leadership", photo: "mark-dunham", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
-    { name: "Jun Hung Lee", group: "leadership", photo: "jun-hung-lee", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
-    { name: "Ken Lee", group: "leadership", photo: "ken-lee", mail: "Ken.Lee@wisetechglobal.com", oid: "91a6242e-38d6-46f0-872b-dbeb638d9977" },
-    { name: "Adam Buckle", group: "leadership", photo: "adam-buckle", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
-    { name: "Nikhil Sehgal", group: "leadership", photo: "nikhil-sehgal", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
-    { name: "Kaustubh Phatak", group: "leadership", photo: "kaustubh-phatak", title: "Senior Product Manager", mail: "Kaustubh.Phatak@wisetechglobal.com" },
+    { name: "Mark Dunham", group: "leadership", title: "Atlas, Program Manager", photo: "mark-dunham", role: "Rollout contact, endorses project status", mail: "Mark.Dunham@wisetechglobal.com", oid: "ba668442-77ee-4589-bc5f-2d4b33724cc1" },
+    { name: "Jun Hung Lee", group: "leadership", title: "Group Finance Systems Lead", photo: "jun-hung-lee", role: "Rollout contact", mail: "Jun.Lee@wisetechglobal.com", oid: "5cd0b224-c6b8-4fcc-9624-4961ca92b2e4" },
+    { name: "Ken Lee", group: "leadership", title: "Finance Transformation Leader", photo: "ken-lee", mail: "Ken.Lee@wisetechglobal.com", oid: "91a6242e-38d6-46f0-872b-dbeb638d9977" },
+    { name: "Adam Buckle", group: "leadership", title: "Senior Finance Reporting System Manager", photo: "adam-buckle", mail: "Adam.Buckle@wisetechglobal.com", oid: "a11a02d3-edb3-4fe8-9696-4d8a2366b3f0" },
+    { name: "Nikhil Sehgal", group: "leadership", title: "Atlas, Release Manager", photo: "nikhil-sehgal", role: "Signs off rollout communications", mail: "Nikhil.Sehgal@wisetechglobal.com", oid: "94609b28-8659-45ce-b9ad-1a28e18abb2e" },
+    { name: "Kaustubh Phatak", group: "leadership", photo: "kaustubh-phatak", title: "Senior Product Manager", mail: "Kaustubh.Phatak@wisetechglobal.com", oid: "c2faab8b-3ec7-4de3-8041-b5c3043220f1" },
     // Program team and BAU Support: from Mark Dunham's Atlas org chart (Dec 2026). Updated chart (Dec 2026); vacancies are left out. Directory IDs, emails and photos to come.
-    { name: "Jun Hung Lee", group: "program", title: "Finance Project Lead (R2R)" },
-    { name: "Ken Lee", group: "program", title: "Finance Transformation Lead" },
+    { name: "Jun Hung Lee", group: "program", title: "Group Finance Systems Lead" },
+    { name: "Ken Lee", group: "program", title: "Finance Transformation Leader" },
     { name: "Robie Cochon", group: "program", photo: "robie-cochon", title: "Accounting Transformation Manager", mail: "robie.cochon@wisetechglobal.com", oid: "be67643c-cfc0-426e-9884-520a09e3e320" },
-    { name: "April Pei", group: "program", title: "ERP Test Lead", mail: "April.Pei@wisetechglobal.com", oid: "ce570542-2a6c-44b8-83ac-729c741a703a" },
-    { name: "Jo Shua Ooi", group: "program", photo: "jo-shua-ooi", title: "Senior Transformation Analyst, O2C", mail: "JoShua.Ooi@wisetechglobal.com", oid: "199ea517-9c6f-410e-8dc0-de9e6396596b" },
-    { name: "Taran Crowley-Sweet", group: "program", title: "Senior Transformation Analyst, Treasury", mail: "Taran.Crowley@wisetechglobal.com", oid: "88ea047e-e77a-4f59-978a-947f81485afb" },
-    { name: "Mark Dunham", group: "program", title: "Program Manager" },
-    { name: "Sally Vukoja", group: "program", title: "Program Coordinator", photo: "sally-vukoja", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
-    { name: "Daniel Moreira", group: "program", photo: "daniel-moreira", title: "Instructional Designer", mail: "Daniel.Moreira@wisetechglobal.com", oid: "226edc54-bb47-4177-b461-d1bdb3b96cff" },
-    { name: "Neil Werry", group: "program", title: "Data Lead", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
-    { name: "Caroline Kirk", group: "program", photo: "caroline-kirk", title: "Business Analyst", mail: "Caroline.Kirk@wisetechglobal.com", oid: "570a57a5-ea09-46d9-9887-7ec7b5c15991" },
-    { name: "Chris Spiropoulos", group: "program", title: "Functional Consultant", photo: "chris-spiropoulos", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
-    { name: "Ibrar Muhammad", group: "program", photo: "ibrar-muhammad", title: "Functional Consultant", mail: "Ibrar.Muhammad@wisetechglobal.com", oid: "9c944730-c227-4b60-b605-644475dd82f2" },
-    { name: "Kuldeep Shrotriya", group: "program", title: "Functional Consultant, Europe", mail: "Kuldeep.Shrotriya@wisetechglobal.com", oid: "0598033a-527b-4eb5-845a-622ee65a937b" },
-    { name: "Trent Walsh", group: "program", title: "Senior Microsoft Engineer", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
-    { name: "Anwer Ali", group: "program", title: "Functional Engineer", mail: "Anwer.Ali@wisetechglobal.com", oid: "5fa7b29a-0631-465c-80c0-2ff4ea2efaae" },
-    { name: "Nikhil Sehgal", group: "program", title: "Release Manager" },
-    { name: "Kritica Bahuguna", group: "program", photo: "kritica-bahuguna", title: "Functional Tester", mail: "Kritica.Bahuguna@wisetechglobal.com", oid: "518840b6-fa7d-4cd3-acee-1a79729f2056" },
-    { name: "Navneet Kaur", group: "program", title: "Functional Tester", mail: "Navneet.Kaur@wisetechglobal.com", oid: "2d3d5b3a-cb6a-4249-92bc-0ca0d6c41194" },
+    { name: "April Pei", group: "program", title: "ERP implementation finance leader", mail: "April.Pei@wisetechglobal.com", oid: "ce570542-2a6c-44b8-83ac-729c741a703a" },
+    { name: "Jo Shua Ooi", group: "program", photo: "jo-shua-ooi", title: "Senior Transformation Analyst - O2C", mail: "JoShua.Ooi@wisetechglobal.com", oid: "199ea517-9c6f-410e-8dc0-de9e6396596b" },
+    { name: "Taran Crowley-Sweet", group: "program", title: "Accounting Process & Simplification Leader", mail: "Taran.Crowley@wisetechglobal.com", oid: "88ea047e-e77a-4f59-978a-947f81485afb" },
+    { name: "Mark Dunham", group: "program", title: "Atlas, Program Manager" },
+    { name: "Sally Vukoja", group: "program", title: "Atlas, Program Coordinator", photo: "sally-vukoja", mail: "Sally.Vukoja@wisetechglobal.com", oid: "2767fdb8-5cdb-4cf6-b8ce-d6e21a9b664f" },
+    { name: "Daniel Moreira", group: "program", photo: "daniel-moreira", title: "Atlas, Instructional Designer", mail: "Daniel.Moreira@wisetechglobal.com", oid: "226edc54-bb47-4177-b461-d1bdb3b96cff" },
+    { name: "Neil Werry", group: "program", title: "Atlas, Data Lead", mail: "Neil.Werry@wisetechglobal.com", oid: "2630f47f-06bb-417f-92b2-bfb4fe27390b" },
+    { name: "Caroline Kirk", group: "program", photo: "caroline-kirk", title: "Atlas, Business Analyst", mail: "Caroline.Kirk@wisetechglobal.com", oid: "570a57a5-ea09-46d9-9887-7ec7b5c15991" },
+    { name: "Chris Spiropoulos", group: "program", title: "Atlas, Functional Consultant Lead", photo: "chris-spiropoulos", mail: "Chris.Spiropoulos@wisetechglobal.com", oid: "e20bdc70-675e-4f1f-a74a-d6baa220c229" },
+    { name: "Ibrar Muhammad", group: "program", photo: "ibrar-muhammad", title: "Atlas, Functional Consultant", mail: "Ibrar.Muhammad@wisetechglobal.com", oid: "9c944730-c227-4b60-b605-644475dd82f2" },
+    { name: "Kuldeep Shrotriya", group: "program", title: "Atlas, Functional Consultant", mail: "Kuldeep.Shrotriya@wisetechglobal.com", oid: "0598033a-527b-4eb5-845a-622ee65a937b" },
+    { name: "Trent Walsh", group: "program", title: "Atlas, Senior Microsoft Engineer", mail: "Trent.Walsh@wisetechglobal.com", oid: "24dd966b-bad7-4683-84d6-4371b4f914b7" },
+    { name: "Anwer Ali", group: "program", title: "Atlas, Functional Engineer", mail: "Anwer.Ali@wisetechglobal.com", oid: "5fa7b29a-0631-465c-80c0-2ff4ea2efaae" },
+    { name: "Nikhil Sehgal", group: "program", title: "Atlas, Release Manager" },
+    { name: "Kritica Bahuguna", group: "program", photo: "kritica-bahuguna", title: "Atlas, Functional Tester", mail: "Kritica.Bahuguna@wisetechglobal.com", oid: "518840b6-fa7d-4cd3-acee-1a79729f2056" },
+    { name: "Navneet Kaur", group: "program", title: "Atlas, Functional Tester", mail: "Navneet.Kaur@wisetechglobal.com", oid: "2d3d5b3a-cb6a-4249-92bc-0ca0d6c41194" },
     { name: "Praneeth Gandra", group: "program", title: "Functional Tester", mail: "Praneeth.Gandra@wisetechglobal.com", oid: "eaa2afda-669a-4b64-9580-38ec564e1664" },
-    { name: "Jerry Lui", group: "bau", title: "D365 Support Team Lead", photo: "jerry-lui", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
-    { name: "Tony Chen", group: "bau", photo: "tony-chen", title: "D365 DevOps SysAdmin", mail: "Tony.Chen@wisetechglobal.com", oid: "9ec6ac8a-d0e4-4c0a-9369-f07e125e60e4" },
-    { name: "Shabnam Motani", group: "bau", photo: "shabnam-motani", title: "D365 DevOps Functional", mail: "Shabnam.Motani@wisetechglobal.com", oid: "a0e9d336-f493-42b7-b922-4b5f6a9e0672" },
-    { name: "Chetan Sangale", group: "bau", photo: "chetan-sangale", title: "D365 DevOps Engineer", mail: "Chetan.Sangale@wisetechglobal.com", oid: "5e06388a-a076-4417-ad2c-7bb398ef3c6c" },
+    { name: "Jerry Lui", group: "bau", title: "Microsoft D365 F&O Team Lead", photo: "jerry-lui", mail: "Jerry.Lui@wisetechglobal.com", oid: "b71e5eab-cb50-48cc-af37-a3a40ec63ed0" },
+    { name: "Tony Chen", group: "bau", photo: "tony-chen", title: "Systems Accountant", mail: "Tony.Chen@wisetechglobal.com", oid: "9ec6ac8a-d0e4-4c0a-9369-f07e125e60e4" },
+    { name: "Shabnam Motani", group: "bau", photo: "shabnam-motani", title: "D365 Functional Operations Specialist", mail: "Shabnam.Motani@wisetechglobal.com", oid: "a0e9d336-f493-42b7-b922-4b5f6a9e0672" },
+    { name: "Chetan Sangale", group: "bau", photo: "chetan-sangale", title: "D365 Technical Operations Specialist", mail: "Chetan.Sangale@wisetechglobal.com", oid: "5e06388a-a076-4417-ad2c-7bb398ef3c6c" },
     { name: "Wilson Yan", group: "bau", photo: "wilson-yan", title: "Functional Consultant", mail: "Wilson.Yan@wisetechglobal.com", oid: "9412d454-5b11-437e-b45d-8fdddf65c6db" },
-    { name: "Tiffany Han", group: "bpo", photo: "tiffany-han", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
-    { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
-    { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
-    { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", ownsCode: "O2C", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
-    { name: "Wayne Louys", group: "bpo", photo: "wayne-louys", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
-    { name: "Jason Canning", group: "bpo", photo: "jason-canning", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
-    { name: "Eric Yuen", group: "bpo", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
-    { name: "Gareth Kirkby", group: "bpo", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
+    { name: "Tiffany Han", group: "bpo", title: "Head of Financial Planning & Analysis", photo: "tiffany-han", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
+    { name: "Joe Turner", group: "bpo", title: "Acting Corporate Accounting Manager", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
+    { name: "Ghada Boulos", group: "bpo", title: "Accounts Payable Manager", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
+    { name: "Sarah Ge", group: "bpo", title: "Acting Group Accounting Manager", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
+    { name: "Christopher Clarke", group: "bpo", title: "Group Billing and Credit Manager", owns: "Order to Cash", ownsCode: "O2C", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
+    { name: "Wayne Louys", group: "bpo", title: "Procurement Operations Lead", photo: "wayne-louys", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
+    { name: "Jason Canning", group: "bpo", title: "Treasury Manager & Transformation Lead", photo: "jason-canning", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
+    { name: "Eric Yuen", group: "bpo", title: "Tax Manager", owns: "Indirect Tax", areas: ["tax"], photo: "eric-yuen", mail: "Eric.Yuen@wisetechglobal.com", oid: "c5dd1890-3eb4-452a-b36d-7c81749106cf" },
+    { name: "Gareth Kirkby", group: "bpo", title: "Global Head of Tax", owns: "Direct Tax", areas: ["tax"], photo: "gareth-kirkby", mail: "Gareth.Kirkby@wisetechglobal.com", oid: "15b390ff-9c7e-4616-8317-3e1f62446212" },
     // The monthly steering committee, shown with the sponsor on About (Mark Dunham's org chart, Dec 2026). Its
     // optional members (Matt Fielder, Imraan Khan) are left out. Zi Chen and David Gunn sit in no other group.
-    { name: "Jeff Howard", group: "steerco" },
+    { name: "Jeff Howard", group: "steerco", title: "Chief Financial Officer" },
     { name: "Zi Chen", group: "steerco", photo: "zi-chen", title: "Group Financial Controller", mail: "Zi.Chen@wisetechglobal.com", oid: "4e67c2e6-f467-4dc5-bef2-a05ef2344d66" },
     { name: "David Gunn", group: "steerco", photo: "david-gunn", title: "Head of Risk and Internal Audit", mail: "David.Gunn@wisetechglobal.com", oid: "b68e196d-db59-48a0-8d50-778c119a8d0b" },
-    { name: "Jun Hung Lee", group: "steerco" },
-    { name: "Ken Lee", group: "steerco" },
-    { name: "Adam Buckle", group: "steerco", title: "Senior Finance Reporting Systems Manager" },
-    { name: "Mark Dunham", group: "steerco" },
-    { name: "Gareth Kirkby", group: "steerco" }
+    { name: "Jun Hung Lee", group: "steerco", title: "Group Finance Systems Lead" },
+    { name: "Ken Lee", group: "steerco", title: "Finance Transformation Leader" },
+    { name: "Adam Buckle", group: "steerco", title: "Senior Finance Reporting System Manager" },
+    { name: "Mark Dunham", group: "steerco", title: "Atlas, Program Manager" },
+    { name: "Gareth Kirkby", group: "steerco", title: "Global Head of Tax" }
   ];
 
   const groups = {
@@ -1427,7 +1432,7 @@ window.ATLAS_DATA = (function () {
     { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 310, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
     { q: "How do I get access, or change someone's access?", a: "Managers and approvers request access changes with the D365 user maintenance form. It's restricted, so ask your manager if you can't open it.", area: "access", links: [["Open the user maintenance form", "userMaintenanceForm"]] },
     { q: "What's the difference between UAT and Production?", a: "Production is the live system: every transaction you enter there is real. UAT is a practice copy for testing and training, so nothing you do there affects the books.", area: "general", links: [["Open D365 Production", "d365Production"]] },
-    { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Install AVA in Teams", "ava"]] },
+    { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Open AVA in Teams", "ava"]] },
     { q: "Which financial dimensions do I use?", a: "Ask AVA: she walks you through the right dimensions for the transaction. The Financial Dimension Decision Support Tool is being replaced by AVA.", area: "ava", links: [["Ask AVA", "ava"]] },
     { q: "I missed a live training session", a: "Watch the training recordings whenever you need a refresher or missed a session.", area: "training", links: [["Open the recordings", "recordings"]] },
     { q: "Where do I get the current upload template?", a: "Always download templates from the D365 Templates folder, not from email or Teams, so you're working from the current version.", area: "training", links: [["Open the templates", "templates"]] },
@@ -1474,7 +1479,7 @@ window.ATLAS_DATA = (function () {
 window.Atlas = (function () {
   "use strict";
 
-  const REG = {"siteUrl":"https://wisetechglobal.sharepoint.com/sites/Atlas","tenantUrl":"https://wisetechglobal.sharepoint.com","linkTarget":"_top","tenantId":"8b493985-e1b4-4b95-ade6-98acafdbdb01","mailSubject":"Atlas Program Inquiry:","links":{"home":{"group":"Atlas pages","label":"Atlas Program Home","path":"/SitePages/Atlas-Program-Home.aspx","status":"live","note":"Also the site homepage (/sites/Atlas)"},"training":{"group":"Atlas pages","label":"Atlas Training Hub","path":"/SitePages/Atlas-Training-Hub.aspx","status":"live"},"support":{"group":"Atlas pages","label":"Atlas Support Hub","path":"/SitePages/Atlas-D365-Support-Hub.aspx","status":"live","note":"Title changes to Atlas Support Hub; the URL keeps D365"},"news":{"group":"Atlas pages","label":"Atlas News","path":"/SitePages/Communication-Hub.aspx","status":"live","note":"Reuses the Communication Hub URL"},"about":{"group":"Atlas pages","label":"About Atlas","path":"/SitePages/What-is-Atlas.aspx","status":"live","note":"Reuses the What is Atlas? URL"},"start":{"group":"Atlas pages","label":"Getting started","path":"/SitePages/Atlas-Getting-Started.aspx","status":"todo","note":"New page: create it with this file name"},"procedureGuides":{"group":"Training library","label":"D365 Procedure Guides","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Procedure%20Guides?d=w5dd7c75280c7408baa1135ec24b2a527&csf=1&web=1&e=c4gSnH","status":"live","note":"Folder link from the library (Dec 2026)"},"procedureGuideFiles":{"group":"Training library","label":"Procedure guide files (folder prefix for each PG's PDF)","path":"/Training/D365 Procedure Guides/","status":"live","note":"Used with each guide's file name to build its link"},"quickReference":{"group":"Training library","label":"D365 Quick Reference Guides","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Quick%20Reference%20Guides?d=w8045efd0bb774f4cb2b206d115da0bf8&csf=1&web=1&e=uegTav","status":"live","note":"Folder link from the library (Dec 2026)"},"templates":{"group":"Training library","label":"D365 Templates","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Templates?d=wadadb22e72e442f5b71080d2557dfce2&csf=1&web=1&e=3xTtvi","status":"live","note":"Folder link from the library (Dec 2026)"},"recordings":{"group":"Training library","label":"D365 Training Recordings","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Training%20Recordings?d=w66006aba16e245f3abd21968cc821e3a&csf=1&web=1&e=Sp2vAm","status":"live","note":"Folder link from the library (Dec 2026). Merge the empty D365 Recordings folder into this one"},"simulations":{"group":"Training library","label":"D365 Simulations","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Simulations?d=w5170f44e3c7245bf856002a2f53b1660&csf=1&web=1&e=Ba7rKI","status":"live","note":"Folder link from the library (Dec 2026)"},"avaDocs":{"group":"Training library","label":"AVA Documentation","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation","status":"verify"},"trainingLibrary":{"group":"Training library","label":"Training library (all folders)","path":"/Training/Forms/AllItems.aspx","status":"live"},"decisionTool":{"group":"Training library","label":"Financial Dimension Decision Support Tool (PDF)","path":"/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf","status":"verify","note":"Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used"},"commsCurrent":{"group":"News","label":"Comms posts (folder prefix)","path":"/SitePages/Comms-Current/","status":"live","note":"Each post is Comms Update - YYYY-MM-DD.aspx in this folder"},"commsArchive":{"group":"News","label":"Archived comms posts (folder prefix)","path":"/SitePages/Comms-Archive/","status":"live"},"newsPosts":{"group":"News","label":"Legacy News Posts (folder prefix)","path":"/SitePages/News Posts/","status":"live","note":"Only for the one post with no Comms-Current page (19 Jan 2026 outage)"},"teamsChannel":{"group":"News","label":"Atlas Teams channel","url":"","status":"todo","note":"The channel behind the site's Teams button"},"supportForm":{"group":"Forms","label":"D365 support request (Microsoft Forms)","url":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu","status":"live"},"userMaintenanceForm":{"group":"Forms","label":"D365 user maintenance (restricted, Microsoft Forms)","url":"https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu","status":"live","note":"Restricted: managers and approvers request access changes here"},"suggestionForm":{"group":"Forms","label":"Suggest a guide or improvement","url":"","status":"todo","note":"A Microsoft Form for content requests and site feedback"},"d365Production":{"group":"Systems","label":"D365 Production","url":"https://wtg.operations.dynamics.com/","status":"live","note":"Live system: every transaction is real"},"d365Uat":{"group":"Systems","label":"D365 UAT (practice environment)","url":"","status":"todo","note":"The UAT URL for practice exercises"},"ava":{"group":"Systems","label":"AVA in Microsoft Teams","url":"https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8","status":"live"},"d365Basics":{"group":"Learning","label":"D365 Basics course","url":"","status":"todo","note":"Its launch link in the learning platform"},"learningPlatform":{"group":"Learning","label":"Learning platform (course completion and tracking)","url":"","status":"todo"},"introVideo":{"group":"Learning","label":"Welcome to Atlas video","url":"","status":"todo","note":"Stream link, about 2 minutes"},"avaVideo":{"group":"Learning","label":"Meet AVA video","url":"","status":"todo","note":"About 30 seconds, from the 26 Oct 2026 meeting actions"},"navigateVideo":{"group":"Learning","label":"Finding your way around D365 video","url":"","status":"todo"},"theSourceProcurement":{"group":"Company","label":"The Source: Procurement","url":"https://wisetechglobal.sharepoint.com/EmployeeResourceCentre/Pages/Procurement.aspx","status":"live"},"siteContents":{"group":"Site","label":"Site contents","path":"/_layouts/15/viewlsts.aspx","status":"live"},"siteSearch":{"group":"Site","label":"SharePoint search (append the query)","path":"/_layouts/15/search.aspx/siteall?q=","status":"live"},"peopleCard":{"group":"Site","label":"People search filtered to one person (append their pp value)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=","status":"live","note":"Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js"},"peopleSearch":{"group":"Site","label":"People search (append a name)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=","status":"live","note":"Not used: a plain name search finds documents, not the person. Directory links use peopleCard"}}};
+  const REG = {"siteUrl":"https://wisetechglobal.sharepoint.com/sites/Atlas","tenantUrl":"https://wisetechglobal.sharepoint.com","linkTarget":"_top","tenantId":"8b493985-e1b4-4b95-ade6-98acafdbdb01","mailSubject":"Atlas Program Inquiry:","links":{"home":{"group":"Atlas pages","label":"Atlas Program Home","path":"/SitePages/Atlas-Program-Home.aspx","status":"live","note":"Also the site homepage (/sites/Atlas)"},"training":{"group":"Atlas pages","label":"Atlas Training Hub","path":"/SitePages/Atlas-Training-Hub.aspx","status":"live"},"support":{"group":"Atlas pages","label":"Atlas Support Hub","path":"/SitePages/Atlas-D365-Support-Hub.aspx","status":"live","note":"Title changes to Atlas Support Hub; the URL keeps D365"},"news":{"group":"Atlas pages","label":"Atlas News","path":"/SitePages/Communication-Hub.aspx","status":"live","note":"Reuses the Communication Hub URL"},"about":{"group":"Atlas pages","label":"About Atlas","path":"/SitePages/What-is-Atlas.aspx","status":"live","note":"Reuses the What is Atlas? URL"},"start":{"group":"Atlas pages","label":"Getting started","path":"/SitePages/Atlas-Getting-Started.aspx","status":"todo","note":"Parked (Dec 2026): built but not linked from the site. Create the page when it goes back in"},"procedureGuides":{"group":"Training library","label":"D365 Procedure Guides","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Procedure%20Guides?d=w5dd7c75280c7408baa1135ec24b2a527&csf=1&web=1&e=c4gSnH","status":"live","note":"Folder link from the library (Dec 2026)"},"procedureGuideFiles":{"group":"Training library","label":"Procedure guide files (folder prefix for each PG's PDF)","path":"/Training/D365 Procedure Guides/","status":"live","note":"Used with each guide's file name to build its link"},"quickReference":{"group":"Training library","label":"D365 Quick Reference Guides","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Quick%20Reference%20Guides?d=w8045efd0bb774f4cb2b206d115da0bf8&csf=1&web=1&e=uegTav","status":"live","note":"Folder link from the library (Dec 2026)"},"templates":{"group":"Training library","label":"D365 Templates","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Templates?d=wadadb22e72e442f5b71080d2557dfce2&csf=1&web=1&e=3xTtvi","status":"live","note":"Folder link from the library (Dec 2026)"},"recordings":{"group":"Training library","label":"D365 Training Recordings","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Training%20Recordings?d=w66006aba16e245f3abd21968cc821e3a&csf=1&web=1&e=Sp2vAm","status":"live","note":"Folder link from the library (Dec 2026). Merge the empty D365 Recordings folder into this one"},"simulations":{"group":"Training library","label":"D365 Simulations","url":"https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Simulations?d=w5170f44e3c7245bf856002a2f53b1660&csf=1&web=1&e=Ba7rKI","status":"live","note":"Folder link from the library (Dec 2026)"},"avaDocs":{"group":"Training library","label":"AVA Documentation","path":"/Training/Forms/AllItems.aspx?id=%2Fsites%2FAtlas%2FTraining%2FAVA%20Documentation","status":"verify"},"trainingLibrary":{"group":"Training library","label":"Training library (all folders)","path":"/Training/Forms/AllItems.aspx","status":"live"},"decisionTool":{"group":"Training library","label":"Financial Dimension Decision Support Tool (PDF)","path":"/Training/D365%20Quick%20Reference%20Guides/D365%20Financial%20Dimension%20Decision%20Support%20Tool.pdf","status":"verify","note":"Being replaced by AVA. The file sits in D365 Quick Reference Guides, not the folder the old tile used"},"commsCurrent":{"group":"News","label":"Comms posts (folder prefix)","path":"/SitePages/Comms-Current/","status":"live","note":"Each post is Comms Update - YYYY-MM-DD.aspx in this folder"},"commsArchive":{"group":"News","label":"Archived comms posts (folder prefix)","path":"/SitePages/Comms-Archive/","status":"live"},"newsPosts":{"group":"News","label":"Legacy News Posts (folder prefix)","path":"/SitePages/News Posts/","status":"live","note":"Only for the one post with no Comms-Current page (19 Jan 2026 outage)"},"teamsChannel":{"group":"News","label":"Atlas Teams channel","url":"","status":"todo","note":"The channel behind the site's Teams button"},"supportForm":{"group":"Forms","label":"D365 support request (Microsoft Forms)","url":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUNzZWVEhZMzBDWjFPRlNQVEFGVVpSNjJRUiQlQCN0PWcu","status":"live"},"userMaintenanceForm":{"group":"Forms","label":"D365 user maintenance (restricted, Microsoft Forms)","url":"https://forms.office.com/Pages/ResponsePage.aspx?id=hTlJi7ThlUut5pisr9vbAW3nO37qt5xOuxzkvF2Oy7BUMU9LNVMwVVIzUUZXWE1KQUtQTlhWWkhaVyQlQCN0PWcu","status":"live","note":"Restricted: managers and approvers request access changes here"},"suggestionForm":{"group":"Forms","label":"Suggest a guide or improvement","url":"","status":"todo","note":"A Microsoft Form for content requests and site feedback"},"d365Production":{"group":"Systems","label":"D365 Production","url":"https://wtg.operations.dynamics.com/","status":"live","note":"Live system: every transaction is real"},"d365Uat":{"group":"Systems","label":"D365 UAT (practice environment)","url":"","status":"todo","note":"The UAT URL for practice exercises"},"ava":{"group":"Systems","label":"AVA in Microsoft Teams","url":"https://teams.microsoft.com/l/app/?source=app-details-dialog&sharedAppResource=TaosSharedApp&titleId=T_7ce691b9-f3c6-ccc2-d713-05837b840ae8","status":"live"},"d365Basics":{"group":"Learning","label":"D365 Basics course","url":"","status":"todo","note":"Its launch link in the learning platform"},"learningPlatform":{"group":"Learning","label":"Learning platform (course completion and tracking)","url":"","status":"todo"},"introVideo":{"group":"Learning","label":"Welcome to Atlas video","url":"","status":"todo","note":"Stream link, about 2 minutes"},"avaVideo":{"group":"Learning","label":"Meet AVA video","url":"","status":"todo","note":"About 30 seconds, from the 26 Oct 2026 meeting actions"},"navigateVideo":{"group":"Learning","label":"Finding your way around D365 video","url":"","status":"todo"},"theSourceProcurement":{"group":"Company","label":"The Source: Procurement","url":"https://wisetechglobal.sharepoint.com/EmployeeResourceCentre/Pages/Procurement.aspx","status":"live"},"siteContents":{"group":"Site","label":"Site contents","path":"/_layouts/15/viewlsts.aspx","status":"live"},"siteSearch":{"group":"Site","label":"SharePoint search (append the query)","path":"/_layouts/15/search.aspx/siteall?q=","status":"live"},"peopleCard":{"group":"Site","label":"People search filtered to one person (append their pp value)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=*&pp=","status":"live","note":"Opens with the person's profile card first. pp is <directory object ID>@<tenantId>|<email>, built by Atlas.personUrl() for people with oid and mail in data.js"},"peopleSearch":{"group":"Site","label":"People search (append a name)","url":"https://wisetechglobal.sharepoint.com/_layouts/15/search.aspx/people?q=","status":"live","note":"Not used: a plain name search finds documents, not the person. Directory links use peopleCard"}}};
   const D = window.ATLAS_DATA;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1728,7 +1733,7 @@ window.Atlas = (function () {
   function buildIndex() {
     const items = [];
     const add = (o) => items.push(Object.assign({ words: (o.title + " " + (o.sub || "") + " " + (o.keys || "")).toLowerCase() }, o));
-    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
+    D.pages.filter((p) => !p.parked).forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
     add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "lime", href: url("supportForm"), keys: "help ticket bug issue broken form" });
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
@@ -1741,7 +1746,7 @@ window.Atlas = (function () {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
       add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
     });
-    D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
+    if (!D.pages.find((p) => p.key === "start").parked) D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
   }
@@ -1820,6 +1825,28 @@ window.Atlas = (function () {
     input.dispatchEvent(new Event("input"));
   }
 
+  /* ---------- Clear button on search boxes ----------
+     Every search box in a .field gets an "x" once something is typed. It empties the box, sends an input event
+     so the page resets its results, and puts focus back in the box. Escape does the same. */
+  function clearers() {
+    const sync = () => $$(".field.has-clear").forEach((f) => f.classList.toggle("is-filled", !!$("input", f).value));
+    $$('.field input[type="search"]').forEach((input) => {
+      const field = input.closest(".field");
+      if (field.classList.contains("has-clear")) return;
+      field.classList.add("has-clear");
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "field-clear"; b.setAttribute("aria-label", "Clear the search");
+      b.innerHTML = icon("i-close", "ic sm");
+      b.addEventListener("click", (e) => { e.preventDefault(); input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); sync(); input.focus(); });
+      input.after(b);
+      input.addEventListener("input", sync);
+      input.addEventListener("keydown", (e) => { if (e.key === "Escape" && input.value) { e.stopPropagation(); b.click(); } });
+    });
+    // Pages also fill or empty a box from code (chips, filters): check again after any click
+    document.addEventListener("click", () => setTimeout(sync, 0));
+    sync();
+  }
+
   /* ---------- Init ---------- */
   function refresh(root = document) { applyLinks(root); keepLastWordsTogether(root); reveal(root); }
   function init() {
@@ -1827,6 +1854,7 @@ window.Atlas = (function () {
     notices();
     $$("svg[data-contours]").forEach((s) => contours(s, +s.dataset.contours || 1, { peaks: +s.dataset.peaks || 3 }));
     palette();
+    clearers();
     refresh(document);
     if (missing.size && (local || /debug-links/.test(location.hash))) console.info("Atlas: links not set yet:", Array.from(missing).join(", "));
   }
@@ -2925,8 +2953,8 @@ window.Atlas = (function () {
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };
-  const layout = { training: "wide", support: "", start: "", news: "", about: "" };
-  const order = ["training", "support", "start", "news", "about"];
+  const layout = { training: "wide", support: "", start: "", news: "", about: "wide" };
+  const order = ["training", "support", "start", "news", "about"].filter((k) => !D.pages.find((x) => x.key === k).parked);
   $("#homeBento").innerHTML = order.map((key, i) => {
     const p = D.pages.find((x) => x.key === key);
     return `<a class="home-sheet ${layout[key]} ${p.accent === "ink" ? "ink" : ""}" data-link="${key}" style="--tint:${TINT[p.accent]};--i:${i % 3}" data-reveal>

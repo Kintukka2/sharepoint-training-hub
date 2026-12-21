@@ -285,14 +285,14 @@
           <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
           <div class="sup-ava-steps">
             <ol class="steps">
-              <li class="step"><span class="step-n">1</span><div><b>Install AVA</b><small>Add her to Microsoft Teams. It takes a few seconds.</small></div></li>
+              <li class="step"><span class="step-n">1</span><div><b>Open AVA</b><small>Her chat opens in Microsoft Teams. It takes a few seconds.</small></div></li>
               <li class="step"><span class="step-n">2</span><div><b>Ask her anything</b><small>Start with “How do I use AVA?”, or describe the D365 task you're stuck on.</small></div></li>
               <li class="step"><span class="step-n">3</span><div><b>Follow the approved steps</b><small>Each answer names the guide it comes from, so you can open it.</small></div></li>
             </ol>
           </div>
           <div class="hero-actions">
-            <a class="btn inverse lg" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams</a>
-            <a class="btn outline-dark lg" data-link="supportForm">Trouble installing her?</a>
+            <a class="btn inverse lg" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Open AVA in Teams</a>
+            <a class="btn outline-dark lg" data-link="supportForm">Trouble opening her?</a>
           </div>
         </div>
 
@@ -350,10 +350,10 @@
             <p>Production is the live system: every transaction you enter there is real. UAT is a practice copy, so nothing you do there affects the books.</p>
           </div>
           <div class="card" data-reveal style="--i:2">
-            <span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
             <h3>New to D365?</h3>
-            <p>Getting started walks you through D365 one small step at a time.</p>
-            <a class="more" data-link="start">Getting started<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p>Start with the procedure guides for your business area. Each one walks you through a task step by step.</p>
+            <a class="more" data-link="training" data-hash="areas">Find your area<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -533,10 +533,15 @@
   tbox.addEventListener("click", (e) => {
     const b = e.target.closest("[data-topic]");
     if (!b) return;
-    topic = b.dataset.topic;
-    $$("[data-topic]", tbox).forEach((x) => x.setAttribute("aria-pressed", x === b));
-    render();
+    setTopic(b.dataset.topic);
+    // One filter at a time: picking a topic clears a search
+    if (input.value) { input.value = ""; input.dispatchEvent(new Event("input")); }
   });
+  function setTopic(k) {
+    topic = k;
+    $$("[data-topic]", tbox).forEach((x) => x.setAttribute("aria-pressed", x.dataset.topic === k));
+    render();
+  }
   const hl = (s, q) => {
     let h = esc(s);
     if (q.length < 2) return h;
@@ -558,7 +563,8 @@
     }
     A.refresh(out);
   }
-  input.addEventListener("input", () => render());
+  // ...and typing a search goes back to every topic
+  input.addEventListener("input", () => { if (input.value.trim() && topic !== "all") setTopic("all"); else render(); });
   render();
   function openFromHash() {
     const h = location.hash.slice(1);

@@ -238,6 +238,12 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .field input:focus { outline: 1px solid var(--cobalt); outline-offset: 0; border-color: var(--cobalt); }
 .field .field-kbd { position: absolute; right: 12px; }
 .field input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+.field-clear { display: none; position: absolute; right: 8px; top: 50%; translate: 0 -50%; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink-700); cursor: pointer; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.field-clear .ic { position: static; }
+.field-clear:hover { background: var(--ink-100); border-color: var(--line); color: var(--text-strong); }
+.field-clear:focus-visible { outline: 1px solid var(--cobalt); outline-offset: 0; }
+.field.is-filled .field-clear { display: grid; }
+.field.has-clear input { padding-right: 48px; }
 
 /* ---------- Accordion ---------- */
 .acc { border-top: 1px solid var(--line); }

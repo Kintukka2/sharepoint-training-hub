@@ -20,6 +20,9 @@
 .trn-search { position: relative; max-width: 560px; }
 .trn-search .field input { min-height: 56px; padding-right: 92px; font-size: 17px; border-color: var(--white); }
 .trn-search .field .ic { width: 22px; height: 22px; }
+.trn-search .field .field-clear { right: 86px; }
+.trn-search .field .field-clear .ic { width: 16px; height: 16px; }
+.trn-search .field.has-clear input { padding-right: 126px; }
 .trn-search .trn-enter { position: absolute; right: 10px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 7px; background: var(--ink-100); color: var(--ink-700); font: 500 12px/1 var(--font-mono); }
 .trn-pop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .trn-pop > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
@@ -115,10 +118,13 @@
 
 /* ---------- Business areas ---------- */
 /* Four business areas a row on wide screens, fewer as the screen narrows */
-.trn-areas { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 600px) { .trn-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .trn-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .trn-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* One row that scrolls sideways: swipe, scroll, or use the arrows */
+.trn-areas { display: grid; grid-auto-flow: column; grid-auto-columns: min(320px, 84%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 2px 2px 14px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.trn-areas > .trn-area { scroll-snap-align: start; }
+.trn-areas:focus-visible { outline: 1px solid var(--cobalt); outline-offset: 4px; border-radius: var(--radius); }
+.trn-area-nav { display: flex; gap: 8px; }
+.trn-area-nav .icon-btn:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
+@media (max-width: 719px) { .trn-area-nav { display: none; } }
 /* Compact area cards: the whole card opens that area's guides in the library */
 .trn-area { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px; cursor: pointer; transition: border-color var(--fast) var(--ease); }
 .trn-area:hover, .trn-area:focus-within { border-color: var(--ink-700); }
@@ -236,9 +242,9 @@
           <h2 id="areasTitle">Start from the part of the business you work in</h2>
           <p>Each area has its own guides and its own business process owners: the people who know how the process works best.</p>
         </div>
-        <a class="more" data-link="about" data-hash="people">Meet the owners<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="row"><a class="more" data-link="about" data-hash="people">Meet the owners<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="trn-area-nav"><button class="icon-btn" type="button" data-areas="-1" aria-label="Previous business areas" aria-controls="trnAreas"><svg class="ic" aria-hidden="true" style="rotate:180deg"><use href="#i-arrow"/></svg></button><button class="icon-btn" type="button" data-areas="1" aria-label="More business areas" aria-controls="trnAreas"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
       </div>
-      <div class="trn-areas" id="trnAreas"></div>
+      <div class="trn-areas" id="trnAreas" tabindex="0" role="region" aria-label="Business areas, scroll sideways"></div>
     </div>
   </section>
 
@@ -464,7 +470,8 @@
   function setAreas(keys) { state.areas = new Set(keys); syncFilter(); render(); }
   const openFilter = (open) => { fPanel.hidden = !open; fBtn.setAttribute("aria-expanded", open); if (open) fBoxes[0].focus(); };
   fBtn.addEventListener("click", () => openFilter(fPanel.hidden));
-  fList.addEventListener("change", () => setAreas(fBoxes.filter((b) => b.checked).map((b) => b.value)));
+  // One filter at a time: picking an area clears a search, and typing a search clears the areas
+  fList.addEventListener("change", () => { if (state.q.trim()) setQuery(""); setAreas(fBoxes.filter((b) => b.checked).map((b) => b.value)); });
   $("#trnFilterClear").addEventListener("click", () => setAreas([]));
   $("#trnFilterX").addEventListener("click", () => { setAreas([]); fBtn.focus(); });
   $("#trnFilterDone").addEventListener("click", () => { openFilter(false); fBtn.focus(); });
@@ -558,9 +565,9 @@
     if (from !== libQ) libQ.value = q;
     render();
   }
-  // A search from the hero starts afresh: it clears any business area picked before
-  heroQ.addEventListener("input", () => { if (state.areas.size) setAreas([]); setQuery(heroQ.value, heroQ); });
-  libQ.addEventListener("input", () => setQuery(libQ.value, libQ));
+  // A search starts afresh: it clears any business area picked before
+  heroQ.addEventListener("input", () => { if (state.areas.size && heroQ.value.trim()) setAreas([]); setQuery(heroQ.value, heroQ); });
+  libQ.addEventListener("input", () => { if (state.areas.size && libQ.value.trim()) setAreas([]); setQuery(libQ.value, libQ); });
   const toLibrary = () => $("#library").scrollIntoView({ behavior: Atlas.reduced ? "auto" : "smooth", block: "start" });
   $("#trnHeroForm").addEventListener("submit", (e) => { e.preventDefault(); toLibrary(); });
   $("#trnLibForm").addEventListener("submit", (e) => e.preventDefault());
@@ -586,6 +593,21 @@
     </article>`;
   }).join("");
   $$("[data-see]").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.see, true)));
+
+  /* ---------- Business areas carousel: the arrows move one card at a time and dim at either end ---------- */
+  const areasEl = $("#trnAreas"), areaBtns = $$("[data-areas]");
+  function areaEnds() {
+    const max = areasEl.scrollWidth - areasEl.clientWidth - 2;
+    areaBtns[0].disabled = areasEl.scrollLeft <= 2;
+    areaBtns[1].disabled = areasEl.scrollLeft >= max;
+  }
+  areaBtns.forEach((b) => b.addEventListener("click", () => {
+    const step = ($(".trn-area", areasEl).offsetWidth + 12) * +b.dataset.areas;
+    areasEl.scrollBy({ left: step, behavior: Atlas.reduced ? "auto" : "smooth" });
+  }));
+  areasEl.addEventListener("scroll", areaEnds, { passive: true });
+  addEventListener("resize", areaEnds);
+  areaEnds();
 
   /* ---------- Deep links: #area-<key> preselects that area ---------- */
   function fromHash() {

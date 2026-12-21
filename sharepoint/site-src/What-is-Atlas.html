@@ -80,7 +80,8 @@
 @media (max-width: 599px) { .abt-sc-card { padding: 18px 14px; } .abt-sc-card .abt-stats .stat { padding: 16px 12px; } .abt-sc-card .abt-stats .stat-l { max-width: none; } }
 .abt-sc-card.band-dark { background: var(--midnight); border-color: var(--midnight); }
 .abt-stack.is-stacking .abt-sc { position: sticky; top: calc(var(--head-h) + 20px + var(--i) * 26px); }
-.abt-stack.is-stacking .abt-sc:not(:last-child) { height: calc(100vh - var(--head-h) - 40px); margin-bottom: 20px; }
+/* Each card pins, then the next one rises from the bottom of the screen while it's still in view: no empty screen between them */
+.abt-stack.is-stacking .abt-sc:not(:last-child) { margin-bottom: 38vh; }
 .abt-stack.is-stacking .abt-sc + .abt-sc { margin-top: 0; }
 .abt-stack.is-stacking .abt-sc-card { will-change: transform; }
 .abt-banner img { width: 100%; height: auto; border-radius: var(--radius); }
@@ -466,7 +467,8 @@
     const p = people.find((x) => x.name === b.dataset.person);
     if (!p) return;
     $("b", tip).textContent = p.name;
-    $("span", tip).textContent = p.mail || p.title || A.ownsLabel(p) || "";
+    // The role, as on the directory card: the area a BPO owns, or a job title
+    $("span", tip).textContent = [A.ownsLabel(p), p.title].filter(Boolean).join(". ") || p.groups.map((g) => SHORT[g]).join(" and ");
     tip.hidden = false;
     const r = b.getBoundingClientRect();
     // Centred over the face, kept inside the window
@@ -569,8 +571,11 @@
   fList.innerHTML = OPTS.map(([k, n, c], i) => `<li role="option" id="abt-opt-${i}" data-g="${k}" aria-selected="${k === "all"}">${icon("i-check")}<span>${esc(n)}</span><span class="count">${c}</span></li>`).join("");
   const opts = $$("[data-g]", fList);
   let active = 0;
-  function setFilter(k) {
+  // One filter at a time: picking a group empties the search box, and typing a search goes back to everyone,
+  // so a name left over from the orbit or an earlier search never hides the group you just picked
+  function setFilter(k, keepQuery) {
     filter = k;
+    if (!keepQuery && search.value) search.value = "", search.dispatchEvent(new Event("input"));
     const o = OPTS.find((x) => x[0] === k);
     $("#abtFilterLabel").textContent = o[1];
     $("#abtFilterCount").textContent = o[2];
@@ -595,7 +600,7 @@
   });
   document.addEventListener("click", (e) => { if (!fList.hidden && !e.target.closest("#abtFilter")) openList(false); });
   $("#abtFilterCount").textContent = people.length;
-  search.addEventListener("input", render);
+  search.addEventListener("input", () => { if (search.value.trim() && filter !== "all") setFilter("all", true); else render(); });
 
   function card(p, copy) {
     const groups = p.groups.map((g) => `<span class="tag">${esc(SHORT[g])}</span>`).join("");
@@ -698,12 +703,8 @@
   addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if ((innerWidth < 480) !== (lastW < 480)) render(); else evenCards(); lastW = innerWidth; }, 150); });
 
   function findPerson(name) {
-    filter = "all";
-    opts.forEach((x) => x.setAttribute("aria-selected", x.dataset.g === "all"));
-    $("#abtFilterLabel").textContent = "Everyone";
-    $("#abtFilterCount").textContent = people.length;
     search.value = name;
-    render();
+    setFilter("all", true);
     const el = $(`.abt-person[data-name="${CSS.escape(name)}"]`, groupsEl);
     if (!el) return;
     $("#people").scrollIntoView({ behavior: A.reduced ? "auto" : "smooth", block: "start" });

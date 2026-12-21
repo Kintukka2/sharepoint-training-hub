@@ -263,7 +263,7 @@ window.Atlas = (function () {
   function buildIndex() {
     const items = [];
     const add = (o) => items.push(Object.assign({ words: (o.title + " " + (o.sub || "") + " " + (o.keys || "")).toLowerCase() }, o));
-    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
+    D.pages.filter((p) => !p.parked).forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
     add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "lime", href: url("supportForm"), keys: "help ticket bug issue broken form" });
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
@@ -276,7 +276,7 @@ window.Atlas = (function () {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
       add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
     });
-    D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
+    if (!D.pages.find((p) => p.key === "start").parked) D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
   }
@@ -355,6 +355,28 @@ window.Atlas = (function () {
     input.dispatchEvent(new Event("input"));
   }
 
+  /* ---------- Clear button on search boxes ----------
+     Every search box in a .field gets an "x" once something is typed. It empties the box, sends an input event
+     so the page resets its results, and puts focus back in the box. Escape does the same. */
+  function clearers() {
+    const sync = () => $$(".field.has-clear").forEach((f) => f.classList.toggle("is-filled", !!$("input", f).value));
+    $$('.field input[type="search"]').forEach((input) => {
+      const field = input.closest(".field");
+      if (field.classList.contains("has-clear")) return;
+      field.classList.add("has-clear");
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "field-clear"; b.setAttribute("aria-label", "Clear the search");
+      b.innerHTML = icon("i-close", "ic sm");
+      b.addEventListener("click", (e) => { e.preventDefault(); input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); sync(); input.focus(); });
+      input.after(b);
+      input.addEventListener("input", sync);
+      input.addEventListener("keydown", (e) => { if (e.key === "Escape" && input.value) { e.stopPropagation(); b.click(); } });
+    });
+    // Pages also fill or empty a box from code (chips, filters): check again after any click
+    document.addEventListener("click", () => setTimeout(sync, 0));
+    sync();
+  }
+
   /* ---------- Init ---------- */
   function refresh(root = document) { applyLinks(root); keepLastWordsTogether(root); reveal(root); }
   function init() {
@@ -362,6 +384,7 @@ window.Atlas = (function () {
     notices();
     $$("svg[data-contours]").forEach((s) => contours(s, +s.dataset.contours || 1, { peaks: +s.dataset.peaks || 3 }));
     palette();
+    clearers();
     refresh(document);
     if (missing.size && (local || /debug-links/.test(location.hash))) console.info("Atlas: links not set yet:", Array.from(missing).join(", "));
   }
