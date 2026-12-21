@@ -141,6 +141,19 @@ def link_keys(text):
     return keys
 
 
+def allow_links(page, reg):
+    """SharePoint opens an outside address from an HTML page only when that address is written in the uploaded file as
+    a link (found on the first upload, 21 Dec 2026: a link whose href the script sets on load shows "This link can't be
+    opened"). The pages set their hrefs from the registry at load, so each page carries every registry URL once more as
+    a real link, in a hidden list just before </body>. Exact strings: the page's script uses these URLs as they stand."""
+    urls = sorted({e["url"] for e in reg["links"].values() if isinstance(e, dict) and e.get("url", "").startswith("http")})
+    if "</body>" not in page:
+        raise SystemExit("a site page has no </body> to put the allowed links before")
+    items = "".join(f'<a href="{html.escape(u, quote=True)}" tabindex="-1">{i}</a>' for i, u in enumerate(urls, 1))
+    block = f'<div hidden aria-hidden="true" data-allowed-links>{items}</div>\n'
+    return page.replace("</body>", block + "</body>", 1)
+
+
 def build_site_page(src_path, reg, uses, out_dir=None):
     src = src_path.read_text(encoding="utf-8")
     page = include(src)
@@ -156,6 +169,7 @@ def build_site_page(src_path, reg, uses, out_dir=None):
     for k in keys:
         uses.setdefault(k, set()).add(src_path.stem)
     page = page.replace(LINKS_MARKER, json.dumps(reg, ensure_ascii=False, separators=(",", ":")))
+    page = allow_links(page, reg)
     page = IMAGE_REF.sub(image_uri, page)
     page = page.replace(PHOTOS_MARKER, photos_js())
     size = len(page.encode("utf-8"))
