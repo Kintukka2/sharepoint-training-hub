@@ -548,9 +548,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 /* ---------- Numbers: 2, then 3, then 5 columns, never a stat alone on its row ---------- */
 .abt-stats { display: grid; gap: 1px; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .abt-stats .stat { padding: clamp(18px, 2.4vw, 28px); background: var(--white); align-content: start; }
-.abt-stats .stat:nth-child(5) { grid-column: span 2; }
-@media (min-width: 600px) { .abt-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .abt-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } .abt-stats .stat:nth-child(5) { grid-column: auto; } }
+@media (min-width: 900px) { .abt-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .abt-stats .stat-n { color: var(--wtg-blue); }
 .abt-stats .stat-l { max-width: 18ch; }
 
@@ -1804,8 +1802,7 @@ window.Atlas = (function () {
     [D.countries.length, "countries live on Dynamics 365"],
     [entities, "legal entities live in D365", D.countries.some((c) => c.verify) ? "Verify" : ""],
     [D.pgs.length, "procedure guides in the library"],
-    [Object.keys(D.areas).length, "business areas with an owner"],
-    [updates, "updates published on Atlas News"]
+    [updates, "updates on Atlas News"]
   ];
   $("#abtStats").innerHTML = STATS.map(([n, l, v]) => `<div class="stat"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${esc(l)}${v ? review(v) : ""}</span></div>`).join("");
   $("#numAsAt").textContent = `Project status updated ${A.fmtDate(D.statusUpdated)}`;
