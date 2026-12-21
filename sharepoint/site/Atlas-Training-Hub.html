@@ -1834,7 +1834,8 @@ window.Atlas = (function () {
   function setAreas(keys) { state.areas = new Set(keys); syncFilter(); render(); }
   const openFilter = (open) => { fPanel.hidden = !open; fBtn.setAttribute("aria-expanded", open); if (open) fBoxes[0].focus(); };
   fBtn.addEventListener("click", () => openFilter(fPanel.hidden));
-  fList.addEventListener("change", () => setAreas(fBoxes.filter((b) => b.checked).map((b) => b.value)));
+  // One filter at a time: picking an area clears a search, and typing a search clears the areas
+  fList.addEventListener("change", () => { if (state.q.trim()) setQuery(""); setAreas(fBoxes.filter((b) => b.checked).map((b) => b.value)); });
   $("#trnFilterClear").addEventListener("click", () => setAreas([]));
   $("#trnFilterX").addEventListener("click", () => { setAreas([]); fBtn.focus(); });
   $("#trnFilterDone").addEventListener("click", () => { openFilter(false); fBtn.focus(); });
@@ -1928,9 +1929,9 @@ window.Atlas = (function () {
     if (from !== libQ) libQ.value = q;
     render();
   }
-  // A search from the hero starts afresh: it clears any business area picked before
-  heroQ.addEventListener("input", () => { if (state.areas.size) setAreas([]); setQuery(heroQ.value, heroQ); });
-  libQ.addEventListener("input", () => setQuery(libQ.value, libQ));
+  // A search starts afresh: it clears any business area picked before
+  heroQ.addEventListener("input", () => { if (state.areas.size && heroQ.value.trim()) setAreas([]); setQuery(heroQ.value, heroQ); });
+  libQ.addEventListener("input", () => { if (state.areas.size && libQ.value.trim()) setAreas([]); setQuery(libQ.value, libQ); });
   const toLibrary = () => $("#library").scrollIntoView({ behavior: Atlas.reduced ? "auto" : "smooth", block: "start" });
   $("#trnHeroForm").addEventListener("submit", (e) => { e.preventDefault(); toLibrary(); });
   $("#trnLibForm").addEventListener("submit", (e) => e.preventDefault());

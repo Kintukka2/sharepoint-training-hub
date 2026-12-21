@@ -533,10 +533,15 @@
   tbox.addEventListener("click", (e) => {
     const b = e.target.closest("[data-topic]");
     if (!b) return;
-    topic = b.dataset.topic;
-    $$("[data-topic]", tbox).forEach((x) => x.setAttribute("aria-pressed", x === b));
-    render();
+    setTopic(b.dataset.topic);
+    // One filter at a time: picking a topic clears a search
+    if (input.value) { input.value = ""; input.dispatchEvent(new Event("input")); }
   });
+  function setTopic(k) {
+    topic = k;
+    $$("[data-topic]", tbox).forEach((x) => x.setAttribute("aria-pressed", x.dataset.topic === k));
+    render();
+  }
   const hl = (s, q) => {
     let h = esc(s);
     if (q.length < 2) return h;
@@ -558,7 +563,8 @@
     }
     A.refresh(out);
   }
-  input.addEventListener("input", () => render());
+  // ...and typing a search goes back to every topic
+  input.addEventListener("input", () => { if (input.value.trim() && topic !== "all") setTopic("all"); else render(); });
   render();
   function openFromHash() {
     const h = location.hash.slice(1);

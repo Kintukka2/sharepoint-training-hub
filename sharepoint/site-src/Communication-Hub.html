@@ -459,12 +459,18 @@
   chips.addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
     if (!b) return;
-    kind = b.dataset.kind;
-    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c === b));
-    render();
+    // One filter at a time: picking a type clears a search
+    if (input.value) { input.value = ""; input.dispatchEvent(new Event("input")); }
+    setKind(b.dataset.kind);
   });
+  function setKind(k) {
+    kind = k;
+    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.kind === k));
+    render();
+  }
   const input = $("#nwsSearch");
-  input.addEventListener("input", () => { q = input.value.trim(); render(); });
+  // ...and typing a search goes back to every type
+  input.addEventListener("input", () => { q = input.value.trim(); if (q && kind !== "all") setKind("all"); else render(); });
   const hl = (text) => {
     let h = esc(text);
     q.split(/\s+/).filter((t) => t.length > 1).forEach((t) => { h = h.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig"), "<mark>$1</mark>"); });
