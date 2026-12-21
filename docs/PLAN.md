@@ -45,7 +45,6 @@ Supporting types: **change notice** (news post), **learning path** (list), **tra
 
 | Range | Business area | Business Process Owner |
 | --- | --- | --- |
-| 100s | Acquire to Retire (A2R) | Sarah Ge, Joe Turner |
 | 200s | Order to Cash (O2C) | Christopher Clarke |
 | 300–302 | Procure to Pay (P2P) | Ghada Boulos |
 | 303–305 | Procurement | Wayne Louys, Ghada Boulos |

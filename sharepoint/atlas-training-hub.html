@@ -1138,7 +1138,6 @@ button { cursor: pointer; }
   // pill: [background, text] of the area's PG pills, matching the colours in the D365 Procedure Guides library.
   // Keep the text at 4.5:1 contrast or more: P2P's orange and RCTI's text are a shade darker than the library's for that.
   const AREAS = {
-    a2r: { label: "Acquire to Retire (A2R)", name: "Acquire to Retire", code: "A2R", icon: "i-desk", pill: ["#7251aa", "#ffffff"], bpo: ["Sarah Ge", "Joe Turner"] },
     o2c: { label: "Order to Cash (O2C)", name: "Order to Cash", code: "O2C", icon: "i-wallet", pill: ["#498208", "#ffffff"], bpo: ["Christopher Clarke"] },
     p2p: { label: "Procure to Pay (P2P)", name: "Procure to Pay", code: "P2P", icon: "i-receipt", pill: ["#c74f10", "#ffffff"], bpo: ["Ghada Boulos"] },
     proc: { label: "Procurement", name: "Procurement", code: "Proc.", icon: "i-cart", pill: ["#9e6c00", "#ffffff"], bpo: ["Wayne Louys", "Ghada Boulos"] },
@@ -1149,9 +1148,6 @@ button { cursor: pointer; }
 
   // [guide number, business area, title, file name when it isn't "<number>-<title> PG.pdf"]
   const PGS = [
-    ["100", "a2r", "Fixed Assets"],
-    ["101", "a2r", "Capital Development"],
-    ["102", "a2r", "Asset Leasing"],
     ["200", "o2c", "Customer Onboarding and Maintenance"],
     ["210", "o2c", "Customer Invoices"],
     ["211", "o2c", "Subscription Billing"],
@@ -1179,8 +1175,11 @@ button { cursor: pointer; }
     ["433", "r2r", "Foreign Currency Revaluation"],
     ["434", "r2r", "Reporting Currency Adjustment Journal (RCAJ)"],
     ["440", "r2r", "Payroll Accounting"],
-    ["441", "r2r", "Manpower Recharge"],
     ["450", "r2r", "Financial Reporting"],
+    ["460", "r2r", "Tangible Fixed Assets"],
+    ["461", "r2r", "Intangible Fixed Assets"],
+    ["901", "r2r", "Capital Development"],
+    ["902", "r2r", "Asset Leasing"],
     ["500", "tax", "Tax"]
   ];
 
