@@ -16,12 +16,12 @@ Status: **live** is checked in the 15 Dec 2026 audit or already in use; **verify
 
 | Key | Label | Target | Status | Used on | Note |
 | --- | --- | --- | --- | --- | --- |
-| `home` | Atlas Program Home | `/SitePages/Atlas-Program-Home.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Also the site homepage (/sites/Atlas) |
-| `training` | Atlas Training Hub | `/SitePages/Atlas-Training-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas |  |
-| `support` | Atlas Support Hub | `/SitePages/Atlas-D365-Support-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, Frequently-Asked-Questions, What-is-Atlas | Title changes to Atlas Support Hub; the URL keeps D365 |
-| `news` | Atlas News | `/SitePages/Communication-Hub.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Archive, Communication-Hub, Communication-News, What-is-Atlas | Reuses the Communication Hub URL |
-| `about` | About Atlas | `/SitePages/What-is-Atlas.aspx` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Business-Process-Owners, Communication-Hub, Project-Atlas, What-is-Atlas | Reuses the What is Atlas? URL |
-| `start` | Getting started | `/SitePages/Atlas-Getting-Started.aspx` | todo | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Parked (Dec 2026): built but not linked from the site. Create the page when it goes back in |
+| `home` | Atlas Program Home | `/SitePages/Atlas-Program-Home.html` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | An uploaded HTML page: SharePoint names it .html. The old Atlas-Program-Home.aspx stays as a pointer to it |
+| `training` | Atlas Training Hub | `/SitePages/Atlas-Training-Hub.html` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | An uploaded HTML page: SharePoint names it .html. The old Atlas-Training-Hub.aspx stays as a pointer to it |
+| `support` | Atlas Support Hub | `/SitePages/Atlas-D365-Support-Hub.html` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, Frequently-Asked-Questions, What-is-Atlas | An uploaded HTML page: SharePoint names it .html. Title Atlas Support Hub; the old .aspx stays as a pointer to it |
+| `news` | Atlas News | `/SitePages/Communication-Hub.html` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Archive, Communication-Hub, Communication-News, What-is-Atlas | An uploaded HTML page: SharePoint names it .html. The old Communication-Hub.aspx stays as a pointer to it |
+| `about` | About Atlas | `/SitePages/What-is-Atlas.html` | live | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Business-Process-Owners, Communication-Hub, Project-Atlas, What-is-Atlas | An uploaded HTML page: SharePoint names it .html (first upload, 21 Dec 2026). The old What-is-Atlas.aspx stays as a pointer to it |
+| `start` | Getting started | `/SitePages/Atlas-Getting-Started.html` | todo | Atlas-D365-Support-Hub, Atlas-Getting-Started, Atlas-Program-Home, Atlas-Training-Hub, Communication-Hub, What-is-Atlas | Parked (Dec 2026): built but not linked from the site. Create the page when it goes back in |
 
 ## Training library
 

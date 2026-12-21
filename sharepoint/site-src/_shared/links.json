@@ -6,12 +6,12 @@
   "tenantId": "8b493985-e1b4-4b95-ade6-98acafdbdb01",
   "mailSubject": "Atlas Program Inquiry:",
   "links": {
-    "home": { "group": "Atlas pages", "label": "Atlas Program Home", "path": "/SitePages/Atlas-Program-Home.aspx", "status": "live", "note": "Also the site homepage (/sites/Atlas)" },
-    "training": { "group": "Atlas pages", "label": "Atlas Training Hub", "path": "/SitePages/Atlas-Training-Hub.aspx", "status": "live" },
-    "support": { "group": "Atlas pages", "label": "Atlas Support Hub", "path": "/SitePages/Atlas-D365-Support-Hub.aspx", "status": "live", "note": "Title changes to Atlas Support Hub; the URL keeps D365" },
-    "news": { "group": "Atlas pages", "label": "Atlas News", "path": "/SitePages/Communication-Hub.aspx", "status": "live", "note": "Reuses the Communication Hub URL" },
-    "about": { "group": "Atlas pages", "label": "About Atlas", "path": "/SitePages/What-is-Atlas.aspx", "status": "live", "note": "Reuses the What is Atlas? URL" },
-    "start": { "group": "Atlas pages", "label": "Getting started", "path": "/SitePages/Atlas-Getting-Started.aspx", "status": "todo", "note": "Parked (Dec 2026): built but not linked from the site. Create the page when it goes back in" },
+    "home": { "group": "Atlas pages", "label": "Atlas Program Home", "path": "/SitePages/Atlas-Program-Home.html", "status": "live", "note": "An uploaded HTML page: SharePoint names it .html. The old Atlas-Program-Home.aspx stays as a pointer to it" },
+    "training": { "group": "Atlas pages", "label": "Atlas Training Hub", "path": "/SitePages/Atlas-Training-Hub.html", "status": "live", "note": "An uploaded HTML page: SharePoint names it .html. The old Atlas-Training-Hub.aspx stays as a pointer to it" },
+    "support": { "group": "Atlas pages", "label": "Atlas Support Hub", "path": "/SitePages/Atlas-D365-Support-Hub.html", "status": "live", "note": "An uploaded HTML page: SharePoint names it .html. Title Atlas Support Hub; the old .aspx stays as a pointer to it" },
+    "news": { "group": "Atlas pages", "label": "Atlas News", "path": "/SitePages/Communication-Hub.html", "status": "live", "note": "An uploaded HTML page: SharePoint names it .html. The old Communication-Hub.aspx stays as a pointer to it" },
+    "about": { "group": "Atlas pages", "label": "About Atlas", "path": "/SitePages/What-is-Atlas.html", "status": "live", "note": "An uploaded HTML page: SharePoint names it .html (first upload, 21 Dec 2026). The old What-is-Atlas.aspx stays as a pointer to it" },
+    "start": { "group": "Atlas pages", "label": "Getting started", "path": "/SitePages/Atlas-Getting-Started.html", "status": "todo", "note": "Parked (Dec 2026): built but not linked from the site. Create the page when it goes back in" },
 
     "procedureGuides": {"group": "Training library", "label": "D365 Procedure Guides", "url": "https://wisetechglobal.sharepoint.com/:f:/r/sites/Atlas/Training/D365%20Procedure%20Guides?d=w5dd7c75280c7408baa1135ec24b2a527&csf=1&web=1&e=c4gSnH", "status": "live", "note": "Folder link from the library (Dec 2026)"},
     "procedureGuideFiles": { "group": "Training library", "label": "Procedure guide files (folder prefix for each PG's PDF)", "path": "/Training/D365 Procedure Guides/", "status": "live", "note": "Used with each guide's file name to build its link" },
