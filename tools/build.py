@@ -18,6 +18,13 @@ site-src/_shared (styles, header, footer, data, runtime), `{} /* @links */` beco
 writes the "page has moved" pointers listed in site-src/moved.json and docs/site/LINK-REGISTER.md.
 
     python3 tools/build.py --only Atlas-Training-Hub   # build one page (any part of its file name)
+
+With --review DIR, writes a review copy of the Atlas site into DIR: the pages link to each other's files and show
+review tags. With --single FILE, writes the same review copy as one self-contained HTML file to share or download:
+the linked pages (Home, Support, Training, About, News) are each kept whole and shown in a full-window frame, and
+links between them switch the page (with its #hash, so deep links such as About's #person-... still work).
+
+    python3 tools/build.py --single /tmp/atlas-site.html
 """
 import argparse
 import base64
@@ -222,12 +229,105 @@ def write_register(reg, uses):
     return REGISTER_DOC
 
 
+# The pages in the one-file review copy (--single), in nav order: file name -> the key in its address (#about).
+# Getting started is parked (data.js), so it's left out.
+SINGLE_PAGES = {
+    "Atlas-Program-Home.html": "home",
+    "Atlas-D365-Support-Hub.html": "support",
+    "Atlas-Training-Hub.html": "training",
+    "What-is-Atlas.html": "about",
+    "Communication-Hub.html": "news",
+}
+
+SINGLE_HOOK = """<script>(function(){var K=%s;
+if(window.__ATLAS_HASH__){try{history.replaceState(null,"",window.__ATLAS_HASH__)}catch(e){try{location.hash=window.__ATLAS_HASH__}catch(_){}}}
+document.addEventListener("click",function(e){if(e.defaultPrevented)return;var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
+var m=/^(?:\\.\\/)?([A-Za-z0-9-]+\\.html)(#.*)?$/.exec(a.getAttribute("href")||"");if(!m||!K[m[1]])return;
+e.preventDefault();parent.postMessage({atlasGo:K[m[1]],hash:m[2]||""},"*");},false);})();</script>"""
+
+SINGLE_WRAPPER = """<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas site review</title>
+<meta name="claude:search" content="A review copy of the rebuilt Atlas SharePoint site for Dynamics 365 at WiseTech Global: five linked pages (Home with a rollout globe, Training Hub, Support Hub, News, About). Browse the training library, support, news and program pages.">
+<style>
+html, body { margin: 0; height: 100%; background: #141e30; }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="atlas" title="Atlas"></iframe>
+<script>
+/* A review copy of the Atlas site in one file (tools/build.py --single). Each page is shown whole in the frame;
+   links between pages switch it, and the address (#about, #about/person-...) says which page is open, so it
+   can be bookmarked or shared. */
+(function () {
+  var PAGES = __PAGES__;
+  var frame = document.getElementById("atlas");
+  function show(key, hash, push) {
+    if (!PAGES[key]) { key = "home"; hash = ""; }
+    var html = PAGES[key];
+    if (hash) html = html.replace("<head>", "<head>\\n<script>window.__ATLAS_HASH__=" + JSON.stringify(hash).replace(/</g, "\\\\u003c") + ";<\\/script>");
+    frame.srcdoc = html;
+    var addr = "#" + key + (hash ? "/" + hash.slice(1) : "");
+    try { if (push) history.pushState(null, "", addr); else history.replaceState(null, "", addr); } catch (e) {}
+  }
+  function fromAddress() {
+    var m = /^#([a-z]+)(?:\\/(.*))?$/.exec(location.hash || "");
+    show(m ? m[1] : "home", m && m[2] ? "#" + m[2] : "", false);
+  }
+  window.addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || !e.data || !e.data.atlasGo) return;
+    show(e.data.atlasGo, e.data.hash, true);
+  });
+  window.addEventListener("popstate", fromAddress);
+  fromAddress();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def build_single(review_dir, out):
+    """Bundle a review copy's linked pages into one self-contained HTML file."""
+    keys = dict(SINGLE_PAGES, **{"index.html": "home"})
+    hook = SINGLE_HOOK % json.dumps(keys)
+
+    def js(text):
+        # A JSON string is valid JS; escaping every "<" means nothing in the pages can close this script element
+        return json.dumps(text).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+    parts = []
+    for name, key in SINGLE_PAGES.items():
+        page = (review_dir / name).read_text(encoding="utf-8")
+        if "<head>" not in page:
+            raise SystemExit(f"{name}: no <head> to add the link hook to")
+        parts.append(f"{json.dumps(key)}:{js(page.replace('<head>', '<head>' + chr(10) + hook, 1))}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(SINGLE_WRAPPER.replace("__PAGES__", "{" + ",".join(parts) + "}"), encoding="utf-8")
+    return out
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", type=pathlib.Path, help="also write each page's artifact preview fragment into this folder")
     parser.add_argument("--only", help="build only the pages whose file name contains this text")
     parser.add_argument("--review", type=pathlib.Path, help="write a review copy of the Atlas site into this folder: pages link to each other's files and show review tags; Home is also index.html")
+    parser.add_argument("--single", type=pathlib.Path, help="write the review copy as one self-contained HTML file to share or download")
     args = parser.parse_args()
+    if args.single:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            reg = load_registry()
+            reg["review"] = True
+            for src_path in sorted(SITE_SRC.glob("*.html")):
+                build_site_page(src_path, reg, {}, pathlib.Path(tmp))
+            out = build_single(pathlib.Path(tmp), args.single)
+        print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
+        raise SystemExit(0)
     if args.review:
         reg = load_registry()
         reg["review"] = True
