@@ -736,7 +736,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <ul>
         <li><a data-link="home" data-nav="home"><span class="nav-mark mk-home" aria-hidden="true"></span>Home</a></li>
         <li><a data-link="support" data-nav="support"><span class="nav-mark mk-lime" aria-hidden="true"></span>Support</a></li>
-        <li><a data-link="training" data-nav="training"><span class="nav-mark mk-sky" aria-hidden="true"></span>Training</a></li>
+        <li><a data-link="training" data-nav="training"><span class="nav-mark mk-peach" aria-hidden="true"></span>Training</a></li>
         <li><a data-link="news" data-nav="news"><span class="nav-mark mk-violet" aria-hidden="true"></span>News</a></li>
         <li><a data-link="about" data-nav="about"><span class="nav-mark mk-ink" aria-hidden="true"></span>About</a></li>
       </ul>
@@ -752,7 +752,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <ul>
         <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
         <li><a data-link="support" data-nav="support"><span class="tile sm tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
-        <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
+        <li><a data-link="training" data-nav="training"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
         <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
         <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
@@ -882,7 +882,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <a class="more" data-link="support">Go to the Support Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-reveal style="--i:1">
-          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
           <h3>See how a change affects your steps</h3>
           <p>When a process changes, its procedure guide is updated. Open the current guide in the Atlas Training Hub.</p>
           <a class="more" data-link="training">Go to the Training Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -967,7 +967,7 @@ window.ATLAS_DATA = (function () {
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
     { key: "start", parked: true, sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first steps in D365, one at a time, with nothing you don’t need yet." },
-    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
+    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "peach", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
     { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
@@ -1039,7 +1039,7 @@ window.ATLAS_DATA = (function () {
      Item names inside these folders aren't in the audit, so pages link to the folder.
      count: items in the folder at the 15 Dec 2026 audit. */
   const collections = [
-    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "sky", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
+    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "peach", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
     { key: "quickReference", name: "Quick reference guides", short: "QRG", icon: "i-file-text", tone: "violet", count: 14, blurb: "One-page summaries to keep beside you while you work." },
     { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "peach", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
     { key: "templates", name: "Templates", short: "Template", icon: "i-sheet", tone: "mint", count: 8, blurb: "The current upload templates, so nobody works from an old copy." },
@@ -1554,9 +1554,9 @@ window.Atlas = (function () {
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
-    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
+    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "peach", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
-    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
+    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "peach", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "lime", href: url("support", "faq-" + (i + 1)) }));
     D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
