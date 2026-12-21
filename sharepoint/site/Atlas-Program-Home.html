@@ -620,39 +620,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 @media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-door::before { transition: none; } }
 
-/* ---------- What's new ---------- */
-.home-news { display: grid; gap: 16px; }
-@media (min-width: 900px) { .home-news { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
-.home-post { display: flex; flex-direction: column; gap: 12px; }
-.home-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.home-post time { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.home-post h3 { padding-right: 24px; }
-.home-post p { margin-top: 0 !important; flex: 1; }
-.home-post .more { margin-top: 4px; }
-/* The whole card is the link: the post link stretches over it. A bar in the post's kind colour grows along the
-   top, the kind tag fills with that colour, the card rises a little and the arrow moves. No shadows. */
-.home-post { --kind: var(--ink-300); --kind-ink: var(--ink-900); overflow: hidden; cursor: pointer; }
-/* Once the card has faded in, its own transitions take over from the reveal's (no stagger delay on hover) */
-.js .home-post[data-reveal].in { transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out), filter 640ms var(--ease-out), border-color var(--fast) var(--ease), translate var(--norm) var(--ease-out); transition-delay: 0s; }
-.home-post::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--kind); transform: scaleX(0.16); transform-origin: 0 50%; transition: transform var(--slow) var(--ease-out); }
-.home-post .more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.home-post h3 { transition: color var(--fast) var(--ease); }
-.home-post .home-kind { transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
-.home-post .home-kind .ic { transition: transform var(--norm) var(--spring); }
-.home-post:hover, .home-post:focus-within { border-color: var(--ink-700); translate: 0 -3px; }
-.home-post:hover::before, .home-post:focus-within::before { transform: scaleX(1); }
-.home-post:hover h3, .home-post:focus-within h3 { color: var(--cobalt); }
-.home-post:hover .home-kind, .home-post:focus-within .home-kind { background: var(--kind); color: var(--kind-ink, var(--ink-900)); }
-.home-post:hover .home-kind .ic { transform: rotate(-12deg) scale(1.1); }
-.home-post:hover .more .ic, .home-post:focus-within .more .ic { transform: translateX(4px); }
-.home-post:active { translate: 0 -1px; }
-.home-post:has(.more:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-.home-post .more:focus-visible { outline: none; }
-@media (prefers-reduced-motion: reduce) { .home-post, .home-post:hover, .home-post:focus-within, .home-post:active { translate: none; } .home-post::before { transition: none; } }
-.home-kind { display: inline-flex; align-items: center; gap: 6px; }
-.home-kind .ic { width: 14px; height: 14px; }
-
 /* ---------- Project status ---------- */
+.home-status-foot { display: flex; justify-content: flex-end; margin-top: 20px; }
 .home-status { display: grid; gap: 20px; }
 @media (min-width: 1000px) { .home-status { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 .home-live { padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
@@ -979,24 +948,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     </div>
   </section>
 
-  <!-- ============ What's new ============ -->
-  <section class="section band" aria-labelledby="newsTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>Atlas News</p><h2 id="newsTitle">What’s new</h2><p>The latest updates on D365: outages, process changes and go-lives.</p></div>
-        <a class="more" data-link="news">All news<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="home-news" id="homeNews"></div>
-    </div>
-  </section>
-
   <!-- ============ PROJECT STATUS ============
        Every D365 user sees this, so it holds confirmed information only (CLAUDE.md content rules): what is live,
        and what comes next in general terms. Before a change here is published, Mark Dunham endorses project
        status content and rollout communications need Sehgal's sign-off. The countries, dates and "what's next"
        come from ATLAS_DATA (countries, whatsNext, statusUpdated); update statusUpdated with every change.
        Australia's legal entity count is marked verify in data.js: confirm it before publishing. -->
-  <section class="section" id="status" aria-labelledby="statusTitle">
+  <section class="section band" id="status" aria-labelledby="statusTitle">
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow"><span class="dot"></span>Project status</p><h2 id="statusTitle">Where the Atlas Program is up to</h2></div>
@@ -1021,6 +979,8 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           </div>
         </article>
       </div>
+      <!-- Atlas News carries the updates on the rollout from here on -->
+      <div class="home-status-foot"><a class="more" data-link="news">All news<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 
@@ -2729,7 +2689,7 @@ window.Atlas = (function () {
   const SHOW_NEXT = false;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
-  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
+  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
 
   /* ---------- Hero search: hands the typed text to the site search ---------- */
   const q = $("#homeQ");
@@ -2837,20 +2797,6 @@ window.Atlas = (function () {
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
   $("#homeStats").innerHTML = stats.map(([n, l, ic, badge], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span>${badge ? `<span class="tag warn home-ph">${esc(badge)}</span>` : ""}</li>`).join("");
-
-  /* ---------- What's new ---------- */
-  const posts = D.posts.filter((p) => !p.archive).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  $("#homeNews").innerHTML = posts.map((p, i) => {
-    const k = D.postKinds[p.kind];
-    const href = Atlas.postUrl(p);
-    return `<article class="card home-post" data-reveal style="--i:${i};--kind:var(--news-${p.kind});--kind-ink:var(--${p.kind === "outage" || p.kind === "golive" ? "white" : "ink-900"})">
-      <div class="home-post-meta"><span class="tag home-kind tone-${k.tone}">${icon(k.icon)}${esc(k.one)}</span><time datetime="${p.date}">${fmtDate(p.date, "short")}</time></div>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-      ${href ? `<a class="more" href="${esc(href)}" data-post>Read the post${icon("i-arrow")}</a>` : `<a class="more" data-link="news">See it on Atlas News${icon("i-arrow")}</a>`}
-    </article>`;
-  }).join("");
-  $$("#homeNews a[data-post]").forEach((a) => { a.target = Atlas.local ? "_self" : Atlas.REG.linkTarget; });
 
   /* ---------- Project status ---------- */
   $("#homeAsat").innerHTML = `Updated <time datetime="${D.statusUpdated}">${fmtDate(D.statusUpdated)}</time>`;

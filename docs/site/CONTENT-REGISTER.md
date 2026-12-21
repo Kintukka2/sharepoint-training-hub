@@ -38,7 +38,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | Rollout globe | `countries`, `hub`, `next` (dashed outlines and Next chips; `SHOW_NEXT` turns them off) | Ready |
 | Stats (5 countries, 27 entities, 38 ledgers, 200 D365 users, 61 support documents) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 38 ledgers (from Mark's Deployment journey slide, Wave 1 split one each for Finland and South Africa) and 200 D365 users are marked Placeholder on the page until confirmed; the collection counts are from the audit |
 | Three doors, six sheets | `pages` | Ready |
-| What's new | Latest three `posts` | Verify the summaries |
+| What's new | Removed (Dec 2026): Atlas News carries the updates. An "All news" link sits under Project status | — |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |
 | AVA band | Approved AVA copy from the Training Hub; the chat is labelled Example | Example |
 | Business process owners (`#business-process-owners`) | `people` | Verify names |
