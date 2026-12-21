@@ -677,7 +677,7 @@
   const team = D.people.filter((p) => !seen.has(p.name) && seen.add(p.name));
   const ownerCard = (p, copy) => {
     const photo = p.photo && PHOTOS[p.photo];
-    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span class="home-owner-t"><b>${esc(p.name)}</b><small title="${esc(p.title || "")}">${esc(p.title || "")}</small></span></a></li>`;
+    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="person-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span class="home-owner-t"><b>${esc(p.name)}</b><small title="${esc(p.title || "")}">${esc(p.title || "")}</small></span></a></li>`;
   };
   // Each set is repeated until it's wider than a large screen, so the loop never shows a gap
   const ownerRow = (list) => {

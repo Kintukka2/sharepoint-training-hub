@@ -2077,6 +2077,15 @@ window.Atlas = (function () {
     setTimeout(() => el.classList.remove("flash"), 2200);
     A.toast(`Showing ${name}`);
   }
+  // #person-<name> (from the Atlas Team cards on Home) opens the directory filtered to that person
+  const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function fromPersonHash() {
+    const m = /^#person-([a-z0-9-]+)$/.exec(location.hash);
+    const p = m && D.people.find((x) => slug(x.name) === m[1]);
+    if (p) setTimeout(() => findPerson(p.name), 50);
+  }
+  fromPersonHash();
+  addEventListener("hashchange", fromPersonHash);
   if (location.hash === "#business-process-owners") {
     setTimeout(() => { const el = document.getElementById("business-process-owners"); if (el) el.scrollIntoView(); }, 50);
   }
