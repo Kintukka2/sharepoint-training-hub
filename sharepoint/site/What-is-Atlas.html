@@ -1832,8 +1832,8 @@ window.Atlas = (function () {
     const p = people.find((x) => x.name === b.dataset.person);
     if (!p) return;
     $("b", tip).textContent = p.name;
-    // The role, as on the directory card: the area a BPO owns, or a job title
-    $("span", tip).textContent = [A.ownsLabel(p), p.title].filter(Boolean).join(". ") || p.groups.map((g) => SHORT[g]).join(" and ");
+    // Just the job title, from the Microsoft 365 directory
+    $("span", tip).textContent = p.title || "";
     tip.hidden = false;
     const r = b.getBoundingClientRect();
     // Centred over the face, kept inside the window
