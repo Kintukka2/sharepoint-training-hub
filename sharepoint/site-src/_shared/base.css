@@ -306,6 +306,12 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee.reverse .marquee-track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
+/* Scrollable marquees (shell.js): the script moves the row by scrolling it, so people can scroll it by hand too */
+.marquee.is-js { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.marquee.is-js::-webkit-scrollbar { display: none; }
+.marquee.is-js .marquee-track { animation: none; }
+.marquee.is-js.is-dragging { cursor: grabbing; user-select: none; }
+.marquee.is-js.is-dragging a { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } .marquee-track > .is-copy { display: none; } }
 
 /* ---------- Dialog and drawer ---------- */
