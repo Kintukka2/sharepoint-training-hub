@@ -357,6 +357,10 @@ dialog.modal[open] { animation: pop var(--norm) var(--ease-out); }
 .head-row { display: flex; align-items: center; gap: 16px; height: var(--head-h); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink-900); text-decoration: none; flex: none; }
 .brand:hover { text-decoration: none; }
+/* Header brand: the WiseTech Global logo, a hairline, then Atlas Program */
+.brand-logo { flex: none; width: 84px; height: 26px; color: var(--wtg-blue); }
+.brand-sep { flex: none; width: 1px; height: 24px; background: var(--ink-300); }
+.foot-brand .brand-logo { color: var(--white); }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--wtg-blue); color: var(--white); }
 .brand-mark svg { width: 24px; height: 24px; }
 .brand-mark .spin { transform-origin: 12px 12px; animation: meridian 14s linear infinite; }
