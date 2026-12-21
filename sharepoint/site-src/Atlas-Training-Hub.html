@@ -118,22 +118,25 @@
 .trn-areas { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 600px) { .trn-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .trn-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .trn-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.trn-area { display: flex; flex-direction: column; gap: 14px; }
-.trn-area-top { display: flex; align-items: center; gap: 14px; }
-.trn-area-top .tile { background: var(--bg); color: var(--fg); }
-.trn-area-top h3 { font-size: 1.125rem; }
-.trn-area-top small { display: block; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
-.trn-area > p { margin-top: 0 !important; }
-/* Owners on one line, then See guides across the card, so nothing crowds at four a row */
-.trn-area-foot { display: grid; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
-.trn-area-foot .trn-see { justify-content: center; }
-.trn-people { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.trn-people .avatar-stack .avatar { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
-.trn-people small { color: var(--muted); font-size: 13px; line-height: 1.3; }
-.trn-people small span { display: block; white-space: nowrap; }
-.trn-see { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; font-weight: 700; font-size: 14px; color: var(--ink-900); white-space: nowrap; transition: border-color var(--fast) var(--ease); }
-.trn-see:hover { border-color: var(--ink-700); }
+@media (min-width: 1200px) { .trn-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Compact area cards: the whole card opens that area's guides in the library */
+.trn-area { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px; cursor: pointer; transition: border-color var(--fast) var(--ease); }
+.trn-area:hover, .trn-area:focus-within { border-color: var(--ink-700); }
+.trn-area-top { display: flex; align-items: center; gap: 12px; }
+.trn-area-top .tile { width: 40px; height: 40px; background: var(--bg); color: var(--fg); }
+.trn-area-top > div { flex: 1; min-width: 0; }
+.trn-area-top h3 { font-size: 1.0625rem; line-height: 1.25; }
+.trn-area-top small { display: block; font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); margin-top: 3px; }
+.trn-area-go { flex: none; width: 18px; height: 18px; color: var(--ink-400); transition: translate var(--fast) var(--ease), color var(--fast) var(--ease); }
+.trn-area:hover .trn-area-go { translate: 3px 0; color: var(--cobalt); }
+.trn-see { color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.trn-see::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.trn-area:has(.trn-see:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.trn-see:focus-visible { outline: none; }
+.trn-area > p { margin-top: 0 !important; font-size: 14px; }
+.trn-people { display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.trn-people .avatar-stack .avatar { width: 26px; height: 26px; border-radius: 7px; font-size: 11px; }
+.trn-people small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
 .trn-area:target { border-color: var(--accent-strong); }
 
 /* ---------- Learn your way (bento) ---------- */
@@ -413,7 +416,7 @@
     return `<span class="${cls}" title="${esc(n)}">${p ? `<img src="${p}" alt="" loading="lazy">` : esc(initials(n))}</span>`;
   };
   const guidesIn = (k) => D.pgs.filter((g) => g.area === k);
-  Atlas.prose.add(".trn-when span, .trn-row-t, .trn-people small");
+  Atlas.prose.add(".trn-when span, .trn-row-t");
 
   /* ---------- Facts and counts ---------- */
   $("#trnFacts").innerHTML = `<span><b>${D.pgs.length}</b> procedure guides</span><span><b>${AREA_KEYS.length}</b> business areas</span>`;
@@ -555,17 +558,20 @@
     if (from !== libQ) libQ.value = q;
     render();
   }
-  heroQ.addEventListener("input", () => setQuery(heroQ.value, heroQ));
+  // A search from the hero starts afresh: it clears any business area picked before
+  heroQ.addEventListener("input", () => { if (state.areas.size) setAreas([]); setQuery(heroQ.value, heroQ); });
   libQ.addEventListener("input", () => setQuery(libQ.value, libQ));
   const toLibrary = () => $("#library").scrollIntoView({ behavior: Atlas.reduced ? "auto" : "smooth", block: "start" });
   $("#trnHeroForm").addEventListener("submit", (e) => { e.preventDefault(); toLibrary(); });
   $("#trnLibForm").addEventListener("submit", (e) => e.preventDefault());
-  $$(".trn-hchip").forEach((b) => b.addEventListener("click", () => { setQuery(b.dataset.q); toLibrary(); }));
+  $$(".trn-hchip").forEach((b) => b.addEventListener("click", () => { if (state.areas.size) setAreas([]); setQuery(b.dataset.q); toLibrary(); }));
   $("#trnMore").addEventListener("click", () => { state.all = true; render(); const c = results.children[LIMIT]; if (c) c.focus(); });
   clear.addEventListener("click", () => { setQuery(""); libQ.focus(); });
   $("#trnEmptySearch").addEventListener("click", () => Atlas.openSearch(state.q));
   function selectArea(k, scroll) {
     if (!D.areas[k]) return;
+    // Picking an area starts afresh too: any earlier search is cleared
+    if (state.q.trim()) setQuery("");
     setAreas([k]);
     if (scroll) toLibrary();
   }
@@ -573,13 +579,10 @@
   /* ---------- Business areas ---------- */
   $("#trnAreas").innerHTML = AREA_KEYS.map((k, i) => {
     const a = D.areas[k], c = guidesIn(k).length;
-    return `<article class="card trn-area" id="area-${k}" data-reveal style="--i:${i % 3}">
-      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3>${esc(a.name)}</h3><small>${a.code.toLowerCase() === a.name.toLowerCase() ? "" : `${esc(a.code)} · `}${c} ${c === 1 ? "guide" : "guides"}</small></div></div>
+    return `<article class="card trn-area" id="area-${k}" data-reveal style="--i:${i % 4}">
+      <div class="trn-area-top"><span class="tile" style="--bg:${a.pill[0]};--fg:${a.pill[1]}">${icon(a.icon)}</span><div><h3><button class="trn-see" type="button" data-see="${k}">${esc(a.name)}<span class="sr">: see its guides</span></button></h3><small>${a.code.toLowerCase() === a.name.toLowerCase() ? "" : `${esc(a.code)} · `}${c} ${c === 1 ? "guide" : "guides"}</small></div>${icon("i-arrow", "ic trn-area-go")}</div>
       <p>${esc(a.blurb)}</p>
-      <div class="trn-area-foot">
-        <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map((p) => `<span>${esc(p)}</span>`).join("")}</small></div>
-        <button class="trn-see" type="button" data-see="${k}">See guides${icon("i-arrow", "ic sm")}</button>
-      </div>
+      <div class="trn-people"><span class="avatar-stack">${a.bpo.map((p) => avatar(p)).join("")}</span><small>${a.bpo.map(esc).join(", ")}</small></div>
     </article>`;
   }).join("");
   $$("[data-see]").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.see, true)));
