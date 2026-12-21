@@ -1,6 +1,6 @@
 # Atlas Training Hub: working rules
 
-SharePoint HTML pages for WiseTech Global's Atlas Program (Dynamics 365 training). Run `python3 tools/build.py` to write the upload files; never edit the built files by hand.
+SharePoint HTML pages for WiseTech Global's Atlas Program (Dynamics 365 training). Run `python3 tools/build.py` to write the upload files; never edit the built files by hand. To share the site for review, `python3 tools/build.py --single FILE` writes Home, Support, Training, About and News as one self-contained HTML file.
 
 - **The Atlas site** (the six-page rebuild): sources in `sharepoint/site-src/`, built into `sharepoint/site/`. Shared parts live once in `sharepoint/site-src/_shared/`: `base.css` (tokens and components), `shell.html` and `footer.html`, `shell.js` (the `window.Atlas` runtime), `data.js` (guides, people, countries, posts, FAQs, glossary, notices) and `links.json` (the link registry: every URL, once). Pages use links only by registry key (`data-link="key"`); the build fails on an unknown key and writes `docs/site/LINK-REGISTER.md`. Read `docs/site/DESIGN.md` before changing a page, and run `node tools/check-layout.mjs` after.
 - **The original Training Hub pages** (POC): sources in `sharepoint/src/`, built into `sharepoint/`.
