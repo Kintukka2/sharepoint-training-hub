@@ -125,7 +125,7 @@ Every page follows this shape. `tools/build.py` fills in the includes.
 | Call | Does |
 | --- | --- |
 | `<a data-link="key">` | Sets the link from the registry. Inside the site, it opens with `linkTarget`; outside, in a new tab with a screen reader note. An unset link shows as inactive. `data-hash` adds a `#fragment` |
-| `<a data-pg="301">` | Links to that procedure guide's PDF |
+| `<a data-pg="310">` | Links to that procedure guide's PDF |
 | `<a data-mail="name@…">` | An email link with the standard subject |
 | `Atlas.url(key, hash)`, `Atlas.pgUrl(num)`, `Atlas.postUrl(post)` | The same, in script |
 | `Atlas.refresh(el)` | Applies links, the no-lone-word rule and reveal to markup rendered after load |
@@ -137,7 +137,7 @@ Every page follows this shape. `tools/build.py` fills in the includes.
 | `Atlas.openSearch("text")` | Opens site search with text in it |
 | `Atlas.toast(msg)`, `Atlas.fmtDate(iso, "long"/"short"/"month")`, `Atlas.today()`, `Atlas.initials(name)`, `Atlas.icon(id)`, `Atlas.esc(s)` | Helpers |
 
-**Site search** (Ctrl K, ⌘ K or `/` on every page) covers the pages, actions, every procedure guide (type a number like 301), business areas, library collections, FAQs, people, the glossary and news.
+**Site search** (Ctrl K, ⌘ K or `/` on every page) covers the pages, actions, every procedure guide (type a number like 310), business areas, library collections, FAQs, people, the glossary and news.
 
 **Notices** come from `ATLAS_DATA.notices`: each shows between its start and end dates, on every page or the ones listed. Add `#demo-notice` to a page's address to preview the banner.
 

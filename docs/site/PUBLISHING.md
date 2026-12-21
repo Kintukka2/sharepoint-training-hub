@@ -53,7 +53,7 @@ Retitling in SharePoint never changes a URL, so Atlas Support Hub keeps `Atlas-D
 - [ ] Fonts show as DM Sans and DM Mono.
 - [ ] Links between Atlas pages open the whole page, not just the frame. If they do nothing, set `"linkTarget": "_blank"` in `_shared/links.json`, rebuild and re-upload.
 - [ ] External links (support form, AVA, D365 Production) open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `forms.office.com`, `teams.microsoft.com`, `wtg.operations.dynamics.com`) under **Site settings → HTML Field Security**.
-- [ ] Site search (Ctrl K) opens, finds "301" and opens the guide.
+- [ ] Site search (Ctrl K) opens, finds "310" and opens the guide.
 - [ ] Whether a page remembers ticks or dismissed notices: Microsoft documents browser storage as unavailable, so expect it not to, and the page says so.
 - [ ] Home only: the rollout globe draws and turns; `Atlas-Program-Home.aspx#business-process-owners` — note whether the jump reaches the owners section.
 - [ ] The page reads well in the SharePoint mobile app.

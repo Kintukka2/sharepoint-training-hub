@@ -777,7 +777,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <kbd>Esc</kbd>
   </div>
   <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Results"></div>
-  <div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span>Try a guide number, like <b>301</b></span></div>
+  <div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span>Try a guide number, like <b>310</b></span></div>
 </dialog>
 <div class="toast" id="atlasToast" role="status" aria-live="polite"></div>
 
@@ -898,7 +898,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
             <div class="sup-chat-body" id="chatBody">
               <div class="sup-msg me"><small>You</small>How do I enter a vendor invoice?</div>
               <div class="sup-msg ava"><small>AVA</small>That's covered step by step in the Vendor Invoices guide. Here it is:
-                <a class="sup-cite" data-pg="301"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>PG 301 Vendor Invoices</b><small>Procedure guide · Procure to Pay</small></span></a>
+                <a class="sup-cite" data-pg="310"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>PG 310 Vendor Invoices</b><small>Procedure guide · Procure to Pay</small></span></a>
               </div>
               <div class="sup-msg me"><small>You</small>Which financial dimensions do I use?</div>
               <div class="sup-msg ava"><small>AVA</small>Tell me the legal entity and what the cost is for, and I'll walk you through the right dimensions.</div>
@@ -1071,32 +1071,29 @@ window.ATLAS_DATA = (function () {
      Source: the Atlas Training Hub (sharepoint/src/atlas-training-hub.html), matching the
      D365 Procedure Guides library. pill: [background, text], each at 4.5:1 or more. */
   const areas = {
-    a2r: { name: "Acquire to Retire", code: "A2R", icon: "i-desk", pill: ["#7251aa", "#ffffff"], bpo: ["Sarah Ge", "Joe Turner"], blurb: "Fixed assets, capital development and leasing." },
     o2c: { name: "Order to Cash", code: "O2C", icon: "i-wallet", pill: ["#498208", "#ffffff"], bpo: ["Christopher Clarke"], blurb: "Customers, invoices, payments and collections." },
     p2p: { name: "Procure to Pay", code: "P2P", icon: "i-receipt", pill: ["#c74f10", "#ffffff"], bpo: ["Ghada Boulos"], blurb: "Vendors, vendor invoices and payments." },
     proc: { name: "Procurement", code: "Proc.", icon: "i-cart", pill: ["#9e6c00", "#ffffff"], bpo: ["Wayne Louys", "Ghada Boulos"], blurb: "Purchase requisitions, agreements and RLPOs." },
     rcti: { name: "RCTI", code: "RCTI", icon: "i-handshake", pill: ["#ffebc0", "#7f5f1a"], bpo: ["Christopher Clarke", "Ghada Boulos"], blurb: "Recipient-created tax invoices and netting." },
-    r2r: { name: "Record to Report", code: "R2R", icon: "i-chart", pill: ["#d5e7f5", "#0068b8"], bpo: ["Sarah Ge", "Joe Turner"], blurb: "The ledger, intercompany, month end and reporting." },
+    r2r: { name: "Record to Report", code: "R2R", icon: "i-chart", pill: ["#d5e7f5", "#0068b8"], bpo: ["Sarah Ge", "Joe Turner"], blurb: "The ledger, intercompany, month end, reporting and fixed assets." },
     tax: { name: "Tax", code: "Tax", icon: "i-landmark", pill: ["#a4262c", "#ffffff"], bpo: ["Gareth Kirkby", "Eric Yuen"], blurb: "Direct and indirect tax in D365." }
   };
 
   // [guide number, area, title, file name when it isn't "<number>-<title> PG.pdf"]
   const pgs = [
-    ["100", "a2r", "Fixed Assets"],
-    ["101", "a2r", "Capital Development"],
-    ["102", "a2r", "Asset Leasing"],
     ["200", "o2c", "Customer Onboarding and Maintenance"],
     ["210", "o2c", "Customer Invoices"],
     ["211", "o2c", "Subscription Billing"],
     ["220", "o2c", "Customer Payments"],
     ["230", "o2c", "Collections"],
     ["240", "o2c", "Direct Debit"],
+    ["260", "o2c", "O2C Getting Started"],
     ["300", "p2p", "Vendor Onboarding and Maintenance"],
-    ["301", "p2p", "Vendor Invoices"],
-    ["302", "p2p", "Vendor Payments"],
-    ["303", "proc", "Procurement (Purchase Requisitions)"],
-    ["304", "proc", "Procurement (Purchase Agreements)"],
-    ["305", "proc", "RLPO (Reverse-Logic POs)"],
+    ["310", "p2p", "Vendor Invoices"],
+    ["320", "p2p", "Vendor Payments"],
+    ["340", "proc", "Procurement (Purchase Requisitions)"],
+    ["350", "proc", "Procurement (Purchase Agreements)"],
+    ["361", "proc", "RLPO (Reverse-Logic POs)"],
     ["398", "rcti", "RCTI and RCI"],
     ["399", "rcti", "Customer and Supplier Netting"],
     ["400", "r2r", "General Ledger Reports"],
@@ -1112,21 +1109,23 @@ window.ATLAS_DATA = (function () {
     ["433", "r2r", "Foreign Currency Revaluation"],
     ["434", "r2r", "Reporting Currency Adjustment Journal (RCAJ)"],
     ["440", "r2r", "Payroll Accounting"],
-    ["441", "r2r", "Manpower Recharge"],
     ["450", "r2r", "Financial Reporting"],
+    ["460", "r2r", "Tangible Fixed Assets"],
+    ["461", "r2r", "Intangible Fixed Assets"],
+    ["462", "r2r", "Asset Leasing"],
+    ["463", "r2r", "Capital Development"],
     ["500", "tax", "Tax"]
   ].map(([num, area, title, file]) => ({ num, area, title, file: file || `${num}-${title} PG.pdf` }));
 
   // The guides a new starter in each area should open first (Getting started, "Your area in three guides").
   // A first pick for review: business process owners confirm each list.
   const starterGuides = {
-    a2r: ["100", "102", "101"],
     o2c: ["200", "210", "220"],
-    p2p: ["300", "301", "302"],
-    proc: ["303", "304", "305"],
-    rcti: ["398", "399", "302"],
+    p2p: ["300", "310", "320"],
+    proc: ["340", "350", "361"],
+    rcti: ["398", "399", "320"],
     r2r: ["402", "430", "450"],
-    tax: ["500", "301", "210"]
+    tax: ["500", "310", "210"]
   };
 
   /* ---------- Other library collections ----------
@@ -1258,9 +1257,9 @@ window.ATLAS_DATA = (function () {
     { name: "Chetan Sangale", group: "bau", photo: "chetan-sangale", title: "D365 DevOps Engineer", mail: "Chetan.Sangale@wisetechglobal.com", oid: "5e06388a-a076-4417-ad2c-7bb398ef3c6c" },
     { name: "Wilson Yan", group: "bau", photo: "wilson-yan", title: "Functional Consultant", mail: "Wilson.Yan@wisetechglobal.com", oid: "9412d454-5b11-437e-b45d-8fdddf65c6db" },
     { name: "Tiffany Han", group: "bpo", photo: "tiffany-han", owns: "Plan to Analyse", ownsCode: "P2A", mail: "Tiffany.Han@wisetechglobal.com", oid: "e2b5efbf-8c39-4f11-add9-17af9bd41664" },
-    { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
+    { name: "Joe Turner", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r"], photo: "joe-turner", mail: "Joe.Turner@wisetechglobal.com", oid: "74d32cd7-5a1c-404e-87bf-00bae531d067" },
     { name: "Ghada Boulos", group: "bpo", owns: "Procure to Pay", ownsCode: "P2P", areas: ["p2p", "proc", "rcti"], photo: "ghada-boulos", mail: "Ghada.Boulos@wisetechglobal.com", oid: "b3b63ff3-442d-4db6-886f-29ca626af634" },
-    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r", "a2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
+    { name: "Sarah Ge", group: "bpo", owns: "Record to Report", ownsCode: "R2R", areas: ["r2r"], photo: "sarah-ge", mail: "Sarah.Ge@wisetechglobal.com", oid: "108cdb4e-041b-4c34-ab01-a31e9aca0443" },
     { name: "Christopher Clarke", group: "bpo", owns: "Order to Cash", ownsCode: "O2C", areas: ["o2c", "rcti"], photo: "christopher-clarke", mail: "Christopher.Clarke@wisetechglobal.com", oid: "d9728d2d-775d-4b11-841f-9e1a2797e0a7" },
     { name: "Wayne Louys", group: "bpo", photo: "wayne-louys", owns: "Procurement", areas: ["proc"], mail: "Wayne.Louys@wisetechglobal.com", oid: "065a84d9-421b-40a0-8bec-ba9d9d2efb56" },
     { name: "Jason Canning", group: "bpo", photo: "jason-canning", owns: "Treasury", mail: "Jason.Canning@wisetechglobal.com", oid: "942f4199-60d6-4259-be01-4afa72e15d2f" },
@@ -1339,7 +1338,7 @@ window.ATLAS_DATA = (function () {
     { q: "Where do I find the guide for my task?", a: "Search the Atlas Training Hub by task, guide number or owner, or pick your business area. Each procedure guide opens as a PDF from the D365 Procedure Guides library.", area: "general", links: [["Open the Training Hub", "training"]] },
     { q: "Who do I ask about how a process works?", a: "The business process owner for that area. Owners are listed with every business area and next to each procedure guide.", area: "general", links: [["See the owners", "about"]] },
     { q: "Something in D365 isn't working", a: "Raise a request with the D365 support form, whether it's a technical problem or a bug. Include what you were doing, the legal entity and a screenshot.", area: "general", links: [["Submit a support request", "supportForm"]] },
-    { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 301, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
+    { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 310, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
     { q: "How do I get access, or change someone's access?", a: "Managers and approvers request access changes with the D365 user maintenance form. It's restricted, so ask your manager if you can't open it.", area: "access", links: [["Open the user maintenance form", "userMaintenanceForm"]] },
     { q: "What's the difference between UAT and Production?", a: "Production is the live system: every transaction you enter there is real. UAT is a practice copy for testing and training, so nothing you do there affects the books.", area: "general", links: [["Open D365 Production", "d365Production"]] },
     { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Install AVA in Teams", "ava"]] },
@@ -1364,7 +1363,7 @@ window.ATLAS_DATA = (function () {
     { term: "Financial dimensions", full: "Coding on a transaction", def: "Extra coding, such as cost centre, that says where a cost or revenue belongs. AVA helps you choose them." },
     { term: "PR", full: "Purchase requisition", def: "A request to buy something. Once approved, it becomes a purchase order." },
     { term: "PO", full: "Purchase order", def: "The approved order sent to a vendor. Invoices are matched against it." },
-    { term: "PG", full: "Procedure guide", def: "Step-by-step instructions for one D365 process, numbered by area: 100s A2R, 200s O2C, 300s P2P and Procurement, 400s R2R, 500 Tax." },
+    { term: "PG", full: "Procedure guide", def: "Step-by-step instructions for one D365 process, numbered by area: 200s O2C, 300s P2P and Procurement, 400s R2R, 500 Tax." },
     { term: "QRG", full: "Quick reference guide", def: "A short summary of a task to keep beside you while you work." },
     { term: "BPO", full: "Business process owner", def: "The person who knows how a process works in D365 best. Ask them how, and why." },
     { term: "UAT", full: "User acceptance testing", def: "The practice copy of D365. Nothing you enter there is real." },
@@ -1771,7 +1770,7 @@ window.Atlas = (function () {
     { id: "howto", icon: "i-steps", label: "How do I do a task in D365?",
       title: "Open the guide, or ask AVA", text: "Every D365 process has a procedure guide with the steps. AVA answers from the same guides, in Teams.",
       primary: ["training", "Find the procedure guide", "i-book"], second: ["ava", "Ask AVA"],
-      include: ["Search by task or by guide number, like 301", "Or start from your business area", "AVA names the guide she's quoting"] },
+      include: ["Search by task or by guide number, like 310", "Or start from your business area", "AVA names the guide she's quoting"] },
     { id: "coding", icon: "i-field", label: "Which coding or financial dimensions?",
       title: "Ask AVA", text: "AVA walks you through the right financial dimensions for the transaction, with help from her specialist agents.",
       primary: ["ava", "Ask AVA in Teams", "i-ava"], second: ["training", "Browse the guides"],
@@ -1783,7 +1782,7 @@ window.Atlas = (function () {
     { id: "guide", icon: "i-book", label: "A guide looks out of date",
       title: "Report it with the support form", text: "Raise a request with the D365 support form so the guide gets updated.",
       primary: ["supportForm", "Submit a support request", "i-support"], second: ["training", "Check the latest guides"],
-      include: ["The guide number, for example PG 301", "What has changed, and where in the guide", "A screenshot of D365 if it helps"] }
+      include: ["The guide number, for example PG 310", "What has changed, and where in the guide", "A screenshot of D365 if it helps"] }
   ];
   const tri = $("#triage"), list = $("#triChoices"), result = $("#triResult"), picked = $("#triPicked"), ans = $("#triAnswer"), restart = $("#triRestart"), hint = $("#triHint");
   list.innerHTML = ROUTES.map((r, i) => `<li><button class="sup-choice" type="button" data-route="${r.id}" style="--i:${i}"><span class="tile">${icon(r.icon)}</span><span class="sup-choice-l">${esc(r.label)}</span>${icon("i-arrow", "ic go")}</button></li>`).join("");
