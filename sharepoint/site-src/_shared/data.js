@@ -11,7 +11,7 @@ window.ATLAS_DATA = (function () {
      sheet: the page's plate number in the atlas. accent: its colour (see DESIGN.md). */
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
-    { key: "start", sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first steps in D365, one at a time, with nothing you don’t need yet." },
+    { key: "start", parked: true, sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first steps in D365, one at a time, with nothing you don’t need yet." },
     { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
     { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
@@ -292,7 +292,7 @@ window.ATLAS_DATA = (function () {
     { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 310, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
     { q: "How do I get access, or change someone's access?", a: "Managers and approvers request access changes with the D365 user maintenance form. It's restricted, so ask your manager if you can't open it.", area: "access", links: [["Open the user maintenance form", "userMaintenanceForm"]] },
     { q: "What's the difference between UAT and Production?", a: "Production is the live system: every transaction you enter there is real. UAT is a practice copy for testing and training, so nothing you do there affects the books.", area: "general", links: [["Open D365 Production", "d365Production"]] },
-    { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Install AVA in Teams", "ava"]] },
+    { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Open AVA in Teams", "ava"]] },
     { q: "Which financial dimensions do I use?", a: "Ask AVA: she walks you through the right dimensions for the transaction. The Financial Dimension Decision Support Tool is being replaced by AVA.", area: "ava", links: [["Ask AVA", "ava"]] },
     { q: "I missed a live training session", a: "Watch the training recordings whenever you need a refresher or missed a session.", area: "training", links: [["Open the recordings", "recordings"]] },
     { q: "Where do I get the current upload template?", a: "Always download templates from the D365 Templates folder, not from email or Teams, so you're working from the current version.", area: "training", links: [["Open the templates", "templates"]] },

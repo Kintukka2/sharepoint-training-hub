@@ -45,6 +45,8 @@ Every section of every page: where its content comes from, who owns it, and what
 
 ## Getting started (sheet 02)
 
+**Parked (Dec 2026).** The page stays in the sources and the build (`Atlas-Getting-Started.html`) but nothing on the site links to it: `parked: true` on its entry in `data.js` takes it out of the Home cards and site search, and its links are gone from the nav, menu and footer. Home's third door now goes to About, and Support's "New to D365?" card goes to the Training Hub's business areas. The glossary only lives on this page, so it's out of site search while the page is parked. To bring it back: remove `parked`, and add the nav, menu and footer links again.
+
 | Section | Content source | Status |
 | --- | --- | --- |
 | Route checklist (13 steps) | Site copy; links from the registry | Ready; steps with unset links hide until set |

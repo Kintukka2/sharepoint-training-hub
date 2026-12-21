@@ -137,6 +137,8 @@
 .home-door.lime { --door: var(--lime); }
 .home-door.sky { --door: var(--sky); }
 .home-door.peach { --door: var(--peach); }
+.home-door.ink { --door: var(--sky-100); }
+.home-door.ink .tile { color: var(--wtg-blue); }
 @media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-door::before { transition: none; } }
 
@@ -371,10 +373,10 @@
           <div><h3>Find a guide</h3><p>Every procedure guide by business area, plus quick reference guides, recordings and templates.</p></div>
           <span class="home-door-go"><span>Open the library</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="home-door peach" data-link="start" data-reveal style="--i:2">
-          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="home-door-no">Getting started</span></div>
-          <div><h3>I’m new here</h3><p>Get started with D365 one small step at a time, with nothing you don’t need yet.</p></div>
-          <span class="home-door-go"><span>Take the first step</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <a class="home-door ink" data-link="about" data-reveal style="--i:2">
+          <div class="home-door-top"><span class="tile lg"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span class="home-door-no">About</span></div>
+          <div><h3>Meet the team</h3><p>The program, its story so far, and the people who own each process in D365.</p></div>
+          <span class="home-door-go"><span>See who’s behind Atlas</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </div>
@@ -433,12 +435,12 @@
         <h2 class="h2" id="avaTitle">Stuck on a task? Ask AVA</h2>
         <p class="lead">Quick, practical guidance while you work in D365, in a private chat in Microsoft Teams. AVA answers from approved WiseTech Global processes, so you can move on without searching, waiting or raising a ticket.</p>
         <ol class="steps">
-          <li class="step"><span class="step-n">1</span><div><b>Install AVA in Teams</b><small>It takes a few seconds, from the button below.</small></div></li>
+          <li class="step"><span class="step-n">1</span><div><b>Open AVA in Teams</b><small>It takes a few seconds, from the button below.</small></div></li>
           <li class="step"><span class="step-n">2</span><div><b>Describe what you’re stuck on</b><small>A task, a field you don’t recognise or an error you can’t get past.</small></div></li>
           <li class="step"><span class="step-n">3</span><div><b>Follow the approved steps</b><small>Answers cite the procedure guide they come from.</small></div></li>
         </ol>
         <div class="hero-actions">
-          <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Install AVA in Teams</a>
+          <a class="btn inverse" data-link="ava"><svg class="ic" aria-hidden="true"><use href="#i-ava"/></svg>Open AVA in Teams</a>
           <a class="btn outline-dark" data-link="support">More help in the Support Hub</a>
         </div>
       </div>
@@ -740,8 +742,8 @@
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };
-  const layout = { training: "wide", support: "", start: "", news: "", about: "" };
-  const order = ["training", "support", "start", "news", "about"];
+  const layout = { training: "wide", support: "", start: "", news: "", about: "wide" };
+  const order = ["training", "support", "start", "news", "about"].filter((k) => !D.pages.find((x) => x.key === k).parked);
   $("#homeBento").innerHTML = order.map((key, i) => {
     const p = D.pages.find((x) => x.key === key);
     return `<a class="home-sheet ${layout[key]} ${p.accent === "ink" ? "ink" : ""}" data-link="${key}" style="--tint:${TINT[p.accent]};--i:${i % 3}" data-reveal>

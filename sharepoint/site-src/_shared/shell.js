@@ -263,7 +263,7 @@ window.Atlas = (function () {
   function buildIndex() {
     const items = [];
     const add = (o) => items.push(Object.assign({ words: (o.title + " " + (o.sub || "") + " " + (o.keys || "")).toLowerCase() }, o));
-    D.pages.forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
+    D.pages.filter((p) => !p.parked).forEach((p) => add({ group: "Pages", title: p.title, sub: p.blurb, icon: p.icon, tone: { cobalt: "cobalt", peach: "peach", sky: "sky", mint: "mint", lime: "lime", violet: "violet", ink: "ink" }[p.accent], href: url(p.key), keys: p.nav }));
     add({ group: "Actions", title: "Submit a D365 support request", sub: "Microsoft Forms, for anything broken in D365", icon: "i-support", tone: "lime", href: url("supportForm"), keys: "help ticket bug issue broken form" });
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
@@ -276,7 +276,7 @@ window.Atlas = (function () {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;
       add({ group: "People", title: p.name, sub: [p.owns && `Business process owner · ${ownsLabel(p)}`, title, D.groups[p.group].name].filter(Boolean)[0], icon: "i-people", tone: "ink", href: url("about", "people"), keys: [p.owns, title].filter(Boolean).join(" ") });
     });
-    D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
+    if (!D.pages.find((p) => p.key === "start").parked) D.glossary.forEach((g) => add({ group: "Glossary", title: `${g.term}: ${g.full}`, sub: g.def, icon: "i-bulb", tone: "peach", href: url("start", "glossary") }));
     D.posts.filter((p) => !p.archive).forEach((p) => add({ group: "News", title: p.title, sub: `${fmtDate(p.date)} · ${D.postKinds[p.kind].one}`, icon: D.postKinds[p.kind].icon, tone: "violet", href: postUrl(p) || url("news") }));
     return items;
   }

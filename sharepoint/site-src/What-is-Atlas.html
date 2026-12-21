@@ -80,7 +80,8 @@
 @media (max-width: 599px) { .abt-sc-card { padding: 18px 14px; } .abt-sc-card .abt-stats .stat { padding: 16px 12px; } .abt-sc-card .abt-stats .stat-l { max-width: none; } }
 .abt-sc-card.band-dark { background: var(--midnight); border-color: var(--midnight); }
 .abt-stack.is-stacking .abt-sc { position: sticky; top: calc(var(--head-h) + 20px + var(--i) * 26px); }
-.abt-stack.is-stacking .abt-sc:not(:last-child) { height: calc(100vh - var(--head-h) - 40px); margin-bottom: 20px; }
+/* Each card pins, then the next one rises from the bottom of the screen while it's still in view: no empty screen between them */
+.abt-stack.is-stacking .abt-sc:not(:last-child) { margin-bottom: 38vh; }
 .abt-stack.is-stacking .abt-sc + .abt-sc { margin-top: 0; }
 .abt-stack.is-stacking .abt-sc-card { will-change: transform; }
 .abt-banner img { width: 100%; height: auto; border-radius: var(--radius); }
@@ -466,7 +467,8 @@
     const p = people.find((x) => x.name === b.dataset.person);
     if (!p) return;
     $("b", tip).textContent = p.name;
-    $("span", tip).textContent = p.mail || p.title || A.ownsLabel(p) || "";
+    // The role, as on the directory card: the area a BPO owns, or a job title
+    $("span", tip).textContent = [A.ownsLabel(p), p.title].filter(Boolean).join(". ") || p.groups.map((g) => SHORT[g]).join(" and ");
     tip.hidden = false;
     const r = b.getBoundingClientRect();
     // Centred over the face, kept inside the window

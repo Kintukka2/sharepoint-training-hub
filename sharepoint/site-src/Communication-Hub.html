@@ -171,8 +171,6 @@
 .nws-loop .card { display: flex; flex-direction: column; gap: 14px; }
 .nws-loop .card h3 { margin-top: 2px; }
 .nws-loop .card .more { margin-top: auto; padding-top: 6px; }
-.nws-review-card { border-style: dashed; }
-.nws-loop .nws-review { align-self: flex-start; }
 </style>
 </head>
 <body data-page="news" data-accent="violet" data-reviewed="2026-12-15">
@@ -281,11 +279,11 @@
         <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Stay in the loop</p><h2 id="loopTitle">Never miss a change</h2></div>
       </div>
       <div class="grid g-3 nws-loop" id="nwsLoop">
-        <div class="card" data-loop="teams" data-reveal>
-          <span class="tile tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
-          <h3>Follow the Atlas Teams channel</h3>
-          <p>Join the conversation with the Atlas team in Microsoft Teams.</p>
-          <a class="more" data-link="teamsChannel">Open the channel<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="card" data-reveal>
+          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
+          <h3>Not sure what a change means for you?</h3>
+          <p>Ask AVA, check the FAQs or raise a request: the Atlas Support Hub has every route to an answer.</p>
+          <a class="more" data-link="support">Go to the Support Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-reveal style="--i:1">
           <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
@@ -294,10 +292,10 @@
           <a class="more" data-link="training">Go to the Training Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-reveal style="--i:2">
-          <span class="tile tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span>
-          <h3>Not sure what a change means for you?</h3>
-          <p>Ask AVA, check the FAQs or raise a request: the Atlas Support Hub has every route to an answer.</p>
-          <a class="more" data-link="support">Go to the Support Hub<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <span class="tile tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
+          <h3>Ask the owner of your process</h3>
+          <p>Each business process owner decides how their process works in D365. Find yours on the About page.</p>
+          <a class="more" data-link="about" data-hash="business-process-owners">See owners by area<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -540,13 +538,6 @@
       <div class="acc-body"><div class="nws-arch-list">${archived.map((p) => `<div class="nws-arch-item nws-k-${p.kind}" id="${p.id}"><span class="nws-stamp">${esc(stamp(p.date))}</span><b>${esc(p.title)}</b>${review(p)}${readLink(p)}</div>`).join("")}</div></div>
     </details>` : "";
   if (/^#archive/.test(location.hash)) { const d = $("#archiveList"); if (d) d.open = true; }
-
-  /* ---------- Stay in the loop: hide the Teams card until its link is set (shown in review copies) ---------- */
-  const teams = $('[data-loop="teams"]');
-  if (!A.url("teamsChannel")) {
-    if (A.local) { teams.classList.add("nws-review-card"); teams.querySelector("h3").insertAdjacentHTML("afterend", '<span class="nws-review">Link to add: teamsChannel</span>'); }
-    else teams.remove();
-  }
 
   render();
 })();
