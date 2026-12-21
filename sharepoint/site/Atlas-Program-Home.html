@@ -2900,6 +2900,8 @@ window.Atlas = (function () {
   const half = Math.ceil(team.length / 2);
   $("#homeOwners1").innerHTML = ownerRow(team.slice(0, half));
   $("#homeOwners2").innerHTML = ownerRow(team.slice(half));
+  // Same pace as the old owners rows (about 50px a second), however many people a row holds
+  $$("#homeOwners1, #homeOwners2").forEach((t) => { t.parentElement.style.setProperty("--dur", `${Math.round(t.scrollWidth / 2 / 50)}s`); });
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };
