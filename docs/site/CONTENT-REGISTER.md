@@ -16,7 +16,7 @@ Every section of every page: where its content comes from, who owns it, and what
 
 | Data | Used on | Source | Owner | Status |
 | --- | --- | --- | --- | --- |
-| `areas`, `pgs` (33 procedure guides, file names, area colours) | Home, Getting started, Training, search | The current Training Hub, matching the D365 Procedure Guides library | Training team | Ready |
+| `areas`, `pgs` (35 procedure guides, file names, area colours; PG 360 added Dec 2026) | Home, Training, search | The current Training Hub, matching the D365 Procedure Guides library | Training team | Ready |
 | `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
 | `countries` (5 live countries, go-live months, entity counts) | Home, About, search | The program's Delivered summary (go-live months) and Mark Dunham's Atlas update to the CFO, Dec 2026 (2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27 legal entities) | Mark Dunham | Ready |
