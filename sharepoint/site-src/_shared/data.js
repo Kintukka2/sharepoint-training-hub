@@ -12,7 +12,7 @@ window.ATLAS_DATA = (function () {
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
     { key: "start", parked: true, sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first steps in D365, one at a time, with nothing you don’t need yet." },
-    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
+    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "peach", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
     { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
@@ -84,9 +84,9 @@ window.ATLAS_DATA = (function () {
      Item names inside these folders aren't in the audit, so pages link to the folder.
      count: items in the folder at the 15 Dec 2026 audit. */
   const collections = [
-    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "sky", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
+    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "peach", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
     { key: "quickReference", name: "Quick reference guides", short: "QRG", icon: "i-file-text", tone: "violet", count: 14, blurb: "One-page summaries to keep beside you while you work." },
-    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "peach", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
+    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "sky", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
     { key: "templates", name: "Templates", short: "Template", icon: "i-sheet", tone: "mint", count: 8, blurb: "The current upload templates, so nobody works from an old copy." },
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];

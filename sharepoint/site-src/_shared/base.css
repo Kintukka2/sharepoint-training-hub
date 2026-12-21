@@ -76,7 +76,7 @@
   --hero-bg: var(--midnight);
 }
 body[data-accent="cobalt"] { --accent: #b7b3ff; --accent-strong: var(--cobalt); --accent-soft: #f4f3ff; --hero-bg: var(--midnight); }
-body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b54708; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
+body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b45309; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
 body[data-accent="sky"] { --accent: var(--sky); --accent-strong: #0060aa; --accent-soft: #f0f7ff; --hero-bg: var(--midnight); }
 body[data-accent="mint"] { --accent: var(--mint); --accent-strong: #1a7f37; --accent-soft: #f0fff3; --hero-bg: var(--midnight); }
 body[data-accent="lime"] { --accent: var(--lime); --accent-strong: var(--forest); --accent-soft: #fbfee8; --hero-bg: var(--midnight); }

@@ -92,7 +92,7 @@
   --hero-bg: var(--midnight);
 }
 body[data-accent="cobalt"] { --accent: #b7b3ff; --accent-strong: var(--cobalt); --accent-soft: #f4f3ff; --hero-bg: var(--midnight); }
-body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b54708; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
+body[data-accent="peach"] { --accent: var(--peach); --accent-strong: #b45309; --accent-soft: #fff6f0; --hero-bg: var(--midnight); }
 body[data-accent="sky"] { --accent: var(--sky); --accent-strong: #0060aa; --accent-soft: #f0f7ff; --hero-bg: var(--midnight); }
 body[data-accent="mint"] { --accent: var(--mint); --accent-strong: #1a7f37; --accent-soft: #f0fff3; --hero-bg: var(--midnight); }
 body[data-accent="lime"] { --accent: var(--lime); --accent-strong: var(--forest); --accent-soft: #fbfee8; --hero-bg: var(--midnight); }
@@ -505,14 +505,14 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-pop > span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-right: 4px; }
 .trn-hchip { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid var(--on-dark-line-2); border-radius: 999px; color: var(--white); font-size: 14px; white-space: nowrap; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
 .trn-hchip:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
-.trn-hchip b { font: 500 13px/1 var(--font-mono); color: var(--sky); margin-right: 6px; }
+.trn-hchip b { font: 500 13px/1 var(--font-mono); color: var(--peach); margin-right: 6px; }
 .trn-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 6px; font: 500 13px/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--on-dark-muted); }
 .trn-facts b { color: var(--white); font-weight: 500; }
 
 /* ---------- The shelf ---------- */
 .trn-shelf { position: relative; padding: 18px 18px 14px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(20, 30, 48, 0.72); }
 .trn-shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.trn-shelf-head .eyebrow { color: var(--sky); }
+.trn-shelf-head .eyebrow { color: var(--peach); }
 .trn-shelf-head small { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--on-dark-muted); white-space: nowrap; }
 .trn-rows { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 14px; padding: 22px 4px 0; overflow-x: auto; scrollbar-width: thin; }
 .trn-set { display: grid; justify-items: start; gap: 8px; }
@@ -530,7 +530,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-card-cat b { color: var(--white); font-weight: 500; }
 .trn-card-cat .trn-cat-t { overflow: hidden; text-overflow: ellipsis; }
 /* The badge takes the area colours of the guide being read (set inline), like its spine */
-.trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--sky); color: var(--ink-900); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.trn-card-cat .trn-cat-no { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--peach); color: var(--ink-900); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
 .js .trn-spine { animation: trn-rise 620ms var(--ease-out) both; animation-delay: calc(var(--i) * 18ms + 120ms); }
 @keyframes trn-rise { from { opacity: 0; transform: translateY(18px); } }
 @media (max-width: 759px) { .trn-rows { flex-wrap: nowrap; padding-bottom: 10px; } .trn-set { flex: none; } }
@@ -585,7 +585,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-row-o > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trn-row-pdf { grid-area: pdf; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--cobalt); white-space: nowrap; }
 .trn-row-pdf .ic { width: 16px; height: 16px; }
-.trn-row mark { background: var(--sky-100); color: inherit; border-radius: 3px; padding: 0 2px; }
+.trn-row mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
 .trn-row-n mark { background: rgba(255, 255, 255, 0.35); }
 @media (min-width: 900px) {
   .trn-row { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 240px) 56px; grid-template-areas: "n t o pdf"; gap: 2px 14px; padding: 9px 16px; min-height: 48px; }
@@ -643,10 +643,10 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-b:hover .trn-qrg i { transform: rotate(calc(var(--r) * 1.6)) translateY(calc(var(--y) - 6px)); }
 /* Recording art: a player */
 .trn-player { position: absolute; inset: 22px 28px; display: grid; place-items: center; border-radius: 8px; background: var(--midnight); }
-.trn-player .tile { background: var(--peach); transition: transform var(--norm) var(--spring); }
+.trn-player .tile { background: var(--sky); transition: transform var(--norm) var(--spring); }
 .trn-b:hover .trn-player .tile { transform: scale(1.08); }
 .trn-player::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); }
-.trn-player::before { content: ""; position: absolute; z-index: 1; left: 14px; bottom: 12px; height: 3px; width: 38%; border-radius: 2px; background: var(--peach); }
+.trn-player::before { content: ""; position: absolute; z-index: 1; left: 14px; bottom: 12px; height: 3px; width: 38%; border-radius: 2px; background: var(--sky); }
 /* Simulation art: a cursor clicking through a form */
 .trn-sim { position: absolute; inset: 22px 28px; display: grid; gap: 8px; align-content: center; padding: 14px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--white); }
 .trn-sim i { display: block; height: 12px; border-radius: 3px; background: var(--ink-100); }
@@ -668,7 +668,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .trn-review { display: inline-flex; align-items: center; margin-top: 10px; padding: 3px 8px; border: 1px dashed var(--warn); border-radius: 6px; font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.04em; color: var(--warn); }
 </style>
 </head>
-<body data-page="training" data-accent="sky" data-reviewed="2026-12-15">
+<body data-page="training" data-accent="peach" data-reviewed="2026-12-15">
 <!-- ===================== ATLAS SHELL: icons, skip link, notice, header, search =====================
      Shared by every page (tools/build.py includes it). Links come from the registry (data-link attributes). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -754,7 +754,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <ul>
         <li><a data-link="home" data-nav="home"><span class="nav-mark mk-home" aria-hidden="true"></span>Home</a></li>
         <li><a data-link="support" data-nav="support"><span class="nav-mark mk-lime" aria-hidden="true"></span>Support</a></li>
-        <li><a data-link="training" data-nav="training"><span class="nav-mark mk-sky" aria-hidden="true"></span>Training</a></li>
+        <li><a data-link="training" data-nav="training"><span class="nav-mark mk-peach" aria-hidden="true"></span>Training</a></li>
         <li><a data-link="news" data-nav="news"><span class="nav-mark mk-violet" aria-hidden="true"></span>News</a></li>
         <li><a data-link="about" data-nav="about"><span class="nav-mark mk-ink" aria-hidden="true"></span>About</a></li>
       </ul>
@@ -770,7 +770,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       <ul>
         <li><a data-link="home" data-nav="home"><span class="tile sm tone-cobalt"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Home</b><small>News, status and the way in</small></span></a></li>
         <li><a data-link="support" data-nav="support"><span class="tile sm tone-lime"><svg class="ic" aria-hidden="true"><use href="#i-support"/></svg></span><span><b>Support</b><small>AVA, FAQs and the support form</small></span></a></li>
-        <li><a data-link="training" data-nav="training"><span class="tile sm tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
+        <li><a data-link="training" data-nav="training"><span class="tile sm tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Training</b><small>Guides, recordings, templates</small></span></a></li>
         <li><a data-link="news" data-nav="news"><span class="tile sm tone-violet"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>News</b><small>Outages, changes and go-lives</small></span></a></li>
         <li><a data-link="about" data-nav="about"><span class="tile sm tone-ink"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>About</b><small>The program and its people</small></span></a></li>
       </ul>
@@ -878,7 +878,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div class="trn-results" id="trnResults"></div>
         <div class="trn-more-row" id="trnMoreRow" hidden><button class="btn ghost" type="button" id="trnMore"></button></div>
         <div class="empty" id="trnEmpty" hidden>
-          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
           <b id="trnEmptyT">No guide matches that search</b>
           <p>Search the whole of Atlas, or ask AVA to find the right steps for you.</p>
           <div class="row" style="justify-content:center">
@@ -914,7 +914,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <a class="card trn-b" data-link="recordings" data-reveal style="--i:1">
           <div class="trn-b-art" aria-hidden="true"><div class="trn-player"><span class="tile"><svg class="ic"><use href="#i-play"/></svg></span></div></div>
           <div class="trn-b-body">
-            <div class="row"><span class="tag" style="background:var(--peach);color:var(--ink-900)">Video</span></div>
+            <div class="row"><span class="tag" style="background:var(--sky);color:var(--ink-900)">Video</span></div>
             <h3>Training recordings</h3>
             <p>Recorded sessions to watch at your own pace.</p>
             <p class="trn-when"><b>Use when</b><span>you missed a live session or want a refresher.</span></p>
@@ -942,7 +942,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           <svg class="ic card-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
         </a>
         <a class="card trn-b" data-link="trainingLibrary" data-reveal style="--i:4">
-          <div class="trn-b-art" aria-hidden="true"><div class="trn-qrg" style="gap:10px"><span class="tile lg tone-sky"><svg class="ic"><use href="#i-layers"/></svg></span></div></div>
+          <div class="trn-b-art" aria-hidden="true"><div class="trn-qrg" style="gap:10px"><span class="tile lg tone-peach"><svg class="ic"><use href="#i-layers"/></svg></span></div></div>
           <div class="trn-b-body">
             <div class="row"><span class="tag">All folders</span></div>
             <h3>The whole training library</h3>
@@ -966,7 +966,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
       </div>
       <div class="trn-suggest">
         <a class="card trn-sug" data-link="supportForm">
-          <span class="tile tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+          <span class="tile tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
           <div>
             <h3>Suggest a guide</h3>
             <p>Tell us about a task that needs a guide, a quick reference guide or a recording.</p>
@@ -989,7 +989,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
   <section class="section tight" aria-labelledby="askTitle">
     <div class="wrap">
       <div class="ask-strip">
-        <span class="tile lg tone-sky"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
+        <span class="tile lg tone-peach"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
         <div>
           <h2 id="askTitle">Still can't find it?</h2>
           <p>Search all of Atlas, ask AVA, or raise a support request.</p>
@@ -1062,7 +1062,7 @@ window.ATLAS_DATA = (function () {
   const pages = [
     { key: "home", sheet: "01", nav: "Home", title: "Atlas Program Home", accent: "cobalt", icon: "i-globe", blurb: "News, status and the way in to everything Atlas." },
     { key: "start", parked: true, sheet: "02", nav: "Getting started", title: "Getting started", accent: "peach", icon: "i-flag", blurb: "Your first steps in D365, one at a time, with nothing you don’t need yet." },
-    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "sky", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
+    { key: "training", sheet: "03", nav: "Training", title: "Atlas Training Hub", accent: "peach", icon: "i-book", blurb: "Every procedure guide, quick reference guide, recording and template." },
     { key: "support", sheet: "04", nav: "Support", title: "Atlas Support Hub", accent: "lime", icon: "i-support", blurb: "Get help with D365: AVA, FAQs, the support form and who to ask." },
     { key: "news", sheet: "05", nav: "News", title: "Atlas News", accent: "violet", icon: "i-bell", blurb: "Outages, process changes, go-lives and releases." },
     { key: "about", sheet: "06", nav: "About", title: "About Atlas", accent: "ink", icon: "i-people", blurb: "The program, its story so far and the people behind it." }
@@ -1134,9 +1134,9 @@ window.ATLAS_DATA = (function () {
      Item names inside these folders aren't in the audit, so pages link to the folder.
      count: items in the folder at the 15 Dec 2026 audit. */
   const collections = [
-    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "sky", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
+    { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "peach", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
     { key: "quickReference", name: "Quick reference guides", short: "QRG", icon: "i-file-text", tone: "violet", count: 14, blurb: "One-page summaries to keep beside you while you work." },
-    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "peach", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
+    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "sky", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
     { key: "templates", name: "Templates", short: "Template", icon: "i-sheet", tone: "mint", count: 8, blurb: "The current upload templates, so nobody works from an old copy." },
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];
@@ -1649,9 +1649,9 @@ window.Atlas = (function () {
     add({ group: "Actions", title: "Ask AVA in Microsoft Teams", sub: "Answers from approved procedure guides", icon: "i-ava", tone: "violet", href: url("ava"), keys: "assistant chat bot help how" });
     add({ group: "Actions", title: "Open D365 Production", sub: "The live system: every transaction is real", icon: "i-monitor", tone: "ink", href: url("d365Production"), keys: "login sign in dynamics" });
     add({ group: "Actions", title: "Request access changes", sub: "D365 user maintenance form (restricted)", icon: "i-key", tone: "peach", href: url("userMaintenanceForm"), keys: "access security role user maintenance permissions" });
-    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "sky", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
+    D.pgs.forEach((g) => { const a = D.areas[g.area]; add({ group: "Procedure guides", title: `PG ${g.num} ${g.title}`, sub: `${areaLabel(a)} · PDF`, icon: a.icon, tone: "peach", href: pgUrl(g.num), keys: `${g.num} ${a.code} ${a.name} guide pg`, num: g.num }); });
     D.collections.forEach((c) => add({ group: "Library", title: c.name, sub: c.blurb, icon: c.icon, tone: c.tone, href: url(c.key), keys: c.short }));
-    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "sky", href: url("training", "area-" + k), keys: a.code }));
+    Object.entries(D.areas).forEach(([k, a]) => add({ group: "Business areas", title: areaLabel(a), sub: a.blurb, icon: a.icon, tone: "peach", href: url("training", "area-" + k), keys: a.code }));
     D.faqs.forEach((f, i) => add({ group: "FAQs", title: f.q, sub: f.a, icon: "i-question", tone: "lime", href: url("support", "faq-" + (i + 1)) }));
     D.people.filter((p, i, arr) => arr.findIndex((x) => x.name === p.name) === i).forEach((p) => {
       const title = (D.people.find((x) => x.name === p.name && x.title) || {}).title;

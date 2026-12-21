@@ -18,8 +18,8 @@ The shared parts (header, search, notice banner, footer, cards, buttons, type) n
 | Sheet | Page | File (`sharepoint/site-src/`) | Accent | Personality | Signature component |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Atlas Program Home | `Atlas-Program-Home.html` | Cobalt, on Midnight | The globe: the program at a glance | The live rollout globe (from `ui-ux-design/live-globe`), three big doors, a search that opens the whole site |
-| 02 | Getting started (parked, not linked) | `Atlas-Getting-Started.html` | Peach | A route: calm, one step at a time | A trail map of the first weeks, with a checklist that saves where it can |
-| 03 | Atlas Training Hub | `Atlas-Training-Hub.html` | Sky | The library: find and open a guide | A shelf of guide spines by area, and an instant, filtered library |
+| 02 | Getting started (parked, not linked) | `Atlas-Getting-Started.html` | Peach (now Training's; pick a new one if it returns) | A route: calm, one step at a time | A trail map of the first weeks, with a checklist that saves where it can |
+| 03 | Atlas Training Hub | `Atlas-Training-Hub.html` | Peach | The library: find and open a guide | A shelf of guide spines by area, and an instant, filtered library |
 | 04 | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | Lime | The help desk: get help fast | A "what's happening?" triage that routes you to the right help |
 | 05 | Atlas News | `Communication-Hub.html` | Violet | The logbook: what changed, when | A filterable timeline of dispatches, with outages called out |
 | 06 | About Atlas | `What-is-Atlas.html` | WiseTech Blue | The story and the people | A milestone journey and a people directory, with rolling numbers |
@@ -47,7 +47,7 @@ All tokens are CSS custom properties in `_shared/base.css`:
   | `--forest` | `#1d3e46` | White | Dark tiles (`.tone-forest`); the Support Hub's `--accent-strong`, for accent text on white |
   | `--burgundy` | `#69242f` | White | Dark tiles (`.tone-burgundy`); not used yet |
 
-- **Colour meanings:** mint (`--mint`) means *live* or *all clear* (countries live, the live dot, no outages), so keep it for that. Each page keeps its own accent: cobalt Home, peach Getting started, sky Training, lime Support, violet News, ink About. News kinds use the blue family `--news-outage`, `--news-golive`, `--news-process`, `--news-release`, `--news-site` (navy to palest cobalt).
+- **Colour meanings:** mint (`--mint`) means *live* or *all clear* (countries live, the live dot, no outages), so keep it for that. Each page keeps its own accent: cobalt Home, peach Training (Dec 2026; it was sky), lime Support, violet News, ink About. Peach is too light for text on white, so the Training Hub's eyebrows and labels on light backgrounds use the darker orange `#b45309` (the peach `--accent-strong`, 5.0:1 on white, 4.7:1 on `--subtle`); peach itself stays for tiles, marks and text on dark. Training recordings use sky, so they don't share the page's colour. News kinds use the blue family `--news-outage`, `--news-golive`, `--news-process`, `--news-release`, `--news-site` (navy to palest cobalt).
 - **Ink scale:** `--ink-900` to `--ink-50`, tuned to Midnight
 - **Page accent:** `body[data-accent]` sets `--accent` (the light tint, for tiles and marks on dark), `--accent-strong` (text-safe on white), `--accent-soft` (a pale band) and `--hero-bg`
 - **Shape and motion:** `--radius` 10px, `--radius-sm` 6px, `--ease`, `--ease-out`, `--spring`, `--fast`, `--norm`, `--slow`
