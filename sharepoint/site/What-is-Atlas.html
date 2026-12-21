@@ -824,7 +824,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     <kbd>Esc</kbd>
   </div>
   <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Results"></div>
-  <div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span>Try a guide number, like <b>301</b></span></div>
+  <div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span>Try a guide number, like <b>310</b></span></div>
 </dialog>
 <div class="toast" id="atlasToast" role="status" aria-live="polite"></div>
 
@@ -1052,12 +1052,13 @@ window.ATLAS_DATA = (function () {
     ["220", "o2c", "Customer Payments"],
     ["230", "o2c", "Collections"],
     ["240", "o2c", "Direct Debit"],
+    ["260", "o2c", "O2C Getting Started"],
     ["300", "p2p", "Vendor Onboarding and Maintenance"],
-    ["301", "p2p", "Vendor Invoices"],
-    ["302", "p2p", "Vendor Payments"],
-    ["303", "proc", "Procurement (Purchase Requisitions)"],
-    ["304", "proc", "Procurement (Purchase Agreements)"],
-    ["305", "proc", "RLPO (Reverse-Logic POs)"],
+    ["310", "p2p", "Vendor Invoices"],
+    ["320", "p2p", "Vendor Payments"],
+    ["340", "proc", "Procurement (Purchase Requisitions)"],
+    ["350", "proc", "Procurement (Purchase Agreements)"],
+    ["361", "proc", "RLPO (Reverse-Logic POs)"],
     ["398", "rcti", "RCTI and RCI"],
     ["399", "rcti", "Customer and Supplier Netting"],
     ["400", "r2r", "General Ledger Reports"],
@@ -1076,10 +1077,8 @@ window.ATLAS_DATA = (function () {
     ["450", "r2r", "Financial Reporting"],
     ["460", "r2r", "Tangible Fixed Assets"],
     ["461", "r2r", "Intangible Fixed Assets"],
-    // Moved from Acquire to Retire, which merged into R2R (Dec 2026). They keep their
-    // Training Hub file codes until the files are renamed to their R2R codes.
-    ["901", "r2r", "Capital Development"],
-    ["902", "r2r", "Asset Leasing"],
+    ["462", "r2r", "Asset Leasing"],
+    ["463", "r2r", "Capital Development"],
     ["500", "tax", "Tax"]
   ].map(([num, area, title, file]) => ({ num, area, title, file: file || `${num}-${title} PG.pdf` }));
 
@@ -1087,11 +1086,11 @@ window.ATLAS_DATA = (function () {
   // A first pick for review: business process owners confirm each list.
   const starterGuides = {
     o2c: ["200", "210", "220"],
-    p2p: ["300", "301", "302"],
-    proc: ["303", "304", "305"],
-    rcti: ["398", "399", "302"],
+    p2p: ["300", "310", "320"],
+    proc: ["340", "350", "361"],
+    rcti: ["398", "399", "320"],
     r2r: ["402", "430", "450"],
-    tax: ["500", "301", "210"]
+    tax: ["500", "310", "210"]
   };
 
   /* ---------- Other library collections ----------
@@ -1304,7 +1303,7 @@ window.ATLAS_DATA = (function () {
     { q: "Where do I find the guide for my task?", a: "Search the Atlas Training Hub by task, guide number or owner, or pick your business area. Each procedure guide opens as a PDF from the D365 Procedure Guides library.", area: "general", links: [["Open the Training Hub", "training"]] },
     { q: "Who do I ask about how a process works?", a: "The business process owner for that area. Owners are listed with every business area and next to each procedure guide.", area: "general", links: [["See the owners", "about"]] },
     { q: "Something in D365 isn't working", a: "Raise a request with the D365 support form, whether it's a technical problem or a bug. Include what you were doing, the legal entity and a screenshot.", area: "general", links: [["Submit a support request", "supportForm"]] },
-    { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 301, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
+    { q: "A procedure guide looks out of date", a: "Report it with the D365 support form. Include the guide number, for example PG 310, and what has changed.", area: "general", links: [["Submit a support request", "supportForm"]] },
     { q: "How do I get access, or change someone's access?", a: "Managers and approvers request access changes with the D365 user maintenance form. It's restricted, so ask your manager if you can't open it.", area: "access", links: [["Open the user maintenance form", "userMaintenanceForm"]] },
     { q: "What's the difference between UAT and Production?", a: "Production is the live system: every transaction you enter there is real. UAT is a practice copy for testing and training, so nothing you do there affects the books.", area: "general", links: [["Open D365 Production", "d365Production"]] },
     { q: "What is AVA, and is it safe to use?", a: "AVA is the Atlas Virtual Assistant, a private chat in Microsoft Teams. She answers only from approved procedure guides, works with your own access, and never changes anything in D365.", area: "ava", links: [["Install AVA in Teams", "ava"]] },

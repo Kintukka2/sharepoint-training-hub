@@ -1020,7 +1020,7 @@ button { cursor: pointer; }
           </details>
           <details>
             <summary>A procedure guide looks out of date<span class="pm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-            <p class="ans">Report it with the <a data-link="supportForm">D365 support form</a>. Include the guide number, for example PG 301, and what has changed.</p>
+            <p class="ans">Report it with the <a data-link="supportForm">D365 support form</a>. Include the guide number, for example PG 310, and what has changed.</p>
           </details>
           <details>
             <summary>Something in D365 isn't working<span class="pm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
@@ -1147,12 +1147,13 @@ button { cursor: pointer; }
     ["220", "o2c", "Customer Payments"],
     ["230", "o2c", "Collections"],
     ["240", "o2c", "Direct Debit"],
+    ["260", "o2c", "O2C Getting Started"],
     ["300", "p2p", "Vendor Onboarding and Maintenance"],
-    ["301", "p2p", "Vendor Invoices"],
-    ["302", "p2p", "Vendor Payments"],
-    ["303", "proc", "Procurement (Purchase Requisitions)"],
-    ["304", "proc", "Procurement (Purchase Agreements)"],
-    ["305", "proc", "RLPO (Reverse-Logic POs)"],
+    ["310", "p2p", "Vendor Invoices"],
+    ["320", "p2p", "Vendor Payments"],
+    ["340", "proc", "Procurement (Purchase Requisitions)"],
+    ["350", "proc", "Procurement (Purchase Agreements)"],
+    ["361", "proc", "RLPO (Reverse-Logic POs)"],
     ["398", "rcti", "RCTI and RCI"],
     ["399", "rcti", "Customer and Supplier Netting"],
     ["400", "r2r", "General Ledger Reports"],
@@ -1171,8 +1172,8 @@ button { cursor: pointer; }
     ["450", "r2r", "Financial Reporting"],
     ["460", "r2r", "Tangible Fixed Assets"],
     ["461", "r2r", "Intangible Fixed Assets"],
-    ["901", "r2r", "Capital Development"],
-    ["902", "r2r", "Asset Leasing"],
+    ["462", "r2r", "Asset Leasing"],
+    ["463", "r2r", "Capital Development"],
     ["500", "tax", "Tax"]
   ];
 
@@ -1300,7 +1301,7 @@ button { cursor: pointer; }
   function promptList() {
     const list = $("#promptList");
     const PROMPTS = [
-      "Summarise PG 301 Vendor Invoices in five steps",
+      "Summarise PG 310 Vendor Invoices in five steps",
       "Explain this D365 error message in plain English",
       "Draft an email to my BPO about a process question",
       "Turn my meeting notes into a list of actions",

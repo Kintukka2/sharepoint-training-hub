@@ -306,7 +306,7 @@
             <div class="sup-chat-body" id="chatBody">
               <div class="sup-msg me"><small>You</small>How do I enter a vendor invoice?</div>
               <div class="sup-msg ava"><small>AVA</small>That's covered step by step in the Vendor Invoices guide. Here it is:
-                <a class="sup-cite" data-pg="301"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>PG 301 Vendor Invoices</b><small>Procedure guide · Procure to Pay</small></span></a>
+                <a class="sup-cite" data-pg="310"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>PG 310 Vendor Invoices</b><small>Procedure guide · Procure to Pay</small></span></a>
               </div>
               <div class="sup-msg me"><small>You</small>Which financial dimensions do I use?</div>
               <div class="sup-msg ava"><small>AVA</small>Tell me the legal entity and what the cost is for, and I'll walk you through the right dimensions.</div>
@@ -432,7 +432,7 @@
     { id: "howto", icon: "i-steps", label: "How do I do a task in D365?",
       title: "Open the guide, or ask AVA", text: "Every D365 process has a procedure guide with the steps. AVA answers from the same guides, in Teams.",
       primary: ["training", "Find the procedure guide", "i-book"], second: ["ava", "Ask AVA"],
-      include: ["Search by task or by guide number, like 301", "Or start from your business area", "AVA names the guide she's quoting"] },
+      include: ["Search by task or by guide number, like 310", "Or start from your business area", "AVA names the guide she's quoting"] },
     { id: "coding", icon: "i-field", label: "Which coding or financial dimensions?",
       title: "Ask AVA", text: "AVA walks you through the right financial dimensions for the transaction, with help from her specialist agents.",
       primary: ["ava", "Ask AVA in Teams", "i-ava"], second: ["training", "Browse the guides"],
@@ -444,7 +444,7 @@
     { id: "guide", icon: "i-book", label: "A guide looks out of date",
       title: "Report it with the support form", text: "Raise a request with the D365 support form so the guide gets updated.",
       primary: ["supportForm", "Submit a support request", "i-support"], second: ["training", "Check the latest guides"],
-      include: ["The guide number, for example PG 301", "What has changed, and where in the guide", "A screenshot of D365 if it helps"] }
+      include: ["The guide number, for example PG 310", "What has changed, and where in the guide", "A screenshot of D365 if it helps"] }
   ];
   const tri = $("#triage"), list = $("#triChoices"), result = $("#triResult"), picked = $("#triPicked"), ans = $("#triAnswer"), restart = $("#triRestart"), hint = $("#triHint");
   list.innerHTML = ROUTES.map((r, i) => `<li><button class="sup-choice" type="button" data-route="${r.id}" style="--i:${i}"><span class="tile">${icon(r.icon)}</span><span class="sup-choice-l">${esc(r.label)}</span>${icon("i-arrow", "ic go")}</button></li>`).join("");

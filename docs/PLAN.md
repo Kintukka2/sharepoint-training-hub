@@ -41,13 +41,13 @@ The four mandatory types are first-class. Each has a code prefix, a color in the
 
 Supporting types: **change notice** (news post), **learning path** (list), **training session** (event), **FAQ** and **glossary term** (lists).
 
-**Guide numbers** follow the existing D365 Procedure Guides library on the WTG - Atlas site: each business area owns a number range, and the file is named `<number>-<title> PG.pdf`, for example `301-Vendor Invoices PG.pdf`. The number never changes when the title does, so links, search and conversations stay stable. QRGs, recordings and templates take the number of the procedure guide they support.
+**Guide numbers** follow the existing D365 Procedure Guides library on the WTG - Atlas site: each business area owns a number range, and the file is named `<number>-<title> PG.pdf`, for example `310-Vendor Invoices PG.pdf`. The number never changes when the title does, so links, search and conversations stay stable. QRGs, recordings and templates take the number of the procedure guide they support.
 
 | Range | Business area | Business Process Owner |
 | --- | --- | --- |
 | 200s | Order to Cash (O2C) | Christopher Clarke |
-| 300–302 | Procure to Pay (P2P) | Ghada Boulos |
-| 303–305 | Procurement | Wayne Louys, Ghada Boulos |
+| 300–339 | Procure to Pay (P2P) | Ghada Boulos |
+| 340–379 | Procurement | Wayne Louys, Ghada Boulos |
 | 398–399 | RCTI | Christopher Clarke, Ghada Boulos |
 | 400s | Record to Report (R2R) | Sarah Ge, Joe Turner |
 | 500s | Tax | Gareth Kirkby, Eric Yuen |
