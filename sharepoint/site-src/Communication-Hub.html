@@ -108,18 +108,19 @@
 
 /* ---------- Stats by kind ---------- */
 .nws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 12px; margin-bottom: 28px; }
-.nws-stat { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.nws-stat { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+/* Each tile filters the logbook to its type; the picked one is outlined and tinted, a second click shows every type */
+.nws-stat:hover { border-color: var(--ink-700); }
+.nws-stat:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.nws-stat[aria-pressed="true"] { border-color: var(--ink-900); background: var(--subtle); }
 .nws-stat .tile { width: 36px; height: 36px; border-radius: 8px; background: var(--k); color: var(--k-ink); }
 .nws-stat .tile .ic { width: 18px; height: 18px; }
 .nws-stat .stat-n { font-size: 1.75rem; }
 .nws-stat .stat-l { grid-column: 1 / -1; font-size: 14px; white-space: nowrap; }
 
 /* ---------- The timeline ---------- */
-.nws-tools { display: grid; gap: 14px; margin-bottom: 8px; }
-@media (min-width: 1024px) { .nws-tools { grid-template-columns: minmax(260px, 340px) 1fr; align-items: center; } }
-.nws-tools .chips { gap: 6px; }
-.nws-chip-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); border: 1px solid rgba(14, 23, 38, 0.16); }
-.chip[aria-pressed="true"] .nws-chip-dot { border-color: rgba(255, 255, 255, 0.6); }
+.nws-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+.nws-tools .field { flex: 1 1 260px; max-width: 420px; }
 .nws-count { margin: 18px 0 8px; font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .nws-log { display: grid; }
 .nws-month { position: sticky; top: var(--head-h); z-index: 2; display: flex; align-items: baseline; gap: 12px; padding: 14px 0 10px; background: var(--page); border-bottom: 1px solid var(--line); }
@@ -250,12 +251,12 @@
   <section class="band section" id="timeline" aria-labelledby="tlTitle">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>The logbook</p><h2 id="tlTitle">Every Atlas update</h2><p>Filter by type or search for a topic. Each entry links to the full post.</p></div>
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>The logbook</p><h2 id="tlTitle">Every Atlas update</h2><p>Pick a type above to filter, or search for a topic. Each entry links to the full post.</p></div>
       </div>
       <div class="nws-stats" id="nwsStats"></div>
       <div class="nws-tools">
         <label class="field" for="nwsSearch"><span class="sr">Search the updates</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="nwsSearch" placeholder="Search updates, like outage or purchasing" autocomplete="off"></label>
-        <div class="chips" id="nwsChips" role="group" aria-label="Filter by type"></div>
+        <button class="chip" type="button" id="nwsAll" hidden>Show every type<svg class="ic sm" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <p class="nws-count" id="nwsCount" aria-live="polite"></p>
       <div class="nws-log" id="nwsLog"></div>
@@ -447,23 +448,24 @@
   grid.addEventListener("click", (e) => { const b = e.target.closest(".nws-sq"); if (b) jump(b.dataset.post); });
 
   /* ---------- Stats by kind ---------- */
-  $("#nwsStats").innerHTML = kindsUsed.map((k) => `<div class="nws-stat nws-k-${k}"><span class="tile">${icon(KINDS[k].icon)}</span><span class="stat-n" data-count="${current.filter((p) => p.kind === k).length}">${current.filter((p) => p.kind === k).length}</span><span class="stat-l">${esc(KINDS[k].name)}</span></div>`).join("");
+  $("#nwsStats").innerHTML = kindsUsed.map((k) => `<button class="nws-stat nws-k-${k}" type="button" data-kind="${k}" aria-pressed="false" aria-label="Show only ${esc(KINDS[k].name.toLowerCase())}: ${current.filter((p) => p.kind === k).length}"><span class="tile">${icon(KINDS[k].icon)}</span><span class="stat-n" data-count="${current.filter((p) => p.kind === k).length}">${current.filter((p) => p.kind === k).length}</span><span class="stat-l">${esc(KINDS[k].name)}</span></button>`).join("");
 
   /* ---------- The timeline ---------- */
   let kind = "all", q = "";
-  const chips = $("#nwsChips");
-  chips.innerHTML = [`<button class="chip" type="button" data-kind="all" aria-pressed="true">All<span class="count">${current.length}</span></button>`]
-    .concat(kindsUsed.filter((k) => current.some((p) => p.kind === k)).map((k) => `<button class="chip nws-k-${k}" type="button" data-kind="${k}" aria-pressed="false"><span class="nws-chip-dot" aria-hidden="true"></span>${esc(KINDS[k].name)}<span class="count">${current.filter((p) => p.kind === k).length}</span></button>`)).join("");
-  chips.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
+  // The stat tiles are the type filter: a click shows only that type, a second click (or Show every type) shows all
+  const tiles = $$("#nwsStats [data-kind]"), allBtn = $("#nwsAll");
+  $("#nwsStats").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-kind]");
     if (!b) return;
     // One filter at a time: picking a type clears a search
     if (input.value) { input.value = ""; input.dispatchEvent(new Event("input")); }
-    setKind(b.dataset.kind);
+    setKind(kind === b.dataset.kind ? "all" : b.dataset.kind);
   });
+  allBtn.addEventListener("click", () => setKind("all"));
   function setKind(k) {
     kind = k;
-    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.kind === k));
+    tiles.forEach((c) => c.setAttribute("aria-pressed", c.dataset.kind === k));
+    allBtn.hidden = k === "all";
     render();
   }
   const input = $("#nwsSearch");
@@ -503,9 +505,8 @@
     A.refresh(log);
   }
   function reset() {
-    kind = "all"; q = ""; input.value = "";
-    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.kind === "all"));
-    render();
+    q = ""; input.value = "";
+    setKind("all");
   }
 
   /* ---------- Jump to a post (from the strip, the stack or the status panel) ---------- */
