@@ -224,12 +224,14 @@
 /* Business process owners marquee: fixed-width cards, a 12px gap, rows 12px apart */
 .home-owners-marquee { display: grid; gap: 12px; }
 .home-owners-marquee .marquee-track { padding-block: 2px; }
-.home-owners-marquee li { display: flex; flex: none; width: 288px; }
+.home-owners-marquee li { display: flex; flex: none; width: 340px; }
 .home-owner { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; }
 .home-owner .avatar { width: 52px; height: 52px; }
 @media (prefers-reduced-motion: reduce) { .home-owners-marquee .marquee-track { padding-inline: 16px; } }
 .home-owner b { display: block; color: var(--text-strong); }
-.home-owner small { display: block; color: var(--muted); font-size: 14px; }
+.home-owner-t { min-width: 0; }
+.home-owner b, .home-owner small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-owner small { display: block; color: var(--muted); font-size: 13px; }
 .home-owner .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 
 /* ---------- Explore the atlas: the other sheets ---------- */
@@ -388,6 +390,23 @@
     </div>
   </section>
 
+  <!-- ============ The Atlas Team (it was Business process owners): legacy links point at #business-process-owners ============ -->
+  <section class="section" id="business-process-owners" aria-labelledby="bpoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="bpoTitle">The Atlas Team</h2><p>The program team, BAU Support and the business process owners who know each process in D365. Ask them how, and why.</p></div>
+        <a class="more" data-link="about" data-hash="people">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <!-- Two rows of people cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
+         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
+         stop and show each person once. -->
+    <div class="home-owners-marquee">
+      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="The Atlas Team"></ul></div>
+      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More of the Atlas Team"></ul></div>
+    </div>
+  </section>
+
   <!-- ============ AVA ============ -->
   <section class="section band-dark on-dark" id="ava" aria-labelledby="avaTitle">
     <div class="wrap home-ava">
@@ -414,23 +433,6 @@
         <div class="home-chat-body" id="homeChat" aria-hidden="true"></div>
         <figcaption class="home-chat-foot" id="chatCap">An example of the kind of question AVA helps with. Real answers cite the approved procedure guide they come from.</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <!-- ============ Business process owners: legacy links point at #business-process-owners ============ -->
-  <section class="section" id="business-process-owners" aria-labelledby="bpoTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>Who owns what</p><h2 id="bpoTitle">Business process owners</h2><p>They know how each process works in D365 better than anyone. Ask them how, and why.</p></div>
-        <a class="more" data-link="about" data-hash="people">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <!-- Two rows of owner cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
-         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
-         stop and show each owner once. -->
-    <div class="home-owners-marquee">
-      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="Business process owners"></ul></div>
-      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More business process owners"></ul></div>
     </div>
   </section>
 
@@ -670,22 +672,22 @@
     run();
   }
 
-  /* ---------- Business process owners ---------- */
+  /* ---------- The Atlas Team: everyone, once each, with their job title ---------- */
   const seen = new Set();
-  const bpos = D.people.filter((p) => p.group === "bpo" && !seen.has(p.name) && seen.add(p.name));
+  const team = D.people.filter((p) => !seen.has(p.name) && seen.add(p.name));
   const ownerCard = (p, copy) => {
     const photo = p.photo && PHOTOS[p.photo];
-    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(Atlas.ownsLabel(p))}</small></span></a></li>`;
+    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span class="home-owner-t"><b>${esc(p.name)}</b><small title="${esc(p.title || "")}">${esc(p.title || "")}</small></span></a></li>`;
   };
   // Each set is repeated until it's wider than a large screen, so the loop never shows a gap
   const ownerRow = (list) => {
-    const reps = Math.max(1, Math.ceil(1800 / (list.length * 300)));
+    const reps = Math.max(1, Math.ceil(1800 / (list.length * 352)));
     const set = Array.from({ length: reps }, (_, r) => list.map((p) => ownerCard(p, r > 0)).join("")).join("");
     return set + list.map((p) => ownerCard(p, true)).join("").repeat(reps);
   };
-  const half = Math.ceil(bpos.length / 2);
-  $("#homeOwners1").innerHTML = ownerRow(bpos.slice(0, half));
-  $("#homeOwners2").innerHTML = ownerRow(bpos.slice(half));
+  const half = Math.ceil(team.length / 2);
+  $("#homeOwners1").innerHTML = ownerRow(team.slice(0, half));
+  $("#homeOwners2").innerHTML = ownerRow(team.slice(half));
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };

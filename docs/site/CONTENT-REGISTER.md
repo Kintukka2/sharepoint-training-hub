@@ -40,8 +40,8 @@ Every section of every page: where its content comes from, who owns it, and what
 | Three doors, six sheets | `pages` | Ready |
 | What's new | Removed (Dec 2026): Atlas News carries the updates. An "All news" link sits under Project status | — |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |
+| The Atlas Team (`#business-process-owners`, kept for old links; it was Business process owners) | `people`: everyone once, with their directory job title, in two rows | Ready |
 | AVA band | Approved AVA copy from the Training Hub; the chat is labelled Example | Example |
-| Business process owners (`#business-process-owners`) | `people` | Verify names |
 
 ## Getting started (sheet 02)
 
