@@ -354,13 +354,30 @@
     </div>
   </section>
 
+  <!-- ============ The Atlas Team (it was Business process owners): legacy links point at #business-process-owners ============ -->
+  <section class="section band" id="business-process-owners" aria-labelledby="bpoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="bpoTitle">The Atlas Team</h2><p>The program team, BAU Support and the business process owners who know each process in D365. Ask them how, and why.</p></div>
+        <a class="more" data-link="about">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <!-- Two rows of people cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
+         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
+         stop and show each person once. -->
+    <div class="home-owners-marquee">
+      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="The Atlas Team"></ul></div>
+      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More of the Atlas Team"></ul></div>
+    </div>
+  </section>
+
   <!-- ============ PROJECT STATUS ============
        Every D365 user sees this, so it holds confirmed information only (CLAUDE.md content rules): what is live,
        and what comes next in general terms. Before a change here is published, Mark Dunham endorses project
        status content and rollout communications need Sehgal's sign-off. The countries, dates and "what's next"
        come from ATLAS_DATA (countries, whatsNext, statusUpdated); update statusUpdated with every change.
        Australia's legal entity count is marked verify in data.js: confirm it before publishing. -->
-  <section class="section band" id="status" aria-labelledby="statusTitle">
+  <section class="section" id="status" aria-labelledby="statusTitle">
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow"><span class="dot"></span>Project status</p><h2 id="statusTitle">Where the Atlas Program is up to</h2></div>
@@ -387,23 +404,6 @@
       </div>
       <!-- Atlas News carries the updates on the rollout from here on -->
       <div class="home-status-foot"><a class="more" data-link="news">All news<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </section>
-
-  <!-- ============ The Atlas Team (it was Business process owners): legacy links point at #business-process-owners ============ -->
-  <section class="section" id="business-process-owners" aria-labelledby="bpoTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="bpoTitle">The Atlas Team</h2><p>The program team, BAU Support and the business process owners who know each process in D365. Ask them how, and why.</p></div>
-        <a class="more" data-link="about">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <!-- Two rows of people cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
-         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
-         stop and show each person once. -->
-    <div class="home-owners-marquee">
-      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="The Atlas Team"></ul></div>
-      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More of the Atlas Team"></ul></div>
     </div>
   </section>
 
