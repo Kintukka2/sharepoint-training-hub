@@ -31,12 +31,12 @@
 @keyframes abt-spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .abt-ring, .abt-av { animation: none; } }
 .abt-you { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 6px; text-align: center; }
-.abt-you .tile { width: 64px; height: 64px; background: var(--peach); font: 700 17px/1 var(--font-sans); color: var(--ink-900); }
+.abt-you .tile { width: 64px; height: 64px; background: var(--white); font: 700 17px/1 var(--font-sans); color: var(--ink-900); }
 .abt-you small { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
 .abt-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-size: 14px; color: var(--on-dark-muted); }
 .abt-legend li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .abt-legend i { width: 14px; height: 14px; border-radius: 4px; border: 3px solid var(--ring); background: transparent; }
-.abt-legend i.you { border: 0; background: var(--peach); }
+.abt-legend i.you { border: 0; background: var(--white); }
 .abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
 /* Person tooltip on the orbit: name, then email (or role), with a small arrow; one element, placed by the script */
 .abt-tip { position: fixed; z-index: 70; display: grid; gap: 2px; width: max-content; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: var(--ink-900); color: var(--white); pointer-events: none; opacity: 0; translate: -50% calc(-100% + 4px); transition: opacity var(--fast) var(--ease), translate var(--fast) var(--ease); }
@@ -116,20 +116,32 @@
 .abt-change h3 { font-size: 1.1875rem; }
 
 /* ---------- How the program is run: layers ---------- */
-.abt-layers { display: grid; gap: 10px; }
-.abt-layer { display: grid; gap: 14px; align-items: center; margin-inline: var(--inset, 0); padding: 18px 20px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.04); transition: border-color var(--fast) var(--ease); }
-.abt-layer:hover { border-color: var(--on-dark-line-2); }
-@media (min-width: 820px) { .abt-layer { grid-template-columns: 200px minmax(0, 1fr) auto; } }
-.abt-layer .lv { display: flex; align-items: center; gap: 12px; }
-.abt-layer .lv span { font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.7); }
+/* Layers: one column of rows with a rail and arrow down the left, from sponsorship to you. Each tile takes its
+   group's orbit colour; rows 01-04 are links that show that group in the directory. */
+.abt-layers { position: relative; display: grid; gap: 10px; padding-left: 34px; }
+.abt-layers::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: 34px; width: 2px; border-radius: 1px; background: var(--on-dark-line-2); }
+.abt-layers::after { content: ""; position: absolute; left: 6px; bottom: 30px; width: 10px; height: 10px; border-right: 2px solid var(--on-dark-line-2); border-bottom: 2px solid var(--on-dark-line-2); rotate: 45deg; }
+.abt-layer { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 18px 20px; border: 1px solid var(--on-dark-line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.04); transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease); }
+@media (min-width: 820px) { .abt-layer { grid-template-columns: auto minmax(0, 1fr) auto auto; } }
+.abt-layer > .row, .abt-layer > .abt-layer-arrow { grid-column: 2; }
+@media (min-width: 820px) { .abt-layer > .row, .abt-layer > .abt-layer-arrow { grid-column: auto; } }
 .abt-layer h3 { color: var(--white); font-size: 1.0625rem; }
+.abt-layer-go { color: inherit; text-decoration: none; }
+.abt-layer-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.abt-layer.is-link:hover, .abt-layer.is-link:focus-within { border-color: var(--on-dark-line-2); background: rgba(255, 255, 255, 0.07); }
+.abt-layer.is-link:has(.abt-layer-go:focus-visible) { outline: 2px solid var(--sky); outline-offset: 2px; }
+.abt-layer-go:focus-visible { outline: none; }
+.abt-layer-arrow { width: 18px; height: 18px; color: var(--on-dark-muted); transition: translate var(--fast) var(--ease), color var(--fast) var(--ease); }
+.abt-layer.is-link:hover .abt-layer-arrow { translate: 3px 0; color: var(--white); }
 .abt-layer p { color: var(--on-dark-muted); font-size: 15px; }
 .abt-layer .avatar-stack .avatar { border-color: var(--midnight); margin-left: -6px; }
 .abt-layer .avatar-stack .avatar:first-child { margin-left: 0; }
 .abt-layer .more-n { font: 500 13px/1 var(--font-mono); color: var(--on-dark-muted); margin-left: 10px; align-self: center; white-space: nowrap; }
-.abt-layer.you { background: var(--peach); border-color: var(--peach); }
-.abt-layer.you h3, .abt-layer.you p, .abt-layer.you .lv span { color: var(--ink-900); }
-@media (min-width: 820px) { .abt-layer:nth-child(2) { --inset: 20px; } .abt-layer:nth-child(3) { --inset: 40px; } .abt-layer:nth-child(4) { --inset: 60px; } .abt-layer:nth-child(5) { --inset: 80px; } }
+/* Phones: a narrower rail and slimmer rows, so the names keep their line */
+@media (max-width: 479px) { .abt-layers { padding-left: 24px; } .abt-layers::before { left: 6px; } .abt-layers::after { left: 1px; } .abt-layer { padding: 14px; gap: 10px; grid-template-columns: minmax(0, 1fr); } .abt-layer > .row { grid-column: auto; } .abt-layer > .abt-layer-arrow { display: none; } }
+.abt-layer.you { background: var(--white); border-color: var(--white); }
+.abt-layer.you h3 { color: var(--ink-900); }
+.abt-layer.you p { color: var(--ink-600); }
 .abt-run-head { color: var(--white); }
 
 /* ---------- People ---------- */
@@ -388,6 +400,9 @@
   orbit.innerHTML = RINGS.map((r) => {
     const list = [];
     r.gs.forEach((g) => inGroup(g).forEach((p) => { if (!placed.has(p.name)) { placed.add(p.name); list.push(Object.assign({ ring: RING_OF[g] }, p)); } }));
+    // The steering committee members who sit in no other group (Zi Chen, David Gunn) join the outer ring, so the
+    // orbit and the directory hold the same people
+    if (r.gs[0] === "sponsor") inGroup("steerco").filter((p) => p.groups.every((x) => x === "steerco") && !placed.has(p.name)).forEach((p) => { placed.add(p.name); list.push(Object.assign({ ring: RING_OF.sponsor }, p)); });
     const step = 360 / list.length, start = step / 2;
     return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
       const a = start + i * step;
@@ -395,7 +410,7 @@
       return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-person="${esc(p.name)}" aria-describedby="abtTip" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
   }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
-  $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].legend || D.groups[g].name)} <b>${inGroup(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
+  $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].legend || D.groups[g].name)} <b>${inSection(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
   // Hover or focus a face for their name and email (or role, until an email is on file)
   const tip = $("#abtTip");
   const showTip = (b) => {
@@ -474,7 +489,7 @@
   /* ---------- How the program is run ---------- */
   const LAYERS = [
     { gs: ["sponsor", "steerco"], n: "01", tone: "tone-violet", ic: "i-flag", title: "Sponsorship and steering committee", blurb: "Jeff Howard sponsors the program. The steering committee meets monthly to set its direction." },
-    { gs: ["leadership"], n: "02", tone: "tone-sky100", ic: "i-compass" },
+    { gs: ["leadership"], n: "02", tone: "tone-sky", ic: "i-compass" },
     { gs: ["program", "bau"], n: "03", tone: "tone-peach", ic: "i-layers", title: "Program team and BAU Support" },
     { gs: ["bpo"], n: "04", tone: "tone-mint", ic: "i-handshake" }
   ];
@@ -486,8 +501,17 @@
     const seen = new Set(), list = [];
     l.gs.forEach((g) => inGroup(g).forEach((p) => { if (!seen.has(p.name)) { seen.add(p.name); list.push(Object.assign({ bg: BG_OF[g] }, p)); } }));
     const blurb = l.blurb || (l.gs.length === 1 ? D.groups[l.gs[0]].blurb : "");
-    return `<li class="abt-layer" data-reveal style="--i:${+l.n - 1}"><div class="lv"><span class="tile sm ${l.tone}">${icon(l.ic)}</span><span>${l.n} · ${list.length} ${list.length === 1 ? "person" : "people"}</span></div><div><h3>${esc(l.title || D.groups[l.gs[0]].name)}</h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${stack(list, 5)}</li>`;
-  }).join("") + `<li class="abt-layer you" data-reveal style="--i:4"><div class="lv"><span class="tile sm tone-line">${icon("i-people")}</span><span>05 · You</span></div><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
+    const name = l.title || D.groups[l.gs[0]].name;
+    return `<li class="abt-layer is-link" data-reveal style="--i:${+l.n - 1}"><span class="tile sm ${l.tone}">${icon(l.ic)}</span><div><h3><a class="abt-layer-go" href="#people" data-show="${l.gs[0]}">${esc(name)}<span class="sr">: see them in the directory</span></a></h3>${blurb ? `<p>${esc(blurb)}</p>` : ""}</div>${stack(list, 5)}${icon("i-arrow", "ic abt-layer-arrow")}</li>`;
+  }).join("") + `<li class="abt-layer you" data-reveal style="--i:4"><span class="tile sm tone-cobalt">${icon("i-people")}</span><div><h3>Everyone who works in D365</h3><p>Use the procedure guides, ask AVA, and raise anything that isn't working so it gets fixed.</p></div><div class="row"><a class="btn sm" data-link="training">Find a guide</a></div></li>`;
+  // Select a layer to see that group in the directory below
+  $("#abtLayers").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-show]");
+    if (!a) return;
+    e.preventDefault();
+    setFilter(a.dataset.show);
+    $("#people").scrollIntoView({ behavior: A.reduced ? "auto" : "smooth", block: "start" });
+  });
 
   /* ---------- People directory ---------- */
   let filter = "all";
