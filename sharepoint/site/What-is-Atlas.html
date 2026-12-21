@@ -509,7 +509,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .abt-legend i { width: 14px; height: 14px; border-radius: 4px; border: 3px solid var(--ring); background: transparent; }
 .abt-legend i.you { border: 0; background: var(--peach); }
 .abt-legend b { font: 500 13px/1 var(--font-mono); color: var(--white); }
-.abt-orbit [data-tip]::after { z-index: 40; }
+/* Person tooltip on the orbit: name, then email (or role), with a small arrow; one element, placed by the script */
+.abt-tip { position: fixed; z-index: 70; display: grid; gap: 2px; width: max-content; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: var(--ink-900); color: var(--white); pointer-events: none; opacity: 0; translate: -50% calc(-100% + 4px); transition: opacity var(--fast) var(--ease), translate var(--fast) var(--ease); }
+.abt-tip.is-on { opacity: 1; translate: -50% -100%; }
+.abt-tip b { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.abt-tip span { font-size: 12px; line-height: 1.3; color: rgba(255, 255, 255, 0.72); }
+.abt-tip::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; background: var(--ink-900); border-radius: 2px; rotate: 45deg; }
+@media (prefers-reduced-motion: reduce) { .abt-tip { transition: none; } }
 @media (max-width: 479px) { .abt-av { --av: 28px; font-size: 10px; border-radius: 7px; outline-width: 2px; outline-offset: 1px; } .abt-you .tile { width: 52px; height: 52px; } }
 
 /* ---------- Banner strip ---------- */
@@ -813,6 +819,7 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
              nearest, then the program team and BAU Support (one ring, two colours), then the leadership team with
              the sponsor (one ring, two colours). Select a face to find them below. -->
         <div class="abt-orbit" id="abtOrbit" role="group" aria-label="The Atlas Program team. Select a person to find them in the directory below"></div>
+        <div class="abt-tip" id="abtTip" role="tooltip" hidden><b></b><span></span></div>
         <ul class="abt-legend" id="abtLegend" aria-label="Orbit key"></ul>
       </div>
     </div>
@@ -1724,10 +1731,31 @@ window.Atlas = (function () {
     return `<div class="abt-ring${r.dash ? " r-dash" : ""}" style="--d:${r.d}%;--dur:${r.dur}s;--dir:${r.dir};--cdir:${r.dir === "normal" ? "reverse" : "normal"}">${list.map((p, i) => {
       const a = start + i * step;
       const img = p.photo && PHOTOS[p.photo];
-      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-tip="${esc(p.name)}" data-person="${esc(p.name)}" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
+      return `<div class="abt-slot" style="rotate:${a}deg"><span class="abt-hold" style="transform:translate(-50%,-50%) rotate(${-a}deg)"><button type="button" class="avatar abt-av" style="--ring:${p.ring}" data-person="${esc(p.name)}" aria-describedby="abtTip" aria-label="${esc(p.name)}, ${esc(p.groups.map((g) => SHORT[g]).join(" and "))}">${img ? `<img src="${img}" alt="">` : esc(A.initials(p.name))}</button></span></div>`;
     }).join("")}</div>`;
   }).join("") + `<div class="abt-you"><span class="tile">You</span><small>At the centre</small></div>`;
   $("#abtLegend").innerHTML = LEGEND.map((g) => `<li><i style="--ring:${RING_OF[g]}"></i>${esc(D.groups[g].legend || D.groups[g].name)} <b>${inGroup(g).length}</b></li>`).join("") + `<li><i class="you"></i>You</li>`;
+  // Hover or focus a face for their name and email (or role, until an email is on file)
+  const tip = $("#abtTip");
+  const showTip = (b) => {
+    const p = people.find((x) => x.name === b.dataset.person);
+    if (!p) return;
+    $("b", tip).textContent = p.name;
+    $("span", tip).textContent = p.mail || p.title || A.ownsLabel(p) || "";
+    tip.hidden = false;
+    const r = b.getBoundingClientRect();
+    // Centred over the face, kept inside the window
+    const half = tip.offsetWidth / 2 + 8;
+    tip.style.left = Math.min(innerWidth - half, Math.max(half, r.left + r.width / 2)) + "px";
+    tip.style.top = r.top - 10 + "px";
+    requestAnimationFrame(() => tip.classList.add("is-on"));
+  };
+  const hideTip = () => { tip.classList.remove("is-on"); tip.hidden = true; };
+  orbit.addEventListener("pointerover", (e) => { const b = e.target.closest(".abt-av"); if (b) showTip(b); });
+  orbit.addEventListener("pointerout", (e) => { const b = e.target.closest(".abt-av"); if (b && !b.contains(e.relatedTarget)) hideTip(); });
+  orbit.addEventListener("focusin", (e) => { const b = e.target.closest(".abt-av"); if (b) showTip(b); });
+  orbit.addEventListener("focusout", hideTip);
+  addEventListener("scroll", hideTip, { passive: true });
   orbit.addEventListener("click", (e) => {
     const b = e.target.closest("[data-person]");
     if (b) findPerson(b.dataset.person);
