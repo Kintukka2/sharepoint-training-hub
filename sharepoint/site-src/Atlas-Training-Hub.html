@@ -7,8 +7,6 @@
 <meta name="description" content="Every D365 procedure guide, quick reference guide, recording and template at WiseTech Global, on one shelf. Search by task, guide number or owner.">
 <!-- @fonts: DM Sans and DM Mono, embedded by tools/build.py -->
 <style>
-/* PREVIEW: peach as the text accent too, to see how it looks. It is below 4.5:1 on white: swap in a darker orange before release */
-body[data-page="training"][data-accent="peach"] { --accent-strong: var(--peach); }
 /* @include _shared/base.css */
 
 /* =====================================================================
@@ -168,10 +166,10 @@ body[data-page="training"][data-accent="peach"] { --accent-strong: var(--peach);
 .trn-b:hover .trn-qrg i { transform: rotate(calc(var(--r) * 1.6)) translateY(calc(var(--y) - 6px)); }
 /* Recording art: a player */
 .trn-player { position: absolute; inset: 22px 28px; display: grid; place-items: center; border-radius: 8px; background: var(--midnight); }
-.trn-player .tile { background: var(--peach); transition: transform var(--norm) var(--spring); }
+.trn-player .tile { background: var(--sky); transition: transform var(--norm) var(--spring); }
 .trn-b:hover .trn-player .tile { transform: scale(1.08); }
 .trn-player::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); }
-.trn-player::before { content: ""; position: absolute; z-index: 1; left: 14px; bottom: 12px; height: 3px; width: 38%; border-radius: 2px; background: var(--peach); }
+.trn-player::before { content: ""; position: absolute; z-index: 1; left: 14px; bottom: 12px; height: 3px; width: 38%; border-radius: 2px; background: var(--sky); }
 /* Simulation art: a cursor clicking through a form */
 .trn-sim { position: absolute; inset: 22px 28px; display: grid; gap: 8px; align-content: center; padding: 14px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--white); }
 .trn-sim i { display: block; height: 12px; border-radius: 3px; background: var(--ink-100); }
@@ -320,7 +318,7 @@ body[data-page="training"][data-accent="peach"] { --accent-strong: var(--peach);
         <a class="card trn-b" data-link="recordings" data-reveal style="--i:1">
           <div class="trn-b-art" aria-hidden="true"><div class="trn-player"><span class="tile"><svg class="ic"><use href="#i-play"/></svg></span></div></div>
           <div class="trn-b-body">
-            <div class="row"><span class="tag" style="background:var(--peach);color:var(--ink-900)">Video</span></div>
+            <div class="row"><span class="tag" style="background:var(--sky);color:var(--ink-900)">Video</span></div>
             <h3>Training recordings</h3>
             <p>Recorded sessions to watch at your own pace.</p>
             <p class="trn-when"><b>Use when</b><span>you missed a live session or want a refresher.</span></p>

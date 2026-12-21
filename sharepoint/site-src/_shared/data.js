@@ -86,7 +86,7 @@ window.ATLAS_DATA = (function () {
   const collections = [
     { key: "procedureGuides", name: "Procedure guides", short: "PG", icon: "i-book", tone: "peach", count: 36, blurb: "Step-by-step instructions for each D365 task, one guide per process." },
     { key: "quickReference", name: "Quick reference guides", short: "QRG", icon: "i-file-text", tone: "violet", count: 14, blurb: "One-page summaries to keep beside you while you work." },
-    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "peach", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
+    { key: "recordings", name: "Training recordings", short: "Video", icon: "i-video", tone: "sky", count: 2, blurb: "Recorded sessions for a refresher, or a live session you missed." },
     { key: "templates", name: "Templates", short: "Template", icon: "i-sheet", tone: "mint", count: 8, blurb: "The current upload templates, so nobody works from an old copy." },
     { key: "simulations", name: "Simulations", short: "Sim", icon: "i-pointer", tone: "cobalt", count: 1, blurb: "Click-through practice of a D365 task, with no risk to real data." }
   ];
