@@ -15,6 +15,7 @@
  *   globe.highlight(id)    glow a country (null to clear)
  *   globe.setPreview(bool) show or hide the Wave 2 beams
  *   globe.replay()         run the rollout again
+ *   opts.onLaunch(id)      a country's beam leaves the hub (opts.onLit(id): it lands)
  */
 (function () {
   "use strict";
@@ -201,25 +202,18 @@
         c.lit = 0;
         c.litAt = null;
       });
-      // Rollout schedule, in go-live order (the order of the live list): each country lights in turn, so the chips
-      // tick left to right. A beam leaves just before the previous country lights; the hub's own country (Australia)
-      // lights in its turn with no beam.
+      // Rollout schedule, in go-live order (the order of the live list): the beams leave in quick succession, one
+      // every STEP ms, without waiting for the one before to land (onLaunch fires as each leaves, so the chips tick
+      // left to right). Each country lights when its beam lands; the hub's own country (Australia) has no beam and
+      // lights in its turn.
+      const STEP = 320;
       this.schedule = [];
-      let t = lead;
       let done = lead;
-      this.live.forEach((c) => {
+      this.live.forEach((c, i) => {
         const arc = this.liveArcs.find((a) => a.country === c);
-        if (!arc) {
-          const at = t + 650;
-          this.schedule.push({ country: c, arc, launch: at, land: at, travel: 0 });
-          t = at + 350;
-          done = Math.max(done, at);
-          return;
-        }
-        const travel = 900 + arc.dist * 420;
-        const launch = t;
+        const launch = lead + i * STEP;
+        const travel = arc ? 900 + arc.dist * 420 : 0;
         this.schedule.push({ country: c, arc, launch, land: launch + travel, travel });
-        t = launch + travel - 200;
         done = Math.max(done, launch + travel);
       });
       this.loopStart = done + 900; // then light pulses run along every route on a loop
@@ -484,6 +478,10 @@
       const t = now - this.seqStart;
       for (const s of this.schedule) {
         const c = s.country;
+        if (!s.launched && t >= s.launch) {
+          s.launched = true;
+          this.opts.onLaunch && this.opts.onLaunch(c.id);
+        }
         if (c.litAt == null && t >= s.land) {
           c.litAt = now;
           c.ripple = now;

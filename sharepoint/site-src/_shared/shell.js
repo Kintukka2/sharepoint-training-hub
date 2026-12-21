@@ -377,8 +377,63 @@ window.Atlas = (function () {
     sync();
   }
 
+  /* ---------- Marquees you can scroll ----------
+     A moving row of cards (.marquee holding a .marquee-track of one set plus its hidden copies) that people can
+     also scroll by hand: trackpad, Shift + wheel, swipe, or click and drag with a mouse. The script moves the row
+     by scrolling it, so a hand scroll simply takes over; the row pauses while you hover, focus a card or scroll,
+     then carries on from wherever you left it, and wraps round in either direction so it never runs out.
+     Decorative rows (aria-hidden) and reduced motion keep the CSS behaviour. */
+  function marquees(root = document) {
+    if (reduced) return;
+    $$(".marquee:not([aria-hidden]):not(.is-js)", root).forEach((el) => {
+      const track = $(".marquee-track", el);
+      if (!track) return;
+      el.classList.add("is-js");
+      const dir = el.classList.contains("reverse") ? -1 : 1;
+      const w = track.scrollWidth / 2 + 6; // one set plus the gap before its copy
+      // One more hidden copy of the set, so there's a full set to scroll into on either side: the row sits in
+      // the middle copy and jumps back by exactly one set (which looks the same) when it drifts out of it
+      const kids = Array.from(track.children), half = kids.length / 2;
+      kids.slice(half).forEach((k) => track.appendChild(k.cloneNode(true)));
+      const loop = () => w;
+      const dur = parseFloat(getComputedStyle(el).getPropertyValue("--dur")) || 40;
+      let pos = w, last = 0, set = -1, hold = 0, over = false, drag = null;
+      const wrap = () => { if (pos < w) pos += w; else if (pos >= 2 * w) pos -= w; };
+      const put = () => { wrap(); el.scrollLeft = pos; set = el.scrollLeft; };
+      const pause = (ms) => { hold = Math.max(hold, performance.now() + ms); };
+      put();
+      el.addEventListener("scroll", () => {
+        if (Math.abs(el.scrollLeft - set) < 2) return; // our own move
+        // A hand scroll: follow it, and move back to the middle copy once it stops (in tick)
+        pos = el.scrollLeft; set = el.scrollLeft; pause(1500);
+      }, { passive: true });
+      el.addEventListener("mouseenter", () => (over = true));
+      el.addEventListener("mouseleave", () => { over = false; pause(400); });
+      // Click and drag with a mouse; a drag doesn't count as a click on the card under it
+      el.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, left: el.scrollLeft, moved: false }; });
+      addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 5) drag.moved = true;
+        if (drag.moved) { el.classList.add("is-dragging"); el.scrollLeft = drag.left - dx; }
+      });
+      addEventListener("pointerup", () => { if (drag && drag.moved) { el.dataset.dragged = "1"; setTimeout(() => delete el.dataset.dragged, 0); } drag = null; el.classList.remove("is-dragging"); });
+      el.addEventListener("click", (e) => { if (el.dataset.dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+      el.addEventListener("dragstart", (e) => e.preventDefault());
+      const tick = (t) => {
+        if (!el.isConnected) return;
+        const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+        last = t;
+        if (!over && !drag && t > hold && !el.querySelector(":focus-visible")) { pos += (dir * loop() * dt) / dur; put(); }
+        else if (!drag && t > hold && (pos < w || pos >= 2 * w)) put(); // back to the middle copy once a hand scroll stops
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
   /* ---------- Init ---------- */
-  function refresh(root = document) { applyLinks(root); keepLastWordsTogether(root); reveal(root); }
+  function refresh(root = document) { applyLinks(root); keepLastWordsTogether(root); reveal(root); marquees(root); }
   function init() {
     shell();
     notices();
@@ -391,5 +446,5 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, marquees, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();

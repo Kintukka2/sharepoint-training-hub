@@ -20,7 +20,7 @@ Every section of every page: where its content comes from, who owns it, and what
 | `starterGuides` (three guides per area for new starters) | Getting started | A first pick | Each area's BPO | Verify |
 | `collections` (item counts) | Training, Home | The 15 Dec 2026 audit | Training team | Verify the counts at publishing |
 | `countries` (5 live countries, go-live months, entity counts) | Home, About, search | The program's Delivered summary (go-live months) and Mark Dunham's Atlas update to the CFO, Dec 2026 (2 NZ + 6 UK + 17 AU + 1 FI + 1 ZA = 27 legal entities) | Mark Dunham | Ready |
-| `countries[].entityList`, `cw` (each country's D365 legal entities and their CargoWise One branch or ledger codes) | Home (country pop-up) | The Training Hub POC: Wilson Yan's Teams message (11 Feb 2026) and the go-live posts | Mark Dunham | Verify: the lists cover fewer entities than Mark's counts (NZ 1 of 2, UK 1 of 6, AU 14 of 17), and the pop-up says so; NZ and UK have no CargoWise One codes yet |
+| `countries[].entityList`, `cw` (each country's D365 legal entities and their CargoWise One branch or ledger codes) | Home (country pop-up) | The Training Hub POC: Wilson Yan's Teams message (11 Feb 2026) and the go-live posts; NZ 230A, UK 156A, 176A, 202A, 203A, 209A and AU 182B, 184A from Chris Spiropoulos's legal entity setup workbook (*WTG - AU - 00.ADM.01.OA.CFG.01 - Configuration - Legal Entities.xlsx*, Atlas-Program library), added Dec 2026 | Mark Dunham | Verify: NZ 2 of 2 and UK 6 of 6 are complete; AU has 16 of 17, and the pop-up says one more will be added. NZ, UK and the two added AU entities have no CargoWise One codes yet. The AU note ("apart from Containerchain AU and CCES") needs checking now that 182B and 184A are listed |
 | `next` (7 next countries: Wave 2 Sweden, the Netherlands, Belgium; Wave 3 Switzerland, France, Italy, Spain) | Home (globe, What's next), About (journey) | Mark Dunham's Atlas update to the CFO and Deployment journey slide, Dec 2026 | Mark Dunham | Ready: marked Next with no dates, never as live |
 | `whatsNext`, `statusUpdated` | Home | The current Training Hub | Mark Dunham | Ready, re-endorse on change |
 | `milestones` | About | Go-live posts and the comms history | Mark Dunham | Verify the June 2025 pilot wording |
@@ -38,10 +38,10 @@ Every section of every page: where its content comes from, who owns it, and what
 | Rollout globe | `countries`, `hub`, `next` (dashed outlines and Next chips; `SHOW_NEXT` turns them off) | Ready |
 | Stats (5 countries, 27 entities, 38 ledgers, 200 D365 users, 61 support documents) | Countries and entities from `countries`; support documentation is the total of the five `collections` counts; D365 users is `d365Users` | Verify: 38 ledgers (from Mark's Deployment journey slide, Wave 1 split one each for Finland and South Africa) and 200 D365 users are marked Placeholder on the page until confirmed; the collection counts are from the audit |
 | Three doors, six sheets | `pages` | Ready |
-| What's new | Latest three `posts` | Verify the summaries |
+| What's new | Removed (Dec 2026): Atlas News carries the updates. An "All news" link sits under Project status | — |
 | Project status | `countries`, `whatsNext`, rollout contacts | Mark Dunham endorses |
+| The Atlas Team (`#business-process-owners`, kept for old links; it was Business process owners) | `people`: everyone once, with their directory job title, in two rows | Ready |
 | AVA band | Approved AVA copy from the Training Hub; the chat is labelled Example | Example |
-| Business process owners (`#business-process-owners`) | `people` | Verify names |
 
 ## Getting started (sheet 02)
 

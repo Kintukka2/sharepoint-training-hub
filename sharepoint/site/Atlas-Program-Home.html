@@ -322,6 +322,12 @@ a.card:hover .card-go, .card.is-link:hover .card-go { transform: translate(2px, 
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee.reverse .marquee-track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
+/* Scrollable marquees (shell.js): the script moves the row by scrolling it, so people can scroll it by hand too */
+.marquee.is-js { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.marquee.is-js::-webkit-scrollbar { display: none; }
+.marquee.is-js .marquee-track { animation: none; }
+.marquee.is-js.is-dragging { cursor: grabbing; user-select: none; }
+.marquee.is-js.is-dragging a { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee { -webkit-mask-image: none; mask-image: none; } .marquee-track > .is-copy { display: none; } }
 
 /* ---------- Dialog and drawer ---------- */
@@ -616,42 +622,12 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 .home-door.peach { --door: var(--peach); }
 .home-door.ink { --door: var(--sky-100); }
 .home-door.ink .tile { color: var(--wtg-blue); }
+.home-door.ink:hover .tile { color: var(--white); }
 @media (min-width: 640px) and (max-width: 1099px) { .home-door { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 24px; min-height: 0; } .home-door-top { flex-direction: column; align-items: flex-start; } .home-door-no { display: none; } .home-door-go { padding: 0; border: 0; } .home-door-go span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-door::before { transition: none; } }
 
-/* ---------- What's new ---------- */
-.home-news { display: grid; gap: 16px; }
-@media (min-width: 900px) { .home-news { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
-.home-post { display: flex; flex-direction: column; gap: 12px; }
-.home-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.home-post time { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.home-post h3 { padding-right: 24px; }
-.home-post p { margin-top: 0 !important; flex: 1; }
-.home-post .more { margin-top: 4px; }
-/* The whole card is the link: the post link stretches over it. A bar in the post's kind colour grows along the
-   top, the kind tag fills with that colour, the card rises a little and the arrow moves. No shadows. */
-.home-post { --kind: var(--ink-300); --kind-ink: var(--ink-900); overflow: hidden; cursor: pointer; }
-/* Once the card has faded in, its own transitions take over from the reveal's (no stagger delay on hover) */
-.js .home-post[data-reveal].in { transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out), filter 640ms var(--ease-out), border-color var(--fast) var(--ease), translate var(--norm) var(--ease-out); transition-delay: 0s; }
-.home-post::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--kind); transform: scaleX(0.16); transform-origin: 0 50%; transition: transform var(--slow) var(--ease-out); }
-.home-post .more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.home-post h3 { transition: color var(--fast) var(--ease); }
-.home-post .home-kind { transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
-.home-post .home-kind .ic { transition: transform var(--norm) var(--spring); }
-.home-post:hover, .home-post:focus-within { border-color: var(--ink-700); translate: 0 -3px; }
-.home-post:hover::before, .home-post:focus-within::before { transform: scaleX(1); }
-.home-post:hover h3, .home-post:focus-within h3 { color: var(--cobalt); }
-.home-post:hover .home-kind, .home-post:focus-within .home-kind { background: var(--kind); color: var(--kind-ink, var(--ink-900)); }
-.home-post:hover .home-kind .ic { transform: rotate(-12deg) scale(1.1); }
-.home-post:hover .more .ic, .home-post:focus-within .more .ic { transform: translateX(4px); }
-.home-post:active { translate: 0 -1px; }
-.home-post:has(.more:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-.home-post .more:focus-visible { outline: none; }
-@media (prefers-reduced-motion: reduce) { .home-post, .home-post:hover, .home-post:focus-within, .home-post:active { translate: none; } .home-post::before { transition: none; } }
-.home-kind { display: inline-flex; align-items: center; gap: 6px; }
-.home-kind .ic { width: 14px; height: 14px; }
-
 /* ---------- Project status ---------- */
+.home-status-foot { display: flex; justify-content: flex-end; margin-top: 20px; }
 .home-status { display: grid; gap: 20px; }
 @media (min-width: 1000px) { .home-status { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 .home-live { padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
@@ -731,12 +707,14 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
 /* Business process owners marquee: fixed-width cards, a 12px gap, rows 12px apart */
 .home-owners-marquee { display: grid; gap: 12px; }
 .home-owners-marquee .marquee-track { padding-block: 2px; }
-.home-owners-marquee li { display: flex; flex: none; width: 288px; }
+.home-owners-marquee li { display: flex; flex: none; width: 340px; }
 .home-owner { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; }
 .home-owner .avatar { width: 52px; height: 52px; }
 @media (prefers-reduced-motion: reduce) { .home-owners-marquee .marquee-track { padding-inline: 16px; } }
 .home-owner b { display: block; color: var(--text-strong); }
-.home-owner small { display: block; color: var(--muted); font-size: 14px; }
+.home-owner-t { min-width: 0; }
+.home-owner b, .home-owner small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-owner small { display: block; color: var(--muted); font-size: 13px; }
 .home-owner .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 
 /* ---------- Explore the atlas: the other sheets ---------- */
@@ -978,24 +956,13 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
     </div>
   </section>
 
-  <!-- ============ What's new ============ -->
-  <section class="section band" aria-labelledby="newsTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>Atlas News</p><h2 id="newsTitle">What’s new</h2><p>The latest updates on D365: outages, process changes and go-lives.</p></div>
-        <a class="more" data-link="news">All news<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="home-news" id="homeNews"></div>
-    </div>
-  </section>
-
   <!-- ============ PROJECT STATUS ============
        Every D365 user sees this, so it holds confirmed information only (CLAUDE.md content rules): what is live,
        and what comes next in general terms. Before a change here is published, Mark Dunham endorses project
        status content and rollout communications need Sehgal's sign-off. The countries, dates and "what's next"
        come from ATLAS_DATA (countries, whatsNext, statusUpdated); update statusUpdated with every change.
        Australia's legal entity count is marked verify in data.js: confirm it before publishing. -->
-  <section class="section" id="status" aria-labelledby="statusTitle">
+  <section class="section band" id="status" aria-labelledby="statusTitle">
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow"><span class="dot"></span>Project status</p><h2 id="statusTitle">Where the Atlas Program is up to</h2></div>
@@ -1020,6 +987,25 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
           </div>
         </article>
       </div>
+      <!-- Atlas News carries the updates on the rollout from here on -->
+      <div class="home-status-foot"><a class="more" data-link="news">All news<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ============ The Atlas Team (it was Business process owners): legacy links point at #business-process-owners ============ -->
+  <section class="section" id="business-process-owners" aria-labelledby="bpoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow"><span class="dot"></span>The people</p><h2 id="bpoTitle">The Atlas Team</h2><p>The program team, BAU Support and the business process owners who know each process in D365. Ask them how, and why.</p></div>
+        <a class="more" data-link="about">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <!-- Two rows of people cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
+         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
+         stop and show each person once. -->
+    <div class="home-owners-marquee">
+      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="The Atlas Team"></ul></div>
+      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More of the Atlas Team"></ul></div>
     </div>
   </section>
 
@@ -1049,23 +1035,6 @@ dialog.cmdk::backdrop { background: rgba(14, 23, 38, 0.56); -webkit-backdrop-fil
         <div class="home-chat-body" id="homeChat" aria-hidden="true"></div>
         <figcaption class="home-chat-foot" id="chatCap">An example of the kind of question AVA helps with. Real answers cite the approved procedure guide they come from.</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <!-- ============ Business process owners: legacy links point at #business-process-owners ============ -->
-  <section class="section" id="business-process-owners" aria-labelledby="bpoTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow"><span class="dot"></span>Who owns what</p><h2 id="bpoTitle">Business process owners</h2><p>They know how each process works in D365 better than anyone. Ask them how, and why.</p></div>
-        <a class="more" data-link="about" data-hash="people">Everyone behind Atlas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <!-- Two rows of owner cards that scroll in opposite directions and pause on hover or focus (after Magic UI's
-         Marquee). Repeated copies are hidden from screen readers and skipped by Tab; with reduced motion the rows
-         stop and show each owner once. -->
-    <div class="home-owners-marquee">
-      <div class="marquee" style="--dur:56s"><ul class="marquee-track" id="homeOwners1" aria-label="Business process owners"></ul></div>
-      <div class="marquee reverse" style="--dur:56s"><ul class="marquee-track" id="homeOwners2" aria-label="More business process owners"></ul></div>
     </div>
   </section>
 
@@ -1249,9 +1218,16 @@ window.ATLAS_DATA = (function () {
      changes. iso/lon/lat place each country on the globe (ISO 3166 numeric, as world-atlas uses). */
   const countries = [
     { name: "New Zealand", code: "NZ", iso: "554", lon: 174.76, lat: -36.85, live: "2025-02", entities: 2, ledgers: 3, note: "The first country live, as a pilot.",
-      entityList: [{ code: "111A", name: "WiseTech Global (NZ) Ltd" }] },
+      entityList: [{ code: "111A", name: "WiseTech Global (NZ) Ltd" }, { code: "230A", name: "Matchbox Exchange Limited" }] },
     { name: "United Kingdom", code: "GB", iso: "826", lon: -0.13, lat: 51.51, live: "2025-07", entities: 6, ledgers: 9, note: "The second pilot, after New Zealand.",
-      entityList: [{ code: "115A", name: "WiseTech Global (UK) Ltd" }] },
+      entityList: [
+      { code: "115A", name: "WiseTech Global (UK) Ltd" },
+      { code: "156A", name: "Pierbridge Limited" },
+      { code: "176A", name: "WiseTech Global (International) Ltd" },
+      { code: "202A", name: "Bolero International Limited" },
+      { code: "203A", name: "Bolero.net Limited" },
+      { code: "209A", name: "Shipamax Ltd" }
+    ] },
     { name: "Australia", code: "AU", iso: "036", lon: 149.13, lat: -35.28, live: "2026-04", entities: 17, ledgers: 24, note: "All Australian ledgers, apart from Containerchain AU and CCES.", cw: "branch",
       entityList: [
       { code: "100A", name: "WiseTech Global Limited", cw: "A70" },
@@ -1264,6 +1240,8 @@ window.ATLAS_DATA = (function () {
       { code: "173A", name: "WiseTech Academy Pty Ltd", cw: "A78" },
       { code: "174A", name: "WiseTech Global Holdings Pty Ltd", cw: "AUR" },
       { code: "175A", name: "WiseTech Global (Holdings 2) Pty Ltd", cw: "AUT" },
+      { code: "182B", name: "Container Chain Unit Trust" },
+      { code: "184A", name: "Containerchain Australia Pty Ltd" },
       { code: "229A", name: "MatchBox Exchange Pty Ltd", cw: "AUY" },
       { code: "236A", name: "WiseTech Global (Holdings 3) Pty Ltd", cw: "A80" },
       { code: "237A", name: "B S M Logistics Pty Ltd", cw: "A91" },
@@ -1848,8 +1826,63 @@ window.Atlas = (function () {
     sync();
   }
 
+  /* ---------- Marquees you can scroll ----------
+     A moving row of cards (.marquee holding a .marquee-track of one set plus its hidden copies) that people can
+     also scroll by hand: trackpad, Shift + wheel, swipe, or click and drag with a mouse. The script moves the row
+     by scrolling it, so a hand scroll simply takes over; the row pauses while you hover, focus a card or scroll,
+     then carries on from wherever you left it, and wraps round in either direction so it never runs out.
+     Decorative rows (aria-hidden) and reduced motion keep the CSS behaviour. */
+  function marquees(root = document) {
+    if (reduced) return;
+    $$(".marquee:not([aria-hidden]):not(.is-js)", root).forEach((el) => {
+      const track = $(".marquee-track", el);
+      if (!track) return;
+      el.classList.add("is-js");
+      const dir = el.classList.contains("reverse") ? -1 : 1;
+      const w = track.scrollWidth / 2 + 6; // one set plus the gap before its copy
+      // One more hidden copy of the set, so there's a full set to scroll into on either side: the row sits in
+      // the middle copy and jumps back by exactly one set (which looks the same) when it drifts out of it
+      const kids = Array.from(track.children), half = kids.length / 2;
+      kids.slice(half).forEach((k) => track.appendChild(k.cloneNode(true)));
+      const loop = () => w;
+      const dur = parseFloat(getComputedStyle(el).getPropertyValue("--dur")) || 40;
+      let pos = w, last = 0, set = -1, hold = 0, over = false, drag = null;
+      const wrap = () => { if (pos < w) pos += w; else if (pos >= 2 * w) pos -= w; };
+      const put = () => { wrap(); el.scrollLeft = pos; set = el.scrollLeft; };
+      const pause = (ms) => { hold = Math.max(hold, performance.now() + ms); };
+      put();
+      el.addEventListener("scroll", () => {
+        if (Math.abs(el.scrollLeft - set) < 2) return; // our own move
+        // A hand scroll: follow it, and move back to the middle copy once it stops (in tick)
+        pos = el.scrollLeft; set = el.scrollLeft; pause(1500);
+      }, { passive: true });
+      el.addEventListener("mouseenter", () => (over = true));
+      el.addEventListener("mouseleave", () => { over = false; pause(400); });
+      // Click and drag with a mouse; a drag doesn't count as a click on the card under it
+      el.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, left: el.scrollLeft, moved: false }; });
+      addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 5) drag.moved = true;
+        if (drag.moved) { el.classList.add("is-dragging"); el.scrollLeft = drag.left - dx; }
+      });
+      addEventListener("pointerup", () => { if (drag && drag.moved) { el.dataset.dragged = "1"; setTimeout(() => delete el.dataset.dragged, 0); } drag = null; el.classList.remove("is-dragging"); });
+      el.addEventListener("click", (e) => { if (el.dataset.dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+      el.addEventListener("dragstart", (e) => e.preventDefault());
+      const tick = (t) => {
+        if (!el.isConnected) return;
+        const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+        last = t;
+        if (!over && !drag && t > hold && !el.querySelector(":focus-visible")) { pos += (dir * loop() * dt) / dur; put(); }
+        else if (!drag && t > hold && (pos < w || pos >= 2 * w)) put(); // back to the middle copy once a hand scroll stops
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
   /* ---------- Init ---------- */
-  function refresh(root = document) { applyLinks(root); keepLastWordsTogether(root); reveal(root); }
+  function refresh(root = document) { applyLinks(root); keepLastWordsTogether(root); reveal(root); marquees(root); }
   function init() {
     shell();
     notices();
@@ -1862,7 +1895,7 @@ window.Atlas = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else setTimeout(init, 0);
 
-  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
+  return { REG, D, $, $$, esc, icon, url, pgUrl, postUrl, personUrl, areaLabel, ownsLabel, isInternal, applyLinks, refresh, marquees, prose, keepLastWordsTogether, reveal, roll, contours, store, fmtDate, today, initials, toast, tabs, seg, openSearch, page, reduced, local, missing };
 })();
 </script>
 <script>// https://d3js.org/d3-array/ v3.2.5 Copyright 2010-2026 Mike Bostock
@@ -1894,6 +1927,7 @@ window.Atlas = (function () {
  *   globe.highlight(id)    glow a country (null to clear)
  *   globe.setPreview(bool) show or hide the Wave 2 beams
  *   globe.replay()         run the rollout again
+ *   opts.onLaunch(id)      a country's beam leaves the hub (opts.onLit(id): it lands)
  */
 (function () {
   "use strict";
@@ -2080,25 +2114,18 @@ window.Atlas = (function () {
         c.lit = 0;
         c.litAt = null;
       });
-      // Rollout schedule, in go-live order (the order of the live list): each country lights in turn, so the chips
-      // tick left to right. A beam leaves just before the previous country lights; the hub's own country (Australia)
-      // lights in its turn with no beam.
+      // Rollout schedule, in go-live order (the order of the live list): the beams leave in quick succession, one
+      // every STEP ms, without waiting for the one before to land (onLaunch fires as each leaves, so the chips tick
+      // left to right). Each country lights when its beam lands; the hub's own country (Australia) has no beam and
+      // lights in its turn.
+      const STEP = 320;
       this.schedule = [];
-      let t = lead;
       let done = lead;
-      this.live.forEach((c) => {
+      this.live.forEach((c, i) => {
         const arc = this.liveArcs.find((a) => a.country === c);
-        if (!arc) {
-          const at = t + 650;
-          this.schedule.push({ country: c, arc, launch: at, land: at, travel: 0 });
-          t = at + 350;
-          done = Math.max(done, at);
-          return;
-        }
-        const travel = 900 + arc.dist * 420;
-        const launch = t;
+        const launch = lead + i * STEP;
+        const travel = arc ? 900 + arc.dist * 420 : 0;
         this.schedule.push({ country: c, arc, launch, land: launch + travel, travel });
-        t = launch + travel - 200;
         done = Math.max(done, launch + travel);
       });
       this.loopStart = done + 900; // then light pulses run along every route on a loop
@@ -2363,6 +2390,10 @@ window.Atlas = (function () {
       const t = now - this.seqStart;
       for (const s of this.schedule) {
         const c = s.country;
+        if (!s.launched && t >= s.launch) {
+          s.launched = true;
+          this.opts.onLaunch && this.opts.onLaunch(c.id);
+        }
         if (c.litAt == null && t >= s.land) {
           c.litAt = now;
           c.ripple = now;
@@ -2728,7 +2759,7 @@ window.Atlas = (function () {
   const SHOW_NEXT = false;
   const NEXT = D.next.countries.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat, tag: c.wave }));
 
-  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-post h3, .home-post p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
+  Atlas.prose.add(".home-le-cw, .home-le-more, .home-le-list b, .home-door h3, .home-door p, .home-country b, .home-country small, .home-owner b, .home-owner small, .home-sheet h3, .home-sheet p, .home-next-ask small, .home-next > p, .home-bubble");
 
   /* ---------- Hero search: hands the typed text to the site search ---------- */
   const q = $("#homeQ");
@@ -2777,7 +2808,8 @@ window.Atlas = (function () {
       hub: D.hub,
       live: live.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat })),
       wave2: SHOW_NEXT ? NEXT : [],
-      onLit(id) {
+      // A chip turns green as soon as its country's beam leaves Sydney
+      onLaunch(id) {
         const b = chips.get(id);
         if (!b || b.classList.contains("is-live")) return;
         b.classList.add("is-live");
@@ -2836,20 +2868,6 @@ window.Atlas = (function () {
     [D.collections.reduce((n, c) => n + c.count, 0), "Support documentation", "i-book"]
   ];
   $("#homeStats").innerHTML = stats.map(([n, l, ic, badge], i) => `<li class="stat" data-reveal style="--i:${i}"><span class="stat-n" data-count="${n}">${n}</span><span class="stat-l">${icon(ic)}${esc(l)}</span>${badge ? `<span class="tag warn home-ph">${esc(badge)}</span>` : ""}</li>`).join("");
-
-  /* ---------- What's new ---------- */
-  const posts = D.posts.filter((p) => !p.archive).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  $("#homeNews").innerHTML = posts.map((p, i) => {
-    const k = D.postKinds[p.kind];
-    const href = Atlas.postUrl(p);
-    return `<article class="card home-post" data-reveal style="--i:${i};--kind:var(--news-${p.kind});--kind-ink:var(--${p.kind === "outage" || p.kind === "golive" ? "white" : "ink-900"})">
-      <div class="home-post-meta"><span class="tag home-kind tone-${k.tone}">${icon(k.icon)}${esc(k.one)}</span><time datetime="${p.date}">${fmtDate(p.date, "short")}</time></div>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-      ${href ? `<a class="more" href="${esc(href)}" data-post>Read the post${icon("i-arrow")}</a>` : `<a class="more" data-link="news">See it on Atlas News${icon("i-arrow")}</a>`}
-    </article>`;
-  }).join("");
-  $$("#homeNews a[data-post]").forEach((a) => { a.target = Atlas.local ? "_self" : Atlas.REG.linkTarget; });
 
   /* ---------- Project status ---------- */
   $("#homeAsat").innerHTML = `Updated <time datetime="${D.statusUpdated}">${fmtDate(D.statusUpdated)}</time>`;
@@ -2935,22 +2953,24 @@ window.Atlas = (function () {
     run();
   }
 
-  /* ---------- Business process owners ---------- */
+  /* ---------- The Atlas Team: everyone, once each, with their job title ---------- */
   const seen = new Set();
-  const bpos = D.people.filter((p) => p.group === "bpo" && !seen.has(p.name) && seen.add(p.name));
+  const team = D.people.filter((p) => !seen.has(p.name) && seen.add(p.name));
   const ownerCard = (p, copy) => {
     const photo = p.photo && PHOTOS[p.photo];
-    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="people"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(Atlas.ownsLabel(p))}</small></span></a></li>`;
+    return `<li${copy ? ' class="is-copy" aria-hidden="true"' : ""}><a class="card home-owner" data-link="about" data-hash="person-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}"${copy ? ' tabindex="-1"' : ""}><span class="avatar">${photo ? `<img src="${photo}" alt="">` : esc(initials(p.name))}</span><span class="home-owner-t"><b>${esc(p.name)}</b><small title="${esc(p.title || "")}">${esc(p.title || "")}</small></span></a></li>`;
   };
   // Each set is repeated until it's wider than a large screen, so the loop never shows a gap
   const ownerRow = (list) => {
-    const reps = Math.max(1, Math.ceil(1800 / (list.length * 300)));
+    const reps = Math.max(1, Math.ceil(1800 / (list.length * 352)));
     const set = Array.from({ length: reps }, (_, r) => list.map((p) => ownerCard(p, r > 0)).join("")).join("");
     return set + list.map((p) => ownerCard(p, true)).join("").repeat(reps);
   };
-  const half = Math.ceil(bpos.length / 2);
-  $("#homeOwners1").innerHTML = ownerRow(bpos.slice(0, half));
-  $("#homeOwners2").innerHTML = ownerRow(bpos.slice(half));
+  const half = Math.ceil(team.length / 2);
+  $("#homeOwners1").innerHTML = ownerRow(team.slice(0, half));
+  $("#homeOwners2").innerHTML = ownerRow(team.slice(half));
+  // Same pace as the old owners rows (about 50px a second), however many people a row holds
+  $$("#homeOwners1, #homeOwners2").forEach((t) => { t.parentElement.style.setProperty("--dur", `${Math.round(t.scrollWidth / 2 / 50)}s`); });
 
   /* ---------- Explore the atlas ---------- */
   const TINT = { peach: "var(--peach)", sky: "var(--sky)", mint: "var(--mint)", lime: "var(--lime)", violet: "var(--violet)", ink: "var(--sky-100)" };
