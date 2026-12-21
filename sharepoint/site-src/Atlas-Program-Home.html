@@ -528,7 +528,8 @@
       hub: D.hub,
       live: live.map((c) => ({ id: c.iso, name: c.name, code: c.code, lon: c.lon, lat: c.lat })),
       wave2: SHOW_NEXT ? NEXT : [],
-      onLit(id) {
+      // A chip turns green as soon as its country's beam leaves Sydney
+      onLaunch(id) {
         const b = chips.get(id);
         if (!b || b.classList.contains("is-live")) return;
         b.classList.add("is-live");
