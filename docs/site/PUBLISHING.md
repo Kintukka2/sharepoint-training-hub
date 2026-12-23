@@ -1,17 +1,36 @@
 # Atlas site: publishing runbook
 
-How to take the six Atlas pages and the five pointers from this repository to the live site without breaking a bookmark. Work through [`MIGRATION-REGISTER.md`](MIGRATION-REGISTER.md) alongside it.
+How the five Atlas pages went live on 21–24 December 2026, and how to publish changes from here. Work through [`MIGRATION-REGISTER.md`](MIGRATION-REGISTER.md) alongside it.
 
-## Before you start
+## What the live site looks like
 
-- [ ] Sign-offs: Mark Dunham endorses the project status content (Home and About), and Sehgal signs off the rollout communications. Ken's review rounds are done.
-- [ ] Every link marked **verify** in [`LINK-REGISTER.md`](LINK-REGISTER.md) is checked on the site, and every **todo** is either set or accepted as hidden (unset links don't show on the published pages).
-- [ ] Every item in [`CONTENT-REGISTER.md`](CONTENT-REGISTER.md) marked "verify" is checked.
+- **Five HTML pages**, uploaded with **Create or upload → Upload HTML page** in Site Pages. SharePoint names an uploaded HTML page `<name>.html`, so each new page has its own address next to the old `.aspx` one:
+
+  | Page | Address (`/sites/Atlas/SitePages/`) | Built file (`sharepoint/site/`) |
+  | --- | --- | --- |
+  | Atlas Program Home | `Atlas-Program-Home.html` | `Atlas-Program-Home.html` |
+  | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | `Atlas-D365-Support-Hub.html` |
+  | Atlas Training Hub | `Atlas-Training-Hub.html` | `Atlas-Training-Hub.html` |
+  | About Atlas | `What-is-Atlas.html` | `What-is-Atlas.html` |
+  | Atlas News | `Communication-Hub.html` | `Communication-Hub.html` |
+
+  `links.json` points every page link at these `.html` addresses. Getting started is parked and not uploaded.
+- **The site navigation** (the blue SharePoint bar) holds the pages: Home, Support Hub, Training Hub, About, News, then Program (Team, Admin, Tools). The pages' own header has only the brand, Search Atlas and Get help.
+- **Old addresses** (`Atlas-Program-Home.aspx`, `Atlas-Training-Hub.aspx`, `Atlas-D365-Support-Hub.aspx`, `Communication-Hub.aspx`, `What-is-Atlas.aspx`, `Frequently-Asked-Questions.aspx`, `Communication-News.aspx`, `Communication-Archive.aspx`) each hold a copy of one native SharePoint page, **"Atlas has moved"** (`REDIRECT.aspx`), with links to the new Home, Support Hub and Training Hub. The originals were kept as `<name> Copy.aspx` and are in the Recycle bin. `Business-Process-Owners.aspx` and `Project-Atlas.aspx` were deleted. The pointer files the build writes from `moved.json` were not used, because an uploaded HTML file can't sit on an `.aspx` address.
+- **The homepage** (`/sites/Atlas`) is `Atlas-Program-Home.aspx`, the "Atlas has moved" page, until a site owner sets `Atlas-Program-Home.html` as the homepage. Site Pages doesn't offer **Make homepage** for an HTML page, so that is done in site settings or with a script.
+
+## SharePoint behaviour found on the first upload
+
+- **An uploaded HTML page is named `.html`.** It can't take over an existing `.aspx` address, so the old pages stay on their addresses as pointers (above).
+- **Outside links only open if their address is written in the file as a link.** A link whose address the page's script sets when it loads shows "This link can't be opened", even after HTML Field Security allows the domain. `tools/build.py` (`allow_links`) therefore writes every registry URL into each page as a hidden link before `</body>`. Links within SharePoint (guides, folders, other pages) always open.
+- **Script can't open a new tab or window.** `window.open` returns nothing, so every outside link is a plain `<a target="_blank">`. "Find in the directory" opens in the same tab.
+- **A page is a draft until you click Publish page.** Editors see drafts, even in a private window, but readers don't, so publish every page and check with a reader.
+
+## Before a change goes live
+
+- [ ] Project status content (countries, entities, dates, What's next) is endorsed by Mark Dunham, and rollout communications by Nikhil Sehgal.
 - [ ] `python3 tools/build.py` runs clean, and `node tools/check-layout.mjs` prints `OK`.
-- [ ] Each page passes [`QA-CHECKLIST.md`](QA-CHECKLIST.md).
-- [ ] Someone with site owner rights and a Microsoft 365 Copilot licence is on hand (opening **+ New → HTML page** needs the licence).
-
-## Build
+- [ ] Each changed page passes [`QA-CHECKLIST.md`](QA-CHECKLIST.md).
 
 ```bash
 python3 tools/build.py
@@ -21,58 +40,33 @@ python3 tools/build.py
 node tools/check-layout.mjs
 ```
 
-The upload files land in `sharepoint/site/`: one self-contained HTML file per page, with the fonts, photos, styles, data and links inside it. Open any of them from disk to click through the whole site: the six pages link to each other's files.
+## Re-upload a page
 
-## Publish one page on an existing URL
+1. In **Site Pages**, delete the page's `.html` file. Its address stays free for the new upload.
+2. **Create or upload → Upload HTML page**, and choose the new file from `sharepoint/site/`.
+3. Open it and check: the header (logo, Search Atlas, Get help), one outside link (support form or AVA), and Ctrl K search for `310`.
+4. **Publish page.** The page keeps its address, so the site navigation and every link to it still work.
 
-SharePoint gives an uploaded HTML file its own `.html` address, so it can't simply replace an existing `.aspx` page. For each rebuilt page:
+A change to `links.json` or `data.js` reaches every page, so re-upload all five. A change to one page's source needs only that page.
 
-1. **Free the address.** In Site Pages, rename the old page's file from `Name.aspx` to `Name-legacy.aspx`. Its version history stays with it.
-2. **Create the new page.** **+ New → HTML page → Upload an HTML file**, choose the built file, and name the page exactly `Name` (so it becomes `Name.aspx`).
-3. **Set the title** shown in the table below.
-4. **Publish**, then open the old address in a private window: it must show the new page.
-5. **Check it** (see "First-upload checks").
-6. Tick the row in the migration register.
+## Sharing a review copy
 
-| Order | Built file | Page name (URL) | Title |
-| --- | --- | --- | --- |
-| 1 | `What-is-Atlas.html` | `What-is-Atlas` | About Atlas |
-| 2 | `Atlas-Program-Home.html` | `Atlas-Program-Home` (then **Make homepage**) | Atlas Program Home |
-| 3 | `Atlas-D365-Support-Hub.html` | `Atlas-D365-Support-Hub` | Atlas Support Hub |
-| 4 | `Atlas-Getting-Started.html` | `Atlas-Getting-Started` (new, no legacy page) | Getting started |
-| 5 | `Communication-Hub.html` | `Communication-Hub` | Atlas News |
-| 6 | `Atlas-Training-Hub.html` | `Atlas-Training-Hub` | Atlas Training Hub |
-| 7 | `Frequently-Asked-Questions.html` and the other four pointers | Their old names | This page has moved |
+`python3 tools/build.py --single FILE` writes Home, Support, Training, About and News as one self-contained HTML file to send or open anywhere.
 
-About Atlas goes first because it's the least visited page: if SharePoint gives the new page a different file name, you find out where it costs nothing. If step 2 can't reuse the name, stop and fall back: leave the old page in place and turn it into a pointer by hand (one text web part with a button to the new page).
+## Still to do
 
-Retitling in SharePoint never changes a URL, so Atlas Support Hub keeps `Atlas-D365-Support-Hub.aspx`.
-
-## First-upload checks (on About Atlas, then each page)
-
-- [ ] Fonts show as DM Sans and DM Mono.
-- [ ] Links between Atlas pages open the whole page, not just the frame. If they do nothing, set `"linkTarget": "_blank"` in `_shared/links.json`, rebuild and re-upload.
-- [ ] External links (support form, AVA, D365 Production) open in a new tab. If SharePoint blocks one, a site owner adds its domain (`forms.cloud.microsoft`, `forms.office.com`, `teams.microsoft.com`, `wtg.operations.dynamics.com`) under **Site settings → HTML Field Security**.
-- [ ] Site search (Ctrl K) opens, finds "310" and opens the guide.
-- [ ] Whether a page remembers ticks or dismissed notices: Microsoft documents browser storage as unavailable, so expect it not to, and the page says so.
-- [ ] Home only: the rollout globe draws and turns; `Atlas-Program-Home.aspx#business-process-owners` — note whether the jump reaches the owners section.
-- [ ] The page reads well in the SharePoint mobile app.
-
-## After all six are live
-
-- [ ] Set the site navigation to the six pages: Home, Getting started, Training, Support, News, About (Site settings → Navigation). Remove every other item (see the migration register).
-- [ ] Archive the legacy pages (`…-legacy.aspx`) and the Staging folder once nobody reports a broken link for two weeks.
-- [ ] Fix the comms post template so new posts link to the live pages.
-- [ ] Announce the new site (rollout communications need Sehgal's sign-off).
+- [ ] Set `Atlas-Program-Home.html` as the site homepage (Mark Dunham), then check `/sites/Atlas` as a reader.
+- [ ] Send the announcement once Nikhil Sehgal has signed it off.
+- [ ] Two weeks after go-live with no broken-link reports, delete the `… Copy.aspx` backups.
+- [ ] Fix the comms post template and the 1 April and 5 May 2026 posts so they link to the live pages.
 
 ## Changing content later
 
 | To change | Edit | Then |
 | --- | --- | --- |
-| A link | `sharepoint/site-src/_shared/links.json` | Rebuild and re-upload every page (all pages carry the registry) |
+| A link | `sharepoint/site-src/_shared/links.json` | Rebuild and re-upload every page (all pages carry the registry and the allowed links) |
 | A guide, person, country, post, FAQ, glossary term or notice | `sharepoint/site-src/_shared/data.js` | Rebuild and re-upload every page |
-| A news post | Add one line to `posts` in `data.js` (date, kind, title, one-line summary, file name) | Rebuild; re-upload Atlas News and Home (both list posts) — or every page, since search lists posts too |
+| A news post | Add one line to `posts` in `data.js` (date, kind, title, one-line summary, file name) | Rebuild; re-upload every page, since Home, News and search all list posts |
 | An outage banner | Add a notice to `notices` in `data.js` with its start and end dates | Rebuild and re-upload every page before the start date. The banner hides itself after the end date |
 | One page's layout or copy | That page's file in `sharepoint/site-src/` | Rebuild and re-upload that page |
-
-Re-uploading a page: open it in SharePoint, **Edit → Replace HTML** (or upload over the page in Site Pages), then publish. Keep the page name.
+| The site navigation | **Edit navigation** in the blue bar | Nothing to rebuild |
