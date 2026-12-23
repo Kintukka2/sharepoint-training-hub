@@ -90,7 +90,9 @@ Every page follows this shape. `tools/build.py` fills in the includes.
 </html>
 ```
 
-`data-page` must be one of `home start training support news about`. It marks the current navigation item and the sheet index.
+`data-page` must be one of `home start training support news about`. It marks the sheet index.
+
+**Navigation lives in SharePoint (Dec 2026).** The site's own top navigation bar lists Home, Support Hub, Training Hub, About and News, with the program team's links under Program. So each page's header holds only the brand (WiseTech Global logo and Atlas Program, linking Home), Search Atlas (Ctrl K) and Get help: no page links and no phone menu. The footer still lists the pages.
 
 ## Shared components (`_shared/base.css`)
 
