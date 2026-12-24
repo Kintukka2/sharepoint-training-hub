@@ -2,29 +2,33 @@
 
 Every page, library, menu item and broken link the [current-state audit](../PLAN.md#14-site-wide-overhaul-the-atlas-site-as-six-html-pages) found on 15 December 2026, and what happens to it in the rebuild. Work through it top to bottom when publishing (see [`PUBLISHING.md`](PUBLISHING.md)), and tick each row off when it's done.
 
-Actions: **Rebuild** (a new HTML page on the same URL) · **New** (a new page) · **Pointer** (a "this page has moved" page on the old URL) · **Keep** (stays as is, linked from the new pages) · **Fix** (a link or name corrected in the registry) · **Move** (to the program team's own site) · **Archive** (retire, keep the file in version history) · **Delete** (remove after a check that it's unused).
+Actions: **Rebuild** (a new HTML page; on SharePoint it gets its own `.html` address) · **New** (a new page) · **Pointer** (a "this page has moved" page on the old URL) · **Keep** (stays as is, linked from the new pages) · **Fix** (a link or name corrected in the registry) · **Move** (to the program team's own site) · **Archive** (retire, keep the file in version history) · **Delete** (remove after a check that it's unused).
 
 ## Site pages
 
-| Old page (`/sites/Atlas/SitePages/`) | Views | Action | New home | Built file (`sharepoint/site/`) | Done |
-| --- | --- | --- | --- | --- | --- |
-| `Atlas-Program-Home.aspx` (site homepage) | — | Rebuild | Atlas Program Home | `Atlas-Program-Home.html` | ☐ |
-| `Atlas-Training-Hub.aspx` | 1,387 | Rebuild | Atlas Training Hub | `Atlas-Training-Hub.html` | ☐ |
-| `Atlas-D365-Support-Hub.aspx` | 1,188 | Rebuild, retitled Atlas Support Hub | Atlas Support Hub | `Atlas-D365-Support-Hub.html` | ☐ |
-| `Communication-Hub.aspx` | 75 | Rebuild, retitled Atlas News | Atlas News | `Communication-Hub.html` | ☐ |
-| `What-is-Atlas.aspx` | 78 | Rebuild, retitled About Atlas (publish first, to prove the steps) | About Atlas | `What-is-Atlas.html` | ☐ |
-| — | — | New | Getting started | `Atlas-Getting-Started.html` → `Atlas-Getting-Started.aspx` | ☐ |
-| `Frequently-Asked-Questions.aspx` | 393 | Pointer | Atlas Support Hub, FAQs | `Frequently-Asked-Questions.html` | ☐ |
-| `Communication-News.aspx` | — | Pointer | Atlas News | `Communication-News.html` | ☐ |
-| `Communication-Archive.aspx` | 29 | Pointer | Atlas News, archive | `Communication-Archive.html` | ☐ |
-| `Business-Process-Owners.aspx` | — | Pointer | About Atlas, people | `Business-Process-Owners.html` | ☐ |
-| `Project-Atlas.aspx` (old home, last edited Dec 2025) | — | Pointer | About Atlas | `Project-Atlas.html` | ☐ |
-| `Training/Home.aspx`, `Training/Support.aspx`, `Training/Training-resources.aspx`, `Training/Hypercare-support.aspx` | — | Archive | Getting started and the Support Hub cover them | — | ☐ |
-| `Trainers/Trainers.aspx` | — | Move | Program team site | — | ☐ |
-| `Staging/` (about 17 pages, including `Staging/Atlas-Photo-Gallery.aspx`) | — | Archive, then delete | Nothing links to them once the new pages are live | — | ☐ |
-| `atlas-training-hub.html`, `D365 Training Hub WiseTech Global.html` (stray uploads) | — | Delete | The POC upload, replaced by the new Training Hub | — | ☐ |
+Went live 21–24 December 2026 (see [`PUBLISHING.md`](PUBLISHING.md)). SharePoint names an uploaded HTML page `.html`, so each new page has its own address, and each old `.aspx` address holds a copy of the native "Atlas has moved" page (`REDIRECT.aspx`, links to the new Home, Support Hub and Training Hub). The original pages were kept as `<name> Copy.aspx`.
 
-The `#business-process-owners` jump on the home page URL is kept: Atlas Program Home has a section with that id. Whether a jump on the outer SharePoint page reaches into the HTML page's frame is untested: check it on the first Home upload.
+| Old page (`/sites/Atlas/SitePages/`) | Views | What happened | New home | Done |
+| --- | --- | --- | --- | --- |
+| `Atlas-Program-Home.aspx` (site homepage) | — | "Atlas has moved" page, still the homepage until `Atlas-Program-Home.html` is set as homepage | `Atlas-Program-Home.html` | ◐ |
+| `Atlas-Training-Hub.aspx` | 1,387 | "Atlas has moved" page | `Atlas-Training-Hub.html` | ☑ |
+| `Atlas-D365-Support-Hub.aspx` | 1,188 | "Atlas has moved" page | `Atlas-D365-Support-Hub.html` (title Atlas Support Hub) | ☑ |
+| `Communication-Hub.aspx` | 75 | "Atlas has moved" page | `Communication-Hub.html` (title Atlas News) | ☑ |
+| `What-is-Atlas.aspx` | 78 | "Atlas has moved" page | `What-is-Atlas.html` (title About Atlas; first upload) | ☑ |
+| — | — | Parked, not uploaded | Getting started (`Atlas-Getting-Started.html`) | — |
+| `Frequently-Asked-Questions.aspx` | 393 | "Atlas has moved" page | Atlas Support Hub, FAQs | ☑ |
+| `Communication-News.aspx` | — | "Atlas has moved" page | Atlas News | ☑ |
+| `Communication-Archive.aspx` | 29 | "Atlas has moved" page | Atlas News, archive | ☑ |
+| `Business-Process-Owners.aspx` | — | Deleted (it was already an old redirect) | About Atlas, people | ☑ |
+| `Project-Atlas.aspx` (old home, last edited Dec 2025) | — | Deleted (it was already an old redirect) | About Atlas | ☑ |
+| `<name> Copy.aspx` (backups of the originals) | — | Delete two weeks after go-live if no broken links are reported | — | ☐ |
+| `Atlas-Link-Test.html`, `Atlas-Link-Test-2.html` (link tests) | — | Delete | — | ☐ |
+| `Training/Home.aspx`, `Training/Support.aspx`, `Training/Training-resources.aspx`, `Training/Hypercare-support.aspx` | — | Archive (Getting started was to cover them; it is parked, so decide first) | — | ☐ |
+| `Trainers/Trainers.aspx` | — | Move | Program team site | ☐ |
+| `Staging/` (about 17 pages, including `Staging/Atlas-Photo-Gallery.aspx`) | — | Archive, then delete | Nothing links to them now | ☐ |
+| `atlas-training-hub.html`, `D365 Training Hub WiseTech Global.html` (stray uploads) | — | Delete | The POC upload, replaced by the new Training Hub | ☐ |
+
+Hashes on the outer page address reach the HTML page: a link to `What-is-Atlas.html#person-…` from Home opens About filtered to that person.
 
 ## News posts
 
@@ -67,14 +71,20 @@ The `#business-process-owners` jump on the home page URL is kept: Atlas Program 
 
 ## Navigation
 
-| Old menu item | Action | Done |
+Set in **Edit navigation** on 24 December 2026. The pages' own header no longer lists the pages.
+
+| Item | Address or contents | Done |
 | --- | --- | --- |
-| Home, Training › Training Hub, Training › Support Hub | Replace with the six pages: Home, Getting started, Training, Support, News, About | ☐ |
-| Training › AVA | Keep as a link from Support, Training, Home and the footer (not in the menu) | ☐ |
-| Program › Program Documents, vendor libraries; Admin › Security | Move to the program team site | ☐ |
-| Training › Trainers › Resources | Move to the program team site | ☐ |
-| DevOps, InfoVerse, D365 Atlas, Quality Assurance › UK UAT | Remove from the end-user menu | ☐ |
-| Recent › Training Schedule, Recycle Bin | Remove | ☐ |
+| Home | `Atlas-Program-Home.html` | ☑ |
+| Support Hub | `Atlas-D365-Support-Hub.html` | ☑ |
+| Training Hub | `Atlas-Training-Hub.html` | ☑ |
+| About | `What-is-Atlas.html` | ☑ |
+| News | `Communication-Hub.html` | ☑ |
+| Program › Team | Program Documents, AppZen, Avantiico, DoCentric, EFTSure (all private) | ☑ |
+| Program › Admin | Security (Confidential) | ☑ |
+| Program › Tools | AVA (Atlas Virtual Assistant), InfoVerse, DevOps | ☑ |
+| Removed | Training (Learners, Trainers › Resources), D365 Atlas, Quality Assurance › UK UAT | ☑ |
+| Recycle bin | Still in the bar; remove if wanted (editors reach it from Site contents) | ☐ |
 
 ## Broken links fixed by the registry
 
