@@ -24,20 +24,16 @@ Each page doing its job: typing PG 310 into Atlas search on Home, ticking the Su
 ## Share caption
 The new Atlas site is live: five pages, one place for everything D365.
 
-## Storyboard (22s, 1920x1080, 30fps)
+## Storyboard (38.5s, 1920x1080, 30fps), v2 after Daniel's notes
 
 | # | Time | Scene | On screen | Motion |
 | --- | --- | --- | --- | --- |
-| 1 | 0.0–2.8 | Hook | Home hero, real, with the globe and green country chips. Line: "The new Atlas is live." | Slow push-in on the hero; line rises in at 0.4s |
-| 2 | 2.8–5.2 | Reveal | Five page cards in their accents (Home cobalt, Support Hub lime, Training Hub peach, About ink, News violet) over midnight. Line: "Five pages. Everything D365." | Cards pop in one by one, 0.12s apart |
-| 3 | 5.2–8.0 | Home | Real Home with Atlas search opening; "PG 310" types in and PG 310 Vendor Invoices tops the results. Label "Home · search everything" | Cursor taps Search Atlas, characters type, results appear |
-| 4 | 8.0–10.8 | Support Hub | Real "Try these first" checklist ticking 1 → 4, then "All done and still stuck? Raise a request." Label "Support Hub · get unstuck" | Cursor ticks each box |
-| 5 | 10.8–13.6 | Training Hub | Real library: "vendor" types into the search and the list narrows to the vendor guides. Label "Training Hub · every guide, one shelf" | Typing, then list swap |
-| 6 | 13.6–16.4 | About | Real people orbit; cursor hovers a face, the name and job title tooltip appears. Label "About · the people behind Atlas" | Cursor glides, tooltip pops |
-| 7 | 16.4–19.0 | News | Real logbook tiles; cursor clicks Outages and the list filters. Label "News · every update, one logbook" | Click, tile outlines, count changes |
-| 8 | 19.0–22.0 | Outro | WiseTech Global logo, "Atlas Program", "Find it in the WTG – Atlas site." The five page names in a row | Logo settles, names fade in left to right |
-
-Each page scene: label card bottom-left in the page's accent; a stagger transition (old out, new in) through midnight.
+| 1 | 0.0–3.0 | Title | WiseTech Global logo top left (as in the Atlas pack), "WTG · Atlas Program", "The new Atlas is live." | Logo, eyebrow and words rise in |
+| 2 | 3.0–5.0 | Morph | Everything but "Atlas" leaves; Atlas glides to the centre, a lavender ring opens out from it to the globe's edge | Word grows, ring expands, globe fades in as the word goes |
+| 3 | 5.0–12.9 | Globe | The rollout globe on its own, beams to NZ, UK, AU, FI and ZA; then it moves right and "Everything you need for D365, in Atlas" sets in on the left | Real capture under a fake clock |
+| 4 | 12.9–17.0 | Reveal | "Five pages. Everything D365." and five cards with their headings on one line | Cards pop in 0.18s apart |
+| 5 | 17.0–35.0 | Pages | 3.6s each: Home (Find everything D365, PG 310 search), Support Hub (Get the help you need, checklist), Training Hub (Every guide in one place, "vendor"), About (The people behind Atlas, orbit tooltip), News (Stay in the loop, click Go-lives) | Cursor, clicks, typing, zoom |
+| 6 | 35.0–38.5 | Outro | WiseTech Global logo, "Atlas Program", the five pages, "Find it in the WTG – Atlas SharePoint site" | Settle, then fade to black |
 
 ## Sound
 A warm, mid-tempo electronic bed (about 110 BPM, A minor to C major lift at the outro), soft clicks and key taps in the same space, mixed well under the music.
